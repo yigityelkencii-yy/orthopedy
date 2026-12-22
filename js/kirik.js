@@ -1,5 +1,6 @@
 /* Kırık canlandırması (şematik; fizik hesabı değil): çekiç vurur, kemik gerçek bir kesit yüzeyinden ayrılır.
-   Diyafiz: korteks kalınlığında kabuk ve boş medüller kanal. Metafiz, kısa ve yassı kemikler ile klavikula: süngerimsi dolu kesit. */
+   Diyafiz: korteks kalınlığında kabuk ve boş medüller kanal. Metafiz, kısa ve yassı kemikler ile klavikula: süngerimsi dolu kesit.
+   Pelvis ve skapulada kırık hattı vurulan yerden, kemik levhasına dik geçer. */
 'use strict';
 const FX_NAMES={hinge:'açılanmış kırık',spiral:'spiral kırık',wedge:'kelebek parçalı kırık',comm:'çok parçalı kırık',split:'ayrışmış kırık'};
 let fx=null, lastVariant=null, strike=null, shakeT=-1e9, shakeAmp=0, kirikAcik=true, sound=true;
@@ -71,24 +72,35 @@ function geo(s){ const n=s.length,P=new Float32Array(n*3),N=new Float32Array(n*3
   for(let i=0;i<n;i++){ const v=s[i]; for(let k=0;k<3;k++){ P[i*3+k]=v[k]; N[i*3+k]=v[3+k]; C[i*3+k]=v[6+k]; } K[i]=v[9]; }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(P,3)); g.setAttribute('normal',new THREE.BufferAttribute(N,3)); g.setAttribute('color',new THREE.BufferAttribute(C,3)); g.setAttribute('kes',new THREE.BufferAttribute(K,1)); g.computeBoundingSphere(); return g; }
 
+/* yassı kemik (pelvis, skapula): kırık hattı vurulan noktadan geçer, levhaya dik iner; rastgele yönler içinde en dar kesiti veren seçilir */
+const YASSI=new Set(['pelvis','skapula']);
+function yassiDuzlem(mesh,point){
+  const g=mesh.geometry, P=g.attributes.position, Nn=g.attributes.normal, N=P.count, t=new THREE.Vector3(), q=new THREE.Vector3(); let b=0,bd=1e9;
+  for(let i=0;i<N;i++){ const d=t.fromBufferAttribute(P,i).distanceToSquared(point); if(d<bd){ bd=d; b=i; } }
+  const h=new THREE.Vector3().fromBufferAttribute(P,b), ref=new THREE.Vector3().fromBufferAttribute(Nn,b).normalize(), nn=ref.clone(); for(let i=0;i<N;i++) if(t.fromBufferAttribute(P,i).distanceToSquared(h)<1.44e-4){ q.fromBufferAttribute(Nn,i).normalize(); const k=q.dot(ref); nn.addScaledVector(q,k); }
+  nn.normalize(); const e1=new THREE.Vector3(0,1,0).addScaledVector(nn,-nn.y); if(e1.lengthSq()<.05) e1.set(1,0,0).addScaledVector(nn,-nn.x); e1.normalize(); const e2=nn.clone().cross(e1); let iyi=null,ip=1e9;
+  for(let k=0;k<14;k++){ const f=Math.random()*Math.PI, n=e1.clone().multiplyScalar(Math.cos(f)).addScaledVector(e2,Math.sin(f)); let us=0,ke=0; for(let i=0;i<N;i+=2){ const s=t.fromBufferAttribute(P,i).sub(h).dot(n); if(s>0) us++; if(Math.abs(s)<.003) ke++; }
+    const o=us/(N/2), p=ke*(o<.1||o>.9?6:1); if(p<ip){ ip=p; iyi=n; } }
+  return {n:iyi,nn,h};
+}
 function fracture(mesh,point){
-  healNow();
+  healNow(); const yassi=YASSI.has(mesh.userData.k)?yassiDuzlem(mesh,point):null;
   const g=mesh.geometry, pos=g.attributes.position, ax=mesh.userData.axis, rnd=()=>Math.random()*2-1, V=()=>new THREE.Vector3(), tmp=V(), R=g.boundingSphere.radius, N=pos.count;
   let o=point.clone(), ust=0; for(let i=0;i<N;i++) if(tmp.fromBufferAttribute(pos,i).sub(o).dot(ax)>0) ust++;
   if(ust/N<.15||ust/N>.85) o=g.boundingSphere.center.clone();
   let lo=0,hi=0; const sv=new Float32Array(N); for(let i=0;i<N;i++){ const s=tmp.fromBufferAttribute(pos,i).sub(o).dot(ax); sv[i]=s; if(s>hi) hi=s; if(s<lo) lo=s; }
   const slab=Math.max(.003,.16*(hi-lo)), cs=V(); let cn=0; for(let i=0;i<N;i++) if(Math.abs(sv[i])<slab){ cs.add(tmp.fromBufferAttribute(pos,i)); cn++; } cs.multiplyScalar(1/Math.max(1,cn));
   const oc=cs.clone().addScaledVector(ax,tmp.copy(o).sub(cs).dot(ax)); let rT=0;
-  for(let i=0;i<N;i++) if(Math.abs(sv[i])<slab){ tmp.fromBufferAttribute(pos,i).sub(oc); rT+=tmp.addScaledVector(ax,-tmp.dot(ax)).length(); } rT=Math.max(.002,rT/Math.max(1,cn));
-  const uzun=(hi-lo)/(2*rT)>2.4, dolu=!uzun||mesh.userData.k==='klavikula', pool=uzun?['hinge','spiral','wedge','comm']:['split','comm'];
+  for(let i=0;i<N;i++) if(Math.abs(sv[i])<slab){ tmp.fromBufferAttribute(pos,i).sub(oc); rT+=tmp.addScaledVector(ax,-tmp.dot(ax)).length(); } rT=yassi?.014:Math.max(.002,rT/Math.max(1,cn)); if(yassi){ o=point.clone(); oc.copy(yassi.h).addScaledVector(yassi.nn,-.002); }
+  const uzun=!yassi&&(hi-lo)/(2*rT)>2.4, dolu=!uzun||mesh.userData.k==='klavikula', pool=uzun?['hinge','spiral','wedge','comm']:mesh.userData.k==='pelvis'?['split']:['split','comm'];
   let vr; do{ vr=pool[Math.floor(Math.random()*pool.length)]; }while(vr===lastVariant&&pool.length>1); lastVariant=vr;
-  const tilt={hinge:.05+Math.random()*.55,spiral:.05,wedge:.1,comm:.18,split:.15+Math.random()*.4}[vr], n=ax.clone().add(V().set(rnd(),rnd(),rnd()).multiplyScalar(tilt)).normalize();
-  let u=V(); do{ u.set(rnd(),rnd(),rnd()); u.addScaledVector(n,-u.dot(n)); }while(u.lengthSq()<.01); u.normalize(); const w=n.clone().cross(u);
+  const tilt={hinge:.05+Math.random()*.55,spiral:.05,wedge:.1,comm:.18,split:.15+Math.random()*.4}[vr], n=yassi?yassi.n:ax.clone().add(V().set(rnd(),rnd(),rnd()).multiplyScalar(tilt)).normalize();
+  let u=V(); do{ u.set(rnd(),rnd(),rnd()); u.addScaledVector(n,-u.dot(n)); }while(u.lengthSq()<.01); u.normalize(); if(yassi) u=yassi.nn.clone().cross(n).normalize(); const w=n.clone().cross(u);
   let dmax=0,dmin=0; for(let i=0;i<N;i++){ const s=tmp.fromBufferAttribute(pos,i).sub(oc).dot(n); if(s>dmax) dmax=s; if(s<dmin) dmin=s; }
-  const gap=Math.max(.0035,Math.min(.014,R*.1)), amp=Math.min(rT*.22,.003), p1=Math.random()*6.28, p2=Math.random()*6.28, p3=Math.random()*6.28, turn=Math.random()<.5?1:-1, hS=Math.min(.3*(dmax-dmin),2.2*rT);
+  const gap=yassi?.0085:Math.max(.0035,Math.min(.014,R*.1)), amp=Math.min(rT*.22,.003), p1=Math.random()*6.28, p2=Math.random()*6.28, p3=Math.random()*6.28, turn=Math.random()<.5?1:-1, hS=Math.min(.3*(dmax-dmin),2.2*rT);
   const ic=(x,y,z)=>{ const a=x-oc.x,b=y-oc.y,c=z-oc.z; return [a*n.x+b*n.y+c*n.z,a*u.x+b*u.y+c*u.z,a*w.x+b*w.y+c*w.z]; };
   /* kırık hattı pürüzü: çevre açısına bağlı, merkeze doğru söner (kesit yüzü kendi üstüne katlanmasın) */
-  const jag=(a,b)=>{ const t=Math.atan2(b,a); return amp*Math.min(1,Math.hypot(a,b)/rT*1.4)*(.62*Math.sin(t*2+p1)+.28*Math.sin(t*5+p2)+.10*Math.sin(t*13+p3)); };
+  const jag=yassi?a=>.0034*Math.sin(a*105+p1)+.0015*Math.sin(a*290+p2)+.0005*Math.sin(a*820+p3):(a,b)=>{ const t=Math.atan2(b,a); return amp*Math.min(1,Math.hypot(a,b)/rT*1.4)*(.62*Math.sin(t*2+p1)+.28*Math.sin(t*5+p2)+.10*Math.sin(t*13+p3)); };
   const sar=a=>{ const t=a/Math.PI; return Math.abs(t)<.8?t/.8:Math.sign(t)*(1-Math.abs(t))/.2; };       // sarmal + kısa dik kenar, sürekli
   const F={ duz:(x,y,z)=>{ const [s,a,b]=ic(x,y,z); return s+jag(a,b); },
     spiral:(x,y,z)=>{ const [s,a,b]=ic(x,y,z); return s-turn*hS*sar(Math.atan2(b,a))+jag(a,b)*.4; },
@@ -98,7 +110,9 @@ function fracture(mesh,point){
   const s0={t:sikla(corba(g),(x,y,z)=>Math.abs(ic(x,y,z)[0])<uy+rT*.6,Math.max(rT/5.5,.0011)),s:[]};
   const ayir=(par,f,nn)=>{ const k=kes(par,f,nn); if(dolu&&k.A.t.length&&k.B.t.length){ const [a,b]=dik(nn), kor=Math.min(.0011,rT*.12); kapak(k.A.t,k.yA,[-nn.x,-nn.y,-nn.z],a,b,kor); kapak(k.B.t,k.yB,[nn.x,nn.y,nn.z],a,b,kor); } return k; };
   let prox,dist,ara=[];
-  if(vr==='wedge'||vr==='comm'){ const q=vr==='wedge'?[F.kama(1),F.kama(-1)]:[F.kat(1,rT*.95),F.kat(-1,rT*.95)];
+  if(yassi){ const k=ayir(s0,F.duz,n); prox=k.A; dist=k.B;   // ikinci tür: ana hatta dik inen kol (T biçimi)
+    if(vr==='comm'){ const d0=rnd()*.006, yo=u.clone(), m=ayir(k.B,(x,y,z)=>{ const [s,a]=ic(x,y,z); return a-d0+.0022*Math.sin(s*130+p2)+.0008*Math.sin(s*420+p1); },yo); dist=m.A; ara=[m.B]; }
+  } else if(vr==='wedge'||vr==='comm'){ const q=vr==='wedge'?[F.kama(1),F.kama(-1)]:[F.kat(1,rT*.95),F.kat(-1,rT*.95)];
     const k1=ayir(s0,q[0],n); prox=k1.A; const k2=ayir(k1.B,q[1],n.clone().negate()); dist=k2.A; ara=[k2.B];
     if(vr==='comm') for(let c=0;c<(dolu?2:3);c++){ const ac=c*(dolu?1.45:1.05)+p1, yo=u.clone().multiplyScalar(Math.cos(ac)).addScaledVector(w,Math.sin(ac)).addScaledVector(n,rnd()*.45).normalize(), d0=rnd()*rT*.22, y=[];
       ara.forEach(a=>{ const k=ayir(a,(x,yy,z)=>(x-oc.x)*yo.x+(yy-oc.y)*yo.y+(z-oc.z)*yo.z-d0,yo); [k.A,k.B].forEach(t=>t.t.length&&y.push(t)); }); ara=y; }
@@ -109,12 +123,14 @@ function fracture(mesh,point){
   const bukum=(fr,sg)=>{ const P=fr.fg.attributes.position.array, ext=Math.abs(sg>0?dmax:dmin), W=new Float32Array(P.length/3); for(let i=0;i<W.length;i++){ const s=ic(P[i*3],P[i*3+1],P[i*3+2])[0]*sg, t=Math.max(0,Math.min(1,(ext-s)/(ext*.4))); W[i]=t*t*(3-2*t); } fr.W=W; fr.P0=P.slice(); };
   const big=Math.random()<.5?1:-1;
   [1,-1].forEach((sg,i)=>{ const L=i?dist:prox, ext=Math.max(.002,Math.abs(sg>0?dmax:dmin)), far=oc.clone().addScaledVector(n,sg>0?dmax:dmin);
-    if(vr==='hinge') mk(L,far,u,sg*Math.min(.3,gap*(sg===big?1.3:.45)/ext),null,sg);
+    if(yassi) mk(L,far,yassi.nn,0,n.clone().multiplyScalar(sg*gap*.42).addScaledVector(yassi.nn,sg*gap*.22).addScaledVector(u,i&&ara.length?gap*.4:0),sg);
+    else if(vr==='hinge') mk(L,far,u,sg*Math.min(.3,gap*(sg===big?1.3:.45)/ext),null,sg);
     else if(vr==='spiral') mk(L,oc,n,sg*turn*(.1+Math.random()*.06),n.clone().multiplyScalar(sg*gap*.34).addScaledVector(u,sg*gap*.12),sg);
     else if(vr==='wedge') mk(L,far,u,sg*Math.min(.24,gap*.9/ext),null,sg);
     else if(vr==='comm') mk(L,far,u,sg*Math.min(.2,gap*.6/ext),null,sg);
     else mk(L,oc,u,sg*.1,n.clone().multiplyScalar(sg*gap*.6).addScaledVector(w,sg*gap*.3)); });
   const rax=()=>V().set(rnd(),rnd(),rnd()).normalize();
+  if(yassi){ ara.forEach(a=>mk(a,oc.clone().addScaledVector(n,dmin),yassi.nn,0,n.clone().multiplyScalar(-gap*.42).addScaledVector(yassi.nn,-gap*.1).addScaledVector(u,-gap*.4),-1)); ara=[]; }
   ara.forEach(a=>{ if(!a.t.length) return; const c=V(); a.t.forEach(v=>{c.x+=v[0];c.y+=v[1];c.z+=v[2]}); c.multiplyScalar(1/a.t.length); const d=c.clone().sub(oc); d.addScaledVector(n,-.6*d.dot(n)); if(d.lengthSq()<1e-10) d.copy(w); d.normalize();
     mk(a,c,rax(),rnd()*.3,d.multiplyScalar(gap*(vr==='wedge'?1.5:.55+Math.random()*.6))); });
   fx={mesh,mat,frags,t0:performance.now(),dir:1,p:0,name:FX_NAMES[vr]}; mesh.visible=false;
