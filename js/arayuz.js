@@ -96,8 +96,9 @@ function kirikBildir(ad){ D.kirik=ad; note((D.etiket||(D.yapi?RINFO[D.yapi].name
 window.kirikBildir=kirikBildir;
 function anatomi(k){
   const S=SID[k], an=S.anatomi, box=el('section','anat');
-  if(S.katman==='kompleks'||S.katman==='tabaka'){ box.append(el('p','',S.tabaka||S.not_||'')); const ch=A.yapilar.filter(x=>x.ust===k); if(ch.length) box.append(el('h3','','Bileşenler'),yapiListe(ch.map(x=>x.id))); return box; }
+  if(S.katman==='kompleks'||S.katman==='tabaka'){ box.append(el('p','',S.tabaka||S.not_||'')); if(S.tabaka&&S.not_) box.append(el('p','acik',S.not_)); const ch=A.yapilar.filter(x=>x.ust===k); if(ch.length) box.append(el('h3','','Bileşenler'),yapiListe(ch.map(x=>x.id))); return box; }
   if(!an){ box.append(el('p','',(S.not_||'')+' Ayrıntılı tutunma verisi bu yapı için henüz girilmedi.')); box.append(el('p','acik','Geometri eğitim amaçlı şematik yerleşimdir; tutunma noktaları kemik ağından yaklaşık olarak türetilmiştir.')); return box; }
+  if(S.not_) box.append(el('p','',S.not_));
   const dl=el('dl','ozel'), tr=(a,b)=>{ if(!b) return; const d=el('dd'); d.append(b); dl.append(el('dt','',a),d); };
   tr('Kompleks',an.kompleks+(S.ust&&SID[S.ust]?' (üst: '+SID[S.ust].name_tr+')':''));
   an.tutunma.forEach(([rol,kemik,yer])=>{ const f=document.createDocumentFragment(), sw=el('span','renk'); sw.style.background='#'+FOOTCOL[rol].toString(16).padStart(6,'0'); f.append(sw,kemik+': '+yer); tr(rol==='başlangıç'?'Başlangıç':'Sonlanma',f); });
