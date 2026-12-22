@@ -67,7 +67,7 @@ function yuzeyArama(ms){
   ms.filter(Boolean).forEach(m=>{ const g=m.userData.kabaG||m.geometry, p=g.attributes.position, n=g.attributes.normal, I=g.index.array, v=i=>{ const x=n.getX(i),y=n.getY(i),z=n.getZ(i),l=Math.hypot(x,y,z)||1; return [p.getX(i),p.getY(i),p.getZ(i),x/l,y/l,z/l]; }, K=[]; for(let i=0;i<p.count;i++){ K.push(v(i)); ek(...K[i]); }
     const ort=(...a)=>ek(...[0,1,2,3,4,5].map(e=>a.reduce((s,x)=>s+x[e],0)/a.length)); for(let i=0;i<I.length;i+=3){ const a=K[I[i]],b=K[I[i+1]],c=K[I[i+2]]; ort(a,b,c); if(I[i]<I[i+1]) ort(a,b); if(I[i+1]<I[i+2]) ort(b,c); if(I[i+2]<I[i]) ort(c,a); } });
   return (x,y,z)=>{ const a=Math.floor(x/h),b=Math.floor(y/h),c=Math.floor(z/h); let en=-1,d=1e9; for(let r=0;r<7;r++){ for(let i=-r;i<=r;i++) for(let j=-r;j<=r;j++) for(let k=-r;k<=r;k++){ if(Math.max(Math.abs(i),Math.abs(j),Math.abs(k))!==r) continue; const l=H.get(no(a+i,b+j,c+k)); if(l) for(const e of l){ const u=P[e*3]-x,v=P[e*3+1]-y,w=P[e*3+2]-z,q=u*u+v*v+w*w; if(q<d){ d=q; en=e; } } } if(en>=0&&Math.sqrt(d)<=r*h) break; }
-    if(en<0) return null; const e=en*3; return {n:[N[e],N[e+1],N[e+2]],d:(x-P[e])*N[e]+(y-P[e+1])*N[e+1]+(z-P[e+2])*N[e+2],u:Math.sqrt(d)}; };
+    if(en<0) return null; const e=en*3; return {p:[P[e],P[e+1],P[e+2]],n:[N[e],N[e+1],N[e+2]],d:(x-P[e])*N[e]+(y-P[e+1])*N[e+1]+(z-P[e+2])*N[e+2],u:Math.sqrt(d)}; };
 }
 /* bandı yatağına oturt: tutunma yerinde (uc payı) kemiğe yapışır, arada kemiğin dışında gergin kalır */
 function yatagaOtur(G,ara,uc,tur){
