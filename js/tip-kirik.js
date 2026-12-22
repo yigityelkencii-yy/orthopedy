@@ -12,7 +12,11 @@ const ONKOL=['radius-basi','radius-saft','distal-radius','olekranon','ulna-saft'
 /* ayak ışınları: metatars ve parmak kemikleri */
 const AYAKISIN=i=>['metatars/'+(i-1),...[[13,8],[1,5,9],[2,6,10],[3,7,11],[4,0,12]][i-1].map(j=>'ayak-falanks/'+j)];
 const orta_=s=>s!=='R'&&s!=='L';   // sakrum ve omurlar tektir, tarafı yoktur
-const tkAglar=(ad,taraf)=>(TKEMIK[ad]||[ad]).flatMap(k=>{ const [r,i]=k.split('/'), l=(byRegion[r]||[]).filter(m=>(m.userData.side===taraf||orta_(m.userData.side))&&!m.userData.soft); return i==null?l:[l[+i]].filter(Boolean); });
+/* sol listede kemik sırası sağdakiyle aynı olmayabilir (parmak kemikleri); sıra, aynalanan merkeze göre sağa eşlenir */
+const tkSira={};
+function solSira(r){ const l=s=>(byRegion[r]||[]).filter(m=>m.userData.side===s&&!m.userData.soft).map(m=>{ const g=m.geometry; if(!g.boundingBox) g.computeBoundingBox(); const c=g.boundingBox.getCenter(new THREE.Vector3()); if(s==='L') c.x*=-1; return {m,c}; }), L=l('L');
+  return tkSira[r]=tkSira[r]||(L.length?l('R').map(a=>L.reduce((e,b)=>b.c.distanceTo(a.c)<e.c.distanceTo(a.c)?b:e).m):[]); }
+const tkAglar=(ad,taraf)=>(TKEMIK[ad]||[ad]).flatMap(k=>{ const [r,i]=k.split('/'), l=(byRegion[r]||[]).filter(m=>(m.userData.side===taraf||orta_(m.userData.side))&&!m.userData.soft); return i==null?l:[(taraf==='L'&&solSira(r)[+i])||l[+i]].filter(Boolean); });
 /* sol kemiğin orta hatta göre kayması: aynalanan ölçüler sağdakine otursun */
 function tkKayma(ms,ad){ const k=l=>{ let a=1e9,b=-1e9; l.forEach(m=>{ const x=m.geometry.boundingBox||(m.geometry.computeBoundingBox(),m.geometry.boundingBox); a=Math.min(a,x.min.x); b=Math.max(b,x.max.x); }); return (a+b)/2; }; return -k(ms)-k(tkAglar(ad,'R')); }
 
@@ -37,7 +41,7 @@ class TKemik{
     this.par=en.par; return this;
   }
   kesBir(hedef,nokta,normal,a,b,s,kaydir){
-    const H=[].concat(hedef), n=new THREE.Vector3(...normal).normalize(), P=nokta.map((v,i)=>v/1000+n.getComponent(i)*kaydir), [u,w]=dik(n), A=(s.dalga==null?.7:s.dalga)/1000, f0=this.n*1.7, e=(s.ince||1.6)/1000, y=[];
+    const H=[].concat(hedef), n=new THREE.Vector3(...normal).normalize(), P=nokta.map((v,i)=>v/1000+n.getComponent(i)*kaydir), [u,w]=dik(n), A=(s.dalga==null?.7:s.dalga)/1000, f0=(s.faz||this.n)*1.7, e=(s.ince||1.6)/1000, y=[];
     const dal=(p,q)=>A*(.6*Math.sin(p*330+f0)*Math.cos(q*270+f0*2)+.3*Math.sin(p*760+q*610+f0)+.14*Math.sin(p*1900-q*1500+f0*3));
     const f=(x,yy,z)=>{ const X=x-P[0],Y=yy-P[1],Z=z-P[2]; return X*n.x+Y*n.y+Z*n.z+dal(X*u.x+Y*u.y+Z*u.z,X*w.x+Y*w.y+Z*w.z); }, yak=(x,yy,z)=>Math.abs(f(x,yy,z))<.0035;
     const B=[1e9,1e9,1e9,-1e9,-1e9,-1e9]; this.par.forEach(p=>{ if(H.includes(p.ad)) for(const v of p.t) for(let i=0;i<3;i++){ if(v[i]<B[i]) B[i]=v[i]; if(v[i]>B[i+3]) B[i+3]=v[i]; } });
@@ -69,15 +73,17 @@ class TKemik{
   /* düzlemlerle sınırlı bölge (blok): bütün düzlemlerin iç yüzünde kalan kısım 'yeni' adını alır, kalan 'hedef' adıyla sürer */
   blok(hedef,yeni,duz,s){
     const g='_'+(++this.n), d='#'+g, kok=this.par.filter(p=>p.ad===hedef); kok.forEach((p,i)=>{ p.kok=i; p.m=p.t.length; });
-    duz.forEach(([p,n],i)=>this.kes(i?g:hedef,p,n,g,d,s));
+    duz.forEach(([p,n,x],i)=>x&&x.ters?this.kes(i?g:hedef,p,n,d,g,{...s,...x}):this.kes(i?g:hedef,p,n,g,d,{...s,...x}));
     /* kalan kısım: yüzeyin blok dışında kalan bölümü ve bloğun kesit yüzlerinin tersi; ara düzlemlerin izi kalmaz */
     const y=this.par.filter(p=>p.ad!==g&&p.ad!==d); kok.forEach((K,i)=>{ const ic=this.par.filter(p=>p.ad===g&&p.kok===i), dis=this.par.filter(p=>p.ad===d&&p.kok===i); if(!ic.length){ K.m=null; y.push(K); return; }
       const t=[].concat(...dis.map(p=>p.t.slice(0,p.m)),...ic.map(p=>{ const k=p.t.slice(p.m), o=new Array(k.length); for(let j=0;j<k.length;j+=3) for(let q=0;q<3;q++){ const v=k[j+(3-q)%3].slice(); v[3]=-v[3]; v[4]=-v[4]; v[5]=-v[5]; o[j+q]=v; } return o; }));
-      if(t.length) y.push({ad:hedef,t,sinir:[...K.sinir,{dis:ic[0].sinir.slice(-duz.length).map(q=>q[0])}]}); ic.forEach(p=>y.push({ad:yeni,t:p.t,sinir:p.sinir})); });
+      if(t.length) y.push({ad:hedef,t,sinir:[...K.sinir,{dis:ic[0].sinir.slice(-duz.length).map(q=>q[1]>0?q[0]:(x,y,z)=>-q[0](x,y,z))}]}); ic.forEach(p=>y.push({ad:yeni,t:p.t,sinir:p.sinir})); });
     this.par=y; return this;
   }
   /* parçayı kaldır (kemik kaybı ya da hattın iki yüzü arasındaki ince boşluk) */
   sil(ad){ this.par=this.par.filter(p=>p.ad!==ad); return this; }
+  /* tam olmayan hat: P noktasındaki dipten 'yon' yönüne açılan ince yarık; n hattın normali, ac açıklığın derecesi */
+  yarik(hedef,P,n,yon,ac,s){ const r=ac*Math.PI/360, N=new THREE.Vector3(...n).normalize(), Y=new THREE.Vector3(...yon); Y.addScaledVector(N,-Y.dot(N)).normalize(); const d=q=>[N.x*Math.cos(r)+Y.x*q,N.y*Math.cos(r)+Y.y*q,N.z*Math.cos(r)+Y.z*q], faz=this.n+1; return this.blok(hedef,'_y',[[P,d(Math.sin(r)),{faz}],[P,d(-Math.sin(r)),{faz,ters:1}]],s).sil('_y'); }
   /* çevresi boydan boya görünen, yerinden oynamamış parça: blok ile yatağı arasında 'ara' mm boşluk bırakılır */
   yerinde(hedef,yeni,duz,ara,s){ this.blok(hedef,yeni,duz,s).blok(yeni,yeni+'#',duz.map(([p,n])=>{ const l=Math.hypot(...n); return [p.map((v,i)=>v+n[i]/l*ara),n]; }),s).sil(yeni); this.par.forEach(p=>{ if(p.ad===yeni+'#') p.ad=yeni; }); return this; }
   /* çok parçalı bölge: 'hedef' verilen düzlemlerle bölünür (parça adları ad+dizi), her parça 'mer'den dışa 'it' mm açılır, 'don' derece döner; t hepsine eklenir */
@@ -100,7 +106,8 @@ function tkBitti(){ TK.acik=null; TK.etiket=[]; TK.soluk=new Set(); TK.gizle=new
 /* tanımı kur ve göster. T: {kur(o), yon, odak:[x,y,z], cap, soluk} */
 function tkGoster(T,taraf){
   healNow(); if(strike){ strike=null; hammer.g.visible=false; } clearEffects(); taraf=taraf==='L'?'L':'R';
-  const mat=kemikMat({cift:true}), kok=new THREE.Group(), frags=[], ms=[], et=[], kemikler={}, tasinan=[], M=v=>new THREE.Vector3(v[0]/1000,v[1]/1000,v[2]/1000);
+  /* parçalar kapalı hacimdir, tek yüz yeter; çift yüz kemik kenarlarında noktalı koyu çizgi bırakır */
+  const mat=kemikMat(), kok=new THREE.Group(), frags=[], ms=[], et=[], kemikler={}, tasinan=[], M=v=>new THREE.Vector3(v[0]/1000,v[1]/1000,v[2]/1000);
   const o={ kemik:ad=>kemikler[ad]=kemikler[ad]||new TKemik(ad,taraf), etiket:(ad,nokta,kemik,parca)=>et.push({ad,nokta:M(nokta),kemik,parca}), tasi:(ks,t,don)=>tasinan.push({ks,t,don}) };
   T.kur(o);
   Object.values(kemikler).forEach(K=>{ const g=new THREE.Group(); if(K.sol){ g.scale.x=-1; g.position.x=-K.kay; } kok.add(g); ms.push(...K.ms);
@@ -113,7 +120,7 @@ function tkGoster(T,taraf){
   /* parça adları: taşınan parçanın üzerindeki noktayı izler */
   TK.etiket=et.map(e=>{ const ta=kemikler[e.kemik]?null:tm.find(x=>tkAglar(e.kemik,taraf).includes(x.m)); if(ta||!kemikler[e.kemik]&&TKEMIK[e.kemik]!==undefined||/\//.test(e.kemik||'')) return {ad:e.ad,capa:()=>{ const v=e.nokta.clone(); v.x*=sg; if(ta) v.applyQuaternion(ta.m.quaternion).add(ta.m.position); return v.add(rootBase); }};
     const K=kemikler[e.kemik]||Object.values(kemikler)[0], f=frags.find(x=>x.K===K&&x.ad===e.parca); return {ad:e.ad,capa:()=>{ const v=e.nokta.clone(); if(f&&fx&&fx.tk===T){ const p=fx.p; v.sub(f.base).applyAxisAngle(f.axis,f.ang*p).add(f.base).addScaledVector(f.trans,p); } if(K.sol) v.x=-v.x-K.kay; return v.add(rootBase); }}; });
-  TK.soluk=new Set(T.soluk||[]); TK.gizle=new Set(T.gizle||[]); applyLayers();
+  const ag=l=>new Set([].concat(...(l||[]).map(k=>/\//.test(k)?tkAglar(k,taraf):[k]))); TK.soluk=ag(T.soluk); TK.gizle=ag(T.gizle); applyLayers();
   if(reduce) fx.p=1; poseFx(fx.p); ciz(true);
 }
 function tkOdak(T,taraf){ const L=taraf==='L', c=new THREE.Vector3(T.odak[0]/1000,T.odak[1]/1000,T.odak[2]/1000), d=new THREE.Vector3(...T.yon).normalize(); if(L){ c.x*=-1; d.x*=-1; } c.add(rootBase); const r=T.cap/1000; flyTo(c,c.clone().addScaledVector(d,Math.max(.12,uzaklik(r,r)+r*.3))); }

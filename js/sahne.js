@@ -181,8 +181,8 @@ function applyLayers(){
   boneParts().forEach(m=>{ const u=m.userData; let vis=LAY.kemik, op=LAY.opacity;
     if(sb){ vis=vis&&sb.has(u.k)&&u.side===SELX.side; op=Math.min(op,.6); }
     if(fade) op=Math.min(op,.3);
-    if(TK.soluk.has(u.k)&&u.side!==(SELX.side==='L'?'R':'L')) op=Math.min(op,.2);
-    u.hop=vis&&!u.lhHide&&!cekilen(u)&&!(TK.gizle.has(u.k)&&u.side!==(SELX.side==='L'?'R':'L'))&&!(TK.acik&&TK.acik.karsi&&u.side===(SELX.side==='L'?'R':'L')&&KOL_K.has(u.k))?op:0; if(u.lhHide){ m.material.opacity=0; m.visible=false; } });
+    if((TK.soluk.has(u.k)||TK.soluk.has(m))&&u.side!==(SELX.side==='L'?'R':'L')) op=Math.min(op,.2);
+    u.hop=vis&&!u.lhHide&&!cekilen(u)&&!TK.gizle.has('*'+u.k)&&!((TK.gizle.has(u.k)||TK.gizle.has(m))&&u.side!==(SELX.side==='L'?'R':'L'))&&!(TK.acik&&TK.acik.karsi&&u.side===(SELX.side==='L'?'R':'L')&&KOL_K.has(u.k))?op:0; if(u.lhHide){ m.material.opacity=0; m.visible=false; } });
   const gh=GOVDE_ACAN.has(sahneBolge)||fade||sb;
   ctxMeshes.forEach(m=>{ const u=m.userData; u.hop=sb||TK.gizle.has(u.k)||!(u.kem?LAY.kemik:LAY.govde)?0:(gh||TK.soluk.has('_gogus'))&&(u.k==='_gogus'||!gh&&u.k==='_disk')?.13:Math.min(u.kem&&fade?.3:1,LAY.opacity); });
   SOFT.forEach(m=>{ const u=m.userData, S=SID[u.k]||{}, g=GK[S.grup], sel=matchSel(u);

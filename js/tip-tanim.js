@@ -5,6 +5,12 @@
 const TIPY={};
 /* üç noktadan geçen düzlem, normali 'ic' noktasına bakar: [nokta, normal] */
 TIPY.D3=(a,b,c,ic)=>{ const u=b.map((v,i)=>v-a[i]), w=c.map((v,i)=>v-a[i]), n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]], l=Math.hypot(...n), s=(n[0]*(ic[0]-a[0])+n[1]*(ic[1]-a[1])+n[2]*(ic[2]-a[2]))<0?-1:1; return [a,n.map(v=>v*s/l)]; };
+/* yerel eksen: a uzun eksen, T enine; N=a×T. p(u,v,w) nokta, y(u,v,w) yön; u T, v N, w a boyunca milimetre */
+TIPY.cerceve=(O,a,T)=>{ const b=v=>{ const l=Math.hypot(...v); return v.map(q=>q/l); }; a=b(a); const d=T.reduce((s,v,i)=>s+v*a[i],0); T=b(T.map((v,i)=>v-d*a[i])); const N=[a[1]*T[2]-a[2]*T[1],a[2]*T[0]-a[0]*T[2],a[0]*T[1]-a[1]*T[0]], y=(u,v,w)=>T.map((t,i)=>t*u+N[i]*v+a[i]*w); return {a,T,N,y,p:(u,v,w)=>y(u,v,w).map((q,i)=>q+O[i])}; };
+/* yandan bakışta el ve önkolun arkasında kalan gövde: başındaki * iki tarafı da gizler */
+TIPY.BEDEN=['pelvis','asetabulum','sakrum','lomber','femur-basi','femur-boynu','intertrokanterik','subtrokanterik','femur-saft','distal-femur','patella'].map(k=>'*'+k).concat('_disk','_gogus','_simfiz');
+/* eklem yüzünden kemiğe gömülen çok kenarlı parça: c merkez, r yarıçap, d gömülme; x: {h yükseklik, yon +1 yukarı / -1 aşağı, en x yönünde oran} */
+TIPY.gomuk=(K,hedef,ad,c,r,d,x)=>{ x=x||{}; const g=x.yon||1, l=[[[c[0],c[1]+g*(x.h||9),c[2]],[0,-g,0]]]; for(let i=0;i<6;i++){ const a=i*Math.PI/3+.4; l.push([[c[0]+r*(x.en||1.15)*Math.cos(a),c[1],c[2]+r*Math.sin(a)],[-Math.cos(a),0,-Math.sin(a)]]); } return K.blok(hedef,ad,l,{dalga:.4,ince:1.1}).oynat(ad,{t:[0,g*d,0],eks:[1,0,0],aci:x.aci==null?6:x.aci,mer:[c[0],c[1]+g*4,c[2]]}); };
 /* yatayla ya da uzun eksenle açı verilen düzlem normali */
 TIPY.aci=d=>d*Math.PI/180;
 const TIPLER=(()=>{
