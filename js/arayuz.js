@@ -190,6 +190,7 @@ function lhDurum(){
     if(e.alt.length>1){ const g=el('div','alts'); g.setAttribute('role','radiogroup'); g.setAttribute('aria-label','Evre '+e.no+' seçeneği'); e.alt.forEach(a=>{ const l=el('label'), i=el('input'); i.type='radio'; i.name='alt'+e.no; i.checked=a===al; i.onchange=()=>{ LH.alts[e.no]=a.id; const k=Math.max(LH.stage,e.no); lhBuild(); LH.cur={}; lhGo(k,true); }; l.append(i,a.ad); g.append(l); }); d.append(g); }
     const p=el('p'); p.append(e.alt.length>1?'':el('b','',al.ad+' ')); p.append(el('span','tur',{bag:'bağ yırtığı',avulsiyon:'kemik avulsiyonu',kirik:'kırık'}[al.tur]),' ',al.acik||''); d.append(p); const kr=el('p','kr'); al.src.forEach(i=>kr.append(refBag(i))); d.append(kr);
     ev(e.no,e.baslik,!LH.normal&&e.no===n?d:null); });
+  etiketKur();
   if(od){ const q=o.querySelector('[data-o="'+od+'"]'); if(q) q.focus(); }
 }
 
@@ -231,24 +232,29 @@ q.onkeydown=e=>{ if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault();
 /* ---------- sahne etiketleri: anatomi levhası gibi kılavuz çizgili ---------- */
 const etEl=$('etiketler'), okEl=$('oklar'); let ET=[];
 function etiketKur(){
-  etEl.textContent=''; okEl.textContent=''; ET=[]; if(D.sayfa==='dizin'||D.sayfa==='lh') return;
-  const ek=(k,ad,n,href,capa,kol,on)=>{ const a=bag(href,'et'+(on?' on':'')); a.append(el('span','',ad)); if(n) a.append(el('i','',n)); if(on) a.setAttribute('aria-current','true'); const p=document.createElementNS('http://www.w3.org/2000/svg','path'), c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('r',2.6); if(on){ p.classList.add('on'); c.classList.add('on'); } okEl.append(p,c); a.onmouseenter=a.onfocus=()=>setHover(k,null); a.onmouseleave=a.onblur=()=>setHover(null,null); etEl.append(a); ET.push({k,a,p,c,capa,kol,y:null}); };
+  etEl.textContent=''; okEl.textContent=''; ET=[]; if(D.sayfa==='dizin') return;
+  const ek=(k,ad,n,href,capa,kol,on)=>{ const a=typeof href==='string'?bag(href,'et'+(on?' on':'')):el('button','et ev'+(on?' on':'')); if(typeof href!=='string'){ a.type='button'; a.onclick=href; } a.append(el('span','',ad)); if(n) a.append(el('i','',n)); if(on) a.setAttribute('aria-current','true'); const p=document.createElementNS('http://www.w3.org/2000/svg','path'), c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('r',2.6); if(on){ p.classList.add('on'); c.classList.add('on'); } okEl.append(p,c); a.onmouseenter=a.onfocus=()=>setHover(k,null); a.onmouseleave=a.onblur=()=>setHover(null,null); etEl.append(a); ET.push({k,a,p,c,capa,kol,y:null}); };
+  if(D.sayfa==='lh'){ if(LH.active&&!LH.normal) A.lh[LH.type].evreler.forEach(e=>{ if(e.no>LH.stage) return; ek('lh'+e.no,e.no+'. '+(e.alt.find(x=>x.id===LH.alts[e.no])||e.alt[0]).ad,null,()=>{ LH.play=false; lhGo(e.no); },()=>LH.capa(e.no),null,e.no===LH.stage); }); ciz(); return; }
   if(D.sayfa==='ev'){ BOLGELER.forEach(b=>b.capa&&ek('@'+b.id,b.ad,b.sayi,BLG(b.id),b.capa,b.kol)); const a=bag(BLG('genel'),'et genel'); a.append(el('span','','Bölgeye özgü olmayanlar'),el('i','',BOLGE.genel.sayi)); etEl.append(a); }
   else { const b=BOLGE[D.bolge]; if(!b||b.id==='genel') return; const S=D.yapi&&SID[D.yapi]; const l=S?b.yumusak.filter(k=>!['kompleks','tabaka'].includes(SID[k].katman)&&(k===D.yapi||SID[k].ust===S.ust||(S.katman==='kompleks'||S.katman==='tabaka')&&anc(k).includes(D.yapi))):b.k; l.forEach(k=>ek(k,RINFO[k].name.replace(/ \((ön|yüzeyel|derin|konoid|kalk)[^)]*\)/,''),null,YAPI(k),k,null,k===D.yapi)); }
   ciz();
 }
 const _v=new THREE.Vector3(); const capaOn={};
 function capaNokta(k,side){ const key=k+side; if(!capaOn[key]){ const ms=taraflilar(k,side); if(!ms.length) return null; capaOn[key]=kutu(ms).getCenter(new THREE.Vector3()); if(k==='pelvis'){ const b=kutu([ms[0]]); capaOn[key].set(b.min.x*.35+b.max.x*.65*(ms[0].userData.side==='L'?1:.4),b.max.y-.035,capaOn[key].z); if(ms[0].userData.side==='R') capaOn[key].x=b.min.x*.7+b.max.x*.3; } } return capaOn[key]; }
+/* kılavuz ucu kemiğin arkasında mı: öyleyse çizgi kesikli gösterilir */
+const _isin=new THREE.Raycaster();
+function ortulu(p){ const o=camera.position, d=p.clone().sub(o), u=d.length(); _isin.set(o,d.normalize()); _isin.near=0; _isin.far=u-.004; return _isin.intersectObjects([...LH.frags.map(f=>f.mesh),...LH.foot],false).length>0; }
 const izd=p=>{ _v.copy(p).project(camera); return [(_v.x*.5+.5)*W,(-_v.y*.5+.5)*H,_v.z]; };
 function etiketCiz(){
   okEl.classList.toggle('kirik',!!fx); if(!ET.length||dar()||kur){ okEl.style.visibility='hidden'; etEl.classList.toggle('bekle',!!kur); return; } okEl.style.visibility=''; etEl.classList.remove('bekle');
   const cx=bos.w/2+0, ev=D.sayfa==='ev', side=D.taraf==='L'?'L':'R'; const sl=[],sg=[];
-  ET.forEach(e=>{ if(!e.w){ e.w=e.a.offsetWidth; } let P; if(ev){ const r=capaNokta(e.capa,'R'), l=capaNokta(e.capa,'L'); if(!r) return; const a=izd(r), b=izd(l||r); P=(e.kol==='sol')===(a[0]<=b[0])?a:b; } else { const c=capaNokta(e.capa,side); if(!c) return; P=izd(c); } e.P=P; e.gz=P[2]>1||P[0]<-200||P[0]>bos.w+(ev?200:-4)||P[1]<-200||P[1]>H+200; });
+  ET.forEach(e=>{ if(!e.w){ e.w=e.a.offsetWidth; e.h=e.a.offsetHeight; } let P; if(ev){ const r=capaNokta(e.capa,'R'), l=capaNokta(e.capa,'L'); if(!r) return; const a=izd(r), b=izd(l||r); P=(e.kol==='sol')===(a[0]<=b[0])?a:b; } else { const c=typeof e.capa==='function'?e.capa():capaNokta(e.capa,side); if(!c) return; P=izd(c); } e.P=P; e.gz=P[2]>1||P[0]<-200||P[0]>bos.w+(ev?200:-4)||P[1]<-200||P[1]>H+200; });
   const gor=ET.filter(e=>e.P&&!e.gz); if(ev) gor.forEach(e=>(e.kol==='sol'?sl:sg).push(e)); else { const s=[...gor].sort((a,b)=>a.P[0]-b.P[0]), yarim=Math.ceil(s.length/2); s.forEach((e,i)=>(i<yarim?sl:sg).push(e)); }
-  const acik=ev?Math.min(bos.w/2-24,H*.33+150):bos.w/2-20; let oynar=false;
-  [[sl,-1],[sg,1]].forEach(([l,yon])=>{ const ar=ev?46:38, ust=64, alt=H-92; l.sort((a,b)=>a.P[1]-b.P[1]); let y=ust; l.forEach(e=>{ e.ty=Math.max(y,Math.min(alt,e.P[1])); y=e.ty+ar; }); let m=alt; for(let i=l.length-1;i>=0;i--){ if(l[i].ty>m) l[i].ty=m; m=l[i].ty-ar; }
-    l.forEach(e=>{ if(e.y==null||reduce) e.y=e.ty; else { const d=e.ty-e.y; if(Math.abs(d)>.4){ e.y+=d*.2; oynar=true; } else e.y=e.ty; } const x=yon<0?cx-acik:cx+acik-e.w, ix=yon<0?x+e.w+6:x-6; e.a.style.transform=`translate(${x.toFixed(1)}px,${(e.y-15).toFixed(1)}px)`; const kx=ix+(yon<0?18:-18); e.p.setAttribute('d',`M${ix.toFixed(1)} ${e.y.toFixed(1)}H${kx.toFixed(1)}L${e.P[0].toFixed(1)} ${e.P[1].toFixed(1)}`); e.c.setAttribute('cx',e.P[0].toFixed(1)); e.c.setAttribute('cy',e.P[1].toFixed(1)); }); });
-  ET.forEach(e=>{ const v=e.P&&!e.gz?'':'hidden'; e.a.style.visibility=e.p.style.visibility=e.c.style.visibility=v; }); if(oynar) ciz();
+  const acik=ev?Math.min(bos.w/2-24,H*.33+150):bos.w/2-20; let oynar=false; const simdi=performance.now(), gec=simdi-(etiketCiz.t||0), yak=1-Math.exp(-(gec>500?16:gec)/75); etiketCiz.t=simdi;
+  if(D.sayfa==='lh'&&!camTween&&etiketCiz.kam!==camera.position.x+camera.position.y+LH.stage){ etiketCiz.kam=camera.position.x+camera.position.y+LH.stage; gor.forEach(e=>e.arka=ortulu(e.capa())); }
+  [[sl,-1],[sg,1]].forEach(([l,yon])=>{ const ar=ev?16:8, ust=64, alt=H-92; l.sort((a,b)=>a.P[1]-b.P[1]); let y=ust; l.forEach(e=>{ e.ty=Math.max(y+e.h/2,Math.min(alt,e.P[1])); y=e.ty+e.h/2+ar; }); let m=alt+15; for(let i=l.length-1;i>=0;i--){ if(l[i].ty>m-l[i].h/2) l[i].ty=m-l[i].h/2; m=l[i].ty-l[i].h/2-ar; }
+    l.forEach(e=>{ if(e.y==null||reduce) e.y=e.ty; else { const d=e.ty-e.y; if(Math.abs(d)>.4){ e.y+=d*yak; oynar=true; } else e.y=e.ty; } const x=yon<0?cx-acik:cx+acik-e.w, ix=yon<0?x+e.w+6:x-6; e.a.style.transform=`translate(${x.toFixed(1)}px,${(e.y-e.h/2).toFixed(1)}px)`; const kx=ix+(yon<0?18:-18); e.p.setAttribute('d',`M${ix.toFixed(1)} ${e.y.toFixed(1)}H${kx.toFixed(1)}L${e.P[0].toFixed(1)} ${e.P[1].toFixed(1)}`); e.c.setAttribute('cx',e.P[0].toFixed(1)); e.c.setAttribute('cy',e.P[1].toFixed(1)); }); });
+  ET.forEach(e=>{ e.p.classList.toggle('arka',!!e.arka); e.c.classList.toggle('arka',!!e.arka); const v=e.P&&!e.gz?'':'hidden'; e.a.style.visibility=e.p.style.visibility=e.c.style.visibility=v; }); if(oynar) ciz();
 }
 function etiketVurgu(k){ const b=k&&k[0]!=='@'?'@'+BOLGE_OF[k]:k; ET.forEach(e=>{ const h=e.k===k||e.k===b; e.a.classList.toggle('vur',h); e.p.classList.toggle('vur',h); e.c.classList.toggle('vur',h); }); }
 window.etiketCiz=etiketCiz; window.etiketVurgu=etiketVurgu;

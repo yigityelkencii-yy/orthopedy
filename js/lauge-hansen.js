@@ -16,7 +16,8 @@ function lhLandmarks(){
   const P=cen(top); P.y=K.taTop-.008;
   // fibula ekseninin (ön, medial) yeri, talus merkezine göre mm
   const fbv=[...vertsOf(lm),...vertsOf(fib)], fq=y=>{ const c=cen(fbv.filter(v=>Math.abs((v.y-K.C.y)*1000-y)<4)).sub(K.C).multiplyScalar(1000); return [c.dot(K.A),c.dot(K.M)]; };
-  return {K,a,m,tib,fib,lm,mmM,ta,P,shM,shL,fq};
+  const en=a(argmax(tav,a)), bas=cen(tav.filter(v=>a(v)>en-.014));   // talus başının merkezi
+  return {K,a,m,tib,fib,lm,mmM,ta,P,shM,shL,fq,bas};
 }
 /* kırık yüzeyleri. f(ön, medial, yukarı) < 0 olan taraf ayrılan parçadır; koordinatlar talus merkezine göre mm.
    Eklem çizgisi (plafond) ≈ +19, medial köşe (plafond – malleol yüzü birleşimi) ≈ medial +10,5 / yukarı +18,5 */
@@ -27,8 +28,10 @@ function lhKesit(L){
     fib_ser:{f:(a,m,y)=>y-15.5-(-9-a)*1.25-(m+28)*.18,n:[1.25,-.18,1]},
     // PER: sindesmoz üstünde; önde yukarı, arkada aşağı
     fib_per:{f:(a,m,y)=>y-86-(a-f1)*1.2-(m-g1)*.2,n:[-1.2,-.2,1],kor:.0021,tur:3},
-    // SAD: eklem düzeyinin altında transvers
-    fib_sad:{f:(a,m,y)=>y-9.5+(a+20)*.06,n:[.06,0,1]},
+    // SAD: eklem düzeyinin altında transvers; ön sindesmozun ve distal fasikülün fibular tutunması üst parçada kalır
+    fib_sad:{f:(a,m,y)=>y-4.8+(a+20)*.06,n:[.06,0,1]},
+    // PAB: lateral kortekste kelebek parça
+    pab_lat:{f:(a,m,y)=>Math.abs(y-38.5)-1.25*(g2-1-m),n:[0,1,0]},
     // PAB: medialde aşağı, lateralde yukarı kısa oblik
     fib_pab:{f:(a,m,y)=>y-31-(g2-m)*.9,n:[0,.9,1]},
     // eklem düzeyinde transvers medial malleol
@@ -45,14 +48,16 @@ function lhKesit(L){
     imp:{f:(a,m,y)=>Math.max(Math.hypot((a+4)/1.35,m-6.5,y-19.5)-5.6,.4-dik(m,y)),n:[0,0,1]},
   };
 }
-const KIR_KABUK={fib_ser:'fib',fib_per:'fib',fib_sad:'fib',fib_pab:'fib',wag:'fib',mm_trans:'tib',mm_vert:'tib',pm:'tib',chaput:'tib',imp:'tib'};
-const TAG_OF={fib_ser:'fibD',fib_per:'fibD',fib_sad:'fibD',fib_pab:'fibD',mm_trans:'mm',mm_vert:'mm',pm:'pm',wag:'wag',chaput:'chaput',imp:'imp'};
-const ORDER=['chaput','wag','pm','imp','fib_ser','fib_per','fib_sad','fib_pab','mm_trans','mm_vert'];
+const KIR_KABUK={fib_ser:'fib',fib_per:'fib',fib_sad:'fib',fib_pab:'fib',pab_lat:'fib',wag:'fib',mm_trans:'tib',mm_vert:'tib',pm:'tib',chaput:'tib',imp:'tib'};
+const TAG_OF={fib_ser:'fibD',fib_per:'fibD',fib_sad:'fibD',fib_pab:'fibD',pab_lat:'pab_lat',mm_trans:'mm',mm_vert:'mm',pm:'pm',wag:'wag',chaput:'chaput',imp:'imp'};
+const ORDER=['chaput','wag','pm','imp','pab_lat','fib_ser','fib_per','fib_sad','fib_pab','mm_trans','mm_vert'];
 const KIND={wag:'avulsiyon',chaput:'avulsiyon'};
 function lhPlan(){ // seçilen alternatiflerden: kırık kodu -> evre, bağ yırtığı -> evre
   const D=A.lh[LH.type], fr={}, rup={};
   D.evreler.forEach(ev=>{ const al=ev.alt.find(x=>x.id===LH.alts[ev.no])||ev.alt[0];
     al.hedef.split('+').forEach(h=>{ if(KIR_KABUK[h]) fr[h]=ev.no; else if(LIGSET[h]) LIGSET[h].forEach(id=>rup[id]=ev.no); }); });
+  if(fr.fib_pab) fr.pab_lat=fr.fib_pab;            // “lateral parçalı”
+  if(LH.type==='PER') rup['ayb-iol']=2;            // “Ön sindesmoz (± IOL)”: yüksek fibula kırığında distal parça ancak IOL de ayrılırsa yer değiştirir
   return {fr,rup};
 }
 function lhBuild(){
@@ -62,7 +67,7 @@ function lhBuild(){
   // tibia + medial malleol/plafond ağı ve fibula + lateral malleol ağı kesmeden önce tek kabukta birleşir
   const kabuklar={tib:[{par:{t:[...corba(L.tib.geometry),...corba(L.mmM.geometry)],s:[]},tag:'tib',lines:[]}],fib:[{par:{t:[...corba(L.fib.geometry),...corba(L.lm.geometry)],s:[]},tag:'fib',lines:[]}]};
   ORDER.filter(c=>plan.fr[c]).forEach(c=>{ const kb=KIR_KABUK[c], k=kst[c], f=F(c), n=V3(0,0,0).addScaledVector(Ax,k.n[0]).addScaledVector(Mx,k.n[1]).addScaledVector(UP,k.n[2]).normalize(), [u,w]=dik(n);
-    kabuklar[kb]=kabuklar[kb].flatMap(p=>{ const r=kes({t:sikla(p.par.t,(x,y,z)=>Math.abs(f(x,y,z))<.0022,.0011),s:p.par.s},f,n); if(!r.B.t.length) return [p]; if(!r.A.t.length) return [{...p,tag:TAG_OF[c],code:c}];
+    kabuklar[kb]=kabuklar[kb].flatMap(p=>{ if(p.code) return [p]; const r=kes({t:sikla(p.par.t,(x,y,z)=>Math.abs(f(x,y,z))<.0022,.0011),s:p.par.s},f,n); if(!r.B.t.length) return [p]; if(!r.A.t.length) return [{...p,tag:TAG_OF[c],code:c}];
       kapak(r.A.t,r.yA,[-n.x,-n.y,-n.z],u,w,k.kor||.0009,k.tur); kapak(r.B.t,r.yB,[n.x,n.y,n.z],u,w,k.kor||.0009,k.tur); r.A.s=[]; r.B.s=[];
       return [{par:r.A,tag:p.tag,code:p.code,lines:[...p.lines,{c,s:r.yA}]},{par:r.B,tag:TAG_OF[c],code:c,lines:[...p.lines,{c,s:r.yB}]}]; }); });
   LH.frags=[];
@@ -70,11 +75,11 @@ function lhBuild(){
     const mesh=new THREE.Mesh(geo(f.par.t),lhMat(BONE)); mesh.castShadow=mesh.receiveShadow=true; mesh.matrixAutoUpdate=false; mesh.userData={lhTag:f.tag,code:f.code}; LH.group.add(mesh);
     const lines=f.lines.map(({c,s})=>{ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(s.flatMap(e=>[e.a[0],e.a[1],e.a[2],e.b[0],e.b[1],e.b[2]]),3));
       const ls=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:hx(0xe0301c)})); ls.renderOrder=7; ls.matrixAutoUpdate=false; ls.userData={code:c}; LH.group.add(ls); return ls; });
-    LH.frags.push({mesh,tag:f.tag,code:f.code,lines});
+    LH.frags.push({mesh,tag:f.tag,code:f.code,lines}); mesh.geometry.computeBoundingBox(); (LH.mrk=LH.mrk||{})[f.tag]=mesh.geometry.boundingBox.getCenter(V3(0,0,0));
   });
   // bağın her ucu, tutunduğu noktanın bulunduğu parçayla hareket eder
   const kemikKb=b=>{ b=[].concat(b)[0]; return b===L.tib||b===L.mmM?'tib':b===L.fib||b===L.lm?'fib':null; };
-  const tagAt=e=>{ const kb=kemikKb(e.bone); if(!kb) return 'foot'; let t=kb; ORDER.filter(c=>plan.fr[c]&&KIR_KABUK[c]===kb).forEach(c=>{ if(F(c)(e.p.x,e.p.y,e.p.z)<0) t=TAG_OF[c]; }); return t; };
+  const tagAt=e=>{ const kb=kemikKb(e.bone); if(!kb) return [].concat(e.bone)[0]===L.ta?'tal':'foot'; let t=kb; ORDER.filter(c=>plan.fr[c]&&KIR_KABUK[c]===kb).forEach(c=>{ if(F(c)(e.p.x,e.p.y,e.p.z)<0) t=TAG_OF[c]; }); return t; };
   LH.ligs=[];
   LH_LIGS.forEach(id=>{ const L0=(LIG.R||{})[id]; if(L0) [L0,...(L0.ek||[])].forEach((Lg,j)=>{
     const m1=new THREE.Mesh(new THREE.BufferGeometry(),dokuMat('bag')), m2=new THREE.Mesh(new THREE.BufferGeometry(),dokuMat('bag')); [m1,m2].forEach(m=>{ m.matrixAutoUpdate=false; m.castShadow=m.receiveShadow=true; m.frustumCulled=false; LH.group.add(m); });
@@ -85,36 +90,47 @@ function lhClearGroup(){ if(LH.group){ LH.group.traverse(o=>{ if(o.geometry) o.g
 /* durum → parça dönüşümleri */
 function rotAbout(axis,ang,piv){ const q=new THREE.Quaternion().setFromAxisAngle(axis,ang); return new THREE.Matrix4().makeTranslation(piv.x,piv.y,piv.z).multiply(new THREE.Matrix4().makeRotationFromQuaternion(q)).multiply(new THREE.Matrix4().makeTranslation(-piv.x,-piv.y,-piv.z)); }
 function sgnAbout(axis,u,w){ return Math.sign(axis.clone().cross(u).dot(w))||1; }
+/* Hareket modeli. Supinasyon ve pronasyon talusun altında, subtalar eksen çevresinde olur (eksen yatayla 42°, ayak eksenine göre 16–23° medial:
+   Manter 1941; Isman ve Inman 1969); talus mortiste yalnız plantar fleksiyon yapar. Kuvvet uygulanınca talus döner ya da yatar, distal fibula
+   sağlam lateral bağlarla onu izler. LH_KAYMA: kemikler birbirine girmesin diye talusun evreye göre kayması [ön, medial, yukarı] mm. */
+const LH_KAYMA={SER:[[0,0,0],[0,0,-.8],[-.3,-.6,-.8],[-1.2,-1.6,-1],[-3,-3.4,-1.4]],PER:[[0,0,0],[0,-.3,0],[.4,-.8,-.4],[-.6,-1.8,-1],[-2.4,-3.2,-1.6]],SAD:[[0,0,0],[0,0,0],[0,1.4,.5]],PAB:[[0,0,0],[0,-.5,0],[0,-1,-.2],[0,-3,-.4]]};
+const LH_PARCA=['foot','tal','tib','fib','fibD','mm','pm','wag','chaput','pab_lat','imp'];
 function lhState(n,normal){
-  const D=A.lh[LH.type], {K,P,shM,shL}=LH.L, A_=K.A, M=K.M, lat=M.clone().negate(), down=UP.clone().negate();
-  const I=new THREE.Matrix4(); if(normal) return {foot:I.clone(),tib:I.clone(),fib:I.clone(),fibD:I.clone(),mm:I.clone(),pm:I.clone(),wag:I.clone(),chaput:I.clone(),imp:I.clone(),n:0,normal:true};
-  const pz=D.poz, h=D.hareket;
-  const Rpose=rotAbout(A_,sgnAbout(A_,down,M)*deg(pz.inv),P).multiply(rotAbout(UP,sgnAbout(UP,A_,M)*deg(pz.add),P)).multiply(rotAbout(M,sgnAbout(M,A_,down)*deg(pz.pf),P));
-  let F=Rpose.clone(), fibD=I.clone();
-  const er=h.er?h.er[n]:0, post=h.post?h.post[n]:0, tilt=h.tilt?h.tilt[n]:0;
-  if(er){ const R=rotAbout(UP,sgnAbout(UP,A_,lat)*deg(er),P); F=R.clone().multiply(Rpose); }
-  if(post){ const T=new THREE.Matrix4().makeTranslation(...A_.clone().multiplyScalar(-post/1000).toArray()); F=T.multiply(F); }
-  if(tilt){ const piv=tilt>0?shM:shL, R=rotAbout(A_,sgnAbout(A_,down,M)*deg(Math.abs(tilt))*(tilt>0?1:-1),piv); F=R.multiply(F); }
-  const plan=LH.plan, reached=c=>plan.fr[c]&&n>=plan.fr[c];
-  const fibFr=['fib_ser','fib_per','fib_sad','fib_pab'].find(c=>reached(c));
-  if(fibFr){ if(fibFr==='fib_ser'||fibFr==='fib_per'){ const R=rotAbout(UP,sgnAbout(UP,A_,lat)*deg(er*.8),P); fibD=R; if(post) fibD=new THREE.Matrix4().makeTranslation(...A_.clone().multiplyScalar(-post*.8/1000).toArray()).multiply(fibD); }
-             else fibD=F.clone(); }
-  const S={foot:F,tib:I.clone(),fib:I.clone(),fibD,n};
-  S.mm=(reached('mm_trans')||reached('mm_vert'))?F.clone():I.clone();
-  S.pm=reached('pm')?(fibFr?fibD.clone():new THREE.Matrix4().makeTranslation(...A_.clone().multiplyScalar(-.002).toArray())):I.clone();
-  const off=(from,to,d)=>new THREE.Matrix4().makeTranslation(...to.clone().sub(from).normalize().multiplyScalar(d).toArray());
-  S.wag=reached('wag')?off(K.FAi,K.CH,.0025):I.clone();
-  S.chaput=reached('chaput')?off(K.CH,K.FAi,.0025).premultiply(fibD.clone()):I.clone();
-  S.imp=reached('imp')?new THREE.Matrix4().makeTranslation(0,.0022,0):I.clone();
+  const D=A.lh[LH.type], {K,P,fq}=LH.L, A_=K.A, M=K.M, lat=M.clone().negate(), down=UP.clone().negate(), S={}, I=()=>new THREE.Matrix4(); LH_PARCA.forEach(k=>S[k]=I()); if(normal) return S;
+  const vek=(a,m,y)=>V3(0,0,0).addScaledVector(A_,a/1000).addScaledVector(M,m/1000).addScaledVector(UP,y/1000), nok=(a,m,y)=>vek(a,m,y).add(K.C), kay=(a,m,y)=>new THREE.Matrix4().makeTranslation(...vek(a,m,y).toArray()), don=(eks,u,w,d,piv)=>rotAbout(eks,sgnAbout(eks,u,w)*deg(d),piv);
+  // T'yi yarım izleyen parça: merkezi kd, dönmesi kr oranında
+  const izle=(T,c,kd,kr)=>{ const {q}=decomp(T), d=c.clone().applyMatrix4(T).sub(c).multiplyScalar(kd), r=new THREE.Quaternion().slerp(q,kr); return I().makeTranslation(c.x+d.x,c.y+d.y,c.z+d.z).multiply(I().makeRotationFromQuaternion(r)).multiply(I().makeTranslation(-c.x,-c.y,-c.z)); };
+  const pz=D.poz, h=D.hareket, al=x=>x?x[n]:0, er=al(h.er)*.62, tilt=al(h.tilt)*.8, plan=LH.plan, var_=c=>plan.fr[c]&&n>=plan.fr[c], fr=['fib_ser','fib_per','fib_sad','fib_pab'].find(var_);
+  // talus
+  let T=I(); if(er) T=don(UP,A_,lat,er,P); if(tilt) T=don(A_,down,M,tilt,tilt>0?nok(-8,12.5,9):nok(-12,-22,-2)); T.premultiply(kay(...LH_KAYMA[LH.type][n]));
+  S.tal=T.clone().multiply(don(M,A_,down,pz.pf*.55,nok(-9.5,0,2)));   // troklea yayının merkezi
+  // ayağın geri kalanı: subtalar eksen, talus başının merkezinden geçer
+  const eks=vek(Math.cos(deg(42))*Math.cos(deg(20)),Math.cos(deg(42))*Math.sin(deg(20)),Math.sin(deg(42))).normalize(); S.foot=S.tal.clone().multiply(don(eks,down,M,pz.inv,LH.L.bas));
+  // distal fibula parçası: alt ucu talusu izler, üst ucu kırık yerinde r oranında kayar
+  const uzun=(ust,alt,r,ek,acilma)=>{ const a1=alt.clone().applyMatrix4(T), u1=ust.clone().lerp(ust.clone().applyMatrix4(T),r).add(ek), v0=ust.clone().sub(alt).normalize(), v1=u1.sub(a1).normalize(), q=new THREE.Quaternion().setFromUnitVectors(v0,v1).multiply(new THREE.Quaternion().setFromAxisAngle(v0,sgnAbout(v0,A_,lat)*deg(acilma)));
+    return I().makeTranslation(a1.x,a1.y,a1.z).multiply(I().makeRotationFromQuaternion(q)).multiply(I().makeTranslation(-alt.x,-alt.y,-alt.z)); };
+  const LMc=nok(-20,-29,0);
+  if(fr==='fib_ser') S.fibD=uzun(nok(-28,-31,34),LMc,.5,vek(-.6,-.8,.6),er);
+  else if(fr==='fib_per'){ const [f1,g1]=fq(86); S.fibD=uzun(nok(f1,g1,84),LMc,.1,vek(-2.4,-2.4,-.8),er); }
+  else if(fr==='fib_pab') S.fibD=uzun(nok(-20,-22,30),LMc,0,vek(0,-1.2,.4),0);
+  else if(fr==='fib_sad') S.fibD=T.clone();
+  const mrk=t=>LH.mrk[t]||K.C;
+  if(var_('mm_trans')) S.mm=izle(T,mrk('mm'),.8,.6).premultiply(kay(0,.6,-1.2));                                   // deltoid parçaya bağlı
+  if(var_('mm_vert')) S.mm=don(A_,down,M,8,nok(-4,16,37)).premultiply(kay(0,1.2,1.6));                             // talus medial malleolü mediale ve yukarı iter
+  if(var_('pm')) S.pm=izle(S.fibD,mrk('pm'),.45,.2).premultiply(kay(-2.4,-.8,1));                                  // PITFL parçaya bağlı
+  if(var_('wag')) S.wag=I().makeTranslation(...K.CH.clone().sub(K.FAi).normalize().multiplyScalar(.0025).toArray()); // AITFL ile tibiada kalır
+  if(var_('chaput')) S.chaput=izle(S.fibD,mrk('chaput'),.55,.3).premultiply(kay(1.2,-2,-.4));                       // AITFL ile fibulayı izler
+  if(var_('pab_lat')) S.pab_lat=izle(S.fibD,mrk('pab_lat'),.5,.5).premultiply(kay(0,-2.6,0));
+  if(var_('imp')) S.imp=kay(0,0,2.2);
   return S;
 }
 function decomp(M4){ const t=V3(0,0,0), q=new THREE.Quaternion(), s=V3(1,1,1); M4.decompose(t,q,s); return {t,q}; }
 function lhGo(n,instant){
   const D=A.lh[LH.type]; LH.stage=Math.max(0,Math.min(D.evreler.length,n));
   const tgt=lhState(LH.stage,LH.normal), from={};
-  Object.keys(tgt).forEach(k=>{ if(tgt[k] instanceof THREE.Matrix4){ from[k]=LH.cur[k]?decomp(LH.cur[k]):decomp(new THREE.Matrix4()); } });
-  LH.tw={t0:performance.now(),ms:instant||reduce?0:900,from,to:Object.fromEntries(Object.entries(tgt).filter(([k,v])=>v instanceof THREE.Matrix4).map(([k,v])=>[k,decomp(v)]))};
-  if(LH.ciz) LH.ciz(); lhVisibility();
+  Object.keys(tgt).forEach(k=>{ from[k]=decomp(LH.cur[k]||new THREE.Matrix4()); });
+  LH.tw={t0:performance.now(),ms:instant||reduce?0:900,from,to:Object.fromEntries(Object.entries(tgt).map(([k,v])=>[k,decomp(v)]))};
+  lhVisibility(); if(LH.ciz) LH.ciz(); if(!LH.kur) LH.odak();
 }
 function lhVisibility(){
   const n=LH.normal?0:LH.stage, plan=LH.plan;
@@ -129,7 +145,7 @@ const LH_KOPUK=hx(0xf0705c);
 function lhApply(S,nabiz){
   const mats={}; Object.entries(S).forEach(([k,v])=>{ mats[k]=new THREE.Matrix4().compose(v.t,v.q,V3(1,1,1)); });
   LH.cur=mats; const koy=(m,M4)=>{ m.matrix.copy(M4); m.matrixWorldNeedsUpdate=true; };
-  LH.foot.forEach(m=>koy(m,mats.foot));
+  LH.foot.forEach(m=>koy(m,m.userData.k==='talus'?mats.tal:mats.foot));
   LH.frags.forEach(f=>{ const M4=mats[f.tag]||mats.tib; koy(f.mesh,M4); f.lines.forEach(l=>koy(l,M4)); f.mesh.material.emissive.setHex(0).lerp(hx(0x7a5a00),f.mesh.userData.yeni?nabiz:0); });
   LH.ligs.forEach(o=>{
     const Mo=mats[o.ot]||mats.tib, Mi=mats[o.it]||mats.tib, Lg=o.Lg; o.m2.visible=o.broken;
@@ -183,9 +199,18 @@ LH.open=function(type){
   ['tib','fib','lm','mmM'].forEach(b=>{ L[b].userData.lhHide=true; L[b].visible=false; LH.hidden.push(L[b]); });
   LH.foot=['talus','kalkaneus','orta-ayak','metatars','ayak-falanks'].flatMap(k=>(byRegion[k]||[]).filter(m=>m.userData.side==='R'&&!m.userData.soft));
   LH.foot.forEach(m=>{ m.matrixAutoUpdate=false; });
-  lhBuild(); applyLayers(); lhGo(0,true); return true;
+  lhBuild(); applyLayers(); LH.kur=true; lhGo(0,true); LH.kur=false; return true;
 };
-LH.odak=function(){ const {K,P}=LH.L, c=root.localToWorld(P.clone()); flyTo(c,c.clone().add(K.M.clone().multiplyScalar(-.2).addScaledVector(K.A,.25).add(V3(0,.085,0)))); };
+/* her evreye yaralanan yapının göründüğü yönden bak: [ön, medial, yukarı] m; 4. sayı odağın yukarı kayması */
+const LH_BAKIS={aitfl:[.29,-.15,.06],chaput:[.29,-.15,.06],wag:[.29,-.15,.06],fib_ser:[.15,-.29,.05],fib_per:[.2,-.36,.07,.036],fib_sad:[.2,-.27,.03],fib_pab:[.27,-.19,.05],pitfl:[-.27,-.18,.08],pm:[-.25,-.2,.07],dl:[.16,.29,.04],mm_trans:[.21,.25,.06],mm_vert:[.29,.15,.04],lcl:[.17,-.29,.03]};
+const lhHedef=no=>{ const e=A.lh[LH.type].evreler.find(x=>x.no===no); if(!e) return null; const al=e.alt.find(x=>x.id===LH.alts[no])||e.alt[0]; return {e,al,h:al.hedef.split('+')}; };
+LH.odak=function(){ const {K,P}=LH.L, x=LH.normal?null:lhHedef(LH.stage), b=x&&LH_BAKIS[x.h[0]]||[.25,-.2,.085], c=root.localToWorld(P.clone().addScaledVector(UP,b[3]||0)); flyTo(c,c.clone().addScaledVector(K.A,b[0]).addScaledVector(K.M,b[1]).add(V3(0,b[2],0))); };
+/* evre etiketinin sahnedeki ucu: yırtılan bağın ortası ya da kırık hattının bakan tarafı */
+const LH_BAG={aitfl:'ayb-aitfl',pitfl:'ayb-pitfl',dl:'ayb-dl-tc',lcl:'ayb-atfl'};
+LH.capa=function(no){ const x=lhHedef(no), h=x&&x.h[0]; if(!h||!LH.cur.tib) return null;
+  if(LH_BAG[h]){ const o=LH.ligs.find(l=>l.Lg===LIG.R[LH_BAG[h]]); if(!o) return null; const p=o.Lg.pts, q=p[Math.round(p.length*.28)].clone().applyMatrix4(LH.cur[o.ot]||LH.cur.tib); return root.localToWorld(q); }
+  const f=LH.frags.find(f=>f.code===h); if(!f||!f.lines.length) return null; if(!f.capa){ const g=f.lines[f.lines.length-1].geometry.attributes.position, P=[]; for(let i=0;i<g.count;i+=2) P.push(V3(g.getX(i),g.getY(i),g.getZ(i))); f.capa=P; }
+  const yon=root.worldToLocal(camera.position.clone()).sub(LH.L.P).normalize(); return root.localToWorld(argmax(f.capa,v=>v.dot(yon)).clone().applyMatrix4(LH.cur[f.tag]||LH.cur.tib)); };
 LH.close=function(){
   if(!LH.active) return;
   LH.play=false; clearTimeout(LH.playT); LH.playT=0;

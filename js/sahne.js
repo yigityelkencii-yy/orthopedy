@@ -186,7 +186,7 @@ function applyLayers(){
     if(sb) vis=sel; else if(sel) vis=true;
     if(EFX.hidden.has(m)||LHH.active||u.es&&(u.es.visible||EFX.hidden.has(u.es))) vis=false;
     m.visible=vis; const mt=m.material; if(mt.userData.uSec) mt.userData.uSec.value=sel?.4:0;
-    matAyar(m,fade&&!sel?.16:u.dusuk?.4:1); m.renderOrder=mt.transparent?3:1; });
+    matAyar(m,fade&&!sel?.16:u.dusuk&&!sel?.4:1); m.renderOrder=mt.transparent?3:1; });
   if(ACC.group) ACC.group.visible=!!LAY.aksesuar&&LAY.govde&&!sb;
   showFootprints(SELX.k,SELX.side,LAY.tutunma&&!!SELX.k&&!LHH.active);
   kesitUygula(); ciz(true); if(window.katmanEsle) katmanEsle();

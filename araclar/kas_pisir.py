@@ -100,18 +100,22 @@ def pisir(yan):
     F=cerceve(oku(),yan); A=Alan([F['S'],F['H'],F['C']],(-86,-168,-56),(118,42,62)); HC,Rh=F['HC'],F['Rh']; sonuc={}; rapor=[]
     def kure(az,el):                                          # humerus başı merkezinden (0=dış yan, +90=ön) yüzey noktası
         a,e=np.radians(az),np.radians(el); d=birim(F['dis']*np.cos(a)*np.cos(e)+F['on']*np.sin(a)*np.cos(e)+F['ust']*np.sin(e)); t=np.arange(8,34,.1); X=HC+t[:,None]*d; i=np.nonzero(A.u(X)>0)[0]; return HC+d*t[i[0]]
-    def lif(O,yollar,I,aralik,nt,it=700,ks=.18):              # O,I: ns nokta; yollar: üst ve alt kenarın ara noktaları
-        ns=len(O); X=np.zeros((nt,ns,3)); s=np.linspace(0,1,ns)
+    def lif(O,yollar,I,aralik,nt,it=700,ks=.18,A=A,X=None):   # O,I: ns nokta; yollar: üst ve alt kenarın ara noktaları (ya da hazır X)
+        ns=len(O); s=np.linspace(0,1,ns)
+        if X is not None: return ger(X,aralik,nt,it,ks,A)
+        X=np.zeros((nt,ns,3))
         ust=egri(np.r_[O[:1],yollar[0],I[:1]],nt); alt=egri(np.r_[O[-1:],yollar[1],I[-1:]],nt); t=np.linspace(0,1,nt)[:,None]
         for j in range(ns): X[:,j]=ust*(1-s[j])+alt*s[j]; X[:,j]+=(1-t)**3*(O[j]-X[0,j])+t**4*(I[j]-X[-1,j])
-        c=aralik(np.linspace(0,1,nt))[:,None]*np.ones(ns); X[1:-1]=A.it(X[1:-1],c[1:-1])
+        return ger(X,aralik,nt,it,ks,A)
+    def ger(X,aralik,nt,it,ks,A):                             # lifleri gergin ip gibi kısalt, kemikten aralik mm uzakta tut
+        c=aralik(np.linspace(0,1,nt))[:,None]*np.ones(X.shape[1]); X[1:-1]=A.it(X[1:-1],c[1:-1])
         for k in range(it):
             Y=X[1:-1]+.46*(.5*(X[:-2]+X[2:])-X[1:-1]); Y[:,1:-1]+=ks*(.5*(X[1:-1,:-2]+X[1:-1,2:])-X[1:-1,1:-1]); d=A.u(Y); Y+=A.yon(Y)*np.clip(c[1:-1]-d,0,1.2)[...,None]; X[1:-1]=Y
         return X
-    def govde(ad,X,ustK,altK,altBos,kenar=2.4,tendon=28.,disa=None,ustBos=.8,altDuz=6):
+    def govde(ad,X,ustK,altK,altBos,kenar=2.4,tendon=28.,disa=None,ustBos=.8,altDuz=6,A=A,kn=None,cik=lambda q:q@F['E']+F['GL'],bolum=None):
         nt,ns=X.shape[:2]; t=np.linspace(0,1,nt); s=np.linspace(0,1,ns)
         N=birim(np.cross(np.gradient(X,axis=0),np.gradient(X,axis=1))); yn=disa(X) if callable(disa) else disa; N*=np.sign((N*yn).sum(-1,keepdims=True)); N=birim(yumusa(yumusa(N,8,0),4,1))
-        kn=np.clip(1-np.abs(2*s-1)**kenar,0,1)**(1/kenar)
+        kn=np.clip(1-np.abs(2*s-1)**kenar,0,1)**(1/kenar) if kn is None else kn
         def yuru(yon,en,bos):                                 # normal boyunca kemiğe bos mm kalana dek git
             h=np.zeros((nt,ns)); acik=np.ones((nt,ns),bool)
             for d in np.arange(.5,en.max()+.5,.5): acik&=A.u(X+yon*d*N)>bos; h=np.where(acik,np.minimum(d,en),h)
@@ -121,7 +125,7 @@ def pisir(yan):
         L=np.r_[np.zeros((1,ns)),np.cumsum(np.linalg.norm(np.diff(X,axis=0),axis=2),0)]; kalan=L[-1]-L; tm=np.array([np.interp(-tendon,-kalan[:,j],t) for j in range(ns)]) if tendon else np.full(ns,2.)
         gom=np.r_[A.u(U)[1:-1,1:-1].ravel(),A.u(B)[1:-1,1:-1].ravel()]
         rapor.append(f"{yan} {ad:22s} uzunluk {L[-1].mean():5.1f} mm  en geniş {np.linalg.norm(np.diff(X,axis=1),axis=2).sum(1).max():5.1f}  kalınlık en çok {(hu+hd).max():4.1f}  tendonda {(hu+hd)[int(tm.mean()*nt)+1 if tendon else -2:-1,ns//2].mean():4.1f}  uç genişliği {np.linalg.norm(np.diff(X[-1],axis=0),axis=1).sum():4.1f}  kemiğe giren köşe %{100*(gom<-.6).mean():.1f} (en derin {gom.min():.1f} mm)")
-        sonuc[ad]=(U@F['E']+F['GL'],B@F['E']+F['GL'],tm)
+        sonuc[ad if bolum is None else (ad,bolum)]=(cik(U),cik(B),tm)
         return U,B
     Y=lambda p,sg:yuzey(*F['S'],p,sg); ARKA=np.array([0,0,1.]); ns=13; nt=44; s=np.linspace(0,1,ns)
     arka=lambda p,k=5.:Y(p,1)+np.array([0,0,k]); on=lambda p,k=5.:Y(p,-1)-np.array([0,0,k])
@@ -145,7 +149,52 @@ def pisir(yan):
     O=egri(Y([(-66,-46),(-71,-60),(-69,-78),(-59,-96),(-44,-114),(-24,-134),(-5,-146),(9,-149)],-1),ns); I=np.array([kure(76+14*q,17-46*q) for q in s])
     X=lif(O,[np.r_[on([(-46,-46),(-28,-40),(-14,-32)],5),[G(118,22,5)]],np.r_[on([(8,-120),(8,-90),(8,-62),(10,-42)],5),[G(118,-26,6)]]],I,lambda t:2.+1.6*sm((t-.5)/.2)*(1-sm((t-.86)/.14)),nt)
     govde('omz-subskapularis',X,lambda t:.4+7*sm(t/.22)*(1-sm((t-.5)/.32))+1.8*sm((t-.5)/.2),lambda t:.4+18*sm(t/.10)*(1-sm((t-.55)/.2))+2.4*sm((t-.5)/.2),lambda t:.3+1.1*sm((t-.62)/.15)*(1-sm((t-.88)/.1)),disa=gecis(-ARKA,0,16),tendon=24)
+    deltoid(F,sonuc,lif,govde)
     return yan,sonuc,rapor
+
+def kapali(U,B):                                               # iki yüzlü ızgaradan kapalı ağ
+    nt,ns=U.shape[:2]; n=nt*ns; f=[]
+    for o in (0,n):
+        i,j=np.meshgrid(np.arange(nt-1),np.arange(ns-1),indexing='ij'); a=(i*ns+j+o).ravel(); f+=[np.c_[a,a+1,a+ns],np.c_[a+1,a+ns+1,a+ns]]
+    kenar=np.r_[np.arange(ns),np.arange(1,nt)*ns+ns-1,(nt-1)*ns+np.arange(ns-2,-1,-1),np.arange(nt-2,-1,-1)*ns]; a,b=kenar[:-1],kenar[1:]; f+=[np.c_[a,b,a+n],np.c_[b,b+n,a+n]]
+    return np.r_[U.reshape(-1,3),B.reshape(-1,3)],np.concatenate(f)
+
+def deltoid(F,sonuc,lif,govde):
+    """Klavikula dış üçte biri, akromionun dış kenarı ve spina skapulanın alt dudağı -> tuberositas deltoidea.
+    Eksenler: x laterale, y yukarı, z öne (mm, glenoid merkezli). Rotator manşetin üstünden geçer."""
+    E=F['E']; c0=lambda p:p@E; HC=c0(F['HC']); yon=np.array([np.sign((HC-c0(F['S'][0]).mean(0))[0]),1,1.]); g=lambda p:c0(p)*yon; HC=g(F['HC'])
+    S,H,C=g(F['S'][0]),g(F['H'][0]),g(F['C'][0]); mans=[kapali(g((U-F['GL'])@E.T),g((B-F['GL'])@E.T)) for U,B,_ in sonuc.values()]
+    A=Alan([(S,F['S'][1]),(H,F['H'][1]),(C,F['C'][1])]+mans,(-98,-182,-74),(84,44,60))
+    sec=lambda V,k,a,puan,ek=True:max(V[(np.abs(V[:,k]-a)<3)&ek],key=puan)
+    kl=[sec(C,0,x,lambda p:.45*p[1]+.9*p[2]) for x in np.linspace(-46,-5,7)]                                           # klavikulanın ön-üst kenarı
+    ak=[sec(S,2,z,lambda p:p[0]+.25*p[1],(S[:,1]>2)&(S[:,0]>-8)) for z in (10,5,-1,-8,-15,-22,-29)]                    # akromion dış kenarı
+    sp=[sec(S,0,x,lambda p:-p[2]-.3*p[1],S[:,1]>-30) for x in (8,-2,-12,-22,-32,-42,-52,-62,-70)]                       # spinanın arka-alt dudağı
+    n1,n2,n3=13,13,13; dz=lambda L,n:egri(yumusa(egri(np.array(L),40),12,0),n)
+    O=np.r_[dz(kl,n1),dz([(kl[-1]+ak[0])/2]+ak,n2+1)[1:],dz([ak[-1]]+sp,n3+1)[1:]]; ns=len(O); q=np.linspace(0,1,ns)
+    # humerus gövdesinin ekseni ve tuberositas deltoideanın V biçimli alanı (0° dış yan, + ön)
+    ys=np.arange(-178,-50,4.); ek=np.array([H[np.abs(H[:,1]-y)<4][:,[0,2]].min(0)/2+H[np.abs(H[:,1]-y)<4][:,[0,2]].max(0)/2 for y in ys])
+    def govdeN(y,az,k):                                       # gövde yüzeyinden k mm dışarıda nokta
+        m=np.array([np.interp(y,ys,ek[:,0]),y,np.interp(y,ys,ek[:,1])]); d=np.array([np.cos(np.radians(az)),0,np.sin(np.radians(az))]); t=np.arange(4,30,.1); X=m+t[:,None]*d; i=np.nonzero(A.u(X)>0)[0]; return m+d*(t[i[0]]+k)
+    I=np.array([govdeN(-104-46*(1-abs(2*x-1)**1.25),38*(1-2*x),0) for x in q])
+    # başlangıç yolu: başın üstünden yay çizip gövdeye iner
+    nt=52; X=np.zeros((nt,ns,3)); azs=np.interp(q,[0,.33,.5,.67,1],[74,34,2,-34,-84])
+    for j in range(ns):
+        a=np.radians(azs[j]); d=np.array([np.cos(a),0,np.sin(a)]); w1=HC+d*36+np.array([0,6,0]); w2=HC+d*34+np.array([4,-22,0]); w3=govdeN(-72,azs[j]*.8,9)
+        X[:,j]=yumusa(egri(np.array([O[j],w1,w2,w3,I[j]]),nt),10,0)
+        X[0,j],X[-1,j]=O[j],I[j]
+    ara=lambda t:.6+6.4*sm(t/.16)*(1-sm((t-.72)/.26))+.6
+    X=lif(O,None,I,ara,nt,it=900,ks=.30,A=A,X=X)
+    # kasın serbest kenarları gövde şişkinliğiyle dışa yaylanır (önde deltopektoral oluğa, arkada aşağı doğru)
+    yan_=birim(np.gradient(X,axis=1)); b=np.sin(np.pi*np.linspace(0,1,nt))[:,None]**.9; X=X+yan_*(b*(9*np.clip((q-.66)/.34,0,1)**1.3-13*np.clip(1-q/.36,0,1)**1.3))[...,None]
+    X[1:-1]=A.it(X[1:-1],ara(np.linspace(0,1,nt))[1:-1,None]*np.ones(ns)); X=yumusa(X,3,0)
+    disa=lambda X:birim(X-np.stack([np.interp(X[...,1],ys,ek[:,0],right=HC[0])-10,np.minimum(X[...,1],HC[1]-8),np.interp(X[...,1],ys,ek[:,1],right=HC[2])],-1))
+    cik=lambda p:(p*yon)+F['GL']
+    ub=lambda k:(lambda t:.5+k*sm(t/.2)*(1-sm((t-.55)/.42))+1.2*sm((t-.6)/.3)*(1-.5*sm((t-.9)/.1)))
+    for b,(i,k) in enumerate(((slice(0,n1+1),7.),(slice(n1,n1+n2+1),9.),(slice(n1+n2,ns),7.))):
+        m=X[:,i].shape[1]; r=np.linspace(0,1,m); kn=.62+.38*np.clip(1-np.abs(2*r-1)**2.6,0,1)**(1/2.6)          # bölümler arasında sığ oluk
+        if b==0: kn*=np.clip(r/.22,0,1)**.5
+        if b==2: kn*=np.clip((1-r)/.22,0,1)**.5
+        govde('omz-deltoid',X[:,i],ub(k),lambda t:.3+6*sm(t/.2)*(1-sm((t-.7)/.28)),lambda t:.5+1.2*sm(t/.2)*(1-sm((t-.8)/.2)),disa=disa,tendon=22,A=A,kn=kn,cik=cik,bolum=b,altDuz=5)
 
 if __name__=='__main__':
     with Pool(2) as h: R=h.map(pisir,['R','L'])
@@ -153,6 +202,7 @@ if __name__=='__main__':
     for yan,son,rap in R:
         print('\n'.join(rap))
         for ad,(U,B,tm) in son.items():
+            ek={} if isinstance(ad,str) else dict(bolum=ad[1]); ad=ad if isinstance(ad,str) else ad[0]
             q=np.concatenate([U.reshape(-1,3),B.reshape(-1,3)]); mn=q.min(0); ext=(q.max(0)-mn).max()
-            cik.append(dict(id=ad,s=yan,nt=U.shape[0],ns=U.shape[1],min=[round(float(x),3) for x in mn],ext=round(float(ext),4),tm=[round(float(x),3) for x in tm],b64=base64.b64encode(np.round((q-mn)/ext*65535).clip(0,65535).astype('<u2').tobytes()).decode()))
+            cik.append(dict(id=ad,s=yan,**ek,nt=U.shape[0],ns=U.shape[1],min=[round(float(x),3) for x in mn],ext=round(float(ext),4),tm=[round(float(x),3) for x in tm],b64=base64.b64encode(np.round((q-mn)/ext*65535).clip(0,65535).astype('<u2').tobytes()).decode()))
     yol=os.path.join(KOK,'veri/kaslar.js'); open(yol,'w',encoding='utf8').write('/* araclar/kas_pisir.py üretir: rotator manşet ve deltoid kas-tendon ızgaraları (mm) */\nwindow.KASLAR='+json.dumps(cik,separators=(',',':'))+';\n'); print('veri/kaslar.js',os.path.getsize(yol)//1024,'KB')

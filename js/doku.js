@@ -85,8 +85,13 @@ function yatagaOtur(G,ara,uc,tur){
 /* iki kemik kenarı arasında levha (interosseöz bağ gibi): lifler O[j] → I[j] */
 function levha(O,I,th,yon){ const ns=O.length, nt=9, U=new Float32Array(nt*ns*3), A=new Float32Array(nt*ns*3); let L=0,W=0; O.forEach((o,j)=>{ L+=o.distanceTo(I[j])*1000/ns; if(j) W+=o.distanceTo(O[j-1])*1000; });
   for(let i=0;i<nt;i++) for(let j=0;j<ns;j++){ const p=O[j].clone().lerp(I[j],i/(nt-1)), h=j&&j<ns-1?th/2:0, k=(i*ns+j)*3; U[k]=p.x+yon.x*h; U[k+1]=p.y+yon.y*h; U[k+2]=p.z+yon.z*h; A[k]=p.x-yon.x*h; A[k+1]=p.y-yon.y*h; A[k+2]=p.z-yon.z*h; } return {nt,ns,U,A,L,W,tm:null}; }
-/* iki ucu ayrı kemikle hareket eden bağ: düğümler iki dönüşüm arasında yumuşakça karışır */
-function izgaraTasi(G,Mo,Mi){ const {nt,ns}=G, t=X=>{ const Z=new Float32Array(X.length), a=Mo.elements,b=Mi.elements; for(let i=0;i<nt;i++){ const x=i/(nt-1), w=x*x*(3-2*x); for(let j=0;j<ns;j++){ const k=(i*ns+j)*3, p=X[k],q=X[k+1],r=X[k+2]; for(let c=0;c<3;c++) Z[k+c]=(a[c]*p+a[c+4]*q+a[c+8]*r+a[c+12])*(1-w)+(b[c]*p+b[c+4]*q+b[c+8]*r+b[c+12])*w; } } return Z; }; return {...G,U:t(G.U),A:t(G.A)}; }
+/* iki ucu ayrı kemikle hareket eden bağ: her enine kesit iki kemiğin konumu ve dönmesi arasında katı kalarak taşınır */
+function izgaraTasi(G,Mo,Mi){
+  const {nt,ns,U,A}=G, V=THREE.Vector3, Q=THREE.Quaternion, p0=new V(),q0=new Q(),p1=new V(),q1=new Q(),s=new V(),c=new V(),a=new V(),b=new V(),v=new V(),q=new Q(), YU=new Float32Array(U.length), YA=new Float32Array(A.length); Mo.decompose(p0,q0,s); Mi.decompose(p1,q1,s);
+  for(let i=0;i<nt;i++){ const x=i/(nt-1), w=x*x*(3-2*x), o=(i*ns+(ns>>1))*3; c.set((U[o]+A[o])/2,(U[o+1]+A[o+1])/2,(U[o+2]+A[o+2])/2); a.copy(c).applyMatrix4(Mo); b.copy(c).applyMatrix4(Mi); a.lerp(b,w); q.copy(q0).slerp(q1,w);
+    for(let j=0;j<ns;j++){ const k=(i*ns+j)*3; [[U,YU],[A,YA]].forEach(([X,Y])=>{ v.set(X[k],X[k+1],X[k+2]).sub(c).applyQuaternion(q).add(a); Y[k]=v.x; Y[k+1]=v.y; Y[k+2]=v.z; }); } }
+  return {...G,U:YU,A:YA};
+}
 const rastgele=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 /* kopuk uçtaki serbest lifler. uc: {t,s,yon (+1: sonlanmaya doğru uzanır)} */
 function sacakGeom(G,uclar,rnd,boy){

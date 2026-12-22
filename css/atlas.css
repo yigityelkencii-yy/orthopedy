@@ -54,10 +54,12 @@ mark{background:none;color:var(--mor);text-decoration:underline;text-decoration-
 body.hazir #gl,#yukle~#gl{opacity:1}#sahne:not(:has(#yukle)) #gl{opacity:1}
 #oklar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #oklar path{fill:none;stroke:#dff0ec;stroke-opacity:.55;stroke-width:1.1}#oklar circle{fill:#fff;stroke:var(--ortu-derin);stroke-width:1}
+#oklar path.arka{stroke-dasharray:3 4;stroke-opacity:.6}#oklar circle.arka{fill:var(--ortu-derin);stroke:#dff0ec}
 #oklar.kirik .on{opacity:0}
 #oklar .vur,#oklar .on{stroke:#fff;stroke-opacity:1;stroke-width:1.8}#oklar circle.vur,#oklar circle.on{fill:var(--mor);stroke:#fff}
 #etiketler{position:absolute;inset:0;pointer-events:none}
 .et{position:absolute;left:0;top:0;pointer-events:auto;height:30px;line-height:30px;display:flex;gap:8px;white-space:nowrap;text-decoration:none;color:#fff;font-weight:600;font-size:14px;border-radius:6px;padding:0 8px}
+.et.ev{border:0;font-family:inherit;text-align:left;white-space:normal;width:max-content;max-width:196px;height:auto;line-height:1.25;padding:6px 9px;cursor:pointer;font-size:13.5px}
 .et i{font-style:normal;font-weight:450;color:var(--ortu-soluk)}
 [data-sayfa=kapali] .et{font-size:16px;font-stretch:106%}
 [data-sayfa=acik] .et{background:rgb(12 54 54/.78)}
