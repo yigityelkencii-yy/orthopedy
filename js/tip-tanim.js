@@ -1,6 +1,12 @@
 /* Tipe özgü kırık tanımları. Tip ölçütleri sitedeki kayıtlardan; hattın yönü ve parçaların kaydığı yön 'kay' içindeki yayınlardan alınmıştır.
    Yer değiştirme miktarları tipin okunabilmesi için seçilmiştir, hasta ölçümü değildir. */
 'use strict';
+/* bölge dosyalarının (js/tip-*.js) ortak yardımcıları */
+const TIPY={};
+/* üç noktadan geçen düzlem, normali 'ic' noktasına bakar: [nokta, normal] */
+TIPY.D3=(a,b,c,ic)=>{ const u=b.map((v,i)=>v-a[i]), w=c.map((v,i)=>v-a[i]), n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]], l=Math.hypot(...n), s=(n[0]*(ic[0]-a[0])+n[1]*(ic[1]-a[1])+n[2]*(ic[2]-a[2]))<0?-1:1; return [a,n.map(v=>v*s/l)]; };
+/* yatayla ya da uzun eksenle açı verilen düzlem normali */
+TIPY.aci=d=>d*Math.PI/180;
 const TIPLER=(()=>{
   const X=[1,0,0], Y=[0,1,0], Z=[0,0,1], T={};
   /* ---------- femur ---------- */
@@ -129,5 +135,7 @@ const TIPLER=(()=>{
     'AO/OTA patella kırıkları (34)':[['AO Surgery Reference: transvers kırık',AO+'patella/complete-articular-frontal-coronal-simple-fracture-of-the-middle-and-proximal-third/definition'],['AO Surgery Reference: medial vertikal kırık',AO+'patella/partial-articular-medial-sagittal-simple-fracture/definition']],
     'Lawrence–Botte beşinci metatars proksimal kırıkları':[['Radiopaedia: Dameron–Lawrence–Botte',RP+'dameron-lawrence-botte-classification-of-proximal-5th-metatarsal-fractures'],['StatPearls: beşinci metatars kırıkları',NC+'NBK544369/']]
   }).forEach(([k,v])=>T[k].kay=v);
+  Object.assign(TIPY,{X,Y,Z,S,RP,NC,PM,UW,AO,garden,pauwels,ej,plato,cokuk,LC,latYar,medYar,web,neer,mason,mBol,mKen,ole,TC,isin,cekme,F_O,kor,KA,df,dSaft,dPar,dEks,dS,DU,DM,inter,klv,pat,pTr,PC,mt,ME,SUBK,FE,FB,fUc,NU,RB,
+    kay:o=>Object.entries(o).forEach(([k,v])=>{ if(!T[k]) throw new Error('tip kaydı yok: '+k); T[k].kay=v; })});
   return T;
 })();
