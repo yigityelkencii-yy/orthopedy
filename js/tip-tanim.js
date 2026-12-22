@@ -14,8 +14,8 @@ const TIPLER=(()=>{
     IV:garden((K,o)=>{ K.oynat('bas',{t:[1,0,0]}).oynat('saft',{t:[-9,17,5],eks:Y,aci:-24,mer:[-108,790,88],uc:fUc(780)}); o.etiket('Baş asetabulumda nötral',[-82,838,100],'femur','bas'); o.etiket('Yukarı ve dış rotasyona kaymış femur',[-138,800,85],'femur','saft'); })}};
   const pauwels=(a,p,t,ad)=>({odak:[-100,800,85],yon:[0,0,1],cap:92,soluk:['asetabulum','pelvis','sakrum'],kur:o=>{ const r=a*Math.PI/180; o.kemik('femur').kes('ana',p,[Math.sin(r),Math.cos(r),0],'bas','saft').oynat('bas',{t}); o.etiket(ad,[p[0],p[1]+2,104],'femur','bas'); }});
   T['Pauwels femur boynu kırıkları']={tip:{'Tip I':pauwels(25,[-90,810,88],[.4,.8,0],'Yatayla 25°'),'Tip II':pauwels(40,[-94,806,88],[1.4,-.2,0],'Yatayla 40°'),'Tip III':pauwels(65,[-99,801,88],[3,-4,0],'Yatayla 65°')}};
-  const ej=(gt,lt,dep,et)=>({odak:[-105,778,82],yon:lt?[.45,0,-1]:gt?[-.9,.15,-.5]:[-.35,.02,1],cap:118,soluk:['asetabulum','pelvis','sakrum'],kur:o=>{ const K=o.kemik('femur').kes('ana',[-112,796,82],[.785,.62,0],'bas','saft',{dalga:1.1});
-    if(gt) K.blok('saft','bt',[[[-140,790,72],[-.45,.89,0]],[[-128,800,84],[-.3,0,-1]]]); if(lt) K.blok('saft','kt',[[[-98,738,74],[.3,1,-.3]],[[-99,752,75],[.72,0,-.69]]]);
+  const ej=(gt,lt,dep,et)=>({odak:[-105,778,82],yon:lt?[.45,0,-1]:gt?[-.9,.15,-.5]:[-.35,.02,1],cap:118,soluk:['asetabulum','pelvis','sakrum','skafoid','karpal','metakarp','el-falanks'],kur:o=>{ const K=o.kemik('femur').kes('ana',[-112,796,82],[.785,.62,0],'bas','saft',{dalga:1.1});
+    if(gt) K.blok('saft','bt',[[[-140,790,72],[-.45,.89,0]],[[-128,800,84],[-.3,0,-1]]]); if(lt) K.blok('saft','kt',[[[-98,738,74],[.3,1,-.3]],[[-98,774,74],[-.35,-1,.1]],[[-99,752,75],[.72,0,-.69]]]);
     const v=dep?-11:0; K.oynat('bas',{eks:Z,aci:v,mer:FB,t:dep?[0,0,0]:[.6,.4,0]}); if(dep) K.oynat('saft',{t:[-6,7,0],eks:Y,aci:-8,mer:[-110,770,85],uc:fUc(770)});
     if(gt) K.oynat('bt',{t:[-7,14,-8]}); if(lt) K.oynat('kt',{t:[7,12,-2]}); et.forEach(e=>o.etiket(...e)); }});
   T['Evans Jensen trokanterik kırıklar']={tip:{I:ej(0,0,0,[['Kaymamış tek hat',[-117,790,103],'femur','bas']]),II:ej(0,0,1,[['Varusa kaymış iki parça',[-117,790,103],'femur','bas']]),
@@ -62,12 +62,12 @@ const TIPLER=(()=>{
     I:mason((K,o)=>{ mKen(K,[-.5,-.4,.6]); o.etiket('Kayma 2 mm’nin altında',[-238,1040,76],'radius','ken'); }),
     II:mason((K,o)=>{ mKen(K,[-1.6,-3,2.2],{eks:[.78,0,.62],aci:12,mer:[-235,1037,73]}); o.etiket('Kenar parçası, kayma 2 mm’nin üstünde',[-238,1040,76],'radius','ken'); }),
     III:mason((K,o)=>{ mBol(K); o.etiket('Parçalı baş',[-233,1044,76],'radius','b1'); }),
-    'IV (Johnston)':mason((K,o)=>{ mKen(K,[-3,16,-24],{}); K.oynat('ana',{t:[0,20,-28]}); o.tasi(ONKOL,[0,20,-28]); o.etiket('Radius başı kırığı',[-238,1040,76],'radius','ana'); o.etiket('Posterior dirsek çıkığı',[-212,1055,46],'radius','ana'); },{odak:[-215,1050,55],yon:[-1,.1,.25],cap:112,soluk:['_gogus','torakal','lomber']})}};
+    'IV (Johnston)':mason((K,o)=>{ mKen(K,[-3,16,-24],{}); K.oynat('ana',{t:[0,20,-28]}); o.tasi(ONKOL,[0,20,-28]); o.etiket('Radius başı kırığı',[-238,1040,76],'radius','ana'); o.etiket('Posterior dirsek çıkığı',[-212,1055,46],'radius','ana'); },{odak:[-215,1050,55],yon:[-1,.1,.25],cap:112,karsi:true,soluk:['_gogus','torakal','lomber','pelvis','asetabulum','sakrum']})}};
   /* ---------- olekranon ve koronoid ---------- */
   const TC=[-210,1054.5,66], isin=d=>{ const r=d*Math.PI/180; return [0,Math.cos(r),-Math.sin(r)]; };   // troklea merkezinden geçen düzlem: çentikten arka kortekse iner, koronoidi kesmez
   const ole=(f,x)=>({odak:[-212,1036,58],yon:[-1,.1,.12],cap:76,soluk:['humerus-saft','distal-humerus','radius-basi','radius-saft','_gogus','torakal','lomber','pelvis','asetabulum','sakrum'],karsi:true,...x,kur:o=>f(o.kemik('ulna'),o)});
   const cekme={t:[0,6,-2],eks:X,aci:8,mer:[-210,1042,42]};
-  const F_O={odak:[-215,1040,60],cap:116,yon:[-1,.08,.2],soluk:['_gogus','torakal','lomber','pelvis','asetabulum','sakrum']};
+  const F_O={odak:[-215,1040,60],cap:116,yon:[-1,.08,.2],karsi:true,soluk:['_gogus','torakal','lomber','pelvis','asetabulum','sakrum']};
   T['Schatzker olekranon kırıkları']={tip:{
     A:ole((K,o)=>{ K.kes('ana',TC,isin(28),'ole','ana').oynat('ole',cekme); o.etiket('Basit transvers',[-214,1053,42],'ulna','ole'); }),
     B:ole((K,o)=>{ K.kes('ana',TC,isin(28),'ole','ana').blok('ana','imp',[[TC,isin(62)],[[-210,1042.6,54.1],[0,.71,.71]]],{dalga:.4,ince:1.2}).oynat('ole',cekme).oynat('imp',{t:[0,-2.8,-2.4],eks:X,aci:-8,mer:[-210,1045,56]}); o.etiket('Çökmüş santral eklem yüzü',[-216,1045,56],'ulna','imp'); },{yon:[-.7,.75,.6]}),
