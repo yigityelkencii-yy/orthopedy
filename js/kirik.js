@@ -147,8 +147,9 @@ const _d=new THREE.Vector3(), _q=new THREE.Quaternion(), _b=new THREE.Vector3();
 function poseFx(p){ if(!fx) return; const e=1-Math.pow(1-p,4)+Math.sin(p*Math.PI)*.18; fx.frags.forEach(f=>{
   if(!f.W){ f.piv.position.copy(f.base).addScaledVector(f.trans,e); f.piv.quaternion.setFromAxisAngle(f.axis,f.ang*e); return; }
   const at=f.fg.attributes.position, P=at.array, P0=f.P0; _b.copy(f.base); for(let i=0;i<f.W.length;i++){ const w=f.W[i], j=i*3; _d.set(P0[j],P0[j+1],P0[j+2]); if(w){ _d.sub(_b).applyQuaternion(_q.setFromAxisAngle(f.axis,f.ang*e*w)).add(_b).addScaledVector(f.trans,e*w); } P[j]=_d.x; P[j+1]=_d.y; P[j+2]=_d.z; } at.needsUpdate=true; });
-  if(fx.tm) fx.tm.forEach(x=>x.m.position.copy(x.t).multiplyScalar(e)); }
-function healNow(){ if(!fx) return; const {kok,tm,meshes,mesh,tk}=fx; fx.frags.forEach(f=>{ if(!kok) root.remove(f.piv); f.fg.dispose(); }); if(kok) root.remove(kok); if(tm) tm.forEach(x=>x.m.position.set(0,0,0)); fx.mat.dispose(); fx=null; (meshes||[mesh]).forEach(m=>m.visible=m.material.opacity>.01&&!m.userData.lhHide); if(tk) tkBitti(); ciz(true); }
+  if(fx.tm) fx.tm.forEach(x=>{ if(!x.ang) return x.m.position.copy(x.t).multiplyScalar(e); x.m.quaternion.setFromAxisAngle(x.ek,x.ang*e); x.m.position.copy(x.mer).negate().applyQuaternion(x.m.quaternion).add(x.mer).addScaledVector(x.t,e); });
+  if(fx.bag) fx.bag.forEach(b=>b.koy(e)); }
+function healNow(){ if(!fx) return; const {kok,tm,meshes,mesh,tk}=fx; fx.frags.forEach(f=>{ if(!kok) root.remove(f.piv); f.fg.dispose(); }); if(kok) root.remove(kok); if(tm) tm.forEach(x=>{ x.m.position.set(0,0,0); x.m.quaternion.set(0,0,0,1); }); fx.mat.dispose(); if(fx.cam) fx.cam.dispose(); if(fx.bag) fx.bag.forEach(b=>{ b.m.dispose(); b.ag.forEach(a=>a.geometry.dispose()); }); fx=null; (meshes||[mesh]).forEach(m=>m.visible=m.material.opacity>.01&&!m.userData.lhHide); if(tk) tkBitti(); ciz(true); }
 function heal(){ if(strike&&!strike.fired){ strike=null; hammer.g.visible=false; } if(!fx) return; note(''); if(reduce) return healNow(); if(fx.dir<0) return; fx.dir=-1; fx.t0=performance.now(); }
 function fxTick(now){
   if(fx){ if(fx.dir>0){ if(fx.p<1){ fx.p=Math.min(1,(now-fx.t0)/(fx.tk?900:520)); poseFx(fx.p); ciz(true); } } else { const p=1-Math.min(1,(now-fx.t0)/420); poseFx(p*p*fx.p); ciz(true); if(p<=0) healNow(); } }

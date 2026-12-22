@@ -47,6 +47,39 @@ function disleriKur(){
   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.4,metalness:0})); m.castShadow=m.receiveShadow=true; m.userData={k:'_kafa',side:'M',label:K.userData.label,ctx:true,ana:K}; root.add(m); ctxMeshes.push(m);
 }
 
+/* ---- oksipital kondiller ve oksiput tabanı (mm) ----
+   Taranmış kafatasında kondil çıkıntısı yoktur. Kondilin alt yüzü, atlasın üst eklem yüzüne en küçük karelerle oturtulan ikinci derece yüzeydir (arada 1,3 mm kıkırdak payı); uzunluğu 23, genişliği 12 mm.
+   Taban parçası foramen magnum çevresidir: sınırı, alt yüzü ve kalınlığı kafatası ağından açıya göre okunmuş, iki yan ortalanmıştır. */
+const OKS={ th:[0,10,15,20,25,30,35,40,50,60,70,80,90,105,120,135,150,165,180], r0:[17.9,17.8,17.5,17.3,17.3,17.3,17.3,17.4,17.5,17.6,17.7,17.6,16.9,16.3,16.4,16.9,17.4,18.2,18.6], d:[27,27,26,20,14,11.5,11.5,11.5,12,12.5,14,16,17,17.5,19,21,22,22.5,22.5],
+  alt:[[188,206,242,283,323,343],[185,203,242,285,328,348],[175,193,233,279,323,340],[155,168,201,238,273,285],[134,137,151,169,188,198],[124,120,124,136,148,155],[118,113,113,126,141,148],[113,107,108,120,137,146],[107,103,103,114,130,143],[100,100,103,112,128,141],[98,100,107,118,133,144],[106,109,120,133,146,154],[117,122,136,151,160,163],[121,126,141,152,157,159],[117,119,130,141,148,154],[117,117,127,138,149,160],[122,125,133,145,160,174],[128,133,142,155,176,194],[132,138,147,162,186,206]],
+  kal:[[71,104,116,109,120,128],[71,103,117,113,121,125],[73,105,120,116,117,114],[77,108,120,115,108,105],[83,110,121,115,111,111],[94,117,126,120,116,120],[101,120,128,121,114,121],[103,120,126,117,107,116],[101,118,123,111,101,109],[98,118,124,113,100,102],[98,116,119,103,85,80],[94,109,108,90,71,63],[80,90,84,69,55,50],[62,68,61,50,44,42],[51,56,52,45,41,40],[47,51,49,44,42,41],[46,47,46,43,42,42],[51,47,46,43,43,44],[52,47,45,43,43,45]],
+  y:[[1485.96,-.0141,-.5052,.0195,-.0598,-.0046],[1485.15,.0315,-.262,.0226,-.0815,-.0321]] };
+const OKS_A=32*Math.PI/180;
+/* x,z noktasında en yakın kondil: [merkezden ölçülen eliptik uzaklık, eklem yüzü yüksekliği]; a öne ve içe, b içe bakan eksen */
+function kondilY(x,z){ const s=x<0?-1:1, c=OKS.y[s<0?0:1], X=x-s*16.6, Z=z-85.4, a=-s*Math.sin(OKS_A)*X+Math.cos(OKS_A)*Z, b=-s*Math.cos(OKS_A)*X-Math.sin(OKS_A)*Z, e=Math.hypot(a/11.6,b/6), k=Math.min(1,.85/(e||1)), p=a*k, q=b*k; return [e,c[0]+c[1]*p+c[2]*q+c[3]*p*p+c[4]*p*q+c[5]*q*q+1.3]; }
+const oksGecis=(a,b,v)=>{ const q=Math.max(0,Math.min(1,(v-a)/(b-a))); return q*q*(3-2*q); };
+function oksAg(P,I,u){
+  const g=new THREE.BufferGeometry(), C=new Float32Array(P.length).fill(1); g.setAttribute('position',new THREE.Float32BufferAttribute(P.map(v=>v/1000),3)); g.setAttribute('color',new THREE.BufferAttribute(C,3)); g.setIndex(I);
+  let H=0; for(let i=0;i<I.length;i+=3){ const [a,b,c]=[I[i],I[i+1],I[i+2]].map(k=>V3(P[k*3],P[k*3+1]-1490,P[k*3+2]-80)); H+=a.dot(b.cross(c)); } if(H<0) for(let i=0;i<I.length;i+=3){ const q=I[i+1]; I[i+1]=I[i+2]; I[i+2]=q; } g.setIndex(I);
+  g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere(); const m=new THREE.Mesh(g,kemikMat()); m.castShadow=m.receiveShadow=true; m.userData=u; return m;
+}
+function kondilleriKur(){
+  const K=ctxMeshes.find(m=>m.userData.k==='_kafa'); if(!K) return; const P=[], I=[], NF=40, NR=16;
+  [-1,1].forEach(s=>{ const o=P.length/3, X=(a,b)=>[s*16.6-s*Math.sin(OKS_A)*a-s*Math.cos(OKS_A)*b,85.4+Math.cos(OKS_A)*a-Math.sin(OKS_A)*b], koy=(q,f,ust)=>{ const [x,z]=X(11.6*q*Math.cos(f),6*q*Math.sin(f)), y=kondilY(x,z)[1], w=oksGecis(.75,1.14,q); P.push(x,ust?1497-2.5*(q/1.14)**2:y+(1494.5-y)*w,z); };
+    koy(0,0,0); for(let r=1;r<=NR;r++) for(let i=0;i<NF;i++) koy(1.14*r/NR,2*Math.PI*i/NF,0); for(let r=NR-1;r>0;r-=3) for(let i=0;i<NF;i++) koy(1.14*r/NR,2*Math.PI*i/NF,1); koy(0,0,1);
+    const son=P.length/3-1, h=(son-o-1)/NF, i0=I.length; for(let i=0;i<NF;i++){ const j=(i+1)%NF; I.push(o,o+1+i,o+1+j); for(let r=0;r<h-1;r++){ const a=o+1+r*NF; I.push(a+i,a+NF+i,a+j,a+j,a+NF+i,a+NF+j); } const a=o+1+(h-1)*NF; I.push(a+i,son,a+j); }
+    if(s<0) for(let k=i0;k<I.length;k+=3){ const q=I[k+1]; I[k+1]=I[k+2]; I[k+2]=q; } });
+  const m=oksAg(P,I,{k:'_kafa',side:'M',label:K.userData.label,ctx:true,ana:K}); root.add(m); ctxMeshes.push(m);
+}
+let oksM=null; function oksiputAg(){
+  if(oksM) return oksM; const NT=200, N1=40, N2=16, P=[], I=[], cr=(a,b,c,d,t)=>b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));
+  const oku=(A,g,s)=>{ const n=OKS.th.length; let i=1; while(i<n-1&&OKS.th[i]<g) i++; const t=(g-OKS.th[i-1])/(OKS.th[i]-OKS.th[i-1]), al=k=>{ const v=A[k<0?-k:k>=n?2*n-2-k:k]; if(s==null) return v; const x=s*5, j=Math.min(4,Math.floor(x)); return cr(v[Math.max(0,j-1)],v[j],v[j+1],v[Math.min(5,j+2)],x-j); }; return cr(al(i-2),al(i-1),al(i),al(i+1),t); };
+  const nokta=(q,s,ust)=>{ const f=2*Math.PI*q/NT, g=Math.abs(q>NT/2?360-360*q/NT:360*q/NT), r=oku(OKS.r0,g)+s*oku(OKS.d,g), x=Math.sin(f)*r, z=71+Math.cos(f)*r, [e,k]=kondilY(x,z), taban=1480+oku(OKS.alt,g,s)/10, w=oksGecis(.74,1.26,e), T=oku(OKS.kal,g,s)/10, alt=k+(taban-k)*w, u=taban+T, kn=Math.sqrt(1-(1-Math.min(1,s/.09))**2)*Math.sqrt(1-(1-Math.min(1,(1-s)/.09))**2), ort=(taban+u)/2; P.push(x,ust?ort+(u-ort)*kn:ort+(alt-ort)*kn,z); };
+  const S=[]; for(let j=0;j<=N1;j++) S.push([.5-.5*Math.cos(Math.PI*(.08+.84*j/N1))/Math.cos(Math.PI*.08),0]); for(let j=N2-1;j>0;j--) S.push([.5-.5*Math.cos(Math.PI*(.08+.84*j/N2))/Math.cos(Math.PI*.08),1]);
+  S.forEach(([s,u])=>{ for(let q=0;q<NT;q++) nokta(q,Math.max(0,Math.min(1,s)),u); }); const M=S.length; for(let j=0;j<M;j++) for(let q=0;q<NT;q++){ const a=j*NT+q, b=j*NT+(q+1)%NT, c=(j+1)%M*NT+q, d=(j+1)%M*NT+(q+1)%NT; I.push(a,c,b,b,c,d); }
+  return oksM=oksAg(P,I,{k:'_oksiput',side:'M',label:'Oksiput',ctx:true});
+}
+
 /* ---- bone (aksesuar; anatomik nesne değil, seçilemez) ---- */
 const ACC={group:new THREE.Group(),ok:false};
 const BONE_SHADER=`
