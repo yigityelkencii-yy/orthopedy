@@ -1,0 +1,258 @@
+/* İçerik katmanı: kitapçık eşitleme, bölge–kayıt eşlemesi, arama dizini. Tıbbi metin veri/ klasöründedir. */
+'use strict';
+const CLS=window.SINIFLAMALAR;
+const REGIONS = [
+ ['Üst ekstremite', [
+  ['klavikula','Klavikula','Clavicula'],
+  ['skapula','Skapula ve glenoid','Scapula'],
+  ['proksimal-humerus','Proksimal humerus','Caput et collum humeri'],
+  ['humerus-saft','Humerus şaftı','Corpus humeri'],
+  ['distal-humerus','Distal humerus','Condylus humeri'],
+  ['radius-basi','Radius başı ve boynu','Caput et collum radii'],
+  ['olekranon','Proksimal ulna','Olecranon, processus coronoideus'],
+  ['radius-saft','Radius şaftı','Corpus radii'],
+  ['ulna-saft','Ulna şaftı','Corpus ulnae'],
+  ['distal-radius','Distal radius','Extremitas distalis radii'],
+  ['distal-ulna','Distal ulna','Caput ulnae'],
+  ['skafoid','Skafoid','Os scaphoideum'],
+  ['karpal','Diğer karpal kemikler','Ossa carpi'],
+  ['metakarp','Metakarplar','Ossa metacarpi'],
+  ['el-falanks','El falanksları','Phalanges manus']]],
+ ['Pelvis ve kalça', [
+  ['pelvis','Pelvik halka','Os coxae'],
+  ['sakrum','Sakrum','Os sacrum'],
+  ['asetabulum','Asetabulum','Acetabulum'],
+  ['femur-basi','Femur başı','Caput femoris'],
+  ['femur-boynu','Femur boynu','Collum femoris'],
+  ['intertrokanterik','İntertrokanterik bölge','Regio intertrochanterica'],
+  ['subtrokanterik','Subtrokanterik bölge','Regio subtrochanterica']]],
+ ['Alt ekstremite', [
+  ['femur-saft','Femur şaftı','Corpus femoris'],
+  ['distal-femur','Distal femur','Condyli femoris'],
+  ['patella','Patella','Patella'],
+  ['tibia-plato','Tibia plato','Condyli tibiae'],
+  ['tibia-saft','Tibia şaftı','Corpus tibiae'],
+  ['distal-tibia','Distal tibia (pilon)','Extremitas distalis tibiae'],
+  ['fibula','Fibula','Fibula'],
+  ['malleol','Ayak bileği (malleoller)','Malleolus medialis et lateralis'],
+  ['talus','Talus','Talus'],
+  ['kalkaneus','Kalkaneus','Calcaneus'],
+  ['orta-ayak','Orta ayak','Os naviculare, cuboideum, ossa cuneiformia'],
+  ['metatars','Metatarslar','Ossa metatarsi'],
+  ['ayak-falanks','Ayak falanksları','Phalanges pedis']]],
+ ['Omurga', [
+  ['ust-servikal','Üst servikal (C1–C2)','Atlas, axis'],
+  ['subaksiyel-servikal','Subaksiyel servikal (C3–C7)','Vertebrae cervicales III–VII'],
+  ['torakal','Torakal omurga (T1–T12)','Vertebrae thoracicae'],
+  ['lomber','Lomber omurga (L1–L5)','Vertebrae lumbales']]],
+ ['Genel', [
+  ['genel','Bölgeye özgü olmayanlar','Genel travma, skorlar, kaynaklar']]]
+];
+const RINFO = {}; REGIONS.forEach(g=>g[1].forEach(r=>RINFO[r[0]]={name:r[1],lat:r[2]}));
+const SIDE = {R:'Sağ',L:'Sol',M:'Orta hat'};
+const $ = id=>document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- storage (IndexedDB, falls back to memory) ---------- */
+const store = (()=>{
+  let db=null, mem=new Map();
+  const open = new Promise(res=>{
+    try{
+      const rq=indexedDB.open('kirik-siniflandirma',1);
+      rq.onupgradeneeded=()=>rq.result.createObjectStore('s',{keyPath:'id'});
+      rq.onsuccess=()=>{db=rq.result;res()}; rq.onerror=()=>res(); rq.onblocked=()=>res();
+    }catch(e){res()}
+  });
+  const tx=(mode,fn)=>new Promise(res=>{
+    if(!db) return res(null);
+    try{const t=db.transaction('s',mode), r=fn(t.objectStore('s')); t.oncomplete=()=>res(r&&r.result); t.onerror=()=>res(null); t.onabort=()=>res(null);}catch(e){res(null)}
+  });
+  return {
+    async all(){await open; if(!db) return [...mem.values()]; return (await tx('readonly',s=>s.getAll()))||[]},
+    async put(o){await open; mem.set(o.id,o); await tx('readwrite',s=>s.put(o))},
+    async del(id){await open; mem.delete(id); await tx('readwrite',s=>s.delete(id))},
+    persistent(){return !!db}
+  };
+})();
+let ITEMS=[];   // user entries {id, region, title, body, img, t}
+const entriesFor = k => [...(CLS.m[k]||[]).map(i=>({title:CLS.e[i].t,sec:CLS.e[i].sec,html:CLS.e[i].html,fixed:true,n:CLS.e[i].n,id:'g'+i})), ...ITEMS.filter(e=>e.region===k).sort((a,b)=>a.t-b.t)];
+
+const A=window.ATLAS;
+const norm=s=>String(s||'').toLocaleLowerCase('tr').replace(/[^a-zçğıöşü0-9]/g,'');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SID=Object.fromEntries(A.yapilar.map(s=>[s.id,s]));
+const REC=A.kayitlar;
+
+/* ---------------- 1. kitapçık eşitleme ve durum etiketleri ---------------- */
+const STAT={kitapGuncel:0,kitapYeni:0,gizli:0};
+const _tx=document.createElement('div'); const txtOf=h=>{ _tx.innerHTML=h||''; return _tx.textContent.replace(/\s+/g,' ').trim(); };
+CLS.e.forEach(e=>{ if(e.sec!=='Liste'&&!e.n) e.kit=1; });
+const idxByTitle={}; CLS.e.forEach((e,i)=>{ (idxByTitle[norm(e.t)]=idxByTitle[norm(e.t)]||[]).push(i); });
+A.kitap.forEach(k=>{
+  const hits=(idxByTitle[norm(k.t)]||[]).filter(i=>CLS.e[i].kit);
+  if(hits.length){ hits.forEach(i=>{ if(txtOf(CLS.e[i].html)!==txtOf(k.html)){ CLS.e[i].html=k.html; CLS.e[i].guncel=A.surum; STAT.kitapGuncel++; } }); }
+  else if(k.regions){
+    const i=CLS.e.length; CLS.e.push({t:k.t,sec:k.h1.replace(/^\d+\s*/,''),html:k.html,kit:1,yeni:A.surum});
+    (idxByTitle[norm(k.t)]=idxByTitle[norm(k.t)]||[]).push(i);
+    k.regions.forEach(r=>{ (CLS.m[r]=CLS.m[r]||[]).push(i); }); STAT.kitapYeni++;
+  }
+});
+Object.keys(A.yerine).forEach(t=>{
+  (idxByTitle[norm(t)]||[]).filter(i=>CLS.e[i].n).forEach(i=>{
+    CLS.e[i].gizli=A.yerine[t];
+    Object.keys(CLS.m).forEach(r=>{ const a=CLS.m[r], j=a.indexOf(i); if(j>=0){ a.splice(j,1); } });
+    STAT.gizli++;
+  });
+});
+function durumOf(e){
+  if(e.kit) return e.yeni?['kitapçık · yeni bölüm','ok']:['kitapçık','ok'];
+  if(e.n) return ['taslak · kaynak doğrulaması bekliyor','warn'];
+  if(e.sec==='Liste'){ if(e.lezyon) return ['lezyon adı · sınıflama değil','info']; const L=String(e.html||'').replace(/<[^>]+>/g,'').trim().length; return L>160?['liste · kısa özet','warn']:['yalnız ad · içerik bekliyor','bad']; }
+  return ['',''];
+}
+
+/* ---------------- 2. bölgeler: diz yumuşak doku ---------------- */
+{ const gr=[]; A.yapilar.forEach(s=>{ let g=gr.find(x=>x[0]===s.grup); if(!g){ g=[s.grup,[]]; gr.push(g); } g[1].push([s.id,s.name_tr,s.name_original]); });
+  gr.forEach(g=>REGIONS.splice(REGIONS.length-1,0,g)); }
+A.yapilar.forEach(s=>RINFO[s.id]={name:s.name_tr,lat:s.name_original+' · şematik geometri'});
+Object.entries(A.kitap_bag).forEach(([sid,titles])=>titles.forEach(t=>{
+  const hit=(idxByTitle[norm(t)]||[]).filter(i=>!CLS.e[i].gizli)[0];
+  if(hit!=null){ const a=(CLS.m[sid]=CLS.m[sid]||[]); if(!a.includes(hit)) a.push(hit); }
+}));
+const STATUS_CLS=s=>/tamamlandı/.test(s)?'ok':/kısmi|bekliyor|şematik/.test(s)?'warn':'info';
+const recsFor=k=>REC.filter(r=>r.structure_ids.includes(k)||(r.related_regions||[]).includes(k));
+/* Liste kayıtlarını hedef kayıtlara bağla (mükerrerlik), lezyon adlarını etiketle */
+const LMAP={unresolved:[],done:0};
+CLS.e.forEach((e,i)=>{
+  if(e.sec!=='Liste') return;
+  if(A.lezyon[e.t]){ e.lezyon=A.lezyon[e.t]; return; }
+  const tg=A.liste_map[e.t]; if(!tg) return;
+  const regs=Object.keys(CLS.m).filter(r=>CLS.m[r].includes(i));
+  if(tg.startsWith('R-')){
+    const r=REC.find(x=>x.id===tg); if(!r){ LMAP.unresolved.push(e.t+' → '+tg); return; }
+    r.related_regions=r.related_regions||[]; if(!r.bolge_kilit) regs.forEach(g=>{ if(!r.structure_ids.includes(g)&&!r.related_regions.includes(g)) r.related_regions.push(g); });
+    (r.liste_adlari=r.liste_adlari||[]).push(e.t);
+  } else {
+    const j=(idxByTitle[norm(tg)]||[]).filter(x=>!CLS.e[x].gizli&&CLS.e[x].sec!=='Liste')[0];
+    if(j==null){ LMAP.unresolved.push(e.t+' → '+tg); return; }
+    regs.forEach(g=>{ if(!CLS.m[g].includes(j)) CLS.m[g].push(j); });
+    (CLS.e[j].esad=CLS.e[j].esad||[]).push(e.t);
+  }
+  regs.forEach(g=>{ const a=CLS.m[g], x=a.indexOf(i); if(x>=0) a.splice(x,1); });
+  e.eslendi=tg; if(A.duzeltme[e.t]) e.duzeltme=A.duzeltme[e.t]; LMAP.done++;
+});
+
+/* ---- ilişki türleri ---- */
+const anc=k=>{ const a=[]; let s=SID[k]; while(s&&s.ust){ a.push(s.ust); s=SID[s.ust]; } return a; };
+const desc=k=>A.yapilar.filter(s=>anc(s.id).includes(k)).map(s=>s.id);
+const REL={dogrudan:'Doğrudan bu yapıyı sınıflandıran sistemler',eklem:'İlgili eklem veya bölgeye ait sistemler',komsu:'Komşu yumuşak doku sistemleri'};
+function relRec(r,k){ if(r.iliski&&r.iliski[k]) return r.iliski[k]; if(r.structure_ids.includes(k)) return 'dogrudan';
+  if(!SID[k]&&r.structure_ids.length&&r.structure_ids.every(x=>SID[x])) return 'komsu'; return 'dogrudan'; }
+function relEnt(e,k){ const o=(A.iliski_e||{})[e.title]; return o&&o[k]||'dogrudan'; }
+const unitOf=id=>{ const a=anc(id); const top=a.find(x=>SID[x]&&SID[x].katman==='kompleks'); if(!top) return id; const chain=[id,...a]; const i=chain.indexOf(top); return chain[Math.max(0,i-1)]; };
+function softRecs(k){ const fam=new Set([k,...anc(k),...desc(k)]); return REC.filter(r=>r.structure_ids.some(x=>fam.has(x))); }
+function recsFor2(k){ return SID[k]?softRecs(k):REC.filter(r=>r.structure_ids.includes(k)||(r.related_regions||[]).includes(k)); }
+function groupOf(k){ return Object.keys(A.grup||{}).find(g=>A.grup[g].kemik.includes(k)||(SID[k]&&SID[k].grup===A.grup[g].yumusak)); }
+
+/* ---- otomatik kontrol ---- */
+function validate(){
+  const issues=[];
+  REC.forEach(r=>{
+    ['id','name_tr','name_original','record_type','anatomical_region','population','original_version','summary','sources','last_verified','content_status','visualization_status'].forEach(f=>{ if(!r[f]||(Array.isArray(r[f])&&!r[f].length)) issues.push(r.id+': boş alan '+f); });
+    if(!r.types||!r.types.length) issues.push(r.id+': tip tablosu boş');
+    if(!r.structure_ids.length&&!(r.related_regions||[]).length) issues.push(r.id+': yapı veya bölge bağlantısı yok');
+    r.structure_ids.forEach(s=>{ if(!SID[s]) issues.push(r.id+': tanımsız yapı '+s); else if(!(byRegion[s]||[]).length) issues.push(r.id+': 3B nesnesi yok '+s); });
+    (r.related_regions||[]).forEach(g=>{ if(!RINFO[g]) issues.push(r.id+': tanımsız bölge '+g); });
+    r.sources.forEach(s=>{ if(!A.kaynaklar[s]) issues.push(r.id+': tanımsız kaynak '+s); });
+    (r.types||[]).forEach(t=>{ if(!t.criteria) issues.push(r.id+'/'+t.code+': ölçüt boş'); if(!t.source_ids||!t.source_ids.length) issues.push(r.id+'/'+t.code+': kaynak bağlantısı yok');
+      (t.source_ids||[]).forEach(s=>{ if(!A.kaynaklar[s]) issues.push(r.id+'/'+t.code+': tanımsız kaynak '+s); });
+      if(t.scene&&t.scene.structure&&!SID[t.scene.structure]) issues.push(r.id+'/'+t.code+': sahne yapısı tanımsız'); });
+  });
+  Object.entries(A.kaynaklar).forEach(([id,S])=>{ if(!S.url&&!S.doi&&!S.pmid) issues.push(id+': bağlantı/DOI/PMID yok'); if(!S.erisim) issues.push(id+': erişim düzeyi yok'); });
+  Object.entries(CLS.m).forEach(([k,a])=>{ if(!RINFO[k]) issues.push('Bölge eşlemesi tanımsız: '+k); a.forEach(i=>{ if(!CLS.e[i]) issues.push(k+': geçersiz kayıt indeksi '+i); }); });
+  Object.entries(A.kitap_bag).forEach(([k,ts])=>ts.forEach(t=>{ if(!(idxByTitle[norm(t)]||[]).length) issues.push('Kitapçık bağlantısı bulunamadı: '+t); }));
+  LMAP.unresolved.forEach(x=>issues.push('Liste eşlemesi çözülemedi: '+x));
+  return issues;
+}
+
+/* ---------- bölge haritası: hekimin aradığı eklem/segment sırası ---------- */
+const BOLGELER=[
+ {id:'omuz',ad:'Omuz',k:['klavikula','skapula','proksimal-humerus'],yum:'omuz',kol:'sol',capa:'proksimal-humerus'},
+ {id:'kol-dirsek',ad:'Kol ve dirsek',k:['humerus-saft','distal-humerus','radius-basi','olekranon'],kol:'sol',capa:'distal-humerus'},
+ {id:'onkol',ad:'Önkol',k:['radius-saft','ulna-saft'],kol:'sol',capa:'radius-saft'},
+ {id:'el',ad:'El bileği ve el',k:['distal-radius','distal-ulna','skafoid','karpal','metakarp','el-falanks'],kol:'sol',capa:'metakarp'},
+ {id:'omurga',ad:'Omurga',k:['ust-servikal','subaksiyel-servikal','torakal','lomber'],kol:'sag',capa:'torakal'},
+ {id:'pelvis-kalca',ad:'Pelvis ve kalça',k:['pelvis','sakrum','asetabulum','femur-basi','femur-boynu','intertrokanterik','subtrokanterik'],kol:'sag',capa:'asetabulum'},
+ {id:'uyluk-diz',ad:'Uyluk ve diz',k:['femur-saft','distal-femur','patella','tibia-plato'],yum:'diz',kol:'sag',capa:'distal-femur'},
+ {id:'bacak',ad:'Bacak',k:['tibia-saft','fibula'],kol:'sag',capa:'tibia-saft'},
+ {id:'ayak',ad:'Ayak bileği ve ayak',k:['distal-tibia','malleol','talus','kalkaneus','orta-ayak','metatars','ayak-falanks'],yum:'ayak',kol:'sag',capa:'talus'},
+ {id:'genel',ad:'Genel',k:['genel'],aciklama:'Bölgeye özgü olmayan travma sınıflamaları, skorlar ve kaynak listeleri'}
+];
+const GK={'Diz yumuşak doku (şematik)':'diz','Omuz yumuşak doku (şematik)':'omuz','Ayak bileği bağları (şematik)':'ayak'};
+const BOLGE={}, BOLGE_OF={};
+BOLGELER.forEach(b=>{ BOLGE[b.id]=b; b.yumusak=b.yum?A.yapilar.filter(s=>GK[s.grup]===b.yum).map(s=>s.id):[]; [...b.k,...b.yumusak].forEach(k=>BOLGE_OF[k]=b.id); });
+
+/* ---------- birleşik kayıt listesi ---------- */
+const sade=s=>String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const KAYIT=[], KAYIT_ID={}, KAYIT_REC={}, KAYIT_CLS={};
+{
+  const ek=(o)=>{ let b=sade(o.ad).replace(/ /g,'-').slice(0,70)||'kayit', id=b, n=2; while(KAYIT_ID[id]) id=b+'-'+n++; o.id=id; KAYIT_ID[id]=o; KAYIT.push(o); };
+  REC.forEach(r=>{
+    const o={tur:'rec',ad:r.name_tr,rec:r,yapilar:[...new Set([...r.structure_ids,...(r.related_regions||[])])].filter(k=>RINFO[k]),
+      cins:r.record_type,ozet:r.summary,kod:r.types.map(t=>t.code),esad:[...new Set([...r.aliases,...(r.liste_adlari||[]),r.name_original])],
+      durum:[r.content_status,STATUS_CLS(r.content_status)]};
+    o.govde=[r.summary,r.population,...r.types.flatMap(t=>[t.code,t.name,t.criteria])].join(' ');
+    ek(o); KAYIT_REC[r.id]=o;
+  });
+  const yer={}; Object.entries(CLS.m).forEach(([k,a])=>a.forEach(i=>(yer[i]=yer[i]||[]).push(k)));
+  const kap=document.createElement('div');
+  CLS.e.forEach((e,i)=>{
+    if(!yer[i]) return;
+    kap.innerHTML=e.html||'';
+    const kod=[...kap.querySelectorAll('table')].slice(0,1).flatMap(t=>[...t.querySelectorAll('tbody tr')].map(tr=>tr.firstElementChild&&tr.firstElementChild.textContent.replace(/\s+/g,' ').trim())).filter(Boolean);
+    const o={tur:'cls',ad:e.t,cls:e,i,yapilar:yer[i],cins:e.sec==='Liste'?'Liste kaydı':e.sec,kod:kod.every(x=>x.length<34)?kod:[],esad:e.esad||[],durum:durumOf(e),
+      govde:kap.textContent.replace(/\s+/g,' ')};
+    const p=kap.querySelector('p'); o.ozet=(p?p.textContent:'').replace(/\s+/g,' ').trim();
+    ek(o); KAYIT_CLS[i]=o;
+  });
+  KAYIT.forEach(o=>{ o.bolgeler=[...new Set(o.yapilar.map(k=>BOLGE_OF[k]).filter(Boolean))];
+    o.a1=sade(o.ad); o.a2=o.esad.map(sade); o.a3=sade([o.kod.join(' '),o.yapilar.map(k=>RINFO[k].name).join(' '),o.bolgeler.map(b=>BOLGE[b].ad).join(' ')].join(' ')); o.a4=sade(o.govde); });
+}
+/* taslak ve içerik bekleyen kayıtlar listelerde de açıkça işaretlenir */
+const uyari=o=>{ const [t,c]=o.durum; if(!t||c==='ok') return null; if(/^taslak/.test(t)) return 'Taslak'; if(/^yalnız ad/.test(t)) return 'Yalnız ad'; if(/^liste/.test(t)) return 'Kısa özet'; if(/^lezyon/.test(t)) return 'Lezyon adı'; return null; };
+
+/* bir yapının kayıtları: [{baslik, liste:[{o|not, }]}] — ilişki türüne göre, özgün sırayla */
+function yapiKayitlari(k){
+  const S=SID[k], cl=(CLS.m[k]||[]).map(i=>KAYIT_CLS[i]).filter(Boolean), rc=a=>a.map(r=>KAYIT_REC[r.id]);
+  if(S){
+    const recs=softRecs(k), fam=new Set([k,...desc(k)]);
+    const own=recs.filter(r=>{ const u=new Set(r.structure_ids.filter(x=>SID[x]&&SID[x].katman!=='kompleks').map(unitOf)); return r.structure_ids.some(x=>fam.has(x))&&u.size<=1; });
+    const lab=S.katman==='kas'||S.grup==='Omuz yumuşak doku (şematik)'?['Bu tendona / kasa özgü sistemler','Tüm manşeti veya kompleksi değerlendiren sistemler']:['Bu yapıya özgü sistemler','Kompleksin bütününü değerlendiren sistemler'];
+    return [{ad:lab[0],l:rc(own),bos:'Bu yapıya özgü kaynaklı kayıt yok.'},{ad:lab[1],l:rc(recs.filter(r=>!own.includes(r)))},{ad:'Kitapçık ve taslak kayıtları',l:cl}].filter(g=>g.l.length||g.bos);
+  }
+  const by={dogrudan:[],eklem:[],komsu:[]};
+  recsFor2(k).forEach(r=>by[relRec(r,k)].push(KAYIT_REC[r.id])); cl.forEach(o=>by[relEnt({title:o.ad},k)].push(o));
+  return ['dogrudan','eklem','komsu'].map(t=>({t,ad:REL[t],l:by[t],bos:t==='dogrudan'?'Bu bölge için henüz doğrudan sınıflandırma eklenmedi.':null})).filter(g=>g.l.length||g.bos);
+}
+const yapiSayisi=k=>yapiKayitlari(k).filter(g=>g.t!=='komsu').reduce((n,g)=>n+g.l.length,0);
+function komsuYapilar(k){ if(SID[k]) return []; const s=new Set(); recsFor2(k).filter(r=>relRec(r,k)==='komsu').forEach(r=>r.structure_ids.forEach(x=>{ if(SID[x]&&SID[x].katman!=='kompleks') s.add(x); }));
+  A.yapilar.forEach(x=>{ if(x.anatomi&&x.anatomi.kemikler.includes(k)) s.add(x.id); }); return [...s]; }
+BOLGELER.forEach(b=>b.sayi=KAYIT.filter(o=>o.bolgeler.includes(b.id)).length);
+
+/* ---------- arama ---------- */
+function ara(q,n=40){
+  const t=sade(q).split(' ').filter(Boolean); if(!t.length) return {kayit:[],yapi:[]};
+  const puan=(o)=>{ let p=0; for(const w of t){
+      const W=' '+w; let s=0;
+      if((' '+o.a1).includes(W)) s=60+(o.a1.startsWith(w)?25:0); else if(o.a2.some(x=>(' '+x).includes(W))) s=50; else if(o.a1.includes(w)) s=38; else if((' '+o.a3).includes(W)) s=24; else if((' '+o.a4).includes(W)) s=8;
+      if(!s) return 0; p+=s; }
+    if(o.a1===t.join(' ')) p+=60; return p/t.length+(o.durum[1]==='bad'?-12:0)+(o.tur==='rec'?2:0); };
+  const kayit=KAYIT.map(o=>[puan(o),o]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]||a[1].ad.localeCompare(b[1].ad,'tr')).slice(0,n).map(x=>x[1]);
+  const yapi=Object.keys(BOLGE_OF).filter(k=>{ const h=' '+sade(RINFO[k].name+' '+RINFO[k].lat+' '+BOLGE[BOLGE_OF[k]].ad); return t.every(w=>h.includes(' '+w)); }).slice(0,8);
+  const notlar=ITEMS.filter(e=>{ const h=' '+sade(e.title+' '+e.body); return t.every(w=>h.includes(' '+w)); });
+  return {kayit,yapi,notlar};
+}
+/* K / E kaynak numaraları → kaynak metni */
+const KAYNAK={};
+{ const d=document.createElement('div');
+  CLS.e.filter(e=>/kaynaklar \([KE] numaraları\)/i.test(e.t)).forEach(e=>{ d.innerHTML=e.html; d.querySelectorAll('p').forEach(p=>{ const m=p.textContent.trim().match(/^([KE]\d+)\s+([\s\S]+)$/); if(m){ const u=m[2].match(/https?:\/\/\S+/); KAYNAK[m[1]]={t:m[2].replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim(),u:u&&u[0]}; } }); }); }
