@@ -154,11 +154,13 @@ function clsOku(m,o){
   if(tk) tk.tablo(z);
   // yalnız biçim: “Görüntüleme: …” gibi satır başlarını kalın göster, metne dokunma
   z.querySelectorAll('p').forEach(p=>{ const n=p.firstChild; if(!n||n.nodeType!==3) return; const h=n.data.match(/^\s*([A-ZÇĞİÖŞÜ][^:.\[\]()]{2,46}):(?=\s)/); if(h){ n.data=n.data.slice(h[0].length); p.prepend(el('b','on',h[1]+':')); if(h[1]==='Etiket') p.className='etk'; } });
+  /* kitapçık kaynakçası “Sık karıştırılan isimler” bölümünün altına düşmüş; satırlar kapalı bir başlık altında toplanır */
+  const kaynakca=/kaynaklar \([KE] num/i.test(e.t), kk=[...z.querySelectorAll('p')].filter(p=>KUNYE.test(p.textContent.trim())); if(!kaynakca&&kk.length>3){ const d=el('details','kky'), no=kk.map(p=>p.textContent.trim().match(KUNYE)[1]); d.append(el('summary','','Kitapçık kaynakçası ('+no[0]+'–'+no[no.length-1]+')')); kk[0].before(d); d.append(...kk); }
   const kul=new Set(), w=document.createTreeWalker(z,NodeFilter.SHOW_TEXT), ns=[]; while(w.nextNode()) ns.push(w.currentNode);
-  if(!/kaynaklar \([KE] num/i.test(e.t)) ns.forEach(n=>{ if(!/\[[KE]\d/.test(n.data)) return; const f=document.createDocumentFragment(); let s=0; n.data.replace(REF,(tam,ic,at)=>{ f.append(n.data.slice(s,at)); s=at+tam.length; let P='',son=0; ic.split(/(\s*[–\-,;]\s*)/).forEach((q,i,arr)=>{ const x=q.match(/^([KE]?)(\d+)$/); if(!x) return; P=x[1]||P; if(/[–-]/.test(arr[i-1]||'')) for(let j=son+1;j<+x[2];j++) kul.add(P+j); son=+x[2]; kul.add(P+son); });
+  if(!kaynakca) ns.forEach(n=>{ if(!/\[[KE]\d/.test(n.data)||kk.includes(n.parentNode)) return; const f=document.createDocumentFragment(); let s=0; n.data.replace(REF,(tam,ic,at)=>{ f.append(n.data.slice(s,at)); s=at+tam.length; let P='',son=0; ic.split(/(\s*[–\-,;]\s*)/).forEach((q,i,arr)=>{ const x=q.match(/^([KE]?)(\d+)$/); if(!x) return; P=x[1]||P; if(/[–-]/.test(arr[i-1]||'')) for(let j=son+1;j<+x[2];j++) kul.add(P+j); son=+x[2]; kul.add(P+son); });
       const r=el('span','ref',tam); f.append(r); return tam; }); f.append(n.data.slice(s)); n.replaceWith(f); });
   // düz metindeki adresleri bağlantı yap
-  if(/kaynaklar \([KE] num/i.test(e.t)) ns.forEach(n=>{ const u=n.data.match(/https?:\/\/\S+/); if(u){ const a=bag(u[0],'',u[0]); a.target='_blank'; a.rel='noopener'; const i=n.data.indexOf(u[0]); n.replaceWith(n.data.slice(0,i),a,n.data.slice(i+u[0].length)); } });
+  ns.forEach(n=>{ if(!kaynakca&&!kk.includes(n.parentNode)) return; const u=n.data.match(/https?:\/\/\S+/); if(u){ const a=bag(u[0],'',u[0]); a.target='_blank'; a.rel='noopener'; const i=n.data.indexOf(u[0]); n.replaceWith(n.data.slice(0,i),a,n.data.slice(i+u[0].length)); } });
   m.append(z);
   if(tk) tk.dayanak(m);
   const var_=[...kul].sort((a,b)=>a[0].localeCompare(b[0])||+a.slice(1)-+b.slice(1)), bil=var_.filter(x=>KAYNAK[x]), yok=var_.filter(x=>!KAYNAK[x]);

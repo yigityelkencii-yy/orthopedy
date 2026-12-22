@@ -193,6 +193,7 @@ const BOLGE={}, BOLGE_OF={};
 BOLGELER.forEach(b=>{ BOLGE[b.id]=b; b.yumusak=b.yum?A.yapilar.filter(s=>GK[s.grup]===b.yum).map(s=>s.id):[]; [...b.k,...b.yumusak].forEach(k=>BOLGE_OF[k]=b.id); });
 
 /* ---------- birleşik kayıt listesi ---------- */
+const KUNYE=/^\[?([KE]\d+)\]?\s+(\S[\s\S]{20,})$/; // “K31 Jensen JS. …” ve “[K94] Rorabeck CH. …” biçimindeki kaynakça satırı
 const sade=s=>String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const KAYIT=[], KAYIT_ID={}, KAYIT_REC={}, KAYIT_CLS={};
 {
@@ -211,7 +212,7 @@ const KAYIT=[], KAYIT_ID={}, KAYIT_REC={}, KAYIT_CLS={};
     kap.innerHTML=e.html||'';
     const kod=[...kap.querySelectorAll('table')].slice(0,1).flatMap(t=>[...t.querySelectorAll('tbody tr')].map(tr=>tr.firstElementChild&&tr.firstElementChild.textContent.replace(/\s+/g,' ').trim())).filter(Boolean);
     const o={tur:'cls',ad:e.t,cls:e,i,yapilar:yer[i],cins:e.sec==='Liste'?'Liste kaydı':e.sec,kod:kod.every(x=>x.length<34)?kod:[],esad:e.esad||[],durum:durumOf(e),
-      govde:kap.textContent.replace(/\s+/g,' ')};
+      govde:(/kaynaklar \([KE] num/i.test(e.t)?kap.textContent:[...kap.children].filter(x=>!(x.matches('p')&&KUNYE.test(x.textContent.trim()))).map(x=>x.textContent).join(' ')).replace(/\s+/g,' ')};
     const p=kap.querySelector('p'); o.ozet=(p?p.textContent:'').replace(/\s+/g,' ').trim();
     ek(o); KAYIT_CLS[i]=o;
   });
@@ -255,7 +256,7 @@ function ara(q,n=40){
   const notlar=ITEMS.filter(e=>{ const h=' '+sade(e.title+' '+e.body); return t.every(w=>h.includes(' '+w)); });
   return {kayit,yapi,notlar};
 }
-/* K / E kaynak numaraları → kaynak metni */
+/* K / E kaynak numaraları → kaynak metni. K20 ve sonrasının künyeleri kitapçıkta “Sık karıştırılan isimler” bölümünün altındadır; hangi bölümde olursa olsun okunur */
 const KAYNAK={};
 { const d=document.createElement('div');
-  CLS.e.filter(e=>/kaynaklar \([KE] numaraları\)/i.test(e.t)).forEach(e=>{ d.innerHTML=e.html; d.querySelectorAll('p').forEach(p=>{ const m=p.textContent.trim().match(/^([KE]\d+)\s+([\s\S]+)$/); if(m){ const u=m[2].match(/https?:\/\/\S+/); KAYNAK[m[1]]={t:m[2].replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim(),u:u&&u[0]}; } }); }); }
+  CLS.e.filter(e=>e.html&&/<(p|li)[^>]*>\s*\[?[KE]\d+\]?\s/.test(e.html)).forEach(e=>{ d.innerHTML=e.html; d.querySelectorAll('p,li').forEach(p=>{ const m=p.textContent.trim().match(KUNYE); if(m&&!KAYNAK[m[1]]){ const u=m[2].match(/https?:\/\/[^\s;]+/); KAYNAK[m[1]]={t:m[2].replace(/https?:\/\/[^\s;]+/g,'').replace(/\s+/g,' ').replace(/(\s*;)+\s*(?=—|$)/,' ').replace(/\.\s+—/,'. —').trim(),u:u&&u[0]}; } }); }); }
