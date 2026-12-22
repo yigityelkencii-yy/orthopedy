@@ -24,7 +24,7 @@ function dokuEtki(mesh,sc){
   const nt=Math.max(44,Math.min(170,Math.round(L*1.3))), ns=Math.max(13,Math.min(38,Math.round(G.W/.7)|1)), tepe=(x,k)=>Math.max(0,1-Math.abs(x)/k), sutun=s=>Math.min(ns-2,Math.max(0,Math.floor(s*(ns-1))));
   if(et==='gerilme'||(et==='kismi'&&manset)){
     const ust=u.k==='omz-subskapularis'?.17:.5, en=u.k==='omz-subskapularis'?.2:.3, orta=t-2.5/L, cuk=(a,s)=>{ const q=((a-orta)*L/6.5)**2+((s-ust)/en)**2; return q<1?Math.sqrt(1-q):0; };
-    if(et==='gerilme') ciz(izgaraGeom(G,{nt,ns,boya:(a,s)=>KARIS(BEYAZ,SARI,manset?Math.min(1,1.5*cuk(a,s)):Math.min(1,1.6*tepe(a-t,.42)))}));
+    if(et==='gerilme') ciz(izgaraGeom(G,{nt,ns,boya:(a,s)=>KARIS(BEYAZ,u.katman==='bag'?[1.42,.9,.3]:SARI,manset?Math.min(1,1.5*cuk(a,s)):Math.min(1,1.6*tepe(a-t,.42)))}));
     else ciz(izgaraGeom(G,{nt,ns,derin:(a,s)=>.62*Math.min(1,1.5*cuk(a,s)),boya:(a,s)=>{ const k=cuk(a,s); return k?KARIS(TURUNCU,KAN,Math.min(1,k*1.5)):BEYAZ; }}));
     return;
   }

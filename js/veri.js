@@ -74,7 +74,7 @@ const store = (()=>{
     persistent(){return !!db}
   };
 })();
-let ITEMS=[];   // user entries {id, region, title, body, img, t}
+let depoHazir=false, ITEMS=[];   // user entries {id, region, title, body, img, t}
 const entriesFor = k => [...(CLS.m[k]||[]).map(i=>({title:CLS.e[i].t,sec:CLS.e[i].sec,html:CLS.e[i].html,fixed:true,n:CLS.e[i].n,id:'g'+i})), ...ITEMS.filter(e=>e.region===k).sort((a,b)=>a.t-b.t)];
 
 const A=window.ATLAS;

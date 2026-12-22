@@ -132,7 +132,7 @@ function poseFx(p){ if(!fx) return; const e=1-Math.pow(1-p,4)+Math.sin(p*Math.PI
   if(!f.W){ f.piv.position.copy(f.base).addScaledVector(f.trans,e); f.piv.quaternion.setFromAxisAngle(f.axis,f.ang*e); return; }
   const at=f.fg.attributes.position, P=at.array, P0=f.P0; _b.copy(f.base); for(let i=0;i<f.W.length;i++){ const w=f.W[i], j=i*3; _d.set(P0[j],P0[j+1],P0[j+2]); if(w){ _d.sub(_b).applyQuaternion(_q.setFromAxisAngle(f.axis,f.ang*e*w)).add(_b).addScaledVector(f.trans,e*w); } P[j]=_d.x; P[j+1]=_d.y; P[j+2]=_d.z; } at.needsUpdate=true; }); }
 function healNow(){ if(!fx) return; fx.frags.forEach(f=>{ root.remove(f.piv); f.fg.dispose(); }); fx.mat.dispose(); const m=fx.mesh; fx=null; m.visible=m.material.opacity>.01&&!m.userData.lhHide; ciz(true); }
-function heal(){ if(strike&&!strike.fired){ strike=null; hammer.g.visible=false; } if(!fx) return; if(reduce) return healNow(); if(fx.dir<0) return; fx.dir=-1; fx.t0=performance.now(); }
+function heal(){ if(strike&&!strike.fired){ strike=null; hammer.g.visible=false; } if(!fx) return; note(''); if(reduce) return healNow(); if(fx.dir<0) return; fx.dir=-1; fx.t0=performance.now(); }
 function fxTick(now){
   if(fx){ if(fx.dir>0){ if(fx.p<1){ fx.p=Math.min(1,(now-fx.t0)/520); poseFx(fx.p); ciz(true); } } else { const p=1-Math.min(1,(now-fx.t0)/420); poseFx(p*p*fx.p); ciz(true); if(p<=0) healNow(); } }
   for(let i=debris.length-1;i>=0;i--){ const d=debris[i], t=(now-d.t0)/1000, dt=Math.min(.05,Math.max(0,now-d.son)/1000); d.son=now; ciz();
@@ -160,11 +160,11 @@ function startStrike(mesh,point,viewDir,dist){
   const side=Math.random()<.5?1:-1, X=Rv.multiplyScalar(side), Z=F.multiplyScalar(side), L=dist*.17, th=.35+Math.random()*.8;
   hammer.g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X,U,Z)); hammer.g.scale.setScalar(L);
   hammer.g.position.copy(point).addScaledVector(X,(.2*Math.cos(th)+Math.sin(th))*L).addScaledVector(U,(.2*Math.sin(th)-Math.cos(th))*L);
-  hammer.g.visible=true; strike={t0:performance.now(),mesh,point,th,fired:false,dist}; strikeTick(strike.t0);
+  strike={t0:performance.now()+(camTween?camTween.ms*.72:0),mesh,point,th,fired:false,dist}; ciz(true);   // kamera yaklaşınca vurur
 }
 function strikeTick(now){
   const sdt=now-shakeT; if(sdt<150){ const k=shakeAmp*(1-sdt/150); root.position.set(rootBase.x+(Math.random()-.5)*k,rootBase.y+(Math.random()-.5)*k,rootBase.z); ciz(); } else if(shakeT>0){ root.position.copy(rootBase); shakeT=-1e9; ciz(); }
-  if(!strike) return; ciz(true); const t=now-strike.t0, th=strike.th; let a, op=1;
+  if(!strike) return; ciz(true); const t=now-strike.t0, th=strike.th; let a, op=1; if(t<0) return; hammer.g.visible=true;
   if(t<T_WIND){ const p=t/T_WIND; a=th-.7-.45*(1-Math.pow(1-p,2)); op=Math.min(1,t/90); }
   else if(t<T_HIT){ const p=(t-T_WIND)/(T_HIT-T_WIND); a=th-1.15*(1-Math.pow(p,2.6)); }
   else { const p=Math.min(1,(t-T_HIT)/160); a=th-.35*(1-Math.pow(1-p,2)); op=1-Math.max(0,(t-T_HIT-120)/(T_END-T_HIT-120)); }

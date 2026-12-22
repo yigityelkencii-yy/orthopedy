@@ -204,7 +204,7 @@ LH.open=function(type){
 /* her evreye yaralanan yapının göründüğü yönden bak: [ön, medial, yukarı] m; 4. sayı odağın yukarı kayması */
 const LH_BAKIS={aitfl:[.29,-.15,.06],chaput:[.29,-.15,.06],wag:[.29,-.15,.06],fib_ser:[.15,-.29,.05],fib_per:[.2,-.36,.07,.036],fib_sad:[.2,-.27,.03],fib_pab:[.27,-.19,.05],pitfl:[-.27,-.18,.08],pm:[-.25,-.2,.07],dl:[.16,.29,.04],mm_trans:[.21,.25,.06],mm_vert:[.29,.15,.04],lcl:[.17,-.29,.03]};
 const lhHedef=no=>{ const e=A.lh[LH.type].evreler.find(x=>x.no===no); if(!e) return null; const al=e.alt.find(x=>x.id===LH.alts[no])||e.alt[0]; return {e,al,h:al.hedef.split('+')}; };
-LH.odak=function(){ const {K,P}=LH.L, x=LH.normal?null:lhHedef(LH.stage), b=x&&LH_BAKIS[x.h[0]]||[.25,-.2,.085], c=root.localToWorld(P.clone().addScaledVector(UP,b[3]||0)); flyTo(c,c.clone().addScaledVector(K.A,b[0]).addScaledVector(K.M,b[1]).add(V3(0,b[2],0))); };
+LH.odak=function(){ const {K,P}=LH.L, x=LH.normal?null:lhHedef(LH.stage), b=x&&LH_BAKIS[x.h[0]]||[.25,-.2,.085], c=root.localToWorld(P.clone().addScaledVector(UP,b[3]||0)), v=V3(0,b[2],0).addScaledVector(K.A,b[0]).addScaledVector(K.M,b[1]); v.setLength(Math.max(v.length(),uzaklik(.13,.135))); flyTo(c,c.clone().add(v)); };
 /* evre etiketinin sahnedeki ucu: yırtılan bağın ortası ya da kırık hattının bakan tarafı */
 const LH_BAG={aitfl:'ayb-aitfl',pitfl:'ayb-pitfl',dl:'ayb-dl-tc',lcl:'ayb-atfl'};
 LH.capa=function(no){ const x=lhHedef(no), h=x&&x.h[0]; if(!h||!LH.cur.tib) return null;

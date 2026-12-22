@@ -8,7 +8,7 @@ let webgl=true; const renderer=(()=>{ try{ return new THREE.WebGLRenderer({canva
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=.98;
-renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate=false;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFShadowMap; renderer.shadowMap.autoUpdate=false;
 renderer.localClippingEnabled=true;
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(26,1,.02,30);
@@ -17,7 +17,7 @@ controls.enableDamping=true; controls.dampingFactor=.09; controls.minDistance=.1
 
 /* ışık düzeni bakışla birlikte döner: ana ışık hep sol üst önden, kenar ışığı arkadan */
 const anaIsik=new THREE.DirectionalLight(0xffeed8,2.15), dolgu=new THREE.DirectionalLight(0xbfe0e6,.22), kenar=new THREE.DirectionalLight(0xcdeef0,1.15);
-anaIsik.castShadow=true; { const n=kaba?1024:2048; anaIsik.shadow.mapSize.set(n,n); anaIsik.shadow.radius=3; anaIsik.shadow.normalBias=.0016; anaIsik.shadow.bias=-.0004; }
+anaIsik.castShadow=true; { const n=kaba?1024:2048; anaIsik.shadow.mapSize.set(n,n); anaIsik.shadow.radius=4; anaIsik.shadow.normalBias=.0016; anaIsik.shadow.bias=-.0004; }
 scene.add(anaIsik,anaIsik.target,dolgu,dolgu.target,kenar,kenar.target,new THREE.HemisphereLight(0xeaf4f2,0x3d5550,.42));
 const root=new THREE.Group(); scene.add(root);
 const rootBase=new THREE.Vector3();
@@ -101,13 +101,14 @@ function bosAlan(){
   const r=sahneEl.getBoundingClientRect(), p=$('sayfa'), a=document.body.dataset.sayfa==='acik';
   let x=0,y=0,w=r.width,h=r.height;
   if(a){ const q=p.getBoundingClientRect(); if(dar()){ const u=p.dataset.boy==='tam'?r.height*.4:r.height-p.offsetHeight; h=Math.max(120,u); } else w=Math.max(240,r.width-p.offsetWidth); }
+  else if(dar()&&$('serit').offsetHeight){ y=52; h=Math.max(160,r.height-y-$('serit').offsetHeight+8); }   // bölge düğmeleri ile ipucu arasında kalan alan
   return {x,y,w,h};
 }
 const dar=()=>innerWidth<860;
 function resize(anlik){
   const r=sahneEl.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height);
   renderer.setSize(W,H,false); camera.aspect=W/H; bos=bosAlan();
-  kay.hx=(W-bos.w)/2; kay.hy=(H-bos.h)/2; if(anlik||reduce){ kay.x=kay.hx; kay.y=kay.hy; }
+  kay.hx=(W-bos.w)/2; kay.hy=H/2-bos.y-bos.h/2; if(anlik||reduce){ kay.x=kay.hx; kay.y=kay.hy; }
   uygulaKay(); ciz();
 }
 function uygulaKay(){ camera.setViewOffset(W,H,kay.x,kay.y,W,H); camera.updateProjectionMatrix(); }

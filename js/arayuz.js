@@ -89,7 +89,7 @@ function yapiCiz(){
   if(kom.length||kg){ const d=el('details','yum'), s=el('summary','bl'); s.append('İlişkili yumuşak dokular',el('i','',kom.length)); d.append(s,el('p','acik','Bu kayıtlar seçilen kemiğin kendi sınıflamaları değildir; kemiğe tutunan veya komşu yumuşak dokuları değerlendirir.'),yapiListe(kom)); if(kg){ const L=el('div','kl'); kg.l.forEach(o=>L.append(satir(o,k))); d.append(L); } govde.append(d); }
   govde.append(bolum('Notlarınız',kend.length||null)); kend.forEach(e=>govde.append(duzenle===e.id?notForm(e):notKart(e)));
   if(duzenle==='yeni') govde.append(notForm(null)); else govde.append(dg('Not ekle',()=>{ duzenle='yeni'; ciz_(); const t=$('fTitle'); t.focus(); t.scrollIntoView({block:'center'}); }));
-  if(!store.persistent()) govde.append(el('p','acik','Bu tarayıcı kalıcı saklamaya izin vermiyor; eklenen notlar sayfa kapanınca kaybolur. Menüden yedeğini alın.'));
+  if(depoHazir&&!store.persistent()) govde.append(el('p','acik','Bu tarayıcı kalıcı saklamaya izin vermiyor; eklenen notlar sayfa kapanınca kaybolur. Menüden yedeğini alın.'));
 }
 /* kırığın adı sahnede yazar; sayfadaki metin yerinden oynamaz */
 function kirikBildir(ad){ D.kirik=ad; note((D.etiket||(D.yapi?RINFO[D.yapi].name:''))+': '+(ad||'')+'. Şematik canlandırma.'); }
@@ -291,8 +291,8 @@ const kat=$('kat');
 kat.innerHTML=`<fieldset><legend>Yumuşak dokuyu göster</legend>
 <label class="anah"><input type="checkbox" data-b="omuz"><span>Omuz</span></label><label class="anah"><input type="checkbox" data-b="diz"><span>Diz</span></label><label class="anah"><input type="checkbox" data-b="ayak"><span>Ayak bileği</span></label></fieldset>
 <fieldset><legend>Doku türü</legend>
-<label class="anah"><input type="checkbox" data-l="bag"><span><i style="background:#6fa8d6"></i>Bağlar</span></label><label class="anah"><input type="checkbox" data-l="tendon"><span><i style="background:#d9a66b"></i>Tendonlar</span></label><label class="anah"><input type="checkbox" data-l="kas"><span><i style="background:#a8483f"></i>Kas gövdeleri</span></label><label class="anah"><input type="checkbox" data-l="deltoid"><span>Deltoid (yarı saydam)</span></label><label class="anah"><input type="checkbox" data-l="menisk"><span><i style="background:#b99ad6"></i>Menisküsler</span></label>
-<label class="anah"><input type="checkbox" data-l="tutunma"><span><i style="background:#2fb36b"></i><i style="background:#c04ad6"></i>Seçili yapının tutunma alanları</span></label></fieldset>
+<label class="anah"><input type="checkbox" data-l="bag"><span><i style="background:#a3c6d8"></i>Bağlar</span></label><label class="anah"><input type="checkbox" data-l="tendon"><span><i style="background:#e2dccd"></i>Tendonlar</span></label><label class="anah"><input type="checkbox" data-l="kas"><span><i style="background:#7c2a22"></i>Kas gövdeleri</span></label><label class="anah"><input type="checkbox" data-l="deltoid"><span>Deltoid (yarı saydam)</span></label><label class="anah"><input type="checkbox" data-l="menisk"><span><i style="background:#a6d6cf"></i>Menisküsler</span></label>
+<label class="anah"><input type="checkbox" data-l="tutunma"><span><i style="background:#1f9d63"></i><i style="background:#2f6fe0"></i>Seçili yapının tutunma alanları</span></label></fieldset>
 <fieldset><legend>İskelet</legend>
 <label class="anah"><input type="checkbox" data-l="kemik"><span>Kemikler</span></label><label class="anah"><input type="checkbox" data-l="govde"><span>Kafatası ve göğüs kafesi</span></label><label class="anah"><input type="checkbox" data-l="aksesuar"><span>Bone</span></label>
 <label class="kay">Kemik opaklığı<input type="range" id="layOp" min="0.12" max="1" step="0.02" value="1"></label>
@@ -364,7 +364,7 @@ function durumHTML(){
 }
 
 /* ---------- başlat: arayüz hemen, iskelet arkadan ---------- */
-store.all().then(a=>{ ITEMS=a.filter(o=>o&&RINFO[o.region]); if(ITEMS.length) ciz_(); });
+store.all().then(a=>{ depoHazir=true; ITEMS=a.filter(o=>o&&RINFO[o.region]); if(ITEMS.length||!store.persistent()) ciz_(); });
 note(''); uygula();
 const yukleJS=u=>new Promise((ok,hata)=>{ const s=document.createElement('script'); s.src=u; s.onload=ok; s.onerror=()=>hata(new Error(u+' okunamadı')); document.head.append(s); });
 (webgl?Promise.all([yukleJS('veri/iskelet.js'),yukleJS('veri/iskelet-golge.js').catch(()=>{})]):Promise.reject(new Error('tarayıcı WebGL desteklemiyor'))).then(()=>{
