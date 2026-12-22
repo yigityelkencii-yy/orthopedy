@@ -181,9 +181,10 @@ function applyLayers(){
   boneParts().forEach(m=>{ const u=m.userData; let vis=LAY.kemik, op=LAY.opacity;
     if(sb){ vis=vis&&sb.has(u.k)&&u.side===SELX.side; op=Math.min(op,.6); }
     if(fade) op=Math.min(op,.3);
-    u.hop=vis&&!u.lhHide&&!cekilen(u)?op:0; if(u.lhHide){ m.material.opacity=0; m.visible=false; } });
+    if(TK.soluk.has(u.k)&&u.side!==(SELX.side==='L'?'R':'L')) op=Math.min(op,.2);
+    u.hop=vis&&!u.lhHide&&!cekilen(u)&&!(TK.acik&&TK.acik.karsi&&u.side===(SELX.side==='L'?'R':'L')&&KOL_K.has(u.k))?op:0; if(u.lhHide){ m.material.opacity=0; m.visible=false; } });
   const gh=GOVDE_ACAN.has(sahneBolge)||fade||sb;
-  ctxMeshes.forEach(m=>{ const u=m.userData; u.hop=sb||!(u.kem?LAY.kemik:LAY.govde)?0:gh&&u.k==='_gogus'?.13:Math.min(u.kem&&fade?.3:1,LAY.opacity); });
+  ctxMeshes.forEach(m=>{ const u=m.userData; u.hop=sb||!(u.kem?LAY.kemik:LAY.govde)?0:(gh||TK.soluk.has('_gogus'))&&(u.k==='_gogus'||!gh&&u.k==='_disk')?.13:Math.min(u.kem&&fade?.3:1,LAY.opacity); });
   SOFT.forEach(m=>{ const u=m.userData, S=SID[u.k]||{}, g=GK[S.grup], sel=matchSel(u);
     let vis=!!LAY[u.katman]&&(!g||LAY.bolge[g])&&(u.k!=='omz-deltoid'||LAY.deltoid);
     if(sb) vis=sel; else if(sel) vis=true;
@@ -207,7 +208,7 @@ function vurguTik(){
   parts.forEach(m=>{ const u=m.userData; if(u.soft) return; const v=m.material.userData.uV; if(!v) return;
     const h=bl?bl.k.includes(u.k):hover.k===u.k&&(!hover.side||hover.side===u.side), s=sel.k===u.k&&(!sel.side||sel.side===u.side);
     const t=h?.72:s&&!fx?.68:0, d=t-v.value; if(Math.abs(d)>.004){ v.value+=d*(reduce?1:.22); devam=true; } else v.value=t; });
-  const solma=m=>{ const u=m.userData, t=u.hop==null?1:u.hop, d=t-m.material.opacity; if(d){ matAyar(m,Math.abs(d)>.01&&!reduce?m.material.opacity+d*.2:t); if(u.ctx) m.renderOrder=m.material.transparent?2:0; devam=golgeKirli=true; } m.visible=m.material.opacity>.01&&!u.lhHide&&!(fx&&fx.mesh===m); };
+  const solma=m=>{ const u=m.userData, t=u.hop==null?1:u.hop, d=t-m.material.opacity; if(d){ matAyar(m,Math.abs(d)>.01&&!reduce?m.material.opacity+d*.2:t); if(u.ctx) m.renderOrder=m.material.transparent?2:0; devam=golgeKirli=true; } m.visible=m.material.opacity>.01&&!u.lhHide&&!(fx&&(fx.mesh===m||fx.meshes&&fx.meshes.has(m))); };
   parts.forEach(m=>{ if(!m.userData.soft) solma(m); }); ctxMeshes.forEach(solma);
   if(devam) ciz();
 }
