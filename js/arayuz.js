@@ -175,7 +175,7 @@ function tipSerit(m,K){
   const durum=()=>{ if(!TK.acik) kod=null; [...g.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kod)); sag.hidden=!kod; const yn=D.taraf==='L'?'L':'R'; ust.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===yn)); alt.textContent=''; const T0=kod&&K.tip[kod]; alt.hidden=!(T0&&T0.alt);
     if(T0&&T0.alt) T0.alt.forEach((x,i)=>{ const b=el('button','',x.ad); b.type='button'; b.setAttribute('aria-pressed',i===no); b.onclick=()=>{ goster(kod,i); const y=alt.children[i]; if(y) y.focus(); }; alt.append(b); });
     p.textContent=kod?TK.etiket.map(e=>e.ad).join('. ')+'.':'Tipi seçin; kırık modelde açılır.'; Object.entries(satirlar).forEach(([k,r])=>r.classList.toggle('on',k===kod)); etiketKur(); };
-  L.forEach(([c])=>{ const b=el('button','',kis_(c)); b.type='button'; b.dataset.k=c; b.setAttribute('aria-label',c+' 3B göster'); b.onclick=()=>kod===c?heal():goster(c,0); g.append(b); });
+  L.forEach(([c])=>{ const k=kis_(c), b=el('button','',L.some(([q])=>q!==c&&kis_(q)===k)?c.replace(/^.* – /,''):k); b.type='button'; b.dataset.k=c; b.setAttribute('aria-label',c+' 3B göster'); b.onclick=()=>kod===c?heal():goster(c,0); g.append(b); });
   window.tipDurum=()=>{ if(s.isConnected) durum(); };
   durum();
   return { tablo(z){ z.querySelectorAll('tbody tr').forEach(r=>{ const h=r.cells[0]; if(!h) return; const x=h.textContent.trim().replace(/\s+/g,' '), c=L.map(q=>q[0]).filter(k=>x===k||x===k.replace(/^(Tip|Zon|Evre) /,'')||x.startsWith(k+' ')).sort((a,b)=>b.length-a.length)[0]; if(!c||satirlar[c]) return; satirlar[c]=r;
