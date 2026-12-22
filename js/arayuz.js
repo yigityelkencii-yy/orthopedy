@@ -301,7 +301,7 @@ kat.innerHTML=`<fieldset><legend>Yumuşak dokuyu göster</legend>
 <p class="acik">Yumuşak doku ağları şematiktir; gerçek anatomik tarama değildir.</p><a class="dg" href="#/lauge-hansen/SER">Lauge–Hansen 3B modeli</a>`;
 const DOKU={omuz:['kas','tendon','bag'],diz:['bag','menisk','tendon'],ayak:['bag']};
 kat.querySelectorAll('[data-b]').forEach(c=>c.onchange=()=>{ const b=c.dataset.b; LAY.bolge[b]=c.checked; if(c.checked){ DOKU[b].forEach(x=>LAY[x]=true); if(b==='omuz') sahneBolge='omuz'; } applyLayers(); });
-kat.querySelectorAll('[data-l]').forEach(c=>c.onchange=()=>{ LAY[c.dataset.l]=c.checked; if(c.dataset.l==='deltoid'&&c.checked) LAY.kas=LAY.bolge.omuz=true; applyLayers(); });
+kat.querySelectorAll('[data-l]').forEach(c=>c.onchange=()=>{ const t=c.dataset.l; LAY[t]=c.checked; if(c.checked&&!Object.keys(DOKU).some(b=>LAY.bolge[b]&&DOKU[b].includes(t))){ const b={omuz:'omuz','uyluk-diz':'diz',ayak:'ayak'}[D.bolge]; Object.keys(DOKU).filter(x=>DOKU[x].includes(t)&&(!b||x===b||!DOKU[b].includes(t))).forEach(x=>LAY.bolge[x]=true); } if(c.dataset.l==='deltoid'&&c.checked) LAY.kas=LAY.bolge.omuz=true; applyLayers(); });
 kat.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ LAY.kesit=b.dataset.k; applyLayers(); });
 $('layOp').oninput=e=>{ LAY.opacity=+e.target.value; applyLayers(); };
 window.katmanEsle=()=>{ kat.querySelectorAll('[data-l]').forEach(c=>c.checked=!!LAY[c.dataset.l]); kat.querySelectorAll('[data-b]').forEach(c=>c.checked=!!LAY.bolge[c.dataset.b]); kat.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',LAY.kesit===b.dataset.k)); };
@@ -372,6 +372,6 @@ const yukleJS=u=>new Promise((ok,hata)=>{ const s=document.createElement('script
   decode(window.ISKELET,window.ISKELET_GOLGE); window.ISKELET=window.ISKELET_GOLGE=null;
   [['Omurga',splitSpine],['Yumuşak doku',buildKnee],['Bone',buildCap]].forEach(([a,f])=>{ try{ f(); }catch(e){ console.error(a+' kurulamadı',e); } });
   hazirMi=true; resize(true); const t=new THREE.Vector3(); controls.target.copy(t); camera.position.set(-.35,.12,1).normalize().multiplyScalar(uzaklik(dar()?.62:1.02,1.8)*1.34); $('yukle').remove();
-  sahneEsle(); if(D.sayfa==='ev') kurulus(); else document.body.classList.add('hazir'); requestAnimationFrame(loop);
+  sahneEsle(); if(D.sayfa==='ev'&&!reduce) kurulus(); else document.body.classList.add('hazir'); requestAnimationFrame(loop);
 }).catch(e=>{ $('yukle').classList.add('hata'); $('yukle').lastElementChild.textContent='3B model yüklenemedi ('+e.message+'). Sınıflamalara arama ve dizinden ulaşabilirsiniz.'; });
 window.ATLAS_CHECK=validate;
