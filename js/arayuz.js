@@ -180,7 +180,7 @@ function tipSerit(m,K){
   durum();
   return { tablo(z){ z.querySelectorAll('tbody tr').forEach(r=>{ const h=r.cells[0]; if(!h) return; const x=h.textContent.trim().replace(/\s+/g,' '), c=L.map(q=>q[0]).filter(k=>x===k||x===k.replace(/^(Tip|Zon|Evre) /,'')||x.startsWith(k+' ')).sort((a,b)=>b.length-a.length)[0]; if(!c||satirlar[c]) return; satirlar[c]=r;
       const b=dg('3B',()=>goster(c,0),'k tk-b'); b.setAttribute('aria-label',c+' 3B göster'); h.append(b); }); },
-    dayanak(m){ m.append(el('h2','','3B gösterimin dayanağı')); m.append(el('p','acik','Tip ölçütü yukarıdaki tablodandır. Kırık hattının yeri ve parçaların kayma yönü aşağıdaki kaynaklardaki tariflere dayanır. Kaynakların ayrıntı vermediği parça sınırları ve kayma miktarı şematiktir, ölçüm değildir.')); const u=el('ul','kaynak'); K.kay.forEach(([t,h])=>{ const li=el('li'), a=bag(h,'',t); a.target='_blank'; a.rel='noopener'; li.append(a); u.append(li); }); m.append(u); } };
+    dayanak(m){ m.append(el('h2','','3B gösterimin dayanağı')); m.append(el('p','acik','Tip ölçütü yukarıdaki tablodandır. Kırık hattının yeri ve parçaların kayma yönü aşağıdaki kaynaklardaki tariflere dayanır. Kaynakların ayrıntı vermediği parça sınırları ve kayma miktarı şematiktir, ölçüm değildir.')); if(K.not) m.append(el('p','acik',K.not)); const u=el('ul','kaynak'); K.kay.forEach(([t,h])=>{ const li=el('li'), a=bag(h,'',t); a.target='_blank'; a.rel='noopener'; li.append(a); u.append(li); }); m.append(u); } };
 }
 const crackKisa=()=>{ audioReady(); crack(); };
 function goster3B(r,ty,k){

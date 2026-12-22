@@ -2,9 +2,8 @@
 'use strict';
 (()=>{
   const {X,Y,Z,S,D3,RP,PM,UW,AO,NC,web,ME,kay}=TIPY, T=TIPLER;
-  const AYK=['talus','kalkaneus','orta-ayak','metatars','ayak-falanks'], UZAK=['femur-basi','femur-boynu','intertrokanterik','subtrokanterik','femur-saft','distal-femur','patella','pelvis','asetabulum','sakrum','lomber','torakal','_gogus','_disk'], ALTTAN=[...AYK,...UZAK];
   /* ---------- posterior malleol: plafond alttan, arkadan bakış; ayak kaldırılır ---------- */
-  const pm=(f,x)=>({odak:[-76,76,58],yon:[-.28,-.95,-.75],cap:74,gizle:ALTTAN,...x,kur:o=>f(o.kemik('tibia'),o)});
+  const pm=(f,x)=>({odak:[-76,76,58],yon:[-.28,-.95,-.75],cap:74,yalniz:['fibula','malleol/1'],...x,kur:o=>f(o.kemik('tibia'),o)});
   const PL=[-88,70,43], Pp={dalga:.5,ince:1.2,kor:1};                                   // posterolateral köşe (Volkmann)
   const kPL=D3([-94,68,53],[-71,68,41],[-86,96,44.5],PL), tPL={t:[-1.5,3,-3.5],eks:Y,aci:-5,mer:[-92,75,44]};
   const kMED=D3([-94,68,53],[-56,66,60],[-78,99,46.5],PL), kAYR=D3([-73,68,40],[-73,68,60],[-71,98,48],[-60,70,48]);
@@ -43,7 +42,7 @@
   const K0=K=>K.parcalar[0];
 
   /* ---------- pilon: gövde, medial, anterolateral (Chaput), posterolateral (Volkmann) ---------- */
-  const pil=(f,x)=>({odak:[-78,86,62],yon:[-.25,-.55,1],cap:84,gizle:ALTTAN,...x,kur:o=>f(o.kemik('tibia'),o)});
+  const pil=(f,x)=>({odak:[-78,86,62],yon:[-.25,-.55,1],cap:84,yalniz:['fibula','malleol/1'],...x,kur:o=>f(o.kemik('tibia'),o)});
   const sM={dalga:.8,kor:2,ince:1.6}, uz=[[-77,108,64],[-75,320,60]];
   const met=(K,y,s)=>K.kes('ana',[-77,y||108,64],[.12,1,.2],'saft','dis',s||sM);
   /* santral çöken (die-punch) parça yukarı gömülür */

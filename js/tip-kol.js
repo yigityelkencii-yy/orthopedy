@@ -48,7 +48,7 @@
       {ad:'Medial lambda',...iki(K=>{ kol('lat',[.355,-.935,0])(K); kol('med',[.74,-.67,0])(K); },'En üst hat medialden çıkar',[-190,1074,60],{par:'med'})},
       {ad:'Lateral lambda',...iki(K=>{ kol('lat',[-.67,-.74,0])(K); kol('med',[-.355,-.935,0])(K); },'En üst hat lateralden çıkar',[-234,1074,60])}]},
     Kapitellum:tKap, Troklea:tTro,
-    'Eklem dışı – intrakapsüler':{alt:[{ad:'Yüksek, ekstansiyon',...tk(1080,.5,'Distal parça arkada',EXT)},{ad:'Yüksek, fleksiyon',...tk(1080,-.5,'Distal parça önde',FLX)},{ad:'Alçak, ekstansiyon',...tk(1069,.4,'Distal parça arkada',EXT)},{ad:'Alçak, fleksiyon',...tk(1069,-.4,'Distal parça önde',FLX)}]},
+    'Eklem dışı – intrakapsüler':{alt:[{ad:'Yüksek, ekstansiyon',...tk(1080,-.5,'Distal parça arkada',EXT)},{ad:'Yüksek, fleksiyon',...tk(1080,.5,'Distal parça önde',FLX)},{ad:'Alçak, ekstansiyon',...tk(1071,-.28,'Distal parça arkada',EXT)},{ad:'Alçak, fleksiyon',...tk(1069,.35,'Distal parça önde',FLX)}]},
     'Eklem dışı – ekstrakapsüler':{alt:[{ad:'Medial epikondil',...epi([-192,1060,62],[.98,-.17,0],[3,-4,1.4],{eks:Z,aci:-10,mer:[-184,1060,64]},'Medial epikondil',[-181,1058,65])},{ad:'Lateral epikondil',...epi([-237.4,1064,60],[-.96,-.28,0],[-3,-3,1],{eks:Z,aci:10,mer:[-239,1064,60]},'Lateral epikondil',[-241,1064,58])}]}}};
 
   /* Milch: hat troklear oluğun lateralinden ya da içinden geçer */

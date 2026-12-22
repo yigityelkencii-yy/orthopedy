@@ -2,7 +2,7 @@
    Ölçüler sağ taraf için, iskelet koordinatında milimetredir (x mediale, y yukarı, z öne artar); sol taraf aynalanır.
    Kırık hatları ve tip tanımları js/tip-tanim.js içindedir. */
 'use strict';
-const TK={acik:null,soluk:new Set(),gizle:new Set()};
+const TK={acik:null,soluk:new Set(),gizle:new Set(),yalniz:null};
 const TKEMIK={femur:['femur-basi','femur-boynu','intertrokanterik','subtrokanterik','femur-saft','distal-femur'],tibia:['tibia-plato','tibia-saft','distal-tibia','malleol/0'],fibula:['fibula','malleol/1'],
   humerus:['proksimal-humerus','humerus-saft','distal-humerus'],radius:['radius-basi','radius-saft','distal-radius'],ulna:['olekranon','ulna-saft','distal-ulna'],klavikula:['klavikula'],patella:['patella'],
   pelvis:['asetabulum','pelvis'],sakrum:['sakrum'],skapula:['skapula'],C1:['ust-servikal/0'],C2:['ust-servikal/1'],
@@ -94,16 +94,17 @@ class TKemik{
       this.oynat(a,{t:d.map((v,j)=>v/l*k+T[j]),eks:Math.hypot(...e)<1e-6?[0,1,0]:e,aci:(h.don==null?7:h.don)*(i%2?-1:1)*(.7+.3*((i*5)%3)),mer:c}); });
     this.parcalar=Object.keys(g).sort(); return this;
   }
-  /* yüzey işaretleri, ilk kesimden önce çağrılır. fiz: büyüme plağı düzeyini kıkırdak renginde bant olarak boyar; kallus: hattın çevresinde periost kalınlaşması */
+  /* yüzey işaretleri, ilk kesimden önce çağrılır. fiz: büyüme plağı düzeyini kıkırdak renginde bant olarak boyar (yüz, bandın iki kenarından bölünür); kallus: hattın çevresinde periost kalınlaşması */
   _bant(nokta,normal,w,is){ const n=new THREE.Vector3(...normal).normalize(), P=nokta.map(v=>v/1000), f=v=>(v[0]-P[0])*n.x+(v[1]-P[1])*n.y+(v[2]-P[2])*n.z, t=sikla(this.ham,(x,y,z)=>Math.abs(f([x,y,z]))<w*1.3,.0009).map(v=>v), g=new Map(); this.ham=t.map(v=>{ const k=v.slice(0,6).map(q=>Math.round(q*1e7)).join(); let z=g.get(k); if(!z){ z=v.slice(); is(z,f(v)); g.set(k,z); } return z; }); this.par=[{ad:'ana',t:this.ham,sinir:[]}]; return this; }
-  fiz(nokta,normal,kal,sinir){ const w=(kal||1.1)/1000; return this._bant(nokta,normal,w,(v,d)=>{ if(Math.abs(d)<w&&(!sinir||sinir(v[0]*1000,v[1]*1000,v[2]*1000))){ v[6]*=.42; v[7]*=.66; v[8]*=.86; } }); }
+  fiz(nokta,normal,kal,sinir,renk){ const w=(kal||1.1)/1000, r=renk||[.42,.66,.86], n=new THREE.Vector3(...normal).normalize(), P=nokta.map(v=>v/1000), f=k=>(x,y,z)=>(x-P[0])*n.x+(y-P[1])*n.y+(z-P[2])*n.z-k, u=kes({t:this.ham,s:[]},f(w),n), a=kes({t:u.B.t,s:[]},f(-w),n), o=a.A.t.slice();
+    for(let i=0;i<o.length;i+=3){ const m=[0,1,2].map(j=>(o[i][j]+o[i+1][j]+o[i+2][j])/.003); if(!sinir||sinir(...m)) for(let j=0;j<3;j++){ const v=o[i+j].slice(); for(let q=0;q<3;q++) v[6+q]*=r[q]; o[i+j]=v; } } this.ham=u.A.t.concat(a.B.t,o); this.par=[{ad:'ana',t:this.ham,sinir:[]}]; return this; }
   kallus(nokta,normal,gen,kal){ const w=gen/1000; return this._bant(nokta,normal,w,(v,d)=>{ const q=Math.max(0,1-(d/w)**2), h=kal/1000*q*(1+.25*Math.sin(v[0]*900+v[1]*700)); v[0]+=v[3]*h; v[1]+=v[4]*h; v[2]+=v[5]*h; }); }
   /* parça hareketi: t öteleme (mm), eks+aci dönme (derece), mer dönme merkezi, uc:[kırık,uzak uç] uzak uca doğru sönme */
   oynat(ad,h){ this.hareket[ad]=h; return this; }
 }
 function tkKapat(){ if(fx&&fx.tk) healNow(); }
-function tkBitti(){ TK.acik=null; TK.etiket=[]; TK.soluk=new Set(); TK.gizle=new Set(); applyLayers(); if(window.tipDurum) tipDurum(); }
-/* tanımı kur ve göster. T: {kur(o), yon, odak:[x,y,z], cap, soluk} */
+function tkBitti(){ TK.acik=null; TK.etiket=[]; TK.soluk=new Set(); TK.gizle=new Set(); TK.yalniz=null; applyLayers(); if(window.tipDurum) tipDurum(); }
+/* tanımı kur ve göster. T: {kur(o), yon, odak:[x,y,z], cap, soluk, gizle, yalniz}; yalniz verilirse kırılan kemik ve listedekiler dışında kemik görünmez */
 function tkGoster(T,taraf){
   healNow(); if(strike){ strike=null; hammer.g.visible=false; } clearEffects(); taraf=taraf==='L'?'L':'R';
   /* parçalar kapalı hacimdir, tek yüz yeter; çift yüz kemik kenarlarında noktalı koyu çizgi bırakır */
@@ -120,7 +121,7 @@ function tkGoster(T,taraf){
   /* parça adları: taşınan parçanın üzerindeki noktayı izler */
   TK.etiket=et.map(e=>{ const ta=kemikler[e.kemik]?null:tm.find(x=>tkAglar(e.kemik,taraf).includes(x.m)); if(ta||!kemikler[e.kemik]&&TKEMIK[e.kemik]!==undefined||/\//.test(e.kemik||'')) return {ad:e.ad,capa:()=>{ const v=e.nokta.clone(); v.x*=sg; if(ta) v.applyQuaternion(ta.m.quaternion).add(ta.m.position); return v.add(rootBase); }};
     const K=kemikler[e.kemik]||Object.values(kemikler)[0], f=frags.find(x=>x.K===K&&x.ad===e.parca); return {ad:e.ad,capa:()=>{ const v=e.nokta.clone(); if(f&&fx&&fx.tk===T){ const p=fx.p; v.sub(f.base).applyAxisAngle(f.axis,f.ang*p).add(f.base).addScaledVector(f.trans,p); } if(K.sol) v.x=-v.x-K.kay; return v.add(rootBase); }}; });
-  const ag=l=>new Set([].concat(...(l||[]).map(k=>/\//.test(k)?tkAglar(k,taraf):[k]))); TK.soluk=ag(T.soluk); TK.gizle=ag(T.gizle); applyLayers();
+  const ag=l=>new Set([].concat(...(l||[]).map(k=>/\//.test(k)?tkAglar(k,taraf):[k]))); TK.soluk=ag(T.soluk); TK.gizle=ag(T.gizle); TK.yalniz=T.yalniz?ag(T.yalniz):null; applyLayers();
   if(reduce) fx.p=1; poseFx(fx.p); ciz(true);
 }
 function tkOdak(T,taraf){ const L=taraf==='L', c=new THREE.Vector3(T.odak[0]/1000,T.odak[1]/1000,T.odak[2]/1000), d=new THREE.Vector3(...T.yon).normalize(); if(L){ c.x*=-1; d.x*=-1; } c.add(rootBase); const r=T.cap/1000; flyTo(c,c.clone().addScaledVector(d,Math.max(.12,uzaklik(r,r)+r*.3))); }
