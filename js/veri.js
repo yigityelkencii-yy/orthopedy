@@ -242,11 +242,14 @@ BOLGELER.forEach(b=>b.sayi=KAYIT.filter(o=>o.bolgeler.includes(b.id)).length);
 /* ---------- arama ---------- */
 function ara(q,n=40){
   const t=sade(q).split(' ').filter(Boolean); if(!t.length) return {kayit:[],yapi:[]};
-  const puan=(o)=>{ let p=0; for(const w of t){
-      const W=' '+w; let s=0;
-      if((' '+o.a1).includes(W)) s=60+(o.a1.startsWith(w)?25:0); else if(o.a2.some(x=>(' '+x).includes(W))) s=50; else if(o.a1.includes(w)) s=38; else if((' '+o.a3).includes(W)) s=24; else if((' '+o.a4).includes(W)) s=8;
-      if(!s) return 0; p+=s; }
+  /* “3” yazınca “III”, “iii” yazınca “3” geçen kayıtlar da bulunur */
+  const es=t.map(w=>{ const k=kodSade(w), m=k.match(/^(\d{1,2})([a-e]?)$/); return [...new Set([w,k,m&&ROMA_[m[1]]?ROMA_[m[1]]+m[2]:w])]; });
+  const puan=(o)=>{ let p=0; for(const L of es){ let s=0; L.forEach((w,i)=>s=Math.max(s,puan1(o,w,i>0))); if(!s) return 0; p+=s; }
     if(o.a1===t.join(' ')) p+=60; return p/t.length+(o.durum[1]==='bad'?-12:0)+(o.tur==='rec'?2:0); };
+  /* tam: eşdeğer yazım yalnız tam sözcükte aranır, yoksa “5” → “v” bütün v'li sözcükleri bulurdu */
+  const puan1=(o,w,tam)=>{ const W=' '+w+(tam?' ':''), var_=x=>(' '+x+' ').includes(W); let s=0;
+      if(var_(o.a1)) s=60+(o.a1.startsWith(w)?25:0); else if(o.a2.some(var_)) s=50; else if(!tam&&o.a1.includes(w)) s=38; else if(var_(o.a3)) s=24; else if(var_(o.a4)) s=8;
+      return s; };
   const kayit=KAYIT.map(o=>[puan(o),o]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]||a[1].ad.localeCompare(b[1].ad,'tr')).slice(0,n).map(x=>x[1]);
   const yapi=Object.keys(BOLGE_OF).filter(k=>{ const h=' '+sade(RINFO[k].name+' '+RINFO[k].lat+' '+BOLGE[BOLGE_OF[k]].ad); return t.every(w=>h.includes(' '+w)); }).slice(0,8);
   const notlar=ITEMS.filter(e=>{ const h=' '+sade(e.title+' '+e.body); return t.every(w=>h.includes(' '+w)); });
