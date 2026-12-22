@@ -5,9 +5,10 @@
 const TK={acik:null,soluk:new Set(),gizle:new Set(),yalniz:null};
 const TKEMIK={femur:['femur-basi','femur-boynu','intertrokanterik','subtrokanterik','femur-saft','distal-femur'],tibia:['tibia-plato','tibia-saft','distal-tibia','malleol/0'],fibula:['fibula','malleol/1'],
   humerus:['proksimal-humerus','humerus-saft','distal-humerus'],radius:['radius-basi','radius-saft','distal-radius'],ulna:['olekranon','ulna-saft','distal-ulna'],klavikula:['klavikula'],patella:['patella'],
-  pelvis:['asetabulum','pelvis'],sakrum:['sakrum'],skapula:['skapula'],C1:['ust-servikal/0'],C2:['ust-servikal/1'],
+  pelvis:['asetabulum','pelvis'],sakrum:['sakrum'],skapula:['skapula'],oksiput:['_oksiput'],C1:['ust-servikal/0'],C2:['ust-servikal/1'],
   talus:['talus'],kalkaneus:['kalkaneus'],navikuler:['orta-ayak/0'],kuneiform1:['orta-ayak/1'],kuneiform2:['orta-ayak/2'],kuneiform3:['orta-ayak/3'],kuboid:['orta-ayak/4'],skafoid:['skafoid']};
 [1,2,3,4,5].forEach(i=>{ TKEMIK['metatars'+i]=['metatars/'+(i-1)]; TKEMIK['metakarp'+i]=['metakarp/'+(i-1)]; TKEMIK['elprok'+i]=['el-falanks/'+(i-1)]; TKEMIK['eldist'+i]=['el-falanks/'+(i+8)]; if(i>1) TKEMIK['elorta'+i]=['el-falanks/'+(i+3)]; });
+for(let i=3;i<8;i++) TKEMIK['C'+i]=['subaksiyel-servikal/'+(i-3)]; for(let i=1;i<13;i++) TKEMIK['T'+i]=['torakal/'+(i-1)]; for(let i=1;i<6;i++) TKEMIK['L'+i]=['lomber/'+(i-1)];
 const ONKOL=['radius-basi','radius-saft','distal-radius','olekranon','ulna-saft','distal-ulna','skafoid','karpal','metakarp','el-falanks'];
 /* ayak ışınları: metatars ve parmak kemikleri */
 const AYAKISIN=i=>['metatars/'+(i-1),...[[13,8],[1,5,9],[2,6,10],[3,7,11],[4,0,12]][i-1].map(j=>'ayak-falanks/'+j)];
@@ -20,7 +21,7 @@ const orta_=s=>s!=='R'&&s!=='L';   // sakrum ve omurlar tektir, tarafı yoktur
 const tkSira={};
 function solSira(r){ const l=s=>(byRegion[r]||[]).filter(m=>m.userData.side===s&&!m.userData.soft).map(m=>{ const g=m.geometry; if(!g.boundingBox) g.computeBoundingBox(); const c=g.boundingBox.getCenter(new THREE.Vector3()); if(s==='L') c.x*=-1; return {m,c}; }), L=l('L');
   return tkSira[r]=tkSira[r]||(L.length?l('R').map(a=>L.reduce((e,b)=>b.c.distanceTo(a.c)<e.c.distanceTo(a.c)?b:e).m):[]); }
-const tkAglar=(ad,taraf)=>(TKEMIK[ad]||[ad]).flatMap(k=>{ const [r,i]=k.split('/'); if(k[0]==='_') return ctxMeshes.filter(m=>m.userData.k===r).filter((m,j)=>i==null||j===+i); const l=(byRegion[r]||[]).filter(m=>(m.userData.side===taraf||orta_(m.userData.side))&&!m.userData.soft); return i==null?l:[(taraf==='L'&&solSira(r)[+i])||l[+i]].filter(Boolean); });
+const tkAglar=(ad,taraf)=>(TKEMIK[ad]||[ad]).flatMap(k=>{ const [r,i]=k.split('/'); if(r==='_oksiput') return [oksiputAg()]; if(k[0]==='_') return ctxMeshes.filter(m=>m.userData.k===r).filter((m,j)=>i==null||j===+i); const l=(byRegion[r]||[]).filter(m=>(m.userData.side===taraf||orta_(m.userData.side))&&!m.userData.soft); return i==null?l:[(taraf==='L'&&solSira(r)[+i])||l[+i]].filter(Boolean); });
 /* sol kemiğin orta hatta göre kayması: aynalanan ölçüler sağdakine otursun */
 function tkKayma(ms,ad){ const k=l=>{ let a=1e9,b=-1e9; l.forEach(m=>{ const x=m.geometry.boundingBox||(m.geometry.computeBoundingBox(),m.geometry.boundingBox); a=Math.min(a,x.min.x); b=Math.max(b,x.max.x); }); return (a+b)/2; }; return -k(ms)-k(tkAglar(ad,'R')); }
 

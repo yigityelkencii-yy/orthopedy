@@ -394,7 +394,7 @@ note(''); uygula();
 const yukleJS=u=>new Promise((ok,hata)=>{ const s=document.createElement('script'); s.src=u; s.onload=ok; s.onerror=()=>hata(new Error(u+' okunamadı')); document.head.append(s); });
 (webgl?Promise.all([yukleJS('veri/iskelet.js'),yukleJS('veri/iskelet-golge.js').catch(()=>{})]):Promise.reject(new Error('tarayıcı WebGL desteklemiyor'))).then(()=>{
   decode(window.ISKELET,window.ISKELET_GOLGE); window.ISKELET=window.ISKELET_GOLGE=null;
-  [['Omurga',splitSpine],['Yumuşak doku',buildKnee],['Kıkırdak',kikirdakKur],['Dişler',disleriKur],['Bone',buildCap]].forEach(([a,f])=>{ try{ f(); }catch(e){ console.error(a+' kurulamadı',e); } });
+  [['Omurga',splitSpine],['Yumuşak doku',buildKnee],['Kıkırdak',kikirdakKur],['Dişler',disleriKur],['Kondiller',kondilleriKur],['Bone',buildCap]].forEach(([a,f])=>{ try{ f(); }catch(e){ console.error(a+' kurulamadı',e); } });
   hazirMi=true; resize(true); const t=new THREE.Vector3(); controls.target.copy(t); camera.position.set(-.35,.12,1).normalize().multiplyScalar(uzaklik(dar()?.62:1.02,1.8)*1.34); $('yukle').remove();
   sahneEsle(); if(D.sayfa==='ev'&&!reduce) kurulus(); else document.body.classList.add('hazir'); requestAnimationFrame(loop);
 }).catch(e=>{ $('yukle').classList.add('hata'); $('yukle').lastElementChild.textContent='3B model yüklenemedi ('+e.message+'). Sınıflamalara arama ve dizinden ulaşabilirsiniz.'; });
