@@ -298,7 +298,7 @@ kat.innerHTML=`<fieldset><legend>Yumuşak dokuyu göster</legend>
 <label class="anah"><input type="checkbox" data-l="kemik"><span>Kemikler</span></label><label class="anah"><input type="checkbox" data-l="govde"><span>Kafatası ve göğüs kafesi</span></label><label class="anah"><input type="checkbox" data-l="aksesuar"><span>Bone</span></label>
 <label class="kay">Kemik opaklığı<input type="range" id="layOp" min="0.12" max="1" step="0.02" value="1"></label>
 <div class="kay" role="group" aria-label="Kesit"><span>Kesit</span><div class="sec"><button type="button" data-k="yok">Kapalı</button><button type="button" data-k="sagittal">Sagittal</button><button type="button" data-k="koronal">Koronal</button></div></div></fieldset>
-<p class="acik">Yumuşak doku ağları şematiktir; gerçek anatomik tarama değildir.</p><a class="dg" href="#/lauge-hansen/SER">Lauge–Hansen 3B modeli</a>`;
+<p class="acik">Yumuşak dokular, kıkırdaklar, diskler ve dişler şematiktir; gerçek anatomik tarama değildir.</p><a class="dg" href="#/lauge-hansen/SER">Lauge–Hansen 3B modeli</a>`;
 const DOKU={omuz:['kas','tendon','bag'],diz:['bag','menisk','tendon'],ayak:['bag']};
 kat.querySelectorAll('[data-b]').forEach(c=>c.onchange=()=>{ const b=c.dataset.b; LAY.bolge[b]=c.checked; if(c.checked){ DOKU[b].forEach(x=>LAY[x]=true); if(b==='omuz') sahneBolge='omuz'; } applyLayers(); });
 kat.querySelectorAll('[data-l]').forEach(c=>c.onchange=()=>{ const t=c.dataset.l; LAY[t]=c.checked; if(c.checked&&!Object.keys(DOKU).some(b=>LAY.bolge[b]&&DOKU[b].includes(t))){ const b={omuz:'omuz','uyluk-diz':'diz',ayak:'ayak'}[D.bolge]; Object.keys(DOKU).filter(x=>DOKU[x].includes(t)&&(!b||x===b||!DOKU[b].includes(t))).forEach(x=>LAY.bolge[x]=true); } if(c.dataset.l==='deltoid'&&c.checked) LAY.kas=LAY.bolge.omuz=true; applyLayers(); });
@@ -370,7 +370,7 @@ note(''); uygula();
 const yukleJS=u=>new Promise((ok,hata)=>{ const s=document.createElement('script'); s.src=u; s.onload=ok; s.onerror=()=>hata(new Error(u+' okunamadı')); document.head.append(s); });
 (webgl?Promise.all([yukleJS('veri/iskelet.js'),yukleJS('veri/iskelet-golge.js').catch(()=>{})]):Promise.reject(new Error('tarayıcı WebGL desteklemiyor'))).then(()=>{
   decode(window.ISKELET,window.ISKELET_GOLGE); window.ISKELET=window.ISKELET_GOLGE=null;
-  [['Omurga',splitSpine],['Yumuşak doku',buildKnee],['Bone',buildCap]].forEach(([a,f])=>{ try{ f(); }catch(e){ console.error(a+' kurulamadı',e); } });
+  [['Omurga',splitSpine],['Yumuşak doku',buildKnee],['Kıkırdak',kikirdakKur],['Dişler',disleriKur],['Bone',buildCap]].forEach(([a,f])=>{ try{ f(); }catch(e){ console.error(a+' kurulamadı',e); } });
   hazirMi=true; resize(true); const t=new THREE.Vector3(); controls.target.copy(t); camera.position.set(-.35,.12,1).normalize().multiplyScalar(uzaklik(dar()?.62:1.02,1.8)*1.34); $('yukle').remove();
   sahneEsle(); if(D.sayfa==='ev'&&!reduce) kurulus(); else document.body.classList.add('hazir'); requestAnimationFrame(loop);
 }).catch(e=>{ $('yukle').classList.add('hata'); $('yukle').lastElementChild.textContent='3B model yüklenemedi ('+e.message+'). Sınıflamalara arama ve dizinden ulaşabilirsiniz.'; });

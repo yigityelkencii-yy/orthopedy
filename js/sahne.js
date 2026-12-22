@@ -183,14 +183,14 @@ function applyLayers(){
     if(fade) op=Math.min(op,.3);
     u.hop=vis&&!u.lhHide&&!cekilen(u)?op:0; if(u.lhHide){ m.material.opacity=0; m.visible=false; } });
   const gh=GOVDE_ACAN.has(sahneBolge)||fade||sb;
-  ctxMeshes.forEach(m=>{ m.userData.hop=!LAY.govde||sb?0:gh&&m.userData.k==='_gogus'?.13:Math.min(1,LAY.opacity); });
+  ctxMeshes.forEach(m=>{ const u=m.userData; u.hop=sb||!(u.kem?LAY.kemik:LAY.govde)?0:gh&&u.k==='_gogus'?.13:Math.min(u.kem&&fade?.3:1,LAY.opacity); });
   SOFT.forEach(m=>{ const u=m.userData, S=SID[u.k]||{}, g=GK[S.grup], sel=matchSel(u);
     let vis=!!LAY[u.katman]&&(!g||LAY.bolge[g])&&(u.k!=='omz-deltoid'||LAY.deltoid);
     if(sb) vis=sel; else if(sel) vis=true;
     if(EFX.hidden.has(m)||LHH.active||u.es&&(u.es.visible||EFX.hidden.has(u.es))) vis=false;
     m.visible=vis; const mt=m.material; if(mt.userData.uSec) mt.userData.uSec.value=sel?.4:0;
     matAyar(m,fade&&!sel?.16:u.dusuk&&!sel?.4:1); m.renderOrder=mt.transparent?3:1; });
-  if(ACC.group) ACC.group.visible=!!LAY.aksesuar&&LAY.govde&&!sb;
+  ACC.group.visible=!!LAY.aksesuar&&LAY.govde&&!sb; boneAyar(LAY.opacity,LAY.kesit!=='yok');
   showFootprints(SELX.k,SELX.side,LAY.tutunma&&!!SELX.k&&!LHH.active);
   kesitUygula(); ciz(true); if(window.katmanEsle) katmanEsle();
 }
@@ -250,7 +250,7 @@ function incelt(g,tur,cosA,enAz){
 const seciRay=THREE.Mesh.prototype.raycast; function kabaRay(r,h){ const g=this.geometry; this.geometry=this.userData.kabaG; seciRay.call(this,r,h); this.geometry=g; }
 let incelen=null;
 function incelTik(){ // açılış bitince, kare başına birkaç milisaniye
-  if(!incelen){ if(kur||!document.body.classList.contains('hazir')) return; incelen=[...boneParts(),...(kaba?[]:ctxMeshes)]; }
+  if(!incelen){ if(kur||!document.body.classList.contains('hazir')) return; incelen=[...boneParts(),...ctxMeshes.filter(m=>!m.userData.ana&&(!kaba||m.userData.k==='_kafa'))]; }
   if(!incelen.length||camTween||strike||fx||LH.active) return; const t0=performance.now();
   while(incelen.length&&performance.now()-t0<7){ const m=incelen.shift(), g=m.geometry; m.geometry=incelt(g,kaba?1:2,Math.cos((kaba?12:m.userData.ctx?11:7)*Math.PI/180),m.userData.ctx?.0022:.0011); m.userData.kabaG=g; m.raycast=kabaRay; }
   ciz(!incelen.length);
@@ -260,7 +260,7 @@ function incelTik(){ // açılış bitince, kare başına birkaç milisaniye
 let kur=null;
 function kurulus(){
   const hepsi=[...boneParts(),...ctxMeshes]; if(reduce) return; const c=new THREE.Vector3();
-  kur={t0:performance.now(),l:hepsi.map(m=>{ if(!m.geometry.boundingBox) m.geometry.computeBoundingBox(); m.geometry.boundingBox.getCenter(c).add(rootBase);
+  kur={t0:performance.now(),l:hepsi.map(m=>{ const g=(m.userData.ana||m).geometry; if(!g.boundingBox) g.computeBoundingBox(); g.boundingBox.getCenter(c).add(rootBase);
     const d=new THREE.Vector3(c.x*.55,c.y*.16,c.z*.4+(Math.abs(c.x)<.05?.05:0)); return {m,d,g:Math.min(1,Math.hypot(c.x*1.4,c.y))*520}; })};
   if(ACC.group) ACC.group.visible=false;
 }
