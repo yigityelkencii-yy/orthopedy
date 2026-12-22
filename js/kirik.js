@@ -49,13 +49,13 @@ function halkalar(seg){
   return out;
 }
 /* süngerimsi dolu kesit: korteks bandı + iç yüz (Earcut) */
-function kapak(L,seg,d,u,w,kor){
+function kapak(L,seg,d,u,w,kor,tur=KES.SUNGER){
   halkalar(seg).forEach(h=>{
     const ayni=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<4e-6, H=h.filter((v,i)=>!i||!ayni(v,h[i-1])); while(H.length>1&&ayni(H[0],H[H.length-1])) H.pop(); const N=H.length; if(N<4) return;
     const q=H.map(v=>[v[0]*u.x+v[1]*u.y+v[2]*u.z,v[0]*w.x+v[1]*w.y+v[2]*w.z]); let al=0,cx=0,cy=0; q.forEach((p,i)=>{ const r=q[(i+1)%N]; al+=p[0]*r[1]-r[0]*p[1]; cx+=p[0]/N; cy+=p[1]/N; }); const yn=al>0?1:-1, k=Math.min(kor,Math.sqrt(Math.abs(al)/2/Math.PI)*.3);
     const ic=q.map((p,i)=>{ const a=q[(i+N-1)%N],b=q[(i+1)%N]; let x=-(b[1]-a[1])*yn,y=(b[0]-a[0])*yn; const l=Math.hypot(x,y)||1; return [p[0]+x/l*k,p[1]+y/l*k,x/l*k,y/l*k]; });
     const D=d, dis=H.map(v=>kose(v[0],v[1],v[2],D,KES.KORTEKS)), I=H.map((v,i)=>[v[0]+u.x*ic[i][2]+w.x*ic[i][3],v[1]+u.y*ic[i][2]+w.y*ic[i][3],v[2]+u.z*ic[i][2]+w.z*ic[i][3]]);
-    const ik=I.map(v=>kose(v[0],v[1],v[2],D,KES.KORTEKS)), is=I.map(v=>kose(v[0],v[1],v[2],D,KES.SUNGER));
+    const ik=I.map(v=>kose(v[0],v[1],v[2],D,KES.KORTEKS)), is=I.map(v=>kose(v[0],v[1],v[2],D,tur));
     for(let i=0;i<N;i++){ const j=(i+1)%N; ucg(L,dis[i],dis[j],ik[j],D[0],D[1],D[2]); ucg(L,dis[i],ik[j],ik[i],D[0],D[1],D[2]); }
     THREE.ShapeUtils.triangulateShape(ic.map(p=>new THREE.Vector2(p[0],p[1])),[]).forEach(([a,b,c])=>ucg(L,is[a],is[b],is[c],D[0],D[1],D[2])); });
 }
@@ -66,6 +66,7 @@ function kabuk(p,kal,yakin){
   p.s.forEach(({a,b,d})=>{ const A=kose(a[0],a[1],a[2],d,1),B=kose(b[0],b[1],b[2],d,1),a2=ic(a,1),b2=ic(b,1), A2=kose(a2[0],a2[1],a2[2],d,1),B2=kose(b2[0],b2[1],b2[2],d,1); ucg(L,A,B,B2,d[0],d[1],d[2]); ucg(L,A,B2,A2,d[0],d[1],d[2]); });
   return L;
 }
+const dik=nn=>{ const a=Math.abs(nn.x)<.8?V3(1,0,0):V3(0,1,0), uu=a.addScaledVector(nn,-a.dot(nn)).normalize(); return [uu,nn.clone().cross(uu)]; };
 function geo(s){ const n=s.length,P=new Float32Array(n*3),N=new Float32Array(n*3),C=new Float32Array(n*3),K=new Float32Array(n);
   for(let i=0;i<n;i++){ const v=s[i]; for(let k=0;k<3;k++){ P[i*3+k]=v[k]; N[i*3+k]=v[3+k]; C[i*3+k]=v[6+k]; } K[i]=v[9]; }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(P,3)); g.setAttribute('normal',new THREE.BufferAttribute(N,3)); g.setAttribute('color',new THREE.BufferAttribute(C,3)); g.setAttribute('kes',new THREE.BufferAttribute(K,1)); g.computeBoundingSphere(); return g; }
@@ -95,7 +96,6 @@ function fracture(mesh,point){
     kat:(q,d)=>(x,y,z)=>{ const [s,a,b]=ic(x,y,z); return q*s-d-(q>0?a:b)*.45+jag(q*a,b); } };
   const uy=vr==='comm'?1.5*rT:vr==='spiral'?hS*1.15:vr==='wedge'?rT*1.3:rT*.6;
   const s0={t:sikla(corba(g),(x,y,z)=>Math.abs(ic(x,y,z)[0])<uy+rT*.6,Math.max(rT/5.5,.0011)),s:[]};
-  const dik=nn=>{ const a=Math.abs(nn.x)<.8?V().set(1,0,0):V().set(0,1,0), uu=a.addScaledVector(nn,-a.dot(nn)).normalize(); return [uu,nn.clone().cross(uu)]; };
   const ayir=(par,f,nn)=>{ const k=kes(par,f,nn); if(dolu&&k.A.t.length&&k.B.t.length){ const [a,b]=dik(nn), kor=Math.min(.0011,rT*.12); kapak(k.A.t,k.yA,[-nn.x,-nn.y,-nn.z],a,b,kor); kapak(k.B.t,k.yB,[nn.x,nn.y,nn.z],a,b,kor); } return k; };
   let prox,dist,ara=[];
   if(vr==='wedge'||vr==='comm'){ const q=vr==='wedge'?[F.kama(1),F.kama(-1)]:[F.kat(1,rT*.95),F.kat(-1,rT*.95)];

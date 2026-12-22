@@ -1,56 +1,54 @@
 /* Sınıflama tipi → 3B gösterim: gerilme, kısmi yırtık, kopma, avulsiyon, menisküs desenleri (şematik) */
 'use strict';
-const EFX={meshes:[],hidden:new Set(),recolored:[],label:''};
+const EFX={meshes:[],hidden:new Set(),recolored:[],boya:[]};
 const RED=0xe8573f, ORANGE=0xf29a3b, YELLOW=0xf2d14b;
 function clearEffects(){
   EFX.meshes.forEach(m=>{ root.remove(m); m.geometry.dispose(); if(m.material.dispose) m.material.dispose(); });
-  EFX.meshes=[]; EFX.hidden.clear();
+  EFX.meshes=[]; EFX.hidden.clear(); EFX.boya=[];
   EFX.recolored.forEach(([m,c])=>m.material.color.setHex(c)); EFX.recolored=[];
   Object.values(MENI).forEach(o=>Object.values(o.segs).forEach(m=>{ const c=m.geometry.attributes.color; for(let i=0;i<c.count;i++) c.setXYZ(i,1,1,1); c.needsUpdate=true; }));
   note(''); applyLayers();
 }
 function recolor(m,hex){ EFX.recolored.push([m,m.material.color.getHex()]); m.material.color.copy(hx(hex)); }
 function addFx(mesh,side){ mesh.userData.side=side; root.add(mesh); EFX.meshes.push(mesh); return mesh; }
-function subTube(curve,t0,t1,r,color){
-  const pts=[]; for(let i=0;i<=20;i++) pts.push(curve.getPoint(t0+(t1-t0)*i/20));
-  return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),32,r,12,false),new THREE.MeshStandardMaterial({color:hx(color),roughness:.6}));
-}
-function subPiece(u,t0,t1,color,shift){
-  if(u.rib){ // yassı bant: aynı kesitle alt parça
-    const N=u.rib.pts.length-1, i0=Math.max(0,Math.round(t0*N)), i1=Math.min(N,Math.max(i0+1,Math.round(t1*N)));
-    const pts=u.rib.pts.slice(i0,i1+1).map(p=>shift?p.clone().add(shift):p), w=u.rib.w.slice(i0,i1+1), nr=u.rib.nrm.slice(i0,i1+1);
-    return new THREE.Mesh(ribbonGeom(pts,w,u.rib.th,nr),new THREE.MeshStandardMaterial({color:hx(color!=null?color:(u.katman==='tendon'?0xe6dcc4:COL.bag)),roughness:.6}));
+/* bir bağ, tendon ya da kas–tendon biriminde lezyon. Yer ve kapsam atlas verisinden (sc) gelir:
+   t başlangıçtan sonlanmaya konum, part enine yırtık oranı, retract mm. Kopuk uçlar lif lif ayrılır. */
+const KARIS=(a,b,k)=>[0,1,2].map(i=>a[i]+(b[i]-a[i])*k), BEYAZ=[1,1,1], KAN=[.80,.24,.19], SARI=[1,.78,.24], TURUNCU=[1,.66,.34];
+function dokuEtki(mesh,sc){
+  const u=mesh.userData, G=u.izgara; if(!G||u.es) return; const side=u.side, L=G.L, manset=!!G.tm, et=sc.effect, rnd=rastgele(97+u.k.length*131), renk=u.katman==='kas'?'kas':u.katman;
+  const ciz=(g,o)=>{ const m=addFx(new THREE.Mesh(g,dokuMat(renk)),side); m.material.color.copy(mesh.material.color); m.castShadow=m.receiveShadow=true; if(o) Object.assign(m.userData,o); return m; };
+  EFX.hidden.add(mesh);
+  // manşet verisinde t tendonun kendi boyuna göredir (≈ 65 mm); humerus tutunmasından uzaklığa çevrilir
+  const t=manset?1-(1-(sc.t==null?.95:sc.t))*65/L:sc.t==null?.5:sc.t;
+  let s0=0,s1=1; if(sc.part&&sc.part<1){ if(u.k==='omz-subskapularis') s1=sc.part; else { s0=.5-sc.part/2; s1=.5+sc.part/2; } } else if(et==='kismi'&&!manset) s1=.5;
+  const nt=Math.max(44,Math.min(170,Math.round(L*1.3))), ns=Math.max(13,Math.min(38,Math.round(G.W/.7)|1)), tepe=(x,k)=>Math.max(0,1-Math.abs(x)/k), sutun=s=>Math.min(ns-2,Math.max(0,Math.floor(s*(ns-1))));
+  if(et==='gerilme'||(et==='kismi'&&manset)){
+    const ust=u.k==='omz-subskapularis'?.17:.5, en=u.k==='omz-subskapularis'?.2:.3, orta=t-2.5/L, cuk=(a,s)=>{ const q=((a-orta)*L/6.5)**2+((s-ust)/en)**2; return q<1?Math.sqrt(1-q):0; };
+    if(et==='gerilme') ciz(izgaraGeom(G,{nt,ns,boya:(a,s)=>KARIS(BEYAZ,SARI,manset?Math.min(1,1.5*cuk(a,s)):Math.min(1,1.6*tepe(a-t,.42)))}));
+    else ciz(izgaraGeom(G,{nt,ns,derin:(a,s)=>.62*Math.min(1,1.5*cuk(a,s)),boya:(a,s)=>{ const k=cuk(a,s); return k?KARIS(TURUNCU,KAN,Math.min(1,k*1.5)):BEYAZ; }}));
+    return;
   }
-  if(u.band){ const mat=softMat('kas'); if(u.band.solid) mat.color.copy(hx(COL[u.katman])); if(u.band.saydam){ mat.transparent=true; mat.opacity=u.band.saydam; mat.depthWrite=false; } if(color!=null) mat.color.copy(hx(color)); return new THREE.Mesh(bandGeom(u.curve,t0,t1,u.band,shift),mat); }
-  const m=subTube(u.curve,t0,t1,u.r,color); if(shift) m.position.add(shift); return m;
-}
-function tubeEffect(mesh,sc){
-  if(!mesh.userData.curve) return;            // kas gövdesinde değil tendon ağında gösterilir
-  const u=mesh.userData, c=u.curve, r=u.r, side=u.side, t=sc.t==null?.5:sc.t, base=u.band?null:mesh.material.color.clone().convertLinearToSRGB().getHex();
-  if(sc.effect==='kopma'&&sc.part&&sc.part<1){ recolor(mesh,0xf6c08a);
-    const P=c.getPoint(t), Tg=c.getTangent(t), w=(u.band?u.band.w1:r*2)*1.4;
-    const box=new THREE.Mesh(new THREE.BoxGeometry(.0012,w*sc.part,Math.max(.004,(u.band?u.band.th1:r*2)*1.6)),new THREE.MeshStandardMaterial({color:hx(RED)}));
-    box.position.copy(P).addScaledVector(UP,w*(1-sc.part)/2); box.lookAt(P.clone().add(Tg)); addFx(box,side); return; }
-  if(sc.effect==='gerilme'){ recolor(mesh,YELLOW); }
-  else if(sc.effect==='kismi'){ recolor(mesh,ORANGE); const p=c.getPoint(t);
-    const ring=new THREE.Mesh(new THREE.TorusGeometry(u.band?u.band.w1*.7:r*1.25,u.band?.0015:r*.35,8,20),new THREE.MeshStandardMaterial({color:hx(RED)}));
-    ring.position.copy(p); ring.lookAt(p.clone().add(c.getTangent(t))); addFx(ring,side); }
-  else if(sc.effect==='kopma'||sc.effect==='avulsiyon'){
-    EFX.hidden.add(mesh); const g=sc.effect==='avulsiyon'?.06:.13;
-    if(sc.effect==='avulsiyon'){
-      addFx(subPiece(u,0,Math.max(.05,t-g),base),side);
-      const chip=new THREE.Mesh(new THREE.DodecahedronGeometry(r*1.5,0),new THREE.MeshStandardMaterial({color:hx(0xe9dfc8),roughness:.7}));
-      chip.position.copy(c.getPoint(Math.max(.02,t-g+.02))); addFx(chip,side);
-      const sc2=new THREE.Mesh(new THREE.SphereGeometry(r*1.1,12,8),new THREE.MeshStandardMaterial({color:hx(RED)})); sc2.position.copy(c.getPoint(1)); addFx(sc2,side);
-    } else {
-      const a=Math.max(0,t-g/2), b=Math.min(1,t+g/2);
-      const ret=sc.retract?c.getTangent(a).multiplyScalar(-sc.retract/1000):null;
-      if(a>.01) addFx(subPiece(u,0,a,base,ret),side);
-      if(b<.99) addFx(subPiece(u,b,1,base),side);
-      if(ret){ const sp=new THREE.Mesh(new THREE.SphereGeometry(r*.92,12,8),new THREE.MeshStandardMaterial({color:hx(RED)})); sp.position.copy(c.getPoint(a)).add(ret); addFx(sp,side); }
-      [sc.retract?null:a,b].forEach(x=>{ if(x!=null&&x>.01&&x<.99){ const s=new THREE.Mesh(new THREE.SphereGeometry(r*.92,12,8),new THREE.MeshStandardMaterial({color:hx(RED)})); s.position.copy(c.getPoint(x)); addFx(s,side);} });
-    }
+  if(et==='avulsiyon'){ // bağ sağlam, sonlanma yerinden kemik parçasıyla kalkmış
+    const ayr=6/L, uc=izgaraNokta(G,1-ayr,.5,[]), son=izgaraNokta(G,.999,.5,[]), P=V3((uc[0]+uc[3])/2,(uc[1]+uc[4])/2,(uc[2]+uc[5])/2), Q=V3((son[0]+son[3])/2,(son[1]+son[4])/2,(son[2]+son[5])/2);
+    ciz(izgaraGeom(G,{t1:1-ayr,nt,ns})); const d=Q.clone().sub(P).normalize(), en=G.W*.00055; addFx(kemikPul(en,P,d,rnd),side);
+    const alt=(byRegion[(SID[u.k].anatomi||{}).yatak||'tibia-plato']||[]).find(m=>m.userData.side===side); if(alt) EFX.boya.push([alt,[[Q,Q.clone().addScaledVector(V3(1,0,0),.0001),en*.95]],3]); return;
   }
+  // kopma ve kısmi kopma: her lif sütunu biraz farklı yerden ayrılır
+  const ar=Math.max(2.4,Math.min(7,L*.1)), ret=sc.retract||0, tam=s1-s0>.99, A0=[],B0=[]; let y=rnd();
+  for(let j=0;j<ns;j++){ y=.55*y+.45*rnd(); const q=(rnd()*.6+y*.4)*Math.min(2.6,ar*.5), s=(j+.5)/(ns-1), p=tam?1:Math.max(0,1-(2*(s-s0)/(s1-s0)-1)**2);
+    if(manset){ const dis=(1-t)*L; B0.push(1-Math.max(0,dis-1.6-q*.4)/L); A0.push(B0[j]-(1.5+q*.6+(3+ret)*(tam?1-.08*y:p))/L); }
+    else { A0.push(t-(ar*.5+q*.5)/L); B0.push(t+(ar*.5+(rnd()*.6+y*.4)*Math.min(2.6,ar*.5)*.5)/L); } }
+  const ic=s=>s>=s0&&s<=s1, sil=(a,s)=>{ const j=sutun(s); return ic(s)&&a>A0[j]&&a<B0[j]; };
+  const uz=(a,s)=>{ if(s<s0-.05||s>s1+.05) return 9; const j=sutun(s); return Math.min(Math.abs(a-A0[j]),Math.abs(a-B0[j]))*L; };
+  ciz(izgaraGeom(G,{nt,ns,sil,kay:0,boya:(a,s)=>{ const k=Math.exp(-uz(a,s)/2.1); return KARIS(et==='kismi'&&!ic(s)?KARIS(BEYAZ,TURUNCU,tepe(a-t,.3)):BEYAZ,KAN,k*.9); }}));
+  const uclar=[]; for(let j=0;j<ns-1;j++){ const s=(j+.5)/(ns-1); if(!ic(s)) continue; if(A0[j]>.02) uclar.push({t:A0[j],s,yon:1}); if(B0[j]<.985) uclar.push({t:B0[j],s,yon:-1}); }
+  if(uclar.length) ciz(sacakGeom(G,uclar,rnd,Math.min(.0036,ar*.0007)));
+}
+/* avulsiyon parçası: üstü korteks, kopan yüzü süngerimsi kemik */
+function kemikPul(r,merkez,yon,rnd){
+  const g=new THREE.IcosahedronGeometry(1,2), p=g.attributes.position, n=p.count, kes=new Float32Array(n), ren=new Float32Array(n*3).fill(1), q=new THREE.Quaternion().setFromUnitVectors(UP,yon), v=V3(0,0,0), tut={};
+  for(let i=0;i<n;i++){ v.fromBufferAttribute(p,i); const k=v.toArray().map(x=>x.toFixed(2)).join(), h=tut[k]||(tut[k]=.8+.4*rnd()), alt=v.y>.12; v.multiplyScalar(h); v.y=alt?Math.min(v.y,.34+.2*h):v.y*.55; kes[i]=alt?2:0; v.multiply(V3(r,r*.75,r*.8)).applyQuaternion(q).add(merkez); p.setXYZ(i,v.x,v.y,v.z); }
+  g.setAttribute('color',new THREE.BufferAttribute(ren,3)); g.setAttribute('kes',new THREE.BufferAttribute(kes,1)); g.computeVertexNormals(); g.computeBoundingSphere(); const m=new THREE.Mesh(g,kemikMat()); m.castShadow=m.receiveShadow=true; return m;
 }
 function sAtMmFromEnd(path,mm){ const tot=path.cum[path.N], target=tot-mm/1000; for(let i=0;i<=path.N;i++) if(path.cum[i]>=target) return i/path.N; return 1; }
 function meniscusEffect(o,sc){
@@ -91,8 +89,8 @@ function applyType(rec,ty,side,yapi){
   const S=SID[sid];
   if(S&&S.katman==='menisk'){
     const w=sid==='diz-med-menisk'?'med':'lat', o=MENI[side+w]; if(!o) return; meniscusEffect(o,sc);
-  } else { (byRegion[sid]||[]).filter(m=>m.userData.side===side&&m.userData.soft).forEach(m=>tubeEffect(m,sc)); }
-  (sc.multi||[]).forEach(x=>(byRegion[x.structure]||[]).filter(m=>m.userData.side===side&&m.userData.soft).forEach(m=>tubeEffect(m,x)));
+  } else { (byRegion[sid]||[]).filter(m=>m.userData.side===side&&m.userData.soft).forEach(m=>dokuEtki(m,sc)); }
+  (sc.multi||[]).forEach(x=>(byRegion[x.structure]||[]).filter(m=>m.userData.side===side&&m.userData.soft).forEach(m=>dokuEtki(m,x)));
   (sc.also||[]).forEach(x=>(byRegion[x]||[]).filter(m=>m.userData.side===side).forEach(m=>recolor(m,ORANGE)));
   applyLayers();
   note('Şematik eğitim gösterimi — '+ty.code+(sc.label&&sc.label.indexOf(ty.code)<0?': '+sc.label:'')+'. Gerçek doku mekaniği hesaplanmaz; yerleşim yaklaşıktır.');

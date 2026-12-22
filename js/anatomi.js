@@ -1,14 +1,11 @@
-/* Yumuşak doku geometrisi: diz, omuz, ayak bileği (şematik) ve omurların ayrılması.
-   Tutunma noktaları kemik ağındaki işaret noktalarından türetilir. Koordinat ve ölçüler tıbbi içeriğe
-   dayanır; görünüm için değiştirmeyin. */
+/* Yumuşak doku yerleşimi: diz, omuz, ayak bileği (şematik) ve omurların ayrılması.
+   Tutunma noktaları kemik ağındaki işaret noktalarından türetilir; bunlar tıbbi içeriktir, görünüm için değiştirmeyin.
+   Bant ölçüleri ölçüm çalışmalarına göredir (tek tek satır başında yazar). Yüzeyleri js/doku.js çizer. */
 'use strict';
 const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
 const UP=V3(0,1,0);
 const SOFT=[];                       // tüm yumuşak doku ağları
 const KNEE={};                       // side -> landmarks
-const COL={bag:0x6fa8d6,menisk:0xb99ad6,tendon:0xd9a66b,kas:0xffffff};
-const MUS=hx(0xa8483f), TEN=hx(0xe6dcc4);
-const softMat=k=>new THREE.MeshStandardMaterial({color:hx(COL[k]),roughness:.5,metalness:0,emissive:0x000000,vertexColors:k==='menisk'||k==='kas'});
 function vertsOf(mesh){ const p=(mesh.userData.kabaG||mesh.geometry).attributes.position, out=[]; for(let i=0;i<p.count;i++) out.push(V3(p.getX(i),p.getY(i),p.getZ(i))); return out; }
 const cen=a=>a.reduce((s,v)=>s.add(v),V3(0,0,0)).multiplyScalar(1/Math.max(1,a.length));
 const argmax=(a,f)=>a.reduce((b,v)=>f(v)>f(b)?v:b,a[0]);
@@ -48,12 +45,12 @@ function addSoft(mesh,id,s,extra){
   const S=SID[id]; mesh.userData=Object.assign({k:id,side:s,label:S.name_tr+(extra&&extra.segName?' · '+extra.segName:''),axis:V3(0,1,0),soft:true,katman:S.katman},extra||{});
   root.add(mesh); parts.push(mesh); SOFT.push(mesh); (byRegion[id]=byRegion[id]||[]).push(mesh); return mesh;
 }
+const ornekle=(pts,n)=>{ const c=new THREE.CatmullRomCurve3(pts), o=[]; for(let i=0;i<n;i++) o.push(c.getPoint(i/(n-1))); return o; };
+/* kordon: oval kesitli bağ; tutunma yerlerine doğru yelpaze gibi genişler. yon: yassı yüzün baktığı yön */
 function tube(L,id,pts,r,extra){
-  const curve=new THREE.CatmullRomCurve3(pts);
-  const g=new THREE.TubeGeometry(curve,64,r,12,false); g.computeBoundingSphere();
-  const m=new THREE.Mesh(g,softMat(SID[id].katman));
-  const ax=pts[pts.length-1].clone().sub(pts[0]).normalize();
-  return addSoft(m,id,L.s,Object.assign({curve,r,axis:ax},extra||{}));
+  const x=Object.assign({yay:.38,yon:()=>L.A||V3(0,0,1)},extra), P=ornekle(pts,40), son=P.length-1, uc=i=>{ const t=i/son; return 1+x.yay*(1-Math.min(1,Math.min(t,1-t)/.2))**2; };
+  const G=serit(P,P.map((p,i)=>x.yon(p,i/son)),P.map((_,i)=>r*2.3*uc(i)),P.map((_,i)=>r*1.74*(1+(uc(i)-1)*.3)),{us:2.1,ns:9}); delete x.yay; delete x.yon;
+  return addSoft(new THREE.Mesh(izgaraGeom(G),dokuMat(SID[id].katman)),id,L.s,Object.assign({izgara:G,axis:pts[pts.length-1].clone().sub(pts[0]).normalize()},x));
 }
 /* menisküs: üçgen kesitli kama; s ekseni ön kökten arka köke */
 const SEG_RANGE={'on-kok':[0,.08],'on-boynuz':[.08,.3],'govde':[.3,.62],'arka-boynuz':[.62,.9],'arka-kok':[.9,1]};
@@ -108,37 +105,15 @@ function wedgeGeom(path,s0,s1,r0=0,r1=1,shift=0,lift=0){
   const capA=sec[0], capB=sec[sec.length-1];
   for(let k=0;k<R;k++){ idx.push(capA+k,capA+k+1,capA+R+1+k, capA+k+1,capA+R+2+k,capA+R+1+k); idx.push(capB+k,capB+R+1+k,capB+k+1, capB+k+1,capB+R+1+k,capB+R+2+k); }
   for(let i=0;i<pos.length/3;i++) col.push(1,1,1);
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  const lif=[]; for(let j=0;j<sec.length;j++){ const i=i0+j; for(let k=0;k<per;k++) lif.push(rad[j*per+k]*width[i]*1000+(k>R?14:0),path.cum[i]*1000,-99); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); g.setAttribute('lif',new THREE.Float32BufferAttribute(lif,3));
   g.setIndex(idx); g.computeVertexNormals(); g.computeBoundingSphere(); g.userData.rad=rad; return g;
 }
 const MENI={};   // side+which -> {path, segs:{segId:mesh}}
-/* kas–tendon bandı: eliptik kesit, uçta tendon rengi */
-function bandGeom(curve,t0,t1,spec,shift){
-  const N=48, R=14, pos=[], col=[], idx=[];
-  const lerp=(a,b,x)=>a+(b-a)*Math.max(0,Math.min(1,x));
-  for(let i=0;i<=N;i++){
-    const t=t0+(t1-t0)*i/N, P=curve.getPoint(t), Tg=curve.getTangent(t);
-    let h=spec.hint(P,t).clone(); h.addScaledVector(Tg,-h.dot(Tg)); if(h.lengthSq()<1e-8) h=V3(0,1,0); h.normalize();
-    const B=Tg.clone().cross(h).normalize(), Nn=h;
-    const f=(t-spec.bel)/Math.max(.01,spec.tend-spec.bel);
-    const w=t<spec.bel?lerp(spec.w0*.7,spec.w0,t/Math.max(.01,spec.bel)):lerp(spec.w0,spec.w1,f), th=t<spec.bel?spec.th0:lerp(spec.th0,spec.th1,f);
-    const c=t>=spec.tend?TEN:MUS;
-    if(shift) P.add(shift);
-    for(let k=0;k<R;k++){ const a=k/R*Math.PI*2; const q=P.clone().addScaledVector(B,Math.cos(a)*w/2).addScaledVector(Nn,Math.sin(a)*th/2);
-      pos.push(q.x,q.y,q.z); col.push(spec.solid?1:c.r,spec.solid?1:c.g,spec.solid?1:c.b); }
-  }
-  for(let i=0;i<N;i++) for(let k=0;k<R;k++){ const a=i*R+k, b=i*R+(k+1)%R, c=(i+1)*R+k, d=(i+1)*R+(k+1)%R; idx.push(a,c,b, b,c,d); }
-  [0,N].forEach((i,j)=>{ const ci=pos.length/3; const P=curve.getPoint(j?t1:t0); if(shift) P.add(shift); pos.push(P.x,P.y,P.z); const c=(j?t1:t0)>=spec.tend?TEN:MUS; col.push(spec.solid?1:c.r,spec.solid?1:c.g,spec.solid?1:c.b);
-    for(let k=0;k<R;k++){ const a=i*R+k, b=i*R+(k+1)%R; if(j) idx.push(ci,a,b); else idx.push(ci,b,a); } });
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
-  g.setIndex(idx); g.computeVertexNormals(); g.computeBoundingSphere(); return g;
-}
+/* yassı bant: en ve kalınlık lif boyunca değişebilir. spec: en(t), kal(t) (m), hint(p,t): yüzün baktığı yön */
 function band(s,id,pts,spec,extra){
-  const curve=new THREE.CatmullRomCurve3(pts), S=SID[id];
-  const mat=softMat(S.katman==='kas'||spec.kasRenk?'kas':S.katman);
-  if(spec.saydam){ mat.transparent=true; mat.opacity=spec.saydam; mat.depthWrite=false; }
-  const m=new THREE.Mesh(bandGeom(curve,0,1,spec),mat); if(spec.saydam) m.renderOrder=3;
-  return addSoft(m,id,s,Object.assign({curve,band:spec,r:Math.max(spec.w1,spec.th1)/2,axis:pts[pts.length-1].clone().sub(pts[0]).normalize(),dusuk:!!spec.saydam},extra||{}));
+  const P=ornekle(pts,48), son=P.length-1, T=P.map((_,i)=>i/son), G=serit(P,P.map((p,i)=>spec.hint(p,T[i])),T.map(spec.en),T.map(spec.kal),{ns:15,us:spec.us||3.2}); if(spec.bitir) spec.bitir(G);
+  return addSoft(new THREE.Mesh(izgaraGeom(G),dokuMat(SID[id].katman)),id,s,Object.assign({izgara:G,axis:pts[pts.length-1].clone().sub(pts[0]).normalize()},extra||{}));
 }
 function labMesh(k,s,lab){ return (byRegion[k]||[]).find(m=>m.userData.side===s&&m.userData.label===lab); }
 function bodyAxes(s){
@@ -173,26 +148,16 @@ function omuzTemel(s){
   const CLant=cen(cv.filter(v=>lat(v)>cLat-.06&&lat(v)<cLat-.02)).addScaledVector(ANT,.008);
   { const chk={GTs,GTm,GTi,LT,BG,DT,GL,ACt,ACl,ACm,ACp,CO,CCb,SF,IF,SS,TMo,CLe,CN,TZ,CLant}; const bad=Object.keys(chk).filter(k=>!chk[k]||isNaN(chk[k].x)); if(bad.length) throw new Error('omuz işaretleri bulunamadı: '+bad.join(',')); }
   const P=(b,dl,da,dy)=>b.clone().addScaledVector(LAT,dl||0).addScaledVector(ANT,da||0).addScaledVector(UP,dy||0);
-  const rad=p=>p.clone().sub(HC);                  // humerus başından dışa
   SHOULDER[s]={HC,GL,LAT,ANT};
-  const off=.004;
-  band(s,'omz-supraspinatus',[P(SF,0,-off,.004),P(GL,-.02,-.002,.025),P(HC,.004,-.002,.03),P(GTs,.002,0,.003)],{w0:.032,w1:.014,th0:.014,th1:.004,bel:.25,tend:.72,hint:(p,t)=>t<.5?UP:rad(p)});
-  band(s,'omz-infraspinatus',[P(IF,0,-off,0),P(GL,-.03,-.02,-.01),P(HC,.005,-.03,.004),P(GTm,.003,-.002,0)],{w0:.05,w1:.016,th0:.012,th1:.004,bel:.2,tend:.75,hint:(p,t)=>t<.45?ANT.clone().negate():rad(p)});
-  band(s,'omz-teres-minor',[P(TMo,0,-off,0),P(GL,-.012,-.022,-.032),P(HC,.004,-.028,-.018),P(GTi,.002,-.002,0)],{w0:.022,w1:.011,th0:.011,th1:.004,bel:.2,tend:.78,hint:(p,t)=>t<.45?ANT.clone().negate():rad(p)});
-  band(s,'omz-subskapularis',[P(SS,0,off+.004,0),P(GL,-.025,.025,-.012),P(HC,0,.03,-.008),P(LT,0,.003,0)],{w0:.06,w1:.02,th0:.014,th1:.005,bel:.2,tend:.8,hint:(p,t)=>t<.5?ANT:rad(p)});
-  // deltoid: üç bölüm, yarı saydam
-  const dSpec={w0:.03,w1:.012,th0:.008,th1:.005,bel:.1,tend:.9,hint:p=>rad(p),saydam:.38};
-  band(s,'omz-deltoid',[CLant,P(HC,.012,.032,.01),P(HC,.025,.02,-.045),DT],dSpec,{segName:'ön lifler'});
-  band(s,'omz-deltoid',[P(ACl,.006,0,.002),P(HC,.034,0,.012),P(HC,.032,0,-.045),DT],Object.assign({},dSpec,{w0:.035}),{segName:'orta lifler'});
-  band(s,'omz-deltoid',[P(ACp,0,-.006,0),P(HC,.012,-.034,.008),P(HC,.025,-.02,-.045),DT],dSpec,{segName:'arka lifler'});
   // biseps uzun başı
   const SGT=P(GL,.002,0,.014);
-  tube({s},'omz-biseps-uzun',[SGT,P(HC,0,.006,.026),P(BG,.0,.004,.004),P(BG,.0,.004,-.03),P(BG,-.002,.006,-.07)],.0028);
+  tube({s},'omz-biseps-uzun',[SGT,P(HC,0,.006,.026),P(BG,.0,.004,.004),P(BG,.0,.004,-.03),P(BG,-.002,.006,-.07)],.0028,{yay:.15,yon:p=>{ const d=p.clone().sub(HC); d.y=Math.max(0,d.y); return d; }});
   // bağlar
   tube({s},'omz-kk-bag',[P(CCb,0,0,.002),P(CCb.clone().lerp(CN,.5),0,0,0),P(CN,0,0,-.002)],.0035,{segName:'konoid'});
   tube({s},'omz-kk-bag',[P(CCb,.004,0,.002),P(CCb.clone().lerp(TZ,.5),0,0,0),P(TZ,0,0,-.002)],.0035,{segName:'trapezoid'});
-  tube({s},'omz-ak-bag',[P(CLe,-.004,0,.004),P(CLe.clone().lerp(ACm,.5),0,0,.006),P(ACm,.004,0,.004)],.0028);
-  band(s,'omz-ka-bag',[P(CO,0,0,.003),P(CO.clone().lerp(ACt,.5),0,0,.008),P(ACt,0,0,.002)],{w0:.012,w1:.012,th0:.003,th1:.003,bel:0,tend:2,hint:()=>UP,solid:true,kasRenk:false});
+  tube({s},'omz-ak-bag',[P(CLe,-.004,0,.004),P(CLe.clone().lerp(ACm,.5),0,0,.006),P(ACm,.004,0,.004)],.0028,{yon:()=>UP});
+  // korakoakromiyal bağ üçgendir: geniş tabanı korakoidin lateral kenarında, tepesi akromionda (Gray's Anatomy)
+  band(s,'omz-ka-bag',[P(CO,0,0,.003),P(CO.clone().lerp(ACt,.5),0,0,.008),P(ACt,0,0,.002)],{en:t=>.017-.008*t,kal:()=>.003,hint:()=>UP});
 }
 function buildKnee(){
   const sides=['R','L'].filter(s=>meshOf('distal-femur',s));
@@ -207,23 +172,23 @@ function buildKnee(){
     // AÇB: medial kondil iç yüzü anterior → posterior interkondiler sulkus (eklem çizgisinin ~1 cm altı)
     const pcl0=pt(L,nC.clone().lerp(L.MC,.45),.004,0,.014), pcl1=pt(L,L.E,-.024,0,-.011);
     tube(L,'diz-acb',[pcl0,pcl0.clone().lerp(pcl1,.5).addScaledVector(L.A,-.004),pcl1],.0052);
-    // sMCL
+    // sMCL: femoral tutunma 11,8 mm, orta bölüm uçlardan 1,6 kat geniş (Liu ve ark. 2010, J Orthop Surg Res 5:69)
     const mcl0=pt(L,L.ME,-.004,.002,0), mcl1=pt(L,L.MCLt,0,.002,0), mclJ=pt(L,mcl0.clone().lerp(mcl1,.45),0,.006,0);
-    band(s,'diz-mkb',[mcl0,mclJ,mcl1],{w0:.013,w1:.012,th0:.003,th1:.003,bel:0,tend:2,hint:()=>L.M,solid:true});          // yassı bant
+    band(s,'diz-mkb',[mcl0,mclJ,mcl1],{en:t=>.0118*(1+.6*Math.sin(Math.PI*t)),kal:()=>.003,hint:()=>L.M});
     // FCL
     const lcl0=pt(L,L.LE,-.003,-.002,0), lcl1=pt(L,L.FH,0,-.002,.004);
     tube(L,'diz-lkb',[lcl0,pt(L,lcl0.clone().lerp(lcl1,.5),0,-.004,0),lcl1],.0026);
-    // patellar tendon
+    // patellar tendon: en 30 → 24 mm, kalınlık 3,4 → 5,1 mm (MR ölçüm çalışmaları)
     const pt0=pt(L,L.PI,-.002,0,.004), pt1=pt(L,L.TT,.002,0,0);
-    band(s,'diz-patellar-tendon',[pt0,pt(L,pt0.clone().lerp(pt1,.5),.004,0,0),pt1],{w0:.028,w1:.024,th0:.0048,th1:.005,bel:0,tend:2,hint:()=>L.A,solid:true});
-    // kuadriseps
-    const q1=pt(L,L.PS,.0,0,-.004);
-    band(s,'diz-kuadriseps',[L.Q,pt(L,L.Q.clone().lerp(q1,.5),.003,0,0),q1],{w0:.034,w1:.034,th0:.007,th1:.007,bel:0,tend:2,hint:()=>L.A,solid:true});
+    band(s,'diz-patellar-tendon',[pt0,pt(L,pt0.clone().lerp(pt1,.5),.004,0,0),pt1],{en:t=>.030-.006*t,kal:t=>.0034+.0017*t,hint:()=>L.A});
+    // kuadriseps tendonu: patellada geniş, proksimale doğru daralır (kadavra ölçümleri: 44,8 mm → 60 mm yukarıda 18,4 mm)
+    const q1=pt(L,L.PS,.0,0,-.004), quad=L.Q.distanceTo(q1);
+    band(s,'diz-kuadriseps',[L.Q,pt(L,L.Q.clone().lerp(q1,.5),.003,0,0),q1],{en:t=>{ const d=(1-t)*quad, y=Math.min(5.999,d/.01), i=y|0, E=[42,40,35,29.2,25.4,21.6,18.4]; return (E[i]+(E[i+1]-E[i])*(y-i))/1000; },kal:()=>.0075,hint:()=>L.A});
     // menisküsler
     [['med','diz-med-menisk'],['lat','diz-lat-menisk']].forEach(([w,id])=>{
       const path=meniscusPath(L,w), segs={};
       A.segmentler.forEach(([sg,nm])=>{ const [s0,s1]=SEG_RANGE[sg];
-        const mesh=new THREE.Mesh(wedgeGeom(path,s0,s1),softMat('menisk'));
+        const mesh=new THREE.Mesh(wedgeGeom(path,s0,s1),dokuMat('menisk'));
         segs[sg]=addSoft(mesh,id,s,{seg:sg,segName:nm,axis:L.A.clone()}); });
       MENI[s+w]={path,segs,id};
     });
@@ -283,26 +248,16 @@ function splitSpine(){
 
 /* ---- anatomik bağlar, rotator manşet, tutunma alanları ---- */
 const LIG={};                    // side -> id -> {o:{p,bone,tag},i:{...},pts,w0,w1,th,mesh}
-const FOOT={};                   // tutunma alanı ağları (önbellek)
 const EMBED={toplam:0,icerde:0,ayrinti:[]};
 function normalsOf(mesh){ const n=mesh.geometry.attributes.normal, out=[]; for(let i=0;i<n.count;i++) out.push(V3(n.getX(i),n.getY(i),n.getZ(i)).normalize()); return out; }
 /* örneklenmiş kemik nokta bulutu: en yakın yüzey noktası + normal */
 function cloud(meshes,step){ const P=[],N=[]; meshes.filter(Boolean).forEach(m=>{ const p=m.geometry.attributes.position, n=m.geometry.attributes.normal;
     for(let i=0;i<p.count;i+=step||1){ P.push(V3(p.getX(i),p.getY(i),p.getZ(i))); N.push(V3(n.getX(i),n.getY(i),n.getZ(i)).normalize()); } }); return {P,N}; }
 function nearest(C,q){ let b=-1,d=1e9; for(let i=0;i<C.P.length;i++){ const x=C.P[i].x-q.x,y=C.P[i].y-q.y,z=C.P[i].z-q.z, e=x*x+y*y+z*z; if(e<d){d=e;b=i;} } return {p:C.P[b],n:C.N[b],d:Math.sqrt(d)}; }
-/* yassı bant (dikdörtgen kesit) geometrisi */
-function ribbonGeom(pts,widths,thick,nrm){
-  const N=pts.length-1, pos=[], idx=[];
-  for(let i=0;i<=N;i++){
-    const t=pts[Math.min(N,i+1)].clone().sub(pts[Math.max(0,i-1)]).normalize();
-    let n=nrm[i].clone(); n.addScaledVector(t,-n.dot(t)); if(n.lengthSq()<1e-8) n=V3(0,1,0); n.normalize();
-    const b=t.clone().cross(n).normalize(), w=widths[i]/2, h=thick/2;
-    [[-w,-h],[w,-h],[w,h],[-w,h]].forEach(([x,y])=>{ const q=pts[i].clone().addScaledVector(b,x).addScaledVector(n,y); pos.push(q.x,q.y,q.z); });
-  }
-  for(let i=0;i<N;i++) for(let k=0;k<4;k++){ const a=i*4+k, c=i*4+(k+1)%4, d=a+4, e=c+4; idx.push(a,d,c, c,d,e); }
-  idx.push(0,2,1, 0,3,2); const L=N*4; idx.push(L,L+1,L+2, L,L+2,L+3);
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); g.computeBoundingSphere(); return g;
-}
+/* ayak bileği bağları: tutunma yerinde hafif yelpazelenen, kemiğe doğru incelen yassı bant */
+function bagSerit(pts,nrm,w,th){ const P=[],K=[],W=[],T=[], son=pts.length-1, c=new THREE.CatmullRomCurve3(pts), n=30;
+  for(let i=0;i<n;i++){ const t=i/(n-1), x=t*son, k=Math.min(son-1,x|0), f=x-k, u=Math.max(0,1-Math.min(t,1-t)/.16); P.push(c.getPoint(t)); K.push(nrm[k].clone().lerp(nrm[k+1],f).normalize()); W.push((w[k]+(w[k+1]-w[k])*f)*(1+.18*u*u)); T.push(th*(1-.45*u*u)); }
+  return serit(P,K,W,T,{ns:11,us:3}); }
 /* başlangıç–sonlanma arası eğri; kemik bulutuna gömülmeyecek şekilde dışarı itilir */
 function ligPath(C,o,i,bulge,out,n,th){
   n=n||24; const pts=[];
@@ -322,34 +277,24 @@ function ligament(s,C,id,o,i,spec){
   const S=SID[id]; if(!S) return null;
   const pp=ligPath(C,o.p,i.p,spec.bulge||.002,spec.out,18,spec.th||.002);
   const N=pp.pts.length-1, w=pp.pts.map((_,k)=>(spec.w0||.004)+((spec.w1||spec.w0||.004)-(spec.w0||.004))*k/N);
-  const m=new THREE.Mesh(ribbonGeom(pp.pts,w,spec.th||.002,pp.nrm),softMat('bag'));
-  const curve=new THREE.CatmullRomCurve3(pp.pts);
-  addSoft(m,id,s,{curve,r:Math.max(...w)/2,axis:i.p.clone().sub(o.p).normalize(),rib:{w,th:spec.th||.002,nrm:pp.nrm,pts:pp.pts}});
+  const G=spec.izgara||yatagaOtur(bagSerit(pp.pts,pp.nrm,w,spec.th||.002),C.ara,.3), m=new THREE.Mesh(izgaraGeom(G),dokuMat('bag'));
+  addSoft(m,id,s,{izgara:G,axis:i.p.clone().sub(o.p).normalize()});
+  // tutunma alanı: bandın uç genişliği kadar uzanan şerit
+  [[o,0,spec.w0||.004],[i,N,spec.w1||spec.w0||.004]].forEach(([e,k,en])=>{ const b=pp.pts[Math.min(N,k+1)].clone().sub(pp.pts[Math.max(0,k-1)]).cross(pp.nrm[k]).normalize(), r=Math.max(.0018,Math.min(.003,en*.3)); e.iz=[[e.p.clone().addScaledVector(b,-Math.max(0,en/2-r)),e.p.clone().addScaledVector(b,Math.max(0,en/2-r)),r]]; });
   if(S.ust){ (byRegion[S.ust]=byRegion[S.ust]||[]).push(m); const U=SID[S.ust]; if(U&&U.ust) (byRegion[U.ust]=byRegion[U.ust]||[]).push(m); }
-  (LIG[s]=LIG[s]||{})[id]={o,i,pts:pp.pts,w,th:spec.th||.002,mesh:m,nrm:pp.nrm};
+  const K=LIG[s]=LIG[s]||{}, kay={o,i,pts:pp.pts,w,th:spec.th||.002,mesh:m,nrm:pp.nrm,G}; if(K[id]) (K[id].ek=K[id].ek||[]).push(kay); else K[id]=kay;
   EMBED.toplam++; if(pp.bad){ EMBED.icerde++; EMBED.ayrinti.push(id+' ('+s+'): '+pp.bad+' örnek'); }
   return m;
 }
-/* kemik üzerindeki tutunma alanı yaması */
-function patch(bone,c,r,color){
-  const g=bone.geometry, p=g.attributes.position, nn=g.attributes.normal, ix=g.index.array, pos=[];
-  const v=j=>V3(p.getX(j),p.getY(j),p.getZ(j));
-  for(let t=0;t<ix.length;t+=3){ const a=v(ix[t]),b=v(ix[t+1]),d=v(ix[t+2]); const ce=a.clone().add(b).add(d).multiplyScalar(1/3); if(ce.distanceTo(c)>r) continue;
-    [ix[t],ix[t+1],ix[t+2]].forEach(j=>{ const q=v(j).addScaledVector(V3(nn.getX(j),nn.getY(j),nn.getZ(j)).normalize(),.0005); pos.push(q.x,q.y,q.z); }); }
-  if(!pos.length) return null;
-  const G=new THREE.BufferGeometry(); G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); G.computeVertexNormals();
-  const m=new THREE.Mesh(G,new THREE.MeshStandardMaterial({color:hx(color),roughness:.5,emissive:hx(color),emissiveIntensity:.25,polygonOffset:true,polygonOffsetFactor:-2}));
-  m.renderOrder=4; return m;
-}
-const FOOTCOL={'başlangıç':0x2fb36b,'sonlanma':0xc04ad6};
+/* tutunma alanı doğrudan kemik yüzeyine boyanır (kemikShader): 1 başlangıç, 2 sonlanma, 3 kanamalı kemik yatağı */
+const FOOTCOL={'başlangıç':0x1f9d63,'sonlanma':0x2f6fe0}, boyali=new Set();
+TUT_RENK.value[0].copy(hx(FOOTCOL['başlangıç'])); TUT_RENK.value[1].copy(hx(FOOTCOL['sonlanma']));
+function kemikBoya(bone,iz,tip){ const u=bone.material.userData.uT; if(!u) return; if(u.a.value===TUT_BOS){ u.a.value=TUT_BOS.map(()=>new THREE.Vector4()); u.b.value=TUT_BOS.map(()=>new THREE.Vector4()); }
+  iz.forEach(([a,b,r])=>{ if(u.n.value>=TUT_BOS.length) return; u.a.value[u.n.value].set(a.x,a.y,a.z,r); u.b.value[u.n.value++].set(b.x,b.y,b.z,tip); }); boyali.add(bone); }
 function showFootprints(k,side,on){
-  Object.values(FOOT).forEach(a=>a.forEach(m=>m.visible=false));
-  if(!on||!k) return;
-  const key=k+side; if(!FOOT[key]){ FOOT[key]=[];
-    const ids=[k,...A.yapilar.filter(s=>s.ust===k).map(s=>s.id)];
-    ids.forEach(id=>{ const L=(LIG[side]||{})[id]; if(!L) return;
-      [['başlangıç',L.o],['sonlanma',L.i]].forEach(([rol,e])=>{ if(!e.bone) return; const m=patch(e.bone,e.p,e.r||.004,FOOTCOL[rol]); if(m){ m.userData={footprint:true,side}; root.add(m); FOOT[key].push(m); } }); }); }
-  FOOT[key].forEach(m=>m.visible=true);
+  boyali.forEach(b=>b.material.userData.uT.n.value=0); boyali.clear();
+  if(on&&k) [k,...desc(k)].forEach(id=>{ const L=(LIG[side]||{})[id]; if(L) [L,...(L.ek||[])].forEach(x=>[[x.o,1],[x.i,2]].forEach(([e,tip])=>{ if(e&&e.bone&&e.iz) [].concat(e.bone).forEach(b=>kemikBoya(b,e.iz,tip)); })); });
+  EFX.boya.forEach(b=>kemikBoya(...b));
 }
 
 /* ---- ayak bileği: tutunma alanlarına göre yeniden ---- */
@@ -364,52 +309,57 @@ function buildAnkle(s,mx){
   const Ty=Math.min(...tvD.map(v=>v.y));                    // plafond en alt nokta
   const near=(arr,y0,y1)=>arr.filter(v=>v.y>y0&&v.y<y1);
   const LMt=argmax(fv,v=>-v.y);
-  // tibia: Chaput (anterolateral), Volkmann (posterolateral), incisura, posterior kenar
+  const cT=cen(tav), sik=ms=>{ const V=vertsOf(ms), I=(ms.userData.kabaG||ms.geometry).index.array, o=V.slice(); for(let i=0;i<I.length;i+=3) [[0,1],[1,2],[2,0]].forEach(([x,y])=>I[i+x]<I[i+y]&&o.push(V[I[i+x]].clone().lerp(V[I[i+y]],.5))); return o; }, yak=(ms,p)=>argmax(sik(ms),v=>-v.distanceToSquared(p)), ote=(p,da,dm,dy)=>p.clone().addScaledVector(A_,da/1000).addScaledVector(M,dm/1000).addScaledVector(UP,dy/1000);
+  /* İşaret noktaları sitenin tutunma metinlerine ve kadavra ölçümlerine göre seçilir, sonra kemiğin en yakın köşesine oturur.
+     "Medial malleol" ağı bütün plafond yüzünü de içerir; malleolün kendisi ayrıca süzülür.
+     Deltoid: interkolliküler oluk merkezinden tibionaviküler 16,1, tibiospring 13,1, derin arka tibiotalar 7,6 mm (Campbell 2014, JBJS Am 96:e62).
+     ATFL: malleol ucundan 13,8 mm, talusta lateral çıkıntı ucunun 17,8 mm üstü; PTFL: malleol ucunun hemen üstü, fossa (Clanton 2014, JBJS Am 96:e98).
+     PITFL: yataya 20–40°, merkezler arası 11,7±2,6 mm (sitenin kendi metni) */
+  // tibia: Chaput (anterolateral), plafond ön kenarı (distal fasikül), Volkmann (posterolateral), plafondun arka alt kenarı (transvers bağ)
   const CH=argmax(near(tvD,Ty+.004,Ty+.012),v=>a(v)-1.2*m(v));
-  const CHm=argmax(near(tvD,Ty+.001,Ty+.006),v=>a(v)-.25*m(v));   // plafond ön kenarı, daha medial (distal fasikül)
-  const VO=argmax(near(tvD,Ty+.006,Ty+.016),v=>-a(v)-1.2*m(v));
-  const TPm=argmax(near(tvD,Ty-.001,Ty+.005),v=>-a(v)-.5*m(v));   // fibular çentiğin posteroinferior köşesi / arka kenar
-  // fibula: ön tüberkül (Wagstaffe), arka kenar, malleoler fossa, medial yüz
-  const FAi=argmax(near(fv,LMt.y+.013,LMt.y+.026),v=>a(v)+.6*m(v));
-  const FAd=argmax(near(fv,LMt.y+.008,LMt.y+.014),v=>a(v)+.4*m(v));
-  const FPi=argmax(near(fv,LMt.y+.014,LMt.y+.028),v=>-a(v)+.4*m(v));
-  const LMf=argmax(near(fv,LMt.y+.006,LMt.y+.018),v=>-a(v)*.7+m(v));
-  const LMa=argmax(near(fv,LMt.y+.002,LMt.y+.014),v=>a(v));
-  // medial malleol
-  const MMt=argmax(mm,v=>-v.y), AC=argmax(near(mm,MMt.y,MMt.y+.012),v=>a(v)+.3*m(v)), PC=argmax(near(mm,MMt.y,MMt.y+.012),v=>-a(v)+.3*m(v));
-  const ICG=argmax(near(mm,MMt.y+.003,MMt.y+.012),v=>-m(v)-Math.abs(a(v)-(a(AC)+a(PC))/2)*2);
+  const CHm=argmax(near(tvD,Ty-.001,Ty+.003),v=>a(v)-1.5*Math.abs(m(v)-m(CH)-.009));
+  const VO=argmax(near(tvD,Ty+.0025,Ty+.0065),v=>-a(v)-.6*m(v));
+  const TPm=argmax([...mm,...tvD].filter(v=>v.y<Ty+.001&&Math.abs(m(v)-m(cT)+.0125)<.0025),v=>-a(v)-.4*v.y);
+  // fibula: ön tüberkül (Wagstaffe), onun distali, arka kenar, malleoler fossanın üstü ve fossa, ön kenarın distali
+  const FAi=argmax(near(fv,Ty-.0095,Ty-.0065),v=>a(v)-.3*m(v));
+  const FAd=argmax(near(fv,Ty-.0165,Ty-.0135),v=>a(v)-.2*m(v));
+  const FPi=argmax(near(fv,Ty-.0045,Ty+.0005),v=>-a(v)-.35*m(v));
+  const FTl=argmax(near(fv,Ty-.0085,Ty-.0045),v=>-1.2*a(v)+m(v));
+  const LMf=yak(LMm,ote(LMt,.3,4.8,6)), LMa=yak(LMm,ote(LMt,12.3,4.1,4.6));
+  // medial malleol: ön kolikulus tepesi, interkolliküler oluğun distal merkezi ve ona göre bant başlangıçları
+  const mal=mm.filter(v=>m(v)>m(cT)+.008&&v.y<Ty-.002), MMt=argmax(mal,v=>-v.y);
+  const ICG=cen(mal.filter(v=>a(v)>a(MMt)-.0105&&a(v)<a(MMt)-.0055).sort((p,q)=>p.y-q.y).slice(0,6));
+  const oTN=yak(MMm,ote(ICG,14.6,4.6,5)), oTS=yak(MMm,ote(ICG,11.6,5.6,2.4)), oTC=yak(MMm,ote(ICG,6.5,6.5,-.5)), oSP=yak(MMm,ote(ICG,-7,3.6,1.4)), oDA=yak(MMm,ote(ICG,3.2,-1.8,-1.4)), oDP=yak(MMm,ote(ICG,-7.2,-2.2,.6));
   // talus / kalkaneus / naviküler
   const taTop=Math.max(...tav.map(v=>v.y));
-  const TaMN=argmax(near(tav,taTop-.022,taTop-.008),v=>m(v)+.5*a(v));
-  const TaPM=argmax(near(tav,taTop-.016,taTop-.006),v=>m(v)-.8*a(v));
-  const TaPMi=argmax(near(tav,taTop-.026,taTop-.014),v=>m(v)*.6-a(v));
-  const TaLN=argmax(tav,v=>a(v)-m(v)*.8-v.y*.3), TaPLt=argmax(near(tav,LMf.y-.016,LMf.y+.002),v=>-a(v)*1.2-m(v)*.3);
+  const TaPM=argmax(near(tav,taTop-.016,taTop-.006),v=>m(v)-.8*a(v));      // posterosuperior medial gövde, troklea yüzünün altı
+  const TaMN=yak(Ta,ote(cT,7,13,-1)), TaPMi=yak(Ta,ote(cT,-21.5,14.5,-5));  // ön medial talus; posteroinferior gövde, posteromedial tüberkülün önü
+  const LPT=argmax(tav,v=>-m(v)), TaLN=yak(Ta,ote(LPT,14.4,5.4,8.4));        // lateral eklem yüzünün ön kenarı – boyun
+  const TaPLt=argmax(near(tav,cT.y-.0135,cT.y+.005),v=>-a(v)*1.2-m(v)*.3);
   const NT=argmax(nav,v=>m(v)-v.y*.3), NDM=argmax(nav,v=>m(v)*.6+v.y*.4);
   const caTop=cav.filter(v=>v.y>caC.y), ST=argmax(caTop,v=>m(v));
   const CFLc=argmax(near(cav,LMt.y-.035,LMt.y-.012),v=>-m(v)-Math.abs(a(v)-(a(LMt)-.008))*1.5);
   const SPm=ST.clone().lerp(NT,.5).addScaledVector(UP,.002).addScaledVector(M,.004);
-  ANKLE[s]={C:cen(tav),A:A_,M,Ty,taTop,LMt,CH,VO,FAi,FPi,ICG,AC,PC,TaMN,TaPM,TPm,LMf,tC};
-  const fibMesh=Fi, bon={tib:T,lm:LMm,fib:Fi,mm:MMm,ta:Ta,ca:Ca,na:Na};
-  const C=cloud([T,LMm,Fi,MMm,Ta,Ca,Na],2);
+  ANKLE[s]={C:cT,A:A_,M,Ty,taTop,LMt,CH,VO,FAi,FPi,ICG,MMt,TaMN,TaPM,TPm,LMf,LPT,tC};
+  const C=cloud([T,LMm,Fi,MMm,Ta,Ca,Na],2); C.ara=yuzeyArama([T,LMm,Fi,MMm,Ta,Ca,Na]);
   const E=(p,bone,r,tag)=>({p:p.clone(),bone,r,tag});
   const Lg=(id,o,i,spec)=>ligament(s,C,id,o,i,spec);
-  const ant=A_, post=A_.clone().negate(), med=M, lat=M.clone().negate();
+  const ant=A_, post=A_.clone().negate(), med=M, lat=M.clone().negate(), MM2=[MMm,T];
   // sindesmoz
   Lg('ayb-aitfl',E(CH,T,.007,'tib'),E(FAi,LMm,.005,'fibD'),{w0:.014,w1:.009,th:.0022,out:ant,bulge:.002});
-  Lg('ayb-dfas',E(CHm,T,.004,'tib'),E(FAd,LMm,.003,'fibD'),{w0:.005,w1:.004,th:.0018,out:ant,bulge:.0015});
+  Lg('ayb-dfas',E(CHm,[T,MMm],.004,'tib'),E(FAd,LMm,.003,'fibD'),{w0:.005,w1:.004,th:.0018,out:ant,bulge:.0015});
   Lg('ayb-pitfl',E(VO,T,.009,'tib'),E(FPi,LMm,.006,'fibD'),{w0:.018,w1:.011,th:.0025,out:post,bulge:.002});
-  Lg('ayb-tl',E(TPm,T,.005,'tib'),E(LMf.clone().addScaledVector(UP,.004),LMm,.004,'fibD'),{w0:.006,w1:.005,th:.003,out:post,bulge:.001});
-  // IOL: incisura içinde birkaç kısa lif (tibiada proksimal → fibulada distal)
-  for(let j=0;j<4;j++){ const y=Ty+.012+j*.007;
-    const tp=argmax(near(tvD.concat(Ts?vertsOf(Ts):[]),y-.002,y+.002),v=>-m(v)), fp=argmax(near(fv,y-.008,y-.004),v=>m(v)-Math.abs(a(v)-a(tp))*2);
-    if(tp&&fp) Lg('ayb-iol',E(tp,T,.003,'tib'),E(fp,Fi||LMm,.003,'fibD'),{w0:.006,w1:.006,th:.0015,out:ant,bulge:0}); }
+  Lg('ayb-tl',E(TPm,[MMm,T],.005,'tib'),E(FTl,LMm,.004,'fibD'),{w0:.006,w1:.005,th:.003,out:post,bulge:.001});
+  // IOL: fibular çentikten fibulanın medial yüzüne, proksimalden distale oblik kısa liflerden levha
+  { const tb=[...sik(T),...(Ts?sik(Ts):[])], fb=[...sik(Fi),...sik(LMm)], O=[], I=[]; for(let j=0;j<11;j++){ const y=Ty+.008+.034*j/10, P=tb.filter(v=>Math.abs(v.y-y)<.002&&m(v)<m(cT)-.01&&a(v)<a(cT)-.009&&a(v)>a(cT)-.02), Q=fb.filter(v=>Math.abs(v.y-y+.008)<.002&&a(v)<a(cT)-.013); let b=9,k=null; P.forEach(p=>Q.forEach(q=>{ const d=p.distanceTo(q); if(d<b){ b=d; k=[p,q]; } })); if(k){ O.push(k[0]); I.push(k[1]); } }
+    const dz=l=>{ for(let r=0;r<3;r++) l=l.map((p,i)=>i&&i<l.length-1?l[i-1].clone().add(l[i+1]).multiplyScalar(.25).addScaledVector(p,.5):p); return l; }, o=dz(O), i=dz(I), h=o.length>>1; Lg('ayb-iol',E(o[h],T,.003,'tib'),E(i[h],Fi,.003,'fibD'),{w0:.03,w1:.03,th:.0016,out:ant,bulge:0,izgara:levha(o,i,.0016,ant)}); }
   // deltoid — yüzeyel (ön kolikulus), derin (interkolliküler oluk / arka kolikulus)
-  Lg('ayb-dl-tn',E(AC,MMm,.004,'mm'),E(NDM,Na,.005,'foot'),{w0:.006,w1:.008,th:.0016,out:med,bulge:.003});
-  Lg('ayb-dl-ts',E(AC.clone().addScaledVector(post,.003),MMm,.004,'mm'),E(SPm,Ca,.005,'foot'),{w0:.007,w1:.009,th:.0018,out:med,bulge:.003});
-  Lg('ayb-dl-tc',E(AC.clone().addScaledVector(post,.006),MMm,.004,'mm'),E(ST,Ca,.005,'foot'),{w0:.007,w1:.008,th:.0018,out:med,bulge:.003});
-  Lg('ayb-dl-spt',E(PC,MMm,.004,'mm'),E(TaPMi,Ta,.004,'foot'),{w0:.006,w1:.006,th:.0016,out:med,bulge:.003});
-  Lg('ayb-dl-dat',E(ICG.clone().addScaledVector(ant,.003),MMm,.003,'mm'),E(TaMN,Ta,.004,'foot'),{w0:.005,w1:.006,th:.0024,out:med,bulge:.0008});
-  Lg('ayb-dl-dpt',E(ICG.clone().addScaledVector(post,.002),MMm,.004,'mm'),E(TaPM,Ta,.006,'foot'),{w0:.009,w1:.012,th:.0035,out:med,bulge:.0008});
+  Lg('ayb-dl-tn',E(oTN,MM2,.004,'mm'),E(NDM,Na,.005,'foot'),{w0:.006,w1:.008,th:.0016,out:med,bulge:.003});
+  Lg('ayb-dl-ts',E(oTS,MM2,.004,'mm'),E(SPm,Ca,.005,'foot'),{w0:.007,w1:.009,th:.0018,out:med,bulge:.003});
+  Lg('ayb-dl-tc',E(oTC,MM2,.004,'mm'),E(ST,Ca,.005,'foot'),{w0:.007,w1:.008,th:.0018,out:med,bulge:.003});
+  Lg('ayb-dl-spt',E(oSP,MM2,.004,'mm'),E(TaPMi,Ta,.004,'foot'),{w0:.006,w1:.006,th:.0016,out:med,bulge:.003});
+  Lg('ayb-dl-dat',E(oDA,MM2,.003,'mm'),E(TaMN,Ta,.004,'foot'),{w0:.005,w1:.006,th:.0024,out:med,bulge:.0008});
+  Lg('ayb-dl-dpt',E(oDP,MM2,.004,'mm'),E(TaPM,Ta,.006,'foot'),{w0:.009,w1:.012,th:.0035,out:med,bulge:.0008});
   Lg('ayb-spring',E(ST,Ca,.005,'foot'),E(NT,Na,.005,'foot'),{w0:.009,w1:.010,th:.0025,out:med.clone().addScaledVector(UP,-.6).normalize(),bulge:.004});
   // lateral kollateral
   Lg('ayb-atfl',E(LMa,LMm,.004,'fibD'),E(TaLN,Ta,.004,'foot'),{w0:.007,w1:.008,th:.0018,out:lat.clone().add(ant).normalize(),bulge:.002});
@@ -417,96 +367,17 @@ function buildAnkle(s,mx){
   Lg('ayb-ptfl',E(LMf,LMm,.004,'fibD'),E(TaPLt,Ta,.004,'foot'),{w0:.006,w1:.007,th:.0022,out:post,bulge:.0015});
 };
 
-/* ---- rotator manşet: kas gövdesi fossa yüzeyine oturan katman, tendon ayrı ağ ---- */
-function loft(rows,colorK,mat){ // rows: [[{p,n,th}]]  (her satır eşit sayıda nokta) → kapalı kabuk
-  const R=rows.length, K=rows[0].length, pos=[], idx=[];
-  rows.forEach(r=>r.forEach(q=>{ const t=q.p.clone().addScaledVector(q.n,q.th); pos.push(t.x,t.y,t.z); }));
-  rows.forEach(r=>r.forEach(q=>{ const b=q.p.clone().addScaledVector(q.n,.0006); pos.push(b.x,b.y,b.z); }));
-  const B=R*K, id=(i,k,bot)=>(bot?B:0)+i*K+k;
-  for(let i=0;i<R-1;i++) for(let k=0;k<K-1;k++){ idx.push(id(i,k),id(i+1,k),id(i,k+1), id(i,k+1),id(i+1,k),id(i+1,k+1)); idx.push(id(i,k,1),id(i,k+1,1),id(i+1,k,1), id(i,k+1,1),id(i+1,k+1,1),id(i+1,k,1)); }
-  for(let i=0;i<R-1;i++){ [0,K-1].forEach((k,j)=>{ const a=id(i,k),b=id(i+1,k),c=id(i,k,1),d=id(i+1,k,1); if(j) idx.push(a,b,c, c,b,d); else idx.push(a,c,b, c,d,b); }); }
-  for(let k=0;k<K-1;k++){ [0,R-1].forEach((i,j)=>{ const a=id(i,k),b=id(i,k+1),c=id(i,k,1),d=id(i,k+1,1); if(j) idx.push(a,c,b, b,c,d); else idx.push(a,b,c, b,d,c); }); }
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); g.computeBoundingSphere(); return g;
-}
-const cuffMat=()=>new THREE.MeshStandardMaterial({color:hx(0xa8483f),roughness:.7,metalness:0});
-const tendMat=()=>new THREE.MeshStandardMaterial({color:hx(0xe0d2b2),roughness:.55,metalness:0});
+/* ---- rotator manşet ve deltoid: skapula ve humerus yatağına oturtulmuş kas–tendon birimleri (araclar/kas_pisir.py) ---- */
 function buildShoulder(s){
-  omuzTemel(s);                                       // deltoid, biseps, bağlar ve işaret noktaları
-  const keep=['omz-supraspinatus','omz-infraspinatus','omz-teres-minor','omz-subskapularis'];
-  // eski manşet bantlarını kaldır
-  SOFT.filter(m=>m.userData.side===s&&keep.includes(m.userData.k)).forEach(m=>{ root.remove(m); [SOFT,parts,byRegion[m.userData.k]].forEach(a=>{ const j=a.indexOf(m); if(j>=0) a.splice(j,1); }); });
-  const Sk=meshOf('skapula',s), H=meshOf('proksimal-humerus',s), SH=SHOULDER[s]; if(!Sk||!H||!SH) return;
-  let {HC,GL,LAT,ANT}=SH; const lat=v=>v.dot(LAT), ant=v=>v.dot(ANT);
-  const sv=vertsOf(Sk), sn=normalsOf(Sk), hv=vertsOf(H);
-  const hTop=Math.max(...hv.map(v=>v.y)), head=hv.filter(v=>v.y>hTop-.03);
-  const _ds=head.map(v=>v.distanceTo(HC)).sort((a,b)=>a-b); const Rh=_ds[Math.floor(_ds.length*.6)];
-  const P=[],N=[]; sv.forEach((v,i)=>{ P.push(v); N.push(sn[i]); });
-  // skapula düzlemine göre çerçeve (PCA): e1 dikey kenar boyu, e2 lateral, e3 düzlem normali (arkaya)
-  const sc=cen(sv), cov=[[0,0,0],[0,0,0],[0,0,0]]; sv.forEach(v=>{ const d=[v.x-sc.x,v.y-sc.y,v.z-sc.z]; for(let i=0;i<3;i++) for(let j=0;j<3;j++) cov[i][j]+=d[i]*d[j]; });
-  const mul=v=>V3(cov[0][0]*v.x+cov[0][1]*v.y+cov[0][2]*v.z,cov[1][0]*v.x+cov[1][1]*v.y+cov[1][2]*v.z,cov[2][0]*v.x+cov[2][1]*v.y+cov[2][2]*v.z);
-  const eig=(v0,orth)=>{ let v=v0.clone(); for(let k=0;k<60;k++){ v=mul(v); orth.forEach(o=>v.addScaledVector(o,-v.dot(o))); v.normalize(); } return v; };
-  const e1=eig(V3(0,1,0),[]); const e2=eig(LAT.clone(),[e1]); const e3=e1.clone().cross(e2).normalize(); if(e3.dot(ANT)>0) e3.negate(); if(e2.dot(LAT)<0) e2.negate(); if(e1.y<0) e1.negate();
-  const LAT0=LAT, ANT0=ANT;
-  LAT=e2; ANT=e3.clone().negate();   // bu bölümde lat/ant skapula düzlemine göre
-  const vv=v=>v.dot(e1);
-  const latMin=Math.min(...sv.map(lat)), latG=lat(GL);
-  const POST=[], ANTV=[]; P.forEach((v,i)=>{ const d=N[i].dot(ANT); if(d<-.3) POST.push(i); else if(d>.3) ANTV.push(i); });
-  // spina hattı: her lateral dilimde en arkadaki arka yüz noktasının y’si
-  const NB=24, bw=(latG-.02-latMin)/NB, spineY=[];
-  for(let b=0;b<NB;b++){ const l0=latMin+b*bw, l1=l0+bw, ids=POST.filter(i=>lat(P[i])>=l0&&lat(P[i])<l1); spineY.push(ids.length?vv(P[argmax(ids,i=>-ant(P[i]))]):null); }
-  for(let b=0;b<NB;b++) if(spineY[b]==null) spineY[b]=spineY[b-1]!=null?spineY[b-1]:spineY.find(x=>x!=null);
-  const ySp=l=>{ const b=Math.max(0,Math.min(NB-1,Math.floor((l-latMin)/bw))); return spineY[b]; };
-  // yan kenar (lateral border) u(v)
-  const vMin=Math.min(...sv.map(vv)), vG=vv(GL);
-  const lbBins={}; sv.forEach(v=>{ const b=Math.round(vv(v)/.004); lbBins[b]=Math.max(lbBins[b]==null?-9:lbBins[b],lat(v)); });
-  const lb=v=>{ const b=Math.round(v/.004); return lbBins[b]!=null?lbBins[b]:latG; };
-  const triRegion=(pred,thick,dirN)=>{ // kemik üçgenlerinden yüzeye oturan kas katmanı
-    const g=Sk.geometry, pa=g.attributes.position, na=g.attributes.normal, ix=g.index.array, pos=[], used=[];
-    const V=j=>V3(pa.getX(j),pa.getY(j),pa.getZ(j)), Nn=j=>V3(na.getX(j),na.getY(j),na.getZ(j)).normalize();
-    const sel=[]; for(let t=0;t<ix.length;t+=3){ const a=V(ix[t]),b=V(ix[t+1]),c=V(ix[t+2]); const ce=a.clone().add(b).add(c).multiplyScalar(1/3);
-      const fn=b.clone().sub(a).cross(c.clone().sub(a)).normalize(); if(!pred(ce,fn)) continue; used.push(ce); sel.push(t); }
-    if(!used.length) return null;
-    const us=used.map(lat), u0=Math.min(...us), u1=Math.max(...us), vb={};
-    used.forEach(c=>{ const k=Math.round(lat(c)/.005), y=vv(c); const o=vb[k]||(vb[k]=[9,-9]); o[0]=Math.min(o[0],y); o[1]=Math.max(o[1],y); });
-    const edge=q=>{ const u=lat(q), y=vv(q), o=vb[Math.round(u/.005)]||[y,y]; return sm(Math.min(u-u0,u1-u,y-o[0],o[1]-y)/.008); };
-    sel.forEach(t=>[ix[t],ix[t+1],ix[t+2]].forEach(j=>{ const q=V(j); const th=.0018+thick(q)*edge(q); q.addScaledVector(Nn(j).multiplyScalar(.25).addScaledVector(dirN,.75).normalize(),th); pos.push(q.x,q.y,q.z); }));
-    if(pos.length<90) return null;
-    const G=new THREE.BufferGeometry(); G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); G.computeVertexNormals(); G.computeBoundingSphere();
-    const m=new THREE.Mesh(G,cuffMat()); m.material.side=THREE.DoubleSide; return {m,used}; };
-  const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
-  const belly=(id,pred,thick,dirN)=>{ const r=triRegion(pred,thick,dirN||e3); if(!r) return null; addSoft(r.m,id,s,{katman:'kas',segName:'kas gövdesi'}); (byRegion['omz-rotator-manset']=byRegion['omz-rotator-manset']||[]).push(r.m);
-    const o=cen(r.used); (LIG[s]=LIG[s]||{})[id]=(LIG[s][id]||{}); LIG[s][id].o={p:o,bone:Sk,r:.01}; return r; };
-  const lat0=v=>v.dot(LAT0), ant0=v=>v.dot(ANT0);
-  const band_=(y0,y1)=>hv.filter(v=>v.y>hTop-y1&&v.y<hTop-y0);
-  const GTsup=argmax(band_(.003,.012),v=>lat0(v)+.8*ant0(v)), GTmid=argmax(band_(.008,.022),v=>lat0(v)-.9*ant0(v)), GTinf=argmax(band_(.020,.036),v=>.35*lat0(v)-ant0(v));
-  const LTt=argmax(band_(.014,.030),v=>ant0(v)-.2*lat0(v));
-  SHOULDER[s].FP={GTsup,GTmid,GTinf,LTt,Rh};
-  const tendon=(id,J,via,F,w0,w1)=>{ // J: kas–tendon bileşkesi; via: humerus başının üstünden geçiş yönü; F: footprint
-    const dJ=J.clone().sub(HC).normalize(), dF=F.clone().sub(HC).normalize(), R0=J.distanceTo(HC), R1=Rh+.0035, pts=[], n=26;
-    for(let k=0;k<=n;k++){ const t=k/n; let d; if(t<.5){ d=dJ.clone().lerp(via,t*2).normalize(); } else { d=via.clone().lerp(dF,(t-.5)*2).normalize(); }
-      const r=R0+(R1-R0)*sm(Math.min(1,t*2.2)); pts.push(HC.clone().addScaledVector(d,k===n?F.distanceTo(HC)+.0015:Math.max(r,R1))); }
-    pts[0]=J.clone();
-    for(let r=0;r<3;r++) for(let k=1;k<n;k++) pts[k]=pts[k-1].clone().add(pts[k+1]).multiplyScalar(.25).addScaledVector(pts[k],.5);
-    const nrm=pts.map(p=>p.clone().sub(HC).normalize()), w=pts.map((_,k)=>w0+(w1-w0)*k/n);
-    const m=new THREE.Mesh(ribbonGeom(pts,w,.0025,nrm),tendMat());
-    addSoft(m,id,s,{katman:'tendon',segName:'tendon',curve:new THREE.CatmullRomCurve3(pts),r:Math.max(w0,w1)/2,axis:dF,rib:{w,th:.0025,nrm,pts}});
-    (byRegion['omz-rotator-manset']=byRegion['omz-rotator-manset']||[]).push(m);
-    (LIG[s]=LIG[s]||{})[id]=(LIG[s][id]||{}); LIG[s][id].i={p:F.clone(),bone:H,r:.006}; return m; };
-  const junction=(used,uMax,lift)=>{ const lat_=used.filter(c=>lat(c)>uMax-.012); return cen(lat_.length?lat_:used).addScaledVector(lift,.006); };
-  // ince skapula plağı: her (u,v) hücresinde orta yüzeyin e3 koordinatı; arka/ön yüz buna göre ayrılır
-  const midB={}; sv.forEach(v=>{ const k=Math.round(lat(v)/.008)+'_'+Math.round(vv(v)/.008); const o=midB[k]||(midB[k]=[0,0,9,-9]); const w=v.dot(e3); o[0]+=w; o[1]++; o[2]=Math.min(o[2],w); o[3]=Math.max(o[3],w); });
-  const side=(c,fn)=>{ const o=midB[Math.round(lat(c)/.008)+'_'+Math.round(vv(c)/.008)]; if(o&&o[3]-o[2]>.003) return c.dot(e3)>(o[2]+o[3])/2?1:-1; const d=fn.dot(e3); return d>.3?1:d<-.3?-1:0; };
-  const post=(c,fn)=>side(c,fn)>0&&fn.dot(e3)>-.2, antF=(c,fn)=>side(c,fn)<0&&fn.dot(e3)<.2;
-  const uEnd=latG-.028;
-  try{ const r=belly('omz-supraspinatus',(c,fn)=>post(c,fn)&&vv(c)>ySp(lat(c))+.003&&lat(c)<uEnd&&lat(c)>latMin+.004,q=>.003+.009*sm((lat(q)-latMin)/(.04)));
-    if(r) tendon('omz-supraspinatus',junction(r.used,uEnd,e1),UP.clone().addScaledVector(LAT0,.3).normalize(),GTsup,.013,.010); }catch(e){ console.warn('supraspinatus',e); }
-  try{ const r=belly('omz-infraspinatus',(c,fn)=>post(c,fn)&&vv(c)<ySp(lat(c))-.004&&lat(c)<uEnd&&lat(c)>latMin+.004&&vv(c)>vMin+.03&&!(lat(c)>lb(vv(c))-.016&&vv(c)<vG-.025),q=>.003+.008*sm((lat(q)-latMin)/.05));
-    if(r) tendon('omz-infraspinatus',junction(r.used,uEnd,e3),ANT0.clone().negate().addScaledVector(UP,.25).normalize(),GTmid,.016,.013); }catch(e){ console.warn('infraspinatus',e); }
-  try{ const r=belly('omz-teres-minor',(c,fn)=>post(c,fn)&&lat(c)>lb(vv(c))-.016&&vv(c)<vG-.025&&vv(c)>vG-.09,q=>.007);
-    if(r) tendon('omz-teres-minor',junction(r.used,Math.max(...r.used.map(lat)),e3),ANT0.clone().negate().addScaledVector(UP,-.25).normalize(),GTinf,.010,.009); }catch(e){ console.warn('teres minör',e); }
-  try{ const r=belly('omz-subskapularis',(c,fn)=>antF(c,fn)&&lat(c)<uEnd&&lat(c)>latMin+.004,q=>.003+.009*sm((lat(q)-latMin)/.05),e3.clone().negate());
-    if(r) tendon('omz-subskapularis',junction(r.used,uEnd,e3.clone().negate()),ANT0.clone(),LTt,.016,.013); }catch(e){ console.warn('subskapularis',e); }
-};
+  omuzTemel(s); const H=meshOf('proksimal-humerus',s), DEL=['ön lifler','orta lifler','arka lifler'];
+  KASLAR.filter(G=>G.s===s).forEach(G=>{ const del=G.id==='omz-deltoid', manset=!del, ek=manset?{axis:V3(0,1,0)}:{segName:DEL[G.bolum],dusuk:true};
+    const m=addSoft(new THREE.Mesh(izgaraGeom(G,{nt:64,ns:21}),dokuMat('kas')),G.id,s,Object.assign({izgara:G},ek)); if(del) return;
+    // yalnız tendon katmanı açıkken gövdesiz tendon görünür
+    const t0=Math.min(...G.tm)-.02, e=addSoft(new THREE.Mesh(izgaraGeom(G,{t0,nt:30,ns:21}),dokuMat('kas')),G.id,s,{izgara:G,katman:'tendon',segName:'tendon',es:m});
+    (byRegion['omz-rotator-manset']=byRegion['omz-rotator-manset']||[]).push(m,e);
+    const uc=[0,.34,.67,1].map(q=>{ const o=izgaraNokta(G,.999,q,[]); return V3((o[0]+o[3])/2,(o[1]+o[4])/2,(o[2]+o[5])/2); });
+    (LIG[s]=LIG[s]||{})[G.id]={i:{p:uc[1].clone().lerp(uc[2],.5),bone:H,iz:[0,1,2].map(j=>[uc[j],uc[j+1],.0034])}}; });
+}
 
 /* ---- bone (aksesuar; anatomik nesne değil, seçilemez) ---- */
 const ACC={group:new THREE.Group(),ok:false};

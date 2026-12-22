@@ -1,0 +1,116 @@
+/* Yumuşak doku yüzeyleri. Her bağ, tendon ve kas; lif yönünde (t: başlangıç → sonlanma) ve enine (s) örneklenmiş
+   iki yüzlü bir ızgaradır. Sağlam görünüm, kısmi yırtık, kopma ve retraksiyon aynı ızgaradan çizilir. */
+'use strict';
+const COL={bag:0xa3c6d8,menisk:0xa6d6cf,tendon:0xe2dccd,kas:0xe2dccd}, KAS_RENK=hx(0x7c2a22);
+
+/* ---------- malzeme: lif dokusu + kas–tendon geçişi + seçimde kenar ışığı ---------- */
+function dokuShader(sh){
+  sh.uniforms.uKas={value:KAS_RENK}; sh.uniforms.uVR={value:VURGU}; sh.uniforms.uSec=this.userData.uSec;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 lif;varying vec3 vLif;').replace('#include <begin_vertex>','#include <begin_vertex>\nvLif=lif;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vLif;uniform vec3 uKas,uVR;uniform float uSec;'+GURULTU)
+   .replace('#include <color_fragment>',`
+    float lyk=1.-smoothstep(.35,1.5,fwidth(vLif.x));
+    float lf=.6*kN(vec3(vLif.x*1.35,vLif.y*.045,3.))+.4*kN(vec3(vLif.x*3.7,vLif.y*.1,11.));
+    float lkm=smoothstep(-5.,5.,vLif.z+(kN(vec3(vLif.x*.75,vLif.y*.03,23.))-.5)*26.);
+    diffuseColor.rgb=mix(diffuseColor.rgb,uKas*(.8+.4*kN(vec3(vLif.x*.35,vLif.y*.02,5.))),lkm);
+    #include <color_fragment>
+    diffuseColor.rgb*=1.+mix(.26,.7,lkm)*(lf-.55)*lyk;`)
+   .replace('#include <roughnessmap_fragment>','float roughnessFactor=roughness*mix(1.,1.18,lkm);')
+   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+    { float h=lf*mix(.00016,.00034,lkm)*lyk; vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx); float dt=dot(sx,r1)*(gl_FrontFacing?1.:-1.);
+      vec3 gr=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2); normal=normalize(abs(dt)*normal-gr); }`)
+   .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+    totalEmissiveRadiance+=diffuseColor.rgb*.05+uVR*uSec*(.05+.95*pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),2.2));`);
+}
+function dokuMat(katman,renk){
+  const m=new THREE.MeshStandardMaterial({color:hx(renk!=null?renk:COL[katman]),roughness:.46,metalness:0,vertexColors:true,side:THREE.DoubleSide});
+  m.userData.uSec={value:0}; m.onBeforeCompile=dokuShader; m.customProgramCacheKey=()=>'doku'; m.extensions={derivatives:true}; return m;
+}
+
+/* ---------- ızgara: {nt,ns,U,A (üst ve alt yüz, m), L (lif boyu, mm), W (en, mm), tm (kas–tendon bileşkesi, s başına t)} ---------- */
+function serit(pts,nrm,w,th,o){
+  o=o||{}; const nt=pts.length, ns=o.ns||9, us=o.us||2.6, U=new Float32Array(nt*ns*3), A=new Float32Array(nt*ns*3), t=V3(0,0,0), n=V3(0,0,0), b=V3(0,0,0), q=V3(0,0,0); let L=0;
+  for(let i=0;i<nt;i++){
+    if(i) L+=pts[i].distanceTo(pts[i-1]); t.copy(pts[Math.min(nt-1,i+1)]).sub(pts[Math.max(0,i-1)]).normalize(); n.copy(nrm[i]).addScaledVector(t,-nrm[i].dot(t)); if(n.lengthSq()<1e-8) n.set(0,1,0).addScaledVector(t,-t.y); n.normalize(); b.crossVectors(t,n).normalize();
+    const uz=Math.min(i,nt-1-i)/(nt-1)/.045, yv=uz<1?.72+.28*Math.sqrt(1-(1-uz)*(1-uz)):1;       // uçlar yuvarlanır
+    for(let j=0;j<ns;j++){ const c=-Math.cos(Math.PI*j/(ns-1)), h=th[i]/2*Math.pow(Math.max(0,1-Math.pow(Math.abs(c),us)),1/us)*(uz<1?yv*yv:1), k=(i*ns+j)*3; q.copy(pts[i]).addScaledVector(b,c*w[i]/2*yv);
+      U[k]=q.x+n.x*h; U[k+1]=q.y+n.y*h; U[k+2]=q.z+n.z*h; A[k]=q.x-n.x*h; A[k+1]=q.y-n.y*h; A[k+2]=q.z-n.z*h; }
+  }
+  return {nt,ns,U,A,L:L*1000,W:Math.max(...w)*1000,tm:null};
+}
+function izgaraNokta(G,t,s,o){ // o[0..2] üst, o[3..5] alt
+  const x=Math.max(0,Math.min(G.nt-1.0001,t*(G.nt-1))), y=Math.max(0,Math.min(G.ns-1.0001,s*(G.ns-1))), i=x|0, j=y|0, a=x-i, b=y-j, k=(i*G.ns+j)*3, k1=k+3, k2=k+G.ns*3, k3=k2+3, p=(1-a)*(1-b), q=(1-a)*b, r=a*(1-b), v=a*b;
+  for(let e=0;e<3;e++){ o[e]=G.U[k+e]*p+G.U[k1+e]*q+G.U[k2+e]*r+G.U[k3+e]*v; o[e+3]=G.A[k+e]*p+G.A[k1+e]*q+G.A[k2+e]*r+G.A[k3+e]*v; } return o;
+}
+const bileske=(G,s)=>{ if(!G.tm) return -9; const y=Math.max(0,Math.min(G.tm.length-1.0001,s*(G.tm.length-1))), j=y|0; return G.tm[j]+(G.tm[j+1]-G.tm[j])*(y-j); };
+/* o: t0,t1 (lif boyunca aralık), nt,ns (çözünürlük), sil(t,s) (yırtık hücre), derin(t,s) (kısmi kat, 0–1), boya(t,s) → [r,g,b] çarpanı, kay (bileşkenin mediale kayması, mm) */
+function izgaraGeom(G,o){
+  o=o||{}; const t0=o.t0||0, t1=o.t1==null?1:o.t1, nt=o.nt||Math.max(2,Math.ceil((t1-t0)*(G.nt-1))+1), ns=o.ns||G.ns, K=2*ns-2, P=[],C=[],F=[],I=[], b=[0,0,0,0,0,0], ak=[1,1,1];
+  const ts=i=>t0+(t1-t0)*i/(nt-1), ss=j=>j/(ns-1), ek=(x,y,z,t,s,c)=>{ P.push(x,y,z); F.push(s*G.W,t*G.L,(bileske(G,s)-t)*G.L-(o.kay||0)); C.push(c[0],c[1],c[2]); return P.length/3-1; };
+  const nokta=(t,s)=>{ izgaraNokta(G,t,s,b); const d=o.derin?o.derin(t,s):0; if(d) for(let e=0;e<3;e++) b[e]+=(b[e+3]-b[e])*d; };
+  for(let i=0;i<nt;i++){ const t=ts(i);
+    for(let j=0;j<ns;j++){ const s=ss(j); nokta(t,s); const c=o.boya?o.boya(t,s):ak; if(j===0||j===ns-1) ek((b[0]+b[3])/2,(b[1]+b[4])/2,(b[2]+b[5])/2,t,s,c); else ek(b[0],b[1],b[2],t,s,c); }
+    for(let j=ns-2;j>0;j--){ const s=ss(j); nokta(t,s); ek(b[3],b[4],b[5],t,s,o.boya?o.boya(t,s):ak); } }
+  const bos=(i,j)=>o.sil&&i>=0&&j>=0&&i<nt-1&&j<ns-1&&o.sil((ts(i)+ts(i+1))/2,(ss(j)+ss(j+1))/2), ust=(i,j)=>i*K+j, alt=(i,j)=>j===0||j===ns-1?i*K+j:i*K+K-j;
+  const dort=(a,c,d,e)=>I.push(a,c,d,d,c,e);
+  for(let i=0;i<nt-1;i++) for(let j=0;j<ns-1;j++){
+    if(!bos(i,j)){ dort(ust(i,j),ust(i,j+1),ust(i+1,j),ust(i+1,j+1)); dort(alt(i,j),alt(i+1,j),alt(i,j+1),alt(i+1,j+1)); continue; }
+    [[i-1,j,i,j,i,j+1],[i+1,j,i+1,j,i+1,j+1],[i,j-1,i,j,i+1,j],[i,j+1,i,j+1,i+1,j+1]].forEach(([ki,kj,a,c,d,e])=>{ if(ki<0||kj<0||ki>=nt-1||kj>=ns-1||bos(ki,kj)) return; // kesik kenar duvarı
+      const kan=[.62,.16,.13], v=[ust(a,c),ust(d,e),alt(a,c),alt(d,e)].map(x=>ek(P[x*3],P[x*3+1],P[x*3+2],ts(a),ss(c),kan)); dort(v[0],v[1],v[2],v[3]); });
+  }
+  [0,nt-1].forEach((i,son)=>{ const v=[]; for(let j=0;j<ns;j++) v.push([ust(i,j),alt(i,j)].map(x=>ek(P[x*3],P[x*3+1],P[x*3+2],ts(i),ss(j),[C[x*3],C[x*3+1],C[x*3+2]]))); for(let j=0;j<ns-1;j++) if(!bos(son?nt-2:0,j)){ if(son) dort(v[j][0],v[j+1][0],v[j][1],v[j+1][1]); else dort(v[j][0],v[j][1],v[j+1][0],v[j+1][1]); } });
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(C,3)); g.setAttribute('lif',new THREE.Float32BufferAttribute(F,3)); g.setIndex(I); g.computeVertexNormals(); g.computeBoundingSphere(); return g;
+}
+/* kemik yüzeyinde en yakın nokta ve normali (köşe, kenar ortası ve üçgen merkezlerinden, 3 mm'lik hücrelerle) */
+function yuzeyArama(ms){
+  const P=[],N=[],H=new Map(), h=.003, no=(x,y,z)=>(x+4096)*67108864+(y+4096)*8192+(z+4096), ek=(x,y,z,a,b,c)=>{ const l=Math.hypot(a,b,c)||1, i=P.length/3, k=no(Math.floor(x/h),Math.floor(y/h),Math.floor(z/h)); P.push(x,y,z); N.push(a/l,b/l,c/l); const q=H.get(k); q?q.push(i):H.set(k,[i]); };
+  ms.filter(Boolean).forEach(m=>{ const g=m.userData.kabaG||m.geometry, p=g.attributes.position, n=g.attributes.normal, I=g.index.array, v=i=>{ const x=n.getX(i),y=n.getY(i),z=n.getZ(i),l=Math.hypot(x,y,z)||1; return [p.getX(i),p.getY(i),p.getZ(i),x/l,y/l,z/l]; }, K=[]; for(let i=0;i<p.count;i++){ K.push(v(i)); ek(...K[i]); }
+    const ort=(...a)=>ek(...[0,1,2,3,4,5].map(e=>a.reduce((s,x)=>s+x[e],0)/a.length)); for(let i=0;i<I.length;i+=3){ const a=K[I[i]],b=K[I[i+1]],c=K[I[i+2]]; ort(a,b,c); if(I[i]<I[i+1]) ort(a,b); if(I[i+1]<I[i+2]) ort(b,c); if(I[i+2]<I[i]) ort(c,a); } });
+  return (x,y,z)=>{ const a=Math.floor(x/h),b=Math.floor(y/h),c=Math.floor(z/h); let en=-1,d=1e9; for(let r=0;r<7;r++){ for(let i=-r;i<=r;i++) for(let j=-r;j<=r;j++) for(let k=-r;k<=r;k++){ if(Math.max(Math.abs(i),Math.abs(j),Math.abs(k))!==r) continue; const l=H.get(no(a+i,b+j,c+k)); if(l) for(const e of l){ const u=P[e*3]-x,v=P[e*3+1]-y,w=P[e*3+2]-z,q=u*u+v*v+w*w; if(q<d){ d=q; en=e; } } } if(en>=0&&Math.sqrt(d)<=r*h) break; }
+    if(en<0) return null; const e=en*3; return {n:[N[e],N[e+1],N[e+2]],d:(x-P[e])*N[e]+(y-P[e+1])*N[e+1]+(z-P[e+2])*N[e+2],u:Math.sqrt(d)}; };
+}
+/* bandı yatağına oturt: tutunma yerinde (uc payı) kemiğe yapışır, arada kemiğin dışında gergin kalır */
+function yatagaOtur(G,ara,uc,tur){
+  const {nt,ns,U,A}=G, n3=nt*ns*3, M=new Float32Array(n3), Y=new Float32Array(nt*ns); for(let k=0;k<n3;k++) M[k]=(U[k]+A[k])/2; for(let i=0;i<nt*ns;i++) Y[i]=Math.hypot(U[i*3]-A[i*3],U[i*3+1]-A[i*3+1],U[i*3+2]-A[i*3+2])/2;
+  for(let t=0;t<(tur||4);t++){
+    for(let i=0;i<nt;i++){ const x=i/(nt-1), e=Math.max(0,1-Math.min(x,1-x)/uc), w=e*e*(3-2*e), hO=Y[i*ns+(ns>>1)];
+      for(let j=0;j<ns;j++){ const k=(i*ns+j)*3, q=ara(M[k],M[k+1],M[k+2]); if(!q) continue; const dis=Math.max(0,hO+.0002-q.d), it=Math.max(-.004,Math.min(.004,dis*(1-w)+(hO*.6-q.d)*w*(q.u<.009?1:0))); for(let c=0;c<3;c++) M[k+c]+=q.n[c]*it; } }
+    const S=M.slice(); for(let i=0;i<nt;i++) for(let j=0;j<ns;j++){ const k=(i*ns+j)*3, a=i&&i<nt-1, b=j&&j<ns-1; for(let c=0;c<3;c++){ let v=S[k+c]*2,g=2; if(a){ v+=S[k-ns*3+c]+S[k+ns*3+c]; g+=2; } if(b){ v+=S[k-3+c]+S[k+3+c]; g+=2; } M[k+c]=v/g; } }
+  }
+  const p=(i,j)=>{ const k=(Math.max(0,Math.min(nt-1,i))*ns+Math.max(0,Math.min(ns-1,j)))*3; return [M[k],M[k+1],M[k+2]]; }, f=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+  for(let i=0;i<nt;i++) for(let j=0;j<ns;j++){ const k=i*ns+j, a=f(p(i+1,j),p(i-1,j)), b=f(p(i,j+1),p(i,j-1)), u=[U[k*3]-A[k*3],U[k*3+1]-A[k*3+1],U[k*3+2]-A[k*3+2]]; let n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]; const l=Math.hypot(...n)||1, y=n[0]*u[0]+n[1]*u[1]+n[2]*u[2]<0?-1:1;
+    for(let c=0;c<3;c++){ const h=n[c]/l*y*Y[k]; U[k*3+c]=M[k*3+c]+h; A[k*3+c]=M[k*3+c]-h; } }
+  return G;
+}
+/* iki kemik kenarı arasında levha (interosseöz bağ gibi): lifler O[j] → I[j] */
+function levha(O,I,th,yon){ const ns=O.length, nt=9, U=new Float32Array(nt*ns*3), A=new Float32Array(nt*ns*3); let L=0,W=0; O.forEach((o,j)=>{ L+=o.distanceTo(I[j])*1000/ns; if(j) W+=o.distanceTo(O[j-1])*1000; });
+  for(let i=0;i<nt;i++) for(let j=0;j<ns;j++){ const p=O[j].clone().lerp(I[j],i/(nt-1)), h=j&&j<ns-1?th/2:0, k=(i*ns+j)*3; U[k]=p.x+yon.x*h; U[k+1]=p.y+yon.y*h; U[k+2]=p.z+yon.z*h; A[k]=p.x-yon.x*h; A[k+1]=p.y-yon.y*h; A[k+2]=p.z-yon.z*h; } return {nt,ns,U,A,L,W,tm:null}; }
+/* iki ucu ayrı kemikle hareket eden bağ: düğümler iki dönüşüm arasında yumuşakça karışır */
+function izgaraTasi(G,Mo,Mi){ const {nt,ns}=G, t=X=>{ const Z=new Float32Array(X.length), a=Mo.elements,b=Mi.elements; for(let i=0;i<nt;i++){ const x=i/(nt-1), w=x*x*(3-2*x); for(let j=0;j<ns;j++){ const k=(i*ns+j)*3, p=X[k],q=X[k+1],r=X[k+2]; for(let c=0;c<3;c++) Z[k+c]=(a[c]*p+a[c+4]*q+a[c+8]*r+a[c+12])*(1-w)+(b[c]*p+b[c+4]*q+b[c+8]*r+b[c+12])*w; } } return Z; }; return {...G,U:t(G.U),A:t(G.A)}; }
+const rastgele=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+/* kopuk uçtaki serbest lifler. uc: {t,s,yon (+1: sonlanmaya doğru uzanır)} */
+function sacakGeom(G,uclar,rnd,boy){
+  const P=[],C=[],F=[],I=[], a=[0,0,0,0,0,0], b=[0,0,0,0,0,0], H=5, R=5, d=V3(0,0,0), e1=V3(0,0,0), e2=V3(0,0,0), p=V3(0,0,0), sp=V3(0,0,0);
+  uclar.forEach(u=>{ const dt=2.2/G.L, h=.15+.7*rnd(); izgaraNokta(G,u.t-u.yon*dt,u.s,a); izgaraNokta(G,u.t,u.s,b); const x=e=>a[e]+(a[e+3]-a[e])*h, y=e=>b[e]+(b[e+3]-b[e])*h; p.set(x(0),x(1),x(2)); d.set(y(0),y(1),y(2)).sub(p); if(d.lengthSq()<1e-12) return; d.normalize();
+    e1.set(b[0]-b[3],b[1]-b[4],b[2]-b[5]); if(e1.lengthSq()<1e-12) e1.set(0,1,0); e1.addScaledVector(d,-e1.dot(d)).normalize(); e2.crossVectors(d,e1); const l=(boy||.0036)*(.4+.95*rnd())+.0022, r=.0004+.0004*rnd(); sp.set(0,0,0).addScaledVector(e1,(rnd()-.42)*.75).addScaledVector(e2,(rnd()-.5)*.75);
+    const bas=P.length/3; for(let i=0;i<=H;i++){ const f=i/H, rr=r*(1-.9*f*f), qx=p.clone().addScaledVector(d,l*f).addScaledVector(sp,l*f*f*.75), kan=Math.max(0,f-.35)*1.3;
+      for(let k=0;k<R;k++){ const w=k/R*Math.PI*2, n=e1.clone().multiplyScalar(Math.cos(w)).addScaledVector(e2,Math.sin(w)); P.push(qx.x+n.x*rr,qx.y+n.y*rr,qx.z+n.z*rr); C.push(1-.28*kan,1-.72*kan,1-.76*kan); F.push(u.s*G.W+k*.3,u.t*G.L+l*1000*f,-99); } }
+    for(let i=0;i<H;i++) for(let k=0;k<R;k++){ const q=bas+i*R+k, w=bas+i*R+(k+1)%R; I.push(q,w,q+R,q+R,w,w+R); } });
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(C,3)); g.setAttribute('lif',new THREE.Float32BufferAttribute(F,3)); g.setIndex(I); g.computeVertexNormals(); g.computeBoundingSphere(); return g;
+}
+
+/* iki geometriyi tek ağda topla (aynı öznitelikler) */
+function birlestir(a,b){ const g=new THREE.BufferGeometry(), n=a.attributes.position.count; ['position','normal','color','lif'].forEach(k=>{ const x=a.attributes[k].array, y=b.attributes[k].array, z=new Float32Array(x.length+y.length); z.set(x); z.set(y,x.length); g.setAttribute(k,new THREE.BufferAttribute(z,3)); });
+  g.setIndex([...a.index.array,...Array.from(b.index.array,i=>i+n)]); g.computeBoundingSphere(); a.dispose(); b.dispose(); return g; }
+/* kopuk bağın iki ucu ayrı ağlar: her uç kendi kemiğiyle hareket eder. t: kopma yeri, bos: açıklık (mm) */
+function kopukUclar(G,t,bos,rnd){
+  const nt=Math.max(30,Math.round(G.L*1.2)), ns=Math.max(11,Math.round(G.W/.8)|1), K=[[],[]], kan=[.72,.16,.13]; let y=rnd();
+  for(let j=0;j<ns;j++){ y=.55*y+.45*rnd(); const q=(rnd()*.6+y*.4)*2.4; K[0].push(t-(bos*.5+q*.6)/G.L); K[1].push(t+(bos*.5+(rnd()*.6+y*.4)*2.4*.6)/G.L); }
+  return K.map((U,i)=>{ const su=s=>Math.min(ns-2,Math.max(0,Math.floor(s*(ns-1)))), yon=i?-1:1, u=[]; for(let j=0;j<ns-1;j++) u.push({t:U[j],s:(j+.5)/(ns-1),yon});
+    return birlestir(izgaraGeom(G,{nt,ns,sil:(a,s)=>i?a<U[su(s)]:a>U[su(s)],boya:(a,s)=>{ const k=Math.exp(-Math.abs(a-U[su(s)])*G.L/2.4)*.85; return [1+(kan[0]-1)*k,1+(kan[1]-1)*k,1+(kan[2]-1)*k]; }}),sacakGeom(G,u,rnd,.0032)); });
+}
+
+/* ---------- pişmiş kas–tendon ızgaraları (veri/kaslar.js, mm) ---------- */
+const KASLAR=(window.KASLAR||[]).map(k=>{ const h=atob(k.b64), n=k.nt*k.ns*3, dv=new Uint8Array(h.length); for(let i=0;i<h.length;i++) dv[i]=h.charCodeAt(i); const q=new Uint16Array(dv.buffer), oku=o=>{ const f=new Float32Array(n); for(let i=0;i<n;i++) f[i]=(q[o+i]/65535*k.ext+k.min[i%3])*.001; return f; };
+  const G={id:k.id,s:k.s,bolum:k.bolum,nt:k.nt,ns:k.ns,U:oku(0),A:oku(n),tm:k.tm}; let L=0; const j=G.ns>>1; for(let i=1;i<G.nt;i++) L+=Math.hypot(...[0,1,2].map(e=>G.U[(i*G.ns+j)*3+e]-G.U[((i-1)*G.ns+j)*3+e])); G.L=L*1000;
+  let W=0; for(let i=0;i<G.nt;i++){ let w=0; for(let c=1;c<G.ns;c++) w+=Math.hypot(...[0,1,2].map(e=>G.U[(i*G.ns+c)*3+e]-G.U[(i*G.ns+c-1)*3+e])); W=Math.max(W,w); } G.W=Math.min(46,W*1000); return G; });

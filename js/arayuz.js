@@ -173,7 +173,7 @@ function lhCiz(){
   const m=el('article','oku'); m.append(el('h1','','Lauge–Hansen mekanizma modeli'));
   const g=el('div','lhtip'); Object.entries(A.lh).forEach(([k,v])=>{ const a=bag('#/lauge-hansen/'+k,''); const p=v.ad.match(/^(.*?)\s*\(([^)]+)\)/); a.append(el('b','',p?p[2]:k),el('small','',p?p[1]:v.ad)); if(k===T) a.setAttribute('aria-current','true'); g.append(a); }); m.append(g);
   const o=el('div','oynat'); o.id='lhOynat'; const s=el('ol','evreler'); s.id='lhEvre'; m.append(o,s);
-  const lg=el('ul','lejant'); [['#6fa8d6','sağlam bağ'],['#e8573f','bağ yırtığı, kopuk uçlar'],['#f0a050','avulsiyon parçası, bağ sağlam'],['#e0301c','kırık hattı'],['#ff8a1f','uygulanan kuvvet'],['#58b7ff','ayak pozisyonu']].forEach(([c,x])=>{ const li=el('li'), i=el('i'); i.style.background=c; li.append(i,x); lg.append(li); }); m.append(lg,el('p','acik',A.lh_not)); 
+  const lg=el('ul','lejant'); [['#'+COL.bag.toString(16),'sağlam bağ'],['#f0705c','bağ yırtığı, kopuk uçlar'],['#f0a050','avulsiyon parçası, bağ sağlam'],['#e0301c','kırık hattı'],['#ff8a1f','uygulanan kuvvet'],['#58b7ff','ayak pozisyonu']].forEach(([c,x])=>{ const li=el('li'), i=el('i'); i.style.background=c; li.append(i,x); lg.append(li); }); m.append(lg,el('p','acik',A.lh_not)); 
   const r=KAYIT_REC[(REC.find(x=>x.types.some(t=>t.scene&&t.scene.effect==='lh'))||{}).id]; if(r){ const p=el('p'); p.append(bag('#/kayit/'+r.id,'dg','Sınıflama kaydını oku')); m.append(p); } govde.append(m);
   LH.ciz=lhDurum; if(LH.active&&LH.type===T) lhDurum();
 }

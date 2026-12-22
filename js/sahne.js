@@ -32,10 +32,13 @@ float kN(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
  return mix(mix(mix(kH(i),kH(i+vec3(1,0,0)),f.x),mix(kH(i+vec3(0,1,0)),kH(i+vec3(1,1,0)),f.x),f.y),mix(mix(kH(i+vec3(0,0,1)),kH(i+vec3(1,0,1)),f.x),mix(kH(i+vec3(0,1,1)),kH(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float kF(vec3 p){return .55*kN(p)+.3*kN(p*2.3)+.15*kN(p*5.1);}
 `;
+/* tutunma alanları: kemik yüzeyine boyanan şeritler (a.xyz–b.xyz, a.w yarıçap, b.w tür) */
+const TUT_BOS=Array.from({length:10},()=>new THREE.Vector4()), TUT_RENK={value:[new THREE.Color(),new THREE.Color(),hx(0x7c1c14)]};
 function kemikShader(sh){
+  const uT=this.userData.uT; sh.uniforms.uTn=uT.n; sh.uniforms.uTa=uT.a; sh.uniforms.uTb=uT.b; sh.uniforms.uTr=TUT_RENK;
   sh.uniforms.uV=this.userData.uV; sh.uniforms.uVR={value:VURGU};
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float kes;varying vec3 vK;varying float vKes;').replace('#include <begin_vertex>','#include <begin_vertex>\nvK=position;vKes=kes;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vK;varying float vKes;uniform float uV;uniform vec3 uVR;'+GURULTU)
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vK;varying float vKes;uniform float uV;uniform vec3 uVR;uniform int uTn;uniform vec4 uTa[10],uTb[10];uniform vec3 uTr[3];'+GURULTU)
    .replace('#include <color_fragment>',`#include <color_fragment>
     float kb=kF(vK*70.), kg=kF(vK*vec3(620.,210.,620.));
     diffuseColor.rgb*=mix(vec3(.90,.82,.68),vec3(1.05,1.04,1.02),smoothstep(.28,.68,kb));
@@ -43,16 +46,19 @@ function kemikShader(sh){
     if(vKes>2.5) diffuseColor.rgb=mix(vec3(.16,.035,.022),vec3(.30,.085,.045),kN(vK*420.));
     else if(vKes>1.5) diffuseColor.rgb=mix(vec3(.33,.07,.04),vec3(.74,.47,.31),smoothstep(.38,.66,.65*kN(vK*1500.)+.35*kN(vK*3100.)));
     else if(vKes>.5) diffuseColor.rgb=vec3(.84,.70,.50)*(.92+.1*kN(vK*900.));
-    diffuseColor.rgb=mix(diffuseColor.rgb,uVR*(.25+1.*dot(diffuseColor.rgb,vec3(.33))),uV);`)
+    diffuseColor.rgb=mix(diffuseColor.rgb,uVR*(.25+1.*dot(diffuseColor.rgb,vec3(.33))),uV);
+    if(uTn>0){ vec3 td=vec3(1.);
+      for(int i=0;i<10;i++){ if(i>=uTn) break; vec3 pa=vK-uTa[i].xyz,ba=uTb[i].xyz-uTa[i].xyz; float d=length(pa-ba*clamp(dot(pa,ba)/max(dot(ba,ba),1e-10),0.,1.))-uTa[i].w; if(uTb[i].w<1.5) td.x=min(td.x,d); else if(uTb[i].w<2.5) td.y=min(td.y,d); else td.z=min(td.z,d); }
+      td+=(kN(vK*900.)-.5)*.0008; vec3 ic=1.-smoothstep(vec3(-.0003),vec3(.0003),td), kn=mix(vec3(.55,.55,.85),vec3(1.),smoothstep(vec3(-.0011),vec3(-.0006),td)); float ay=.4+.9*dot(diffuseColor.rgb,vec3(.33));
+      diffuseColor.rgb=mix(mix(mix(diffuseColor.rgb,uTr[0]*ay,ic.x*kn.x),uTr[1]*ay,ic.y*kn.y),uTr[2]*ay,ic.z*kn.z); diffuseColor.a=mix(diffuseColor.a,1.,max(ic.x,max(ic.y,ic.z))*.92); }`)
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=roughness*(.86+.28*kg);')
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
     if(vKes>.5&&vKes<2.5) normal=normalize(normal+(vec3(kN(vK*1900.),kN(vK*1900.+19.),kN(vK*1900.+37.))-.5)*(vKes>1.5?.8:.22));`)
    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*(vKes>2.5?.10:vKes>1.5?.16:vKes>.5?.24:0.);');
 }
-const kemikler=new Set();
 function kemikMat(o){
   o=o||{}; const m=new THREE.MeshStandardMaterial({color:hx(o.renk||BONE),roughness:.62,metalness:0,vertexColors:true,emissive:0x000000,side:o.cift?THREE.DoubleSide:THREE.FrontSide});
-  m.userData.uV={value:0}; m.onBeforeCompile=kemikShader; m.customProgramCacheKey=()=>'kemik'; return m;
+  m.userData.uV={value:0}; m.userData.uT={n:{value:0},a:{value:TUT_BOS},b:{value:TUT_BOS}}; m.onBeforeCompile=kemikShader; m.customProgramCacheKey=()=>'kemik'; return m;
 }
 function decode(D,golge){
   const ac=s=>{ const b=atob(s), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; };
@@ -147,7 +153,7 @@ function odakla(ms,yon,side,pay){
   const sag=new THREE.Vector3(0,1,0).cross(d).normalize(), ust=d.clone().cross(sag); const iz=v=>Math.abs(v.x)*s.x+Math.abs(v.y)*s.y+Math.abs(v.z)*s.z;
   const p=pay||1.55; flyTo(c,c.clone().addScaledVector(d,Math.max(.2,uzaklik(iz(sag)*p+.03,iz(ust)*p+.03)+iz(d)/2)));
 }
-function focusRegion(k,side){ odakla(taraflilar(k,side||'R'),YON[k],side,['radius-saft','ulna-saft','humerus-saft','femur-saft','tibia-saft','fibula','torakal'].includes(k)?1.25:SID[k]?2.1:1.75); }
+function focusRegion(k,side){ odakla(taraflilar(k,side||'R'),YON[k],side,['radius-saft','ulna-saft','humerus-saft','femur-saft','tibia-saft','fibula','torakal'].includes(k)?1.25:SID[k]?{omuz:1.3,diz:1.75}[GK[SID[k].grup]]||2:1.75); }
 function focusBolge(id,side){ const b=BOLGE[id]; if(!b||id==='genel') return setView('on'); odakla(b.k.flatMap(k=>k==='pelvis'||k==='sakrum'?byRegion[k]:id==='pelvis-kalca'?byRegion[k]:taraflilar(k,side||'R')),YON_BOLGE[id],side,1.22); }
 
 /* ---------- katmanlar ve seçim ---------- */
@@ -178,8 +184,8 @@ function applyLayers(){
   SOFT.forEach(m=>{ const u=m.userData, S=SID[u.k]||{}, g=GK[S.grup], sel=matchSel(u);
     let vis=!!LAY[u.katman]&&(!g||LAY.bolge[g])&&(u.k!=='omz-deltoid'||LAY.deltoid);
     if(sb) vis=sel; else if(sel) vis=true;
-    if(EFX.hidden.has(m)||LHH.active) vis=false;
-    m.visible=vis; const mt=m.material; if(mt.emissive) mt.emissive.copy(sel?hx(0x231544):hx(0));
+    if(EFX.hidden.has(m)||LHH.active||u.es&&(u.es.visible||EFX.hidden.has(u.es))) vis=false;
+    m.visible=vis; const mt=m.material; if(mt.userData.uSec) mt.userData.uSec.value=sel?.4:0;
     matAyar(m,fade&&!sel?.16:u.dusuk?.4:1); m.renderOrder=mt.transparent?3:1; });
   if(ACC.group) ACC.group.visible=!!LAY.aksesuar&&LAY.govde&&!sb;
   showFootprints(SELX.k,SELX.side,LAY.tutunma&&!!SELX.k&&!LHH.active);
@@ -274,7 +280,7 @@ let sonKonum=new THREE.Vector3(1e9,0,0), golgeSira=0;
 function loop(now){
   requestAnimationFrame(loop);
   camTik(now); kurTik(now); incelTik(); fareTik(); strikeTick(now); fxTick(now); vurguTik();
-  if(LH.active){ lhTik(); ciz(true); }
+  if(LH.active&&lhTik()) ciz(true);
   if(Math.abs(kay.x-kay.hx)+Math.abs(kay.y-kay.hy)>.4){ kay.x+=(kay.hx-kay.x)*.16; kay.y+=(kay.hy-kay.y)*.16; uygulaKay(); ciz(); }
   controls.update();
   if(kirli<=0) return; kirli--;
