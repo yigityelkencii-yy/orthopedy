@@ -1,0 +1,23 @@
+// node panel-birak.js 8766 [parça 0-4]; parça verilmezse hepsi (yaklaşık 2,5 dk), beşi aynı anda çalışabilir
+// Telefon alt paneli: hareket sürerken başlığa ya da tutamağa dokunup türlü anlarda bırakınca panel tam yerleşiyor ve metnin sonu ekranda kalıyor mu
+const {chromium}=require('playwright');(async()=>{const p=process.argv[2]||8766,P=process.argv[3],par=i=>P===undefined||+P===i;const b=await chromium.launch();const c=await b.newContext({serviceWorkers:'block',viewport:{width:390,height:844},hasTouch:true,isMobile:true});const g=await c.newPage();let kotu=0,n=0;g.on('pageerror',e=>{kotu++;console.log('ERR',e.stack.slice(0,300))});
+await g.goto(`http://localhost:${p}/index.html#/yapi/distal-femur`);await g.waitForFunction(()=>document.body.classList.contains('hazir'),null,{timeout:60000});await g.evaluate(()=>{renderer.render=()=>{};});await g.waitForTimeout(900);
+const s=await c.newCDPSession(g);const dok=(type,x,y)=>s.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'||type==='touchCancel'?[]:[{x,y}]});
+const bak=async ad=>{await g.waitForTimeout(700);const r=await g.evaluate(()=>{const G=$('sayfaGovde');G.scrollTop=1e6;const k=sayfa.getBoundingClientRect(),a=$('alan').getBoundingClientRect(),y=(k.top-a.top)/a.height,acik=document.body.dataset.sayfa==='acik',o=G.scrollTop;G.scrollTop=0;
+  return {y:+y.toFixed(3),boy:sayfa.dataset.boy,stil:sayfa.getAttribute('style')||'',tasan:Math.round(G.getBoundingClientRect().bottom-a.bottom),kaydi:o>0,cek:!!cek,tamam:!sayfa.getAttribute('style')&&!cek&&(!acik||Math.abs(y-(sayfa.dataset.boy==='tam'?0:.42))<.01&&G.getBoundingClientRect().bottom<=a.bottom+1)}});n++;if(!r.tamam)kotu++;console.log(r.tamam?'tamam ':'KUSUR ',ad,r.tamam?r.boy:JSON.stringify(r));};
+const yarim=async()=>{await g.evaluate(()=>{cek=null;if(panelAn){panelAn.cancel();panelAn=null}panelBirak();sayfa.dataset.boy='yarim'});await g.waitForTimeout(500);};
+const yer=q=>g.evaluate(q=>{const r=document.querySelector(q).getBoundingClientRect();return [r.left+r.width/2,r.top+Math.min(14,r.height/2)]},q);
+for(const [i,yon] of ['açılırken','kapanırken'].entries()) for(const [j,q] of ['#tut','#sayfaUst'].entries()) if(par(i*2+j)) for(const bitis of ['touchEnd','touchCancel']) for(const [bas,sure] of [[60,60],[60,270],[60,400],[200,130],[200,145],[200,160],[200,500],[320,40]]){
+  await yarim(); if(yon==='kapanırken'){await g.evaluate(()=>{sayfa.dataset.boy='tam'});await g.waitForTimeout(500);}
+  await g.evaluate(()=>{sayfa.dataset.boy=sayfa.dataset.boy==='tam'?'yarim':'tam'});await g.waitForTimeout(bas);const [x,y]=await yer(q);await dok('touchStart',x,y);await g.waitForTimeout(sure);await dok(bitis);await bak(`${yon} ${q} ${bitis} ${bas}+${sure}`);}
+if(par(4)){
+// tam bitiş anında bırakma: hareketin bitiş olayıyla aynı anda
+for(const q of ['#tut','#sayfaUst']) for(const once of [true,false]){await yarim();await g.evaluate(([q,once])=>{sayfa.dataset.boy='tam';return new Promise(r=>setTimeout(()=>{const h=document.querySelector(q),o=t=>h.dispatchEvent(new PointerEvent(t,{bubbles:true,isPrimary:true,pointerId:77,pointerType:'touch',clientX:9,clientY:9})),a=panelAn,f=a.onfinish;o('pointerdown');a.onfinish=()=>{if(once)o('pointerup');f();if(!once)o('pointerup');r()}},100))},[q,once]);await bak(`bitiş anında ${q} bırakma ${once?'önce':'sonra'}`);}
+// parmak basılıyken hareket biter, sonra sürüklenir
+for(const d of [-150,120,12]){await yarim();if(d>0){await g.evaluate(()=>{sayfa.dataset.boy='tam'});await g.waitForTimeout(100);}else await g.evaluate(()=>{sayfa.dataset.boy='tam';setTimeout(()=>sayfa.dataset.boy='yarim',50)}),await g.waitForTimeout(150);const [x,y]=await yer('#sayfaUst');await dok('touchStart',x,y);await g.waitForTimeout(500);for(let i=1;i<=6;i++){await dok('touchMove',x,y+d*i/6);await g.waitForTimeout(16)}await dok('touchEnd');await bak('basılı bekle, sonra sürükle '+d);}
+// başlıkta basılıp panelin dışında bırakılan fare
+await yarim();await g.evaluate(()=>{const o=(h,t,y)=>h.dispatchEvent(new PointerEvent(t,{bubbles:true,isPrimary:true,pointerId:1,pointerType:'mouse',clientX:9,clientY:y}));o($('sayfaUst'),'pointerdown',400);o(canvas,'pointerup',398)});await bak('panelin dışında bırakma');
+// basılıyken sayfa değişir
+await yarim();{const [x,y]=await yer('#sayfaUst');await dok('touchStart',x,y);await g.evaluate(()=>location.hash='#/');await g.waitForTimeout(600);await dok('touchEnd');await bak('basılıyken panel kapanır');await g.evaluate(()=>location.hash='#/yapi/distal-femur');await bak('yeniden açılır');}
+}
+console.log(kotu?`${kotu} KUSUR / ${n}`:`hepsi tamam (${n})`);await b.close();process.exit(kotu?1:0);})().catch(e=>{console.log('HATA',e.message);process.exit(1)});
