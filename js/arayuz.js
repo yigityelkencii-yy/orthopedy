@@ -306,6 +306,8 @@ function seritCiz(){ const s=$('serit'); s.textContent=''; if(D.sayfa==='ev') BO
 /* ---------- fare / dokunma ---------- */
 let bas=null, fare=null; const ipucuGizle=()=>document.body.classList.add('kullandi');
 canvas.addEventListener('pointerdown',e=>{ bas={x:e.clientX,y:e.clientY}; camTween=null; menuKapat(); });
+/* tuvalin dışında bırakılan ya da yarıda kesilen sürükleme de biter; yoksa yüzey inceltme ve üzerine gelme durur */
+addEventListener('pointerup',e=>{ if(bas&&e.target!==canvas){ bas=null; ipucuGizle(); } },true); addEventListener('pointercancel',()=>{ bas=null; },true);
 canvas.addEventListener('pointermove',e=>{ if(e.pointerType!=='touch') fare=e; });
 canvas.addEventListener('pointerleave',()=>{ fare=null; setHover(null,null); $('tip').hidden=true; });
 canvas.addEventListener('wheel',ipucuGizle,{passive:true});

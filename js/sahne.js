@@ -102,14 +102,18 @@ function saatTik(now){ const g=sonKare?Math.max(0,now-sonKare):16.7, d=g>Math.ma
 /* ---------- akıcılık: hareket sürerken kare yetişmiyorsa çözünürlük ve gölge sıklığı düşer, durunca görüntü tam çözünürlükte yeniden çizilir ---------- */
 const SEVIYE=[{k:1,g:kaba?2:1},{k:.7,g:kaba?3:2},{k:.5,g:3}];
 let sev=0, kal=0, tuvalOran=0, tuvalW=0, tuvalH=0, sevKilit=false, sevOnce=0, sonHareket=0; const sureler=[];
+/* geri yükselme: sevBekle kadar ölçüm üst üste yeterliyse bir üst seviye denenir; bekleme her denemede ikiye katlanır, böylece yavaş cihazda kalite sürekli gidip gelmez */
+let sevIyi=0, sevBekle=4, sevDene=false;
 const ekranOran=()=>Math.min(devicePixelRatio||1,2);
 function tuvalAyar(w,h){ const o=ekranOran()*SEVIYE[kal].k; if(o!==tuvalOran){ tuvalOran=o; renderer.setPixelRatio(o); } if(w!==tuvalW||h!==tuvalH){ tuvalW=w; tuvalH=h; renderer.setSize(w,h,false); } }
 function kaliteKoy(s){ if(s!==kal){ kal=s; tuvalAyar(W,H); } }
 function sevOlc(g){ // g: hareketli iki kare arasındaki süre
-  if(sevKilit||g>250||incelen&&incelen.length) return; sureler.push(g); if(sureler.length<16) return;
+  if(sevKilit&&!sev||g>250||incelen&&incelen.length) return; sureler.push(g); if(sureler.length<16) return;
   const o=sureler.sort((a,b)=>a-b)[8]; sureler.length=0;
+  if(sevDene){ sevDene=false; if(o>22){ sev++; return; } sevKilit=false; }   // yükseltme denemesi: yetişmediyse eski seviyeye dön
   if(sevOnce&&o>sevOnce*.9){ sev--; sevOnce=0; sevKilit=true; return; }   // düşürmek işe yaramadı: ekran ya da güç tasarrufu sınırı, tam kaliteye dön
-  sevOnce=0; if(o>22&&sev<SEVIYE.length-1&&ekranOran()*SEVIYE[sev+1].k>=.7){ sevOnce=o; sev++; }
+  sevOnce=0; if(o<=22){ if(sev&&++sevIyi>=sevBekle){ sevIyi=0; sevBekle=Math.min(64,sevBekle*2); sevDene=true; sev--; } return; }
+  sevIyi=0; if(!sevKilit&&sev<SEVIYE.length-1&&ekranOran()*SEVIYE[sev+1].k>=.7){ sevOnce=o; sev++; }
 }
 canvas.addEventListener('webglcontextrestored',()=>{ sonKonum.setScalar(1e9); ciz(true); }); addEventListener('visibilitychange',()=>{ if(!document.hidden) ciz(true); });
 
