@@ -365,17 +365,17 @@ let panelSon=panelUst(), panelAn=null, cek=null, cekSon=-1e9;
 function panelBirak(){ sayfa.style.height=sayfa.style.transform=''; void sayfa.offsetHeight; sayfa.style.transition=''; }
 function panelGec(t0,t1){ // üst kenar t0'dan t1'e, px
   if(panelAn) panelAn.cancel(); Object.assign(sayfa.style,{transition:'none',height:'100%',transform:`translateY(${t1}px)`});
-  const a=panelAn=sayfa.animate([{transform:`translateY(${t0}px)`},{transform:`translateY(${t1}px)`}],{duration:reduce?0:340,easing:'cubic-bezier(.22,.8,.24,1)'}); a.onfinish=()=>{ if(panelAn===a){ panelAn=null; if(!cek) panelBirak(); } };
+  const a=panelAn=sayfa.animate([{transform:`translateY(${t0}px)`},{transform:`translateY(${t1}px)`}],{duration:reduce?0:340,easing:'cubic-bezier(.22,.8,.24,1)'}); a.onfinish=()=>{ if(panelAn===a){ panelAn=null; if(!(cek&&cek.basladi)) panelBirak(); } };   // parmak yalnız basılıysa da yerleşir; sürükleniyorsa cekBirak bitirir
 }
 { const g=new MutationObserver(()=>{ const o=panelSon, y=panelSon=panelUst(), H=$('alan').clientHeight; if(o===y||o===null||!dar()) return;
     if(y!==null) return panelGec(o*H,y*H);
-    if(panelAn){ panelAn.cancel(); panelAn=null; panelBirak(); } if(o===0){ sayfa.style.height='100%'; setTimeout(()=>{ if(!panelAn&&!cek) sayfa.style.height=''; },420); } });   // kapanırken boyu değişmeden iner
+    if(panelAn){ panelAn.cancel(); panelAn=null; panelBirak(); } if(o===0){ sayfa.style.height='100%'; setTimeout(()=>{ if(!panelAn&&!(cek&&cek.basladi)) sayfa.style.height=''; },420); } });   // kapanırken boyu değişmeden iner
   g.observe(document.body,{attributes:true,attributeFilter:['data-sayfa']}); g.observe(sayfa,{attributes:true,attributeFilter:['data-boy']}); }
 sayfa.addEventListener('pointerdown',e=>{ if(dar()&&e.isPrimary&&document.body.dataset.sayfa==='acik'&&e.target.closest('#tut,#sayfaUst')&&!e.target.closest('a,.kapat')) cek={y:e.clientY,id:e.pointerId,ust:panelUst(),H:$('alan').clientHeight,basladi:false}; });
 sayfa.addEventListener('pointermove',e=>{ if(!cek||e.pointerId!==cek.id) return; const d=e.clientY-cek.y; if(!cek.basladi){ if(Math.abs(d)<7) return; cek.basladi=true; sayfa.setPointerCapture(cek.id); if(panelAn){ panelAn.cancel(); panelAn=null; } Object.assign(sayfa.style,{transition:'none',height:'100%'}); }
   cek.t=Math.max(0,Math.min(cek.H*.6,cek.ust*cek.H+d)); cek.d=d; sayfa.style.transform=`translateY(${cek.t}px)`; });
 const cekBirak=e=>{ if(!cek||e.pointerId!==cek.id) return; const c=cek; cek=null; if(!c.basladi) return; cekSon=performance.now(); const boy=c.d<-24?'tam':c.d>24?'yarim':c.ust?'yarim':'tam'; panelSon=boy==='tam'?0:.42; sayfa.dataset.boy=boy; panelGec(c.t,panelSon*c.H); };
-sayfa.addEventListener('pointerup',cekBirak); sayfa.addEventListener('pointercancel',cekBirak);
+addEventListener('pointerup',cekBirak); addEventListener('pointercancel',cekBirak);   // pencerede: panelin dışında bırakılırsa da biter
 $('tut').onclick=()=>{ if(performance.now()-cekSon>350) sayfa.dataset.boy=sayfa.dataset.boy==='tam'?'yarim':'tam'; };
 addEventListener('keydown',e=>{ if(document.querySelector('dialog[open]')) return; const yaz=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!/checkbox|radio|range/.test(e.target.type);
   if((e.key==='/'&&!yaz)||(e.key.toLowerCase()==='k'&&(e.metaKey||e.ctrlKey))){ e.preventDefault(); q.focus(); q.select(); return; }
