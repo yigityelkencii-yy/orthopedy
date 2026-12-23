@@ -1,0 +1,1772 @@
+[
+ {
+  "id": "ficat-arlet-ve-arco-2019-femur-basi-osteonekrozu",
+  "ad": "Ficat–Arlet ve ARCO 2019 femur başı osteonekrozu",
+  "sonuc": "fark var",
+  "ozet": "ARCO 2019 evreleri doğru. Ficat evre III, 1964 tanımına uyuyor; sitede kaynak gösterilen 1985 biçiminde kresent evre II–III geçişinde, evre III ise başın yuvarlaklığının bozulmasıdır.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "ARCO 2019 revizyonu MR ve grafiyi birleştirir ve evre III’ü çökme miktarına göre ayırır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Evre III, 2 mm baş çökmesine göre IIIA ve IIIB olarak ayrılıyor.",
+    "alinti": "This stage is further divided into stage IIIA (early, femoral head depression ≤2 mm)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "ARCO 2019 revizyonu (Yoon ve ark. 2020)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31866252/",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "ARCO'nun osteonekroz derlemesi (J Korean Med Sci 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8216992/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Ficat 0",
+    "sitede": "Klinik ve grafi normal",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Evre 0 klinik ve radyoloji öncesi dönem.",
+    "alinti": "Stage 0 is preclinical and preradiographic",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "In Brief: Ficat Classification (Jawad ve ark. 2012, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3830078/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Ficat 0 (ek bilgi)",
+    "sitede": "risk faktörü var (sessiz kalça)",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "“Sessiz kalça” adı doğru. Kaynakta kuşku nedeni genel risk faktörü değil, karşı kalçada kesin hastalık olması.",
+    "alinti": "The diagnosis is suspected in one hip when the other hip has definite disease",
+    "oneri": "karşı kalçada kesin hastalık varken kuşkulanılır (sessiz kalça)",
+    "kaynaklar": [
+     {
+      "baslik": "In Brief: Ficat Classification (Jawad ve ark. 2012, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3830078/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Femur başı osteonekrozu derlemesi, Tablo 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4573503/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Ficat I",
+    "sitede": "Grafi normal veya minimal osteopeni; MR pozitif; ağrı olabilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Grafi öncesi dönem, kasıkta ağrı. MR özgün tanımda yok, sonraki modifikasyonlarda eklenmiş.",
+    "alinti": "Since then the system has been modified a few times to include MRI findings",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "In Brief: Ficat Classification (Jawad ve ark. 2012, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3830078/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Ficat II",
+    "sitede": "Skleroz ve/veya kistler; femur başı küresel, kresent yok.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "1985 biçiminde evre II yoğunluk artışı, porozite ya da kist. Bir derleme tablosu evre II’yi IIa (kresent yok) ve IIb (kresent var, düzleşme yok) diye ayırıyor.",
+    "alinti": "IIb: Crescent sign without flattening of the femoral head",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Femur başı osteonekrozu derlemesi, Tablo 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4573503/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "In Brief: Ficat Classification (Jawad ve ark. 2012, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3830078/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru",
+    "secenekler": [
+     "Tablo aynı kalır (kresent evre III’te; 1964 tanımı).",
+     "Skleroz ve/veya kistler, düzleşme yok; IIa kresent yok, IIb kresent var."
+    ]
+   },
+   {
+    "yer": "Ficat III",
+    "sitede": "Kresent işareti (subkondral kırık) ve/veya başta düzleşme/çökme.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "1964 Ficat–Arlet’te kresent ve düzleşme evre 3. 1985 Ficat’ta bunlar erken evreden geç evreye geçiş bulgusu; evre 3 başın yuvarlak dış hattının bozulması ve sekestr. Güncel bir çalışma ise düzleşme/çökmeyi, kresent olsun olmasın evre III sayıyor.",
+    "alinti": "Stage 3 is characterized by disruption of the normal round contour of the head and accumulation of sequestrum",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "In Brief: Ficat Classification (Jawad ve ark. 2012, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3830078/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Ficat–Arlet ve ARCO, grafi–MR karşılaştırması, 45 kalça",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458061/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Femur başı osteonekrozu derlemesi, Tablo 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4573503/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     "Tablo aynı kalır; girişe “evre III tanımı 1964 Ficat–Arlet’e göredir” eklenir.",
+     "1985 biçimi: “Geçiş evresi (II–III): kresent işareti, başta düzleşme. III: başın küreselliği bozulmuş, sekestr; eklem aralığı korunmuş.”"
+    ]
+   },
+   {
+    "yer": "Ficat IV",
+    "sitede": "Eklem aralığı daralması ve asetabüler dejenerasyon ile ileri artrit.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Eklem aralığı daralması ve asetabulumda ikincil dejeneratif değişiklik.",
+    "alinti": "Stage IV indicates a narrowing of the joint space with secondary degenerative changes in the acetabulum",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Femur başı osteonekrozu derlemesi, Tablo 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4573503/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "In Brief: Ficat Classification (Jawad ve ark. 2012, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3830078/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "ARCO I",
+    "sitede": "Grafi normal; MR’da nekroz (bant işareti).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Grafi normal; T1 ağırlıklı MR’da düşük sinyalli bant ya da pozitif sintigrafi.",
+    "alinti": "MRI: low-signal band on T1-weighted MRI",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "ARCO'nun osteonekroz derlemesi (J Korean Med Sci 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8216992/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "ARCO 2019 revizyonu (Yoon ve ark. 2020)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31866252/",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "ARCO II",
+    "sitede": "Grafi anormal (skleroz, kist, osteopeni); subkondral kırık/çökme yok.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı tanım.",
+    "alinti": "without any evidence of subchondral fracture, fracture in the necrotic portion, or flattening of the femoral head",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "ARCO 2019 revizyonu (Yoon ve ark. 2020)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31866252/",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "ARCO'nun osteonekroz derlemesi (J Korean Med Sci 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8216992/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "ARCO IIIA",
+    "sitede": "Subkondral kırık/başta çökme ≤2 mm (erken).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı eşik.",
+    "alinti": "Femoral head depression ≤ 2 mm",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "ARCO'nun osteonekroz derlemesi (J Korean Med Sci 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8216992/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "ARCO 2019 revizyonu (Yoon ve ark. 2020)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31866252/",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "ARCO IIIB",
+    "sitede": "Başta çökme >2 mm (geç).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı eşik.",
+    "alinti": "Femoral head depression > 2 mm",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "ARCO'nun osteonekroz derlemesi (J Korean Med Sci 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8216992/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "ARCO 2019 revizyonu (Yoon ve ark. 2020)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31866252/",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "ARCO IV",
+    "sitede": "Artroz: eklem aralığı daralması, asetabulum değişiklikleri.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı tanım.",
+    "alinti": "X-ray evidence of osteoarthritis with accompanying joint space narrowing, acetabular changes, and/or joint destruction",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "ARCO 2019 revizyonu (Yoon ve ark. 2020)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31866252/",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – Kerboul",
+    "sitede": "modifiye Kerboul >240° yüksek çökme riski",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Büyük lezyon metinde >240°, şekil altında ≥240°; büyük lezyonların hepsi çökmüş. Değişiklik gerekmez.",
+    "alinti": "large lesion (combined necrotic angle > 240°)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "ARCO'nun osteonekroz derlemesi (J Korean Med Sci 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8216992/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Modifiye Kerboul (Ha ve ark. 2006)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17079365/",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – kor dekompresyon",
+    "sitede": "dönemde kor dekompresyon ± kemik grefti/hücre tedavisi düşünülebilir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Çökme öncesi dönemde dekompresyon, greft ve hücre tedavisi veriliyor.",
+    "alinti": "postcollapse lesions are less amenable to joint-preserving techniques",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Osteonekroz derlemesi, Mont ve ark. 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7508290/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – lokalizasyon",
+    "sitede": "lokalizasyon (lateral tutulum) prognozu belirler",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "JIC sınıflamasında asetabulum kenarına kadar laterale uzanan tip C2’de çökme >%90, medial 1/3’ten küçük tip A’da <%10.",
+    "alinti": "type C2 lesion extending laterally to the acetabular edge",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "ARCO'nun osteonekroz derlemesi (J Korean Med Sci 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8216992/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – artroplasti",
+    "sitede": "Çökme >2 mm sonrası artroplasti öne çıkar.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": ">2 mm çökmede ya da asetabulum tutulumunda en iyi seçenek total kalça artroplastisi; ≤2 mm’de greftle koruma denenebilir.",
+    "alinti": "For late-stage lesions with >2 mm of head depression or acetabular involvement",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Osteonekroz derlemesi, Mont ve ark. 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7508290/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Künye",
+    "sitede": "[E66, E67]",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İki künye de PubMed kaydıyla uyumlu.",
+    "alinti": "The 2019 Revised Version of Association Research Circulation Osseous Staging System of Osteonecrosis of the Femoral Head",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "ARCO 2019 revizyonu (Yoon ve ark. 2020)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31866252/",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Ficat 1985 özgün metni açık erişimde değil; tanım CORR “In Brief” yazısından okundu."
+  ]
+ },
+ {
+  "id": "pauwels-femur-boynu-kiriklari",
+  "ad": "Pauwels femur boynu kırıkları",
+  "sonuc": "fark var",
+  "ozet": "Eşikler (30° ve 50°) doğru. AO/OTA 2018 niteleyicileri ise 30° ve 70° kullanıyor. Tip III’ün AVN ve kaynamama ile ilişkisi çalışmalar arasında tutarsız.",
+  "maddeler": [
+   {
+    "yer": "Giriş – açı tanımı",
+    "sitede": "Kırık hattının yatay düzlemle yaptığı açıya göre",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Açı AP grafide yatay çizgiye göre ölçülüyor.",
+    "alinti": "degree of inclination of the fracture line measured from the horizontal on an AP radiograph",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Revisiting Pauwels' classification (2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613682/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "An update on the Pauwels classification (Wang ve ark. 2016)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5154085/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Giriş – hasta grubu",
+    "sitede": "Genç, yüksek enerjili hastalarda önemlidir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Genç hastada yüksek enerjili travmada Tip III sık.",
+    "alinti": "Femoral neck fractures typically occur in young patients as a result of high-energy trauma",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "An update on the Pauwels classification (Wang ve ark. 2016)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5154085/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Femoral neck fractures in young adults (Ly, Swiontkowski 2008)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2759588/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Açı <30°; kompresyon kuvvetleri baskın, stabil.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "0–30°, kompresyon baskın.",
+    "alinti": "Type I, with fracture line inclination from 0° to 30°",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Revisiting Pauwels' classification (2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613682/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "AO Surgery Reference, 31B1",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/femoral-neck-fracture-subcapital-impacted-or-nondisplaced/definition",
+      "tur": "AO"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Açı 30–50°; makaslama kuvvetleri ortaya çıkar.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Özgün sınır 30–50° (site doğru). 30°/70° sınırı yanlış aktarım; buna karşın AO/OTA 2018 kompendiyumunun resmî p/q/r niteleyicileri <30°, 30–70°, >70°.",
+    "alinti": "q Pauwels 2 (30 –70°)",
+    "oneri": "Açı 30–50°; makaslama kuvvetleri ortaya çıkar. (AO/OTA 2018 niteleyicilerinde üst sınır 70°’dir.)",
+    "kaynaklar": [
+     {
+      "baslik": "AO/OTA Fracture and Dislocation Classification Compendium 2018, Femur bölümü",
+      "url": "https://classification.aoeducation.org/files/download/AOOTA_Classification_2018_Compendium.pdf",
+      "tur": "özgün kaynak"
+     },
+     {
+      "baslik": "An update on the Pauwels classification (Wang ve ark. 2016)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5154085/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Revisiting Pauwels' classification (2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613682/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip III – eşik",
+    "sitede": "Açı >50° (vertikal); makaslama kuvvetleri baskın",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": ">50°, makaslama ve varus kuvveti artar.",
+    "alinti": "Type III is >50º from the horizontal",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference, 31B1",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/femoral-neck-fracture-subcapital-impacted-or-nondisplaced/definition",
+      "tur": "AO"
+     },
+     {
+      "baslik": "Revisiting Pauwels' classification (2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613682/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III – risk",
+    "sitede": "en yüksek kaynamama, varus çöküşü ve AVN riski",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Pauwels kaynamama riskinin arttığını öne sürmüş; Parker–Dynan bu ilişkiyi, Calandruccio–Anderson AVN artışını bulmamış. 209 hastalık modifiye Pauwels çalışmasında Tip III redüksiyon kaybı, kaynamama ve AVN için risk etkeni.",
+    "alinti": "did not observe a higher rate of avascular necrosis with increasing Pauwels inclination angle",
+    "oneri": "yer değiştirme ve varus çöküşü riski artar; kaynamama ve AVN ile ilişkisi çalışmalar arasında tutarsızdır",
+    "kaynaklar": [
+     {
+      "baslik": "Revisiting Pauwels' classification (2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613682/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "An update on the Pauwels classification (Wang ve ark. 2016)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5154085/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Modifiye Pauwels, 209 hasta (Wang ve ark. 2015)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26113033/",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – tespit",
+    "sitede": "Pauwels III’te paralel kanüle vidalar tek başına yetersiz kalabilir; sabit açılı implant (DHS + antirotasyon vidası, FNS), medial buttress plak",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "DHS’nin tespit gücü biyomekanik olarak daha yüksek; medial plak yük direncini artırıyor. FNS ayrıca okunmadı.",
+    "alinti": "reported a higher fixation strength with the DHS technique than with the CCS technique",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "DHS–kanüle vida meta-analizi, Pauwels II–III (2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8541281/",
+      "tur": "meta-analiz"
+     },
+     {
+      "baslik": "Pauwels III'te medial plak, mekanik çalışma",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6497711/",
+      "tur": "özgün makale (mekanik)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – ek vida",
+    "sitede": "inverted triangle + ek vida konfigürasyonları tercih edilir",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Dört vidalı dizilim biyomekanik olarak umut verici, posterior parçalanmada dördüncü vida yararlı olabilir; en iyi yöntem konusunda uzlaşı yok.",
+    "alinti": "no consensus exists regarding the optimal fixation method for these challenging fractures",
+    "oneri": "inverted triangle + ek vida konfigürasyonları tercih edilir; en iyi yöntem konusunda uzlaşı yoktur",
+    "kaynaklar": [
+     {
+      "baslik": "Pauwels III'te dört vidalı dizilim, biyomekanik çalışma (2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12486877/",
+      "tur": "özgün makale (mekanik)"
+     },
+     {
+      "baslik": "Femoral neck fractures in young adults (Ly, Swiontkowski 2008)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2759588/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – BT ile ölçüm",
+    "sitede": "BT ile yapılmalıdır",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Ortalama açı alışılmış BT’de 52,9°, boyun eksenine göre yeniden biçimlendirilmiş BT’de 68,7°.",
+    "alinti": "Difference between these two measurements on average was 15.7°",
+    "oneri": "boyun eksenine göre yeniden biçimlendirilmiş BT ile yapılmalıdır",
+    "kaynaklar": [
+     {
+      "baslik": "Pauwels açısında projeksiyon hatası (Kong ve ark. 2020)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31786132/",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – internal rotasyon",
+    "sitede": "AP grafide internal rotasyonda",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "İnternal rotasyon önerisi hiçbir kaynakta görülmedi. AO: açı en iyi ameliyatta, traksiyonla redüksiyondan sonra AP skopide belirlenir.",
+    "alinti": "The Pauwels classification can best be determined intraoperatively, once traction is applied and the fracture is reduced",
+    "oneri": "traksiyonla redüksiyondan sonra AP skopi görüntüsünde",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference, 31B1",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/femoral-neck-fracture-subcapital-impacted-or-nondisplaced/definition",
+      "tur": "AO"
+     },
+     {
+      "baslik": "An update on the Pauwels classification (Wang ve ark. 2016)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5154085/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Künye",
+    "sitede": "[E68, E69]",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Bartoníček 2001 künyesi doğrulandı; Pauwels 1935 derlemelerde aynı biçimde anılıyor.",
+    "alinti": "Correct interpretation of the original. J Orthop Trauma. 2001;15: 358-360",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Femoral neck fractures in young adults (Ly, Swiontkowski 2008)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2759588/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "An update on the Pauwels classification (Wang ve ark. 2016)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5154085/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Bartoníček 2001 tam metni ve Pauwels 1935 okunamadı; eşikler iki derleme ve AO sayfasından.",
+   "Femur boynu sistemi (FNS) önerisi için ayrı kaynak okunmadı."
+  ]
+ },
+ {
+  "id": "ao-ota-proksimal-femur-31a-trokanterik-31b-boyun-2018",
+  "ad": "AO/OTA proksimal femur (31A trokanterik, 31B boyun) – 2018",
+  "sonuc": "fark var",
+  "ozet": "Bütün kodlar 2018 kompendiyumuyla birebir uyumlu. A1.3 yazımı resmî metinle aynı ama ayırt edici posteromedial tutulum yazılmamış. A2’de kayan kalça vidası ve bazoservikal kırık cümleleri kanıttan daha kesin.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "innominate tüberkülün 3 cm distalindeki noktadan kırık hattına 135° açıyla ölçülen mesafe",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "AP grafide aynı ölçüm; açı yukarı (proksimal) yönde.",
+    "alinti": "from a reference point 3 cm below the innominate tubercle of the greater trochanter angled 135° upward to the fracture line",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference, 31A2",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-multifragmentary-pertrochanteric-incompetent-lateral-wall/definition",
+      "tur": "AO"
+     },
+     {
+      "baslik": "AO/OTA Fracture and Dislocation Classification Compendium 2018, Femur bölümü",
+      "url": "https://classification.aoeducation.org/files/download/AOOTA_Classification_2018_Compendium.pdf",
+      "tur": "özgün kaynak"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "31A1 – A1.1",
+    "sitede": "A1.1 izole tek trokanter kırığı",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Büyük (n) ya da küçük (o) trokanterin izole kırığı.",
+    "alinti": "Isolated single trochanter fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO/OTA Fracture and Dislocation Classification Compendium 2018, Femur bölümü",
+      "url": "https://classification.aoeducation.org/files/download/AOOTA_Classification_2018_Compendium.pdf",
+      "tur": "özgün kaynak"
+     },
+     {
+      "baslik": "AO Surgery Reference, 31A1.1",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-isolated-single-trochanteric/definition",
+      "tur": "AO"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "31A1 – A1.2",
+    "sitede": "A1.2 iki parçalı",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İki parçalı kırık.",
+    "alinti": "Simple two-part pertrochanteric fractures with an intact lateral wall are classified by AO/OTA as 31A1.2",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference, 31A1.2",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-simple-pertrochanteric-two-part/definition",
+      "tur": "AO"
+     },
+     {
+      "baslik": "AO/OTA Fracture and Dislocation Classification Compendium 2018, Femur bölümü",
+      "url": "https://classification.aoeducation.org/files/download/AOOTA_Classification_2018_Compendium.pdf",
+      "tur": "özgün kaynak"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "31A1 – A1.3",
+    "sitede": "A1.3 lateral duvar sağlam (>20,5 mm)",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Kompendiyumdaki resmî ad sitedekiyle aynı (“Lateral wall intact (>20.5 mm) fracture”). Ancak lateral duvar A1.2’de de sağlam; AO’ya göre A1.3’ü ayıran posteromedial tutulum. Üçüncü parça çoğunlukla posteromedial korteksi içeren koronal parçadır; küçük trokanter seyrek kopar.",
+    "alinti": "Simple pertrochanteric fractures with posteromedial involvement and an intact lateral wall are classified by AO/OTA as 31A1.3",
+    "oneri": "A1.3 posteromedial tutulumlu, lateral duvar sağlam (>20,5 mm)",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference, 31A1.3",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-simple-pertrochanteric-with-posteromedial-involvement/definition",
+      "tur": "AO"
+     },
+     {
+      "baslik": "AO/OTA Fracture and Dislocation Classification Compendium 2018, Femur bölümü",
+      "url": "https://classification.aoeducation.org/files/download/AOOTA_Classification_2018_Compendium.pdf",
+      "tur": "özgün kaynak"
+     },
+     {
+      "baslik": "AO Surgery Reference, 31A1.2",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-simple-pertrochanteric-two-part/definition",
+      "tur": "AO"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "31A2",
+    "sitede": "Çok parçalı pertrokanterik, lateral duvar yetersiz (≤20,5 mm)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kompendiyumda aynı (≤20,5 mm); ek metinde ve AO sayfasında “<20,5 mm”.",
+    "alinti": "Fractures with an incompetent lateral wall (≤20.5 mm) are unstable after reduction",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference, 31A2",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-multifragmentary-pertrochanteric-incompetent-lateral-wall/definition",
+      "tur": "AO"
+     },
+     {
+      "baslik": "AO/OTA Fracture and Dislocation Classification Compendium 2018, Femur bölümü",
+      "url": "https://classification.aoeducation.org/files/download/AOOTA_Classification_2018_Compendium.pdf",
+      "tur": "özgün kaynak"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "31A2 – alt gruplar",
+    "sitede": "A2.2 bir ara parça; A2.3 iki veya daha fazla ara parça.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı; kompendiyumda A2.1 yok.",
+    "alinti": "With 2 or more intermediate fragments",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO/OTA Fracture and Dislocation Classification Compendium 2018, Femur bölümü",
+      "url": "https://classification.aoeducation.org/files/download/AOOTA_Classification_2018_Compendium.pdf",
+      "tur": "özgün kaynak"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "31A3",
+    "sitede": "A3.1 basit oblik (ters oblik); A3.2 basit transvers; A3.3 kama veya çok parçalı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Alt gruplar aynı. “Ters oblik” 31A3 grubunun tümü için kullanılıyor.",
+    "alinti": "They are often called reverse oblique fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference, 31A3",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-intertrochanteric/definition",
+      "tur": "AO"
+     },
+     {
+      "baslik": "AO/OTA Fracture and Dislocation Classification Compendium 2018, Femur bölümü",
+      "url": "https://classification.aoeducation.org/files/download/AOOTA_Classification_2018_Compendium.pdf",
+      "tur": "özgün kaynak"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "31B1",
+    "sitede": "B1.1 valgus impakte, B1.2 deplase değil, B1.3 deplase",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "Valgus impacted fracture Nondisplaced fracture Displaced fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO/OTA Fracture and Dislocation Classification Compendium 2018, Femur bölümü",
+      "url": "https://classification.aoeducation.org/files/download/AOOTA_Classification_2018_Compendium.pdf",
+      "tur": "özgün kaynak"
+     },
+     {
+      "baslik": "AO Surgery Reference, 31B1",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/femoral-neck-fracture-subcapital-impacted-or-nondisplaced/definition",
+      "tur": "AO"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "31B2",
+    "sitede": "B2.1 basit, B2.2 parçalı, B2.3 makaslama",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "Simple fracture Multifragmentary fracture Shear fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO/OTA Fracture and Dislocation Classification Compendium 2018, Femur bölümü",
+      "url": "https://classification.aoeducation.org/files/download/AOOTA_Classification_2018_Compendium.pdf",
+      "tur": "özgün kaynak"
+     },
+     {
+      "baslik": "AO Surgery Reference, 31B2.3",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/femoral-neck-fracture-transcervical-shear-fracture/definition",
+      "tur": "AO"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "31B3",
+    "sitede": "Bazoservikal kırık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "Basicervical femoral neck fractures are classified by AO/OTA as 31B3",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference, 31B3",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/femoral-neck-fracture-basicervical/definition",
+      "tur": "AO"
+     },
+     {
+      "baslik": "AO/OTA Fracture and Dislocation Classification Compendium 2018, Femur bölümü",
+      "url": "https://classification.aoeducation.org/files/download/AOOTA_Classification_2018_Compendium.pdf",
+      "tur": "özgün kaynak"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "31C",
+    "sitede": "Femur başı kırıkları (C1 split, C2 depresyon).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "Group: Femur, proximal end segment, femoral head, depression fracture 31C2",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO/OTA Fracture and Dislocation Classification Compendium 2018, Femur bölümü",
+      "url": "https://classification.aoeducation.org/files/download/AOOTA_Classification_2018_Compendium.pdf",
+      "tur": "özgün kaynak"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – implant",
+    "sitede": "Lateral duvar ≤20,5 mm (A2) ve A3 kırıklarında kayan kalça vidası yetersiz kalır; sefalomedüller çivi tercih edilir.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Hsu 2013: <20,5 mm’de tek başına DHS önerilmez. 890 hastada kalkar sağlamsa kalınlık revizyonla ilişkisiz. 18 RKÇ’de (A2–A3) mortalite benzer, yeniden ameliyat farkı anlamsız; kayan vidada kaynamama ve enfeksiyon daha sık. A3’te çivi ilk seçenek.",
+    "alinti": "LWT was not associated with risk of revision surgery in patients with an ITF fixed with a SHS when the calcar was intact",
+    "oneri": "Lateral duvar ≤20,5 mm (A2) olduğunda kayan kalça vidasıyla ikincil lateral duvar kırığı riski artar; A2 ve özellikle A3 kırıklarında sefalomedüller çivi tercih edilir.",
+    "kaynaklar": [
+     {
+      "baslik": "Lateral duvar kalınlığı ve kayan kalça vidası, 890 hasta (Chen ve ark. 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10859223/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Lateral femoral wall thickness (Hsu ve ark. 2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23908432/",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "31-A2 ve A3'te çivi–kayan kalça vidası, 18 RKÇ meta-analizi (2026)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42343289/",
+      "tur": "meta-analiz (özet)"
+     },
+     {
+      "baslik": "Ters oblik 31A3 kırıklarında sefalomedüller çivi (2022)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9568432/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – bazoservikal",
+    "sitede": "Bazoservikal kırıklar biyomekanik olarak trokanterik kırık gibi davranır.",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Benzer olan implant seçimi önerisi; derlemeye göre kırık intertrokanterik kırıktan daha instabil. Revizyon oranı çivide %8, kayan kalça vidasında %7.",
+    "alinti": "the basicervical femoral neck fractures are more instable than intertrochanteric fractures",
+    "oneri": "Bazoservikal kırıklarda trokanterik kırıklara benzer implantlar kullanılır, ancak bu kırıklar daha instabil kabul edilir.",
+    "kaynaklar": [
+     {
+      "baslik": "Bazoservikal kırık derlemesi (Yoo ve ark. 2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7724026/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Bazoservikal kırık sistematik derlemesi (Dekhne ve ark. 2021)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33779387/",
+      "tur": "sistematik derleme (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Künye",
+    "sitede": "[E1]",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "2018 kompendiyumu, J Orthop Trauma 32(1) ek sayısı.",
+    "alinti": "J Orthop Trauma • Volume 32, Number 1 Supplement, January 2018",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO/OTA Fracture and Dislocation Classification Compendium 2018, Femur bölümü",
+      "url": "https://classification.aoeducation.org/files/download/AOOTA_Classification_2018_Compendium.pdf",
+      "tur": "özgün kaynak"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "AAOS 2021 kılavuzunun kendisi okunmadı."
+  ]
+ },
+ {
+  "id": "fielding-subtrokanterik-kiriklar",
+  "ad": "Fielding subtrokanterik kırıklar",
+  "sonuc": "fark var",
+  "ozet": "Tip II–III mesafelerinde hakemli kaynaklar çelişiyor: iki yazı siteyle aynı (2,5–5 ve 5–7,5 cm), bir yazı bitişik birer inçlik bölgeler veriyor. Özgün makaleler okunamadı. Bifosfonat ASBMR 2013’te ölçüt değil.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Subtrokanterik kırıklarda kırık hattının küçük trokantere göre seviyesi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kırığın anatomik yerine dayanıyor.",
+    "alinti": "His classification focused predominantly on the anatomic location of the fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Russell-Taylor (Rizkalla ve ark. 2019, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6345285/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Küçük trokanter seviyesinde.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Küçük trokanterin üst ve alt sınırı arası.",
+    "alinti": "Type 1, fracture between the upper and lower borders of the lesser trochanter",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Subtrokanterik kaynamamada kilitli çivi (Wu 2009, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2600999/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Classifications in Brief: Russell-Taylor (Rizkalla ve ark. 2019, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6345285/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Subtrokanterik kırık çalışması, Fielding 1973'ü aktarıyor",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4887449/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Küçük trokanterin 2,5–5 cm distalinde.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "yüksek",
+    "kaynakta": "Rizkalla 2019 ve PMC4887449: 2,5–5 cm (siteyle aynı). Wu 2009, Fielding 1973’e dayanarak: Tip 1’in hemen distalindeki bir inç (0–2,5 cm). Sitedeki biçimde 0–2,5 cm arası tanımsız kalıyor.",
+    "alinti": "Type 2, fracture within one inch distal to Type 1",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Subtrokanterik kaynamamada kilitli çivi (Wu 2009, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2600999/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Classifications in Brief: Russell-Taylor (Rizkalla ve ark. 2019, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6345285/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Subtrokanterik kırık çalışması, Fielding 1973'ü aktarıyor",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4887449/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru",
+    "secenekler": [
+     "Küçük trokanterin alt sınırından itibaren ilk 2,5 cm (1 inç) içinde. (Wu 2009; boşluk bırakmaz)",
+     "Küçük trokanterin 2,5–5 cm distalinde. (Rizkalla 2019; sitedeki biçim)"
+    ]
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Küçük trokanterin 5–7,5 cm distalinde.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "yüksek",
+    "kaynakta": "Rizkalla 2019 ve PMC4887449: 5–7,5 cm. Wu 2009: Tip 2’nin distalindeki bir inç (2,5–5 cm). İkinci okuma, subtrokanterik bölgenin yaygın “5 cm” tanımıyla örtüşüyor.",
+    "alinti": "Type 3, fracture within one inch distal to Type 2",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Subtrokanterik kaynamamada kilitli çivi (Wu 2009, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2600999/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Classifications in Brief: Russell-Taylor (Rizkalla ve ark. 2019, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6345285/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Subtrokanterik kırık çalışması, Fielding 1973'ü aktarıyor",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4887449/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Subtrokanterik kırık derlemesi (Jackson ve ark. 2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6230414/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru",
+    "secenekler": [
+     "Küçük trokanterin alt sınırının 2,5–5 cm distalinde. (Wu 2009)",
+     "Küçük trokanterin 5–7,5 cm distalinde. (Rizkalla 2019; sitedeki biçim)"
+    ]
+   },
+   {
+    "yer": "Klinik not – stres",
+    "sitede": "Proksimale yakın kırıklar (tip I) en yüksek mekanik stresle karşılaşır.",
+    "bulgu": "doğrulanamadı",
+    "onem": "orta",
+    "kaynakta": "Yüksek stres bölgenin tümü için yazılıyor; en yükseğinin Tip I’de olduğunu söyleyen kaynak bulunmadı. Bir seride 23 kaynamamanın hiçbiri Tip 1 değil.",
+    "alinti": "This area experiences high levels of stress",
+    "oneri": "Subtrokanterik bölge yüksek mekanik stresle karşılaşır.",
+    "kaynaklar": [
+     {
+      "baslik": "Subtrokanterik kırık derlemesi (Jackson ve ark. 2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6230414/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Subtrokanterik kaynamamada kilitli çivi (Wu 2009, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2600999/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "teyit edilemedi",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – atipik kırık",
+    "sitede": "Atipik femur kırığı ölçütleri (bifosfonat; lateral kortekste transvers başlangıç, medial spike, lateral kortikal kalınlaşma) ayrıca değerlendirilmelidir (ASBMR 2013).",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "İlaç ilişkisi 2013’te tanımdan çıkarılmış; ayrıca sorgulanması isteniyor. Tanı için beş majör ölçütten en az dördü gerekir.",
+    "alinti": "these associations should be sought rather than be included in the case definition",
+    "oneri": "Atipik femur kırığı ölçütleri (lateral kortekste transvers başlangıç, medial spike, lateral kortikal kalınlaşma; beş majör ölçütten en az dördü) ayrıca değerlendirilmelidir; bifosfonat kullanımı ölçüt değildir ama sorgulanmalıdır (ASBMR 2013).",
+    "kaynaklar": [
+     {
+      "baslik": "ASBMR görev grubu ikinci raporu (Shane ve ark. 2014)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23712442/",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Atipik femur kırığı derlemesi, Tablo 1: ASBMR 2013 ölçütleri (2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12504398/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – atipik kırık, radyoloji",
+    "sitede": "lateral kortekste transvers başlangıç, medial spike, lateral kortikal kalınlaşma",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Üçü de majör ölçüt; medial spike tam kırıkta görülebilir.",
+    "alinti": "The fracture line originates at the lateral cortex and is substantially transverse in its orientation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Atipik femur kırığı derlemesi, Tablo 1: ASBMR 2013 ölçütleri (2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12504398/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Künye",
+    "sitede": "[E71]",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "1966 künyesi PubMed’de aynı (122:555–560). Mesafeleri aktaran makaleler Fielding 1973’ü (Clin Orthop 92:86–99) kaynak gösteriyor.",
+    "alinti": "Subtrochanteric fractures.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Fielding, Magliato 1966",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/5908666/",
+      "tur": "künye"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Fielding–Magliato 1966 ve Fielding 1973 tam metinleri: Tip II ve III kaç inç, küçük trokanterin hangi kenarından? Açık erişimde yok; kesin karar için kütüphaneden bakılmalı."
+  ]
+ },
+ {
+  "id": "dorr-proksimal-femur-kanal-morfolojisi",
+  "ad": "Dorr proksimal femur kanal morfolojisi",
+  "sonuc": "fark var",
+  "ozet": "Tip tanımları, adlar ve hasta profili doğru. CFI’nin Türkçe adı yanlış; Noble’ın tanımında payda kanal istmusu. İlk turun Dorr oranı eşikleri özgün serinin ortalamalarıyla bağdaşmıyor.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Kalça artroplastisinde femoral stem seçimi için proksimal femur kortikal kalınlığı ve kanal şekli.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı amaç.",
+    "alinti": "The Dorr classification evaluates the quality of the proximal femur according to radiographic, biochemical, and histologic data",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Dorr (Wilkerson, Fernando 2020, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371079/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip A – morfoloji",
+    "sitede": "Kalın korteksler, dar diyafiz kanalı",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "Type A indicates thick and distinct cortices seen on AP and lateral radiographs",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Dorr (Wilkerson, Fernando 2020, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371079/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip A – ad",
+    "sitede": "A – Huni (champagne flute)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "“Funnel shape” ve “champagne flute” ikisi de Tip A için kullanılıyor; ilk turun huniyi Tip B’ye bağlaması yanlış.",
+    "alinti": "creating a narrow diaphyseal canal and “funnel shape” of the proximal femur",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Dorr (Wilkerson, Fernando 2020, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371079/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Tip A – hasta",
+    "sitede": "genç erkek",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Özgün çalışmada genç, daha kilolu ve erkek hastalarda sık.",
+    "alinti": "this type was more frequently found in younger, heavier, and male patients",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Dorr (Wilkerson, Fernando 2020, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371079/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip A – sap",
+    "sitede": "Çimentosuz sapa çok uygun",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Düz, kamalı, proksimal gözenekli kaplı sapa uygun.",
+    "alinti": "typically accommodate a flat, tapered, proximally porous coated stem",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Dorr (Wilkerson, Fernando 2020, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371079/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip A – uyumsuzluk",
+    "sitede": "proksimal–distal uyumsuzluk olabilir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Dar metadiyafiz, sapın metafize oturmadan distalde takılmasına yol açabilir.",
+    "alinti": "causing the implant to engage or get “caught up” distally before maximizing their fit in the metaphysis",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Dorr (Wilkerson, Fernando 2020, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371079/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip B",
+    "sitede": "Orta korteks kalınlığı, kanal genişlemesi; çoğu hasta.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Medial ve posterior kortekste kayıp, geniş kanal. 106 hastalık seride 59’u Tip B.",
+    "alinti": "Type B indicates bone loss from the medial and posterior cortices resulting in a wider diaphyseal canal",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Dorr (Wilkerson, Fernando 2020, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371079/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Kısa sap ve proksimal femur morfolojisi, 106 hasta (Luger ve ark. 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8686665/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip B – sap",
+    "sitede": "Hem çimentolu hem çimentosuz uygundur.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "will typically accommodate most stem designs, both cemented and uncemented",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Dorr (Wilkerson, Fernando 2020, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371079/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip C – morfoloji",
+    "sitede": "İnce korteksler, geniş kanal; yaşlı/osteoporotik.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Soba borusu görünümü; zayıf, yaşlı ve kadın hastalarda sık.",
+    "alinti": "were more often found in thinner, elderly, and female patients",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Dorr (Wilkerson, Fernando 2020, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371079/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip C – çimentolu sap",
+    "sitede": "Çimentolu stem tercih edilir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "have a geometry that often favors the use of a cemented stem",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Dorr (Wilkerson, Fernando 2020, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371079/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip C – çimentosuz risk",
+    "sitede": "çimentosuz stemde periprostetik kırık ve çökme riski artar",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "düşük",
+    "kaynakta": "Derleme kırık ve erken çökme riskinden söz ediyor; 48 Dorr C hastalık eşleştirilmiş çalışmada kamalı sapla fark yok (1,4’e karşı 1,2 mm).",
+    "alinti": "stable fixation for patients with Dorr C bone quality without increased complications with respect to fracture or subsidence",
+    "oneri": "çimentosuz stemde periprostetik kırık ve çökme riski artabilir",
+    "kaynaklar": [
+     {
+      "baslik": "Dorr C'de kamalı çimentosuz sap (2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10477656/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Classifications in Brief: Dorr (Wilkerson, Fernando 2020, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371079/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – CFI adı",
+    "sitede": "Kanal–kalça indeksi (CFI;",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "CFI “canal flare index”: kanal genişleme indeksi. Dorr’dan önce Noble tanımlamış.",
+    "alinti": "Noble et al. [24] measured the canal flare index",
+    "oneri": "Kanal genişleme indeksi (canal flare index, CFI; Noble 1988;",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Dorr (Wilkerson, Fernando 2020, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371079/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Dorr ve Noble sınıflamaları ile osteointegrasyon (2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11470665/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – CFI ölçümü",
+    "sitede": "küçük trokanterin 2 cm üstü/10 cm altı oranı",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Noble: küçük trokanterin 20 mm proksimalindeki kanal genişliği / istmus kanal genişliği. 10 cm distalden ölçüm bir çalışmadaki uyarlama; 10 cm distal düzeyi asıl kortikal indekse ait.",
+    "alinti": "the intracortical width of the proximal femur 20 mm proximal to the lesser trochanter to the intracortical width of the canal isthmus",
+    "oneri": "küçük trokanterin 2 cm üstündeki kanal genişliğinin istmustaki kanal genişliğine oranı; <3 soba borusu, 3–4,7 normal, 4,7–6,5 champagne flute",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Dorr (Wilkerson, Fernando 2020, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371079/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Dorr ve Noble sınıflamaları ile osteointegrasyon (2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11470665/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – Dorr oranı",
+    "sitede": "kortikal indeks ile nicelleştirilebilir",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Kortikal indeks küçük trokanterin 10 cm distalinde ölçülür: A 0,58, B 0,50, C 0,42. Kanal/kalkar oranı için bazı yazılar <0,5 / 0,5–0,75 / >0,75 veriyor; özgün seride ortalamalar 0,57 / 0,59 / 0,64 olduğundan bu eşikler tip ayırt etmez, eklenmemeli.",
+    "alinti": "Cortical indices were higher in Type A bone (0.58 ± 0.01) than in Type B bone",
+    "oneri": "kortikal indeks (küçük trokanterin 10 cm distalinde; ortalama A 0,58, B 0,50, C 0,42) ile nicelleştirilebilir",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Dorr (Wilkerson, Fernando 2020, CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371079/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Medial kalkar yoğunluğu ve Dorr C (2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11248435/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Künye",
+    "sitede": "[E72]",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Bone 1993;14:231–242 doğrulandı.",
+    "alinti": "Structural and cellular assessment of bone quality of proximal femur",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Dorr ve ark. 1993, Bone",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8363862/",
+      "tur": "künye"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Dorr 1993 ve Noble 1988 özgün metinleri okunamadı; tanımlar CORR “Classifications in Brief” yazısından."
+  ]
+ },
+ {
+  "id": "vancouver-periprostetik-femur-kiriklari-kalca-artroplastisi",
+  "ad": "Vancouver periprostetik femur kırıkları (kalça artroplastisi)",
+  "sonuc": "uyumlu",
+  "ozet": "Bütün tip tanımları ve tedavi notları açık erişim derlemelerle uyumlu; ilk turda doğrulanamayan B1, B3 ve C tedavi notları tam metinden teyit edildi.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "yerleşim, stem stabilitesi ve kemik stoku",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Üç etken aynı.",
+    "alinti": "location, stability of the implant, and the surrounding bone stock",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Vancouver sınıflaması derlemesi (CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3069264/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Periprostetik kırık derlemesi (EFORT Open Rev 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7845569/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "AG",
+    "sitede": "Büyük trokanter kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "AG, greater trochanter fracture; AL, lesser trochanter fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periprostetik kırık derlemesi (EFORT Open Rev 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7845569/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "AL",
+    "sitede": "Küçük trokanter kırığı (geniş calcar tutulumu stem stabilitesini bozabilir).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Proksimal medial korteksi içeren küçük trokanter kırığı sapı gevşetebilir.",
+    "alinti": "includes a segment of the proximal medial femoral cortex, is associated with destabilization of the stem",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "“Clamshell” kırık çalışması, Tablo 3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3890210/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Vancouver sınıflaması derlemesi (CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3069264/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "B1",
+    "sitede": "Stem çevresinde/ucunda kırık; stem sağlam tespitli.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "type-B1 fractures occur around a well-fixed component",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periprostetik femur kırığı derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3598446/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Periprostetik kırık derlemesi (EFORT Open Rev 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7845569/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "B2",
+    "sitede": "Stem çevresinde kırık; stem gevşek, kemik stoku yeterli.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "the component is loose but has sufficient bone stock for straightforward revision surgery",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periprostetik femur kırığı derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3598446/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "B3",
+    "sitede": "Stem gevşek ve kemik stoku yetersiz (ağır osteoliz/kominüsyon).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "the component is loose, with substantial osteolysis and bone loss",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periprostetik femur kırığı derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3598446/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "C",
+    "sitede": "Kırık stem ucunun çok distalinde; stemden bağımsız tedavi edilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "Type-C fractures occur well distal to the stem, so implant stability is not an issue",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periprostetik femur kırığı derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3598446/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Periprostetik kırık derlemesi (EFORT Open Rev 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7845569/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – B1",
+    "sitede": "B1 → ORIF (kilitli plak ± serklaj, allogreft strut)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kablo–plak, kilitli plak, kortikal strut ya da bileşimleri; en iyi yöntemde uzlaşı yok.",
+    "alinti": "cables and plates, compression plates, cortical struts, locking plates or a combination of the above",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periprostetik kırık derlemesi (EFORT Open Rev 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7845569/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – B2",
+    "sitede": "B2 → revizyon (distal tespitli uzun stem, modüler konik)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Uzun gözenekli kaplı ya da konik yivli modüler sap. Seçilmiş hastada yalnız tespit de bildirilmiş.",
+    "alinti": "a long porous-coated cementless stem41,76 or tapered fluted modular titanium stem",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periprostetik kırık derlemesi (EFORT Open Rev 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7845569/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – B3",
+    "sitede": "B3 → revizyon + kemik grefti, proksimal femur allograft–protez kompoziti veya tümör protezi",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Üç seçenek de derlemede var.",
+    "alinti": "femoral component revision, proximal femoral allograft, or proximal femoral replacement",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periprostetik kırık derlemesi (EFORT Open Rev 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7845569/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Vancouver sınıflaması derlemesi (CORR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3069264/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – C",
+    "sitede": "implantlar arasında stres yükseltici bırakmamak",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Plak proksimalde sapla örtüştürülür.",
+    "alinti": "these fractures are treated with an overlap of the plate proximally over the stem to avoid stress risers",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periprostetik kırık derlemesi (EFORT Open Rev 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7845569/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – gevşeklik",
+    "sitede": "Gevşekliği atlamamak için önceki grafiler, çimento mantosu ve ameliyat içi test önemlidir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Üçü de öneriliyor; B1 sanılanların %20’sinde sap ameliyatta gevşek bulunmuş.",
+    "alinti": "It is always recommended to check the stability of fixation of the prosthesis intraoperatively",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periprostetik kırık derlemesi (EFORT Open Rev 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7845569/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Periprostetik femur kırığı derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3598446/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Künye",
+    "sitede": "[E74]",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Derlemenin kaynakçasında aynı yazı var.",
+    "alinti": "Duncan CP, Masri BA. Fractures of the femur after hip replacement",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periprostetik kırık derlemesi (EFORT Open Rev 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7845569/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": []
+ }
+]

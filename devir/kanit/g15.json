@@ -1,0 +1,1404 @@
+[
+ {
+  "id": "myerson-lisfranc-tmt-kirikli-cikiklari-quenu-kuss-hardcastle-temelli",
+  "ad": "Myerson Lisfranc (TMT) kırıklı çıkıkları (Quénu–Küss / Hardcastle temelli)",
+  "sonuc": "fark var",
+  "ozet": "A, B2, C1 ve C2 tanımları derleme tam metinleriyle uyumlu. B1, okunan kaynakta yalnız birinci metatarsı kapsıyor. Diastaz eşiği kaynaklar arasında farklı. Özgün 1986 metni erişime kapalı; özetinde tip tanımı yok. Alıntılar açık erişim derlemelerden.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Quénu ve Küss (1909) homolateral, izole ve divergent tipleri tanımladı; Hardcastle (1982) A/B/C ve Myerson (1986) alt grupları ekledi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı tarihçe: 1909 homolateral/izole/divergent; 1982 Hardcastle A, B, C; 1986 Myerson alt tipleri.",
+    "alinti": "They divided injuries into three categories: homolateral, isolated, and divergent.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "The role of reduction and internal fixation of Lisfranc fracture-dislocations: a systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2989076/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lisfranc fracture-dislocations: current management (EFORT Open Rev 2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6667981/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip A",
+    "sitede": "Tüm metatarslar aynı yönde (genellikle lateral/dorsolateral) deplase; homolateral.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Beş metatars aynı yönde, mediale ya da laterale. “Genellikle lateral” sıklığı ayrıca doğrulanmadı.",
+    "alinti": "total incongruity and homolateral displacement of all five metatarsals in the same direction, either medially or laterally",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "From Missed Diagnosis to Optimal Outcomes: A Comprehensive Review of Lisfranc Injuries",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12616291/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "The role of reduction and internal fixation of Lisfranc fracture-dislocations: a systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2989076/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip B1",
+    "sitede": "Yalnız birinci metatarsın (veya birinci + ikinci) medial deplasmanı.",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "B1 yalnız birinci metatarsın medial deplasmanı (izole medial kolon). “Birinci + ikinci” okunan hiçbir kaynakta yok. Özgün metin görülemedi.",
+    "alinti": "B1, representing medial displacement affecting the first metatarsal only (isolated medial column injury)",
+    "oneri": "Yalnız birinci metatarsın medial deplasmanı.",
+    "kaynaklar": [
+     {
+      "baslik": "From Missed Diagnosis to Optimal Outcomes: A Comprehensive Review of Lisfranc Injuries",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12616291/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "The role of reduction and internal fixation of Lisfranc fracture-dislocations: a systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2989076/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip B2",
+    "sitede": "Bir veya daha fazla lateral metatarsın (2–5) lateral deplasmanı",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Lateral dört metatarsın bir ya da daha fazlasının lateral deplasmanı.",
+    "alinti": "B2, indicating lateral displacement affecting one or more of the lateral four metatarsals",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "From Missed Diagnosis to Optimal Outcomes: A Comprehensive Review of Lisfranc Injuries",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12616291/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip C1",
+    "sitede": "Birinci metatars mediale, lateral metatarsların bir kısmı laterale.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Dört metatarstan azı divergent deplase ise C1; site ile uyumlu. İlk turdaki çelişki okunan makalelerde görülmedi.",
+    "alinti": "type C injuries are subdivided as to whether all four (type C2",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "The role of reduction and internal fixation of Lisfranc fracture-dislocations: a systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2989076/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "From Missed Diagnosis to Optimal Outcomes: A Comprehensive Review of Lisfranc Injuries",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12616291/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Tip C2",
+    "sitede": "Birinci metatars mediale, tüm lateral metatarslar laterale.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Birinci metatars mediale, lateral metatarslar laterale; dördü de tutulursa C2.",
+    "alinti": "the first metatarsal is displaced medially, whereas the lateral metatarsals are displaced laterally",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "From Missed Diagnosis to Optimal Outcomes: A Comprehensive Review of Lisfranc Injuries",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12616291/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "The role of reduction and internal fixation of Lisfranc fracture-dislocations: a systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2989076/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – diastaz eşiği",
+    "sitede": "M1–M2 aralığında >2 mm genişleme",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Sistematik derleme ≥2 mm öneriyor; incelediği çalışmalarda >1, >2, >3 ve 2–5 mm kullanılmış. EFORT derlemesi aralığın 2 mm’yi aşmaması gerektiğini yazıyor (site ile uyumlu). “Karşı tarafa göre >1 mm” genel eşik olarak görülmedi.",
+    "alinti": "1st metatarsal to 2nd metatarsal diastasis of ≥ 2 mm on anteroposterior view",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Inconsistent radiographic diagnostic criteria for lisfranc injuries: a systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10680278/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lisfranc fracture-dislocations: current management (EFORT Open Rev 2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6667981/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     ">2 mm (sitedeki hâli; EFORT 2019)",
+     "≥2 mm (2023 sistematik derlemesinin önerisi)"
+    ]
+   },
+   {
+    "yer": "Klinik not – hizalanma ve fleck",
+    "sitede": "ikinci metatars medial kenarının orta kuneiform medial kenarıyla hizasızlığı ve “fleck” işareti (Lisfranc bağ avülsiyonu) önemlidir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İkinci metatars ile orta kuneiform medial kenarları hizalı olmalı; fleck işareti Lisfranc bağı avülsiyonu.",
+    "alinti": "Loss of alignment between the medial border of the second metatarsal and the medial border of the middle cuneiform is another critical finding.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "From Missed Diagnosis to Optimal Outcomes: A Comprehensive Review of Lisfranc Injuries",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12616291/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lisfranc fracture-dislocations: current management (EFORT Open Rev 2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6667981/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – tedavi",
+    "sitede": "ORIF (transartiküler vida/dorsal köprü plak) veya primer artrodez (özellikle saf bağ yaralanmalarında) tercih edilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Randomize çalışmada saf bağ yaralanmasında primer artrodez ORIF’ten iyi sonuç verdi. Transartiküler vida ve dorsal köprü plak seçenekleri derlemelerde var. Smith meta-analizi gibi karşı veriler de bulunuyor.",
+    "alinti": "A primary stable arthrodesis of the medial two or three rays appears to have a better short and medium-term outcome",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Treatment of primarily ligamentous Lisfranc joint injuries (Ly & Coetzee 2006, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16510816/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Lisfranc fracture-dislocations: current management (EFORT Open Rev 2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6667981/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Updates on Lisfranc Complex Injuries (Foot Ankle Orthop 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8702936/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Myerson 1986 (Foot Ankle 6:225–242): B1 ve C1 tanımının özgün şekli; tam metin erişime kapalı."
+  ]
+ },
+ {
+  "id": "nunley-vertullo-atletik-orta-ayak-lisfranc-burkulmalari",
+  "ad": "Nunley–Vertullo atletik orta ayak (Lisfranc) burkulmaları",
+  "sonuc": "fark var",
+  "ozet": "Evre mantığı ve tedavi özgün özetle uyumlu; özgün özette milimetre yok. Evre II alt sınırı ikincil kaynaklarda 1 mm ve 2 mm olarak ikiye ayrılıyor. Evre III’te >5 mm birden çok derlemede var.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Düşük enerjili Lisfranc bağ yaralanmalarının klinik ve yük verdirilmiş grafi bulgularıyla evrelemesi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "15 sporcuda yük verdirilmiş grafi ve kemik sintigrafisiyle evreleme.",
+    "alinti": "Weightbearing radiographs and bone scintigrams were used to diagnose midfoot sprains in 15 athletes",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classification, investigation, and management of midfoot sprains (Nunley & Vertullo 2002, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12435655/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre I – tanım",
+    "sitede": "yük verdirilmiş AP grafide M1–M2 diastazı yok, ark yüksekliği korunmuş (kemik sintigrafisi/MR pozitif).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Grafide deplasman yok, sintigrafi pozitif. MR özgün ölçüt değil; sonradan eklenmiş.",
+    "alinti": "Stage I signifies clinical mid-foot pain with normal radiographs and positive scintigraphy.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Lisfranc Sports Injuries: What Do We Know So Far?",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10641664/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Classification, investigation, and management of midfoot sprains (Nunley & Vertullo 2002, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12435655/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "From Missed Diagnosis to Optimal Outcomes: A Comprehensive Review of Lisfranc Injuries",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12616291/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre I – tedavi",
+    "sitede": "Yük verdirmeden alçı/bot 6 hafta.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Altı hafta yük verdirmeden kısa bacak alçı ya da bot.",
+    "alinti": "non-weight-bearing in a short leg cast or boot for six weeks",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "From Missed Diagnosis to Optimal Outcomes: A Comprehensive Review of Lisfranc Injuries",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12616291/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Classification, investigation, and management of midfoot sprains (Nunley & Vertullo 2002, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12435655/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre II – eşik",
+    "sitede": "M1–M2 diastazı 2–5 mm (karşı tarafa göre)",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "yüksek",
+    "kaynakta": "1–5 mm: beş derleme. 2–5 mm: EFORT derlemesi ve iki özgün çalışma. Özgün makaleden veri çıkaran sistematik derleme, tanı ölçütünü karşı tarafla karşılaştırmalı >1 mm olarak kaydetmiş; bu 1 mm’yi destekliyor. 2–5 mm, Faciszewski 1990 ölçütüyle aynı. Özgün özette mm yok.",
+    "alinti": "Stage II injuries demonstrate 1-5 mm diastasis between the first and second metatarsals on weight-bearing radiographs",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "From Missed Diagnosis to Optimal Outcomes: A Comprehensive Review of Lisfranc Injuries",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12616291/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lisfranc Sports Injuries: What Do We Know So Far?",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10641664/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Various Flexible Fixation Techniques Using Suture Button for Ligamentous Lisfranc Injuries",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10302150/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lisfranc complex injuries management and treatment: current knowledge",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301181/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Percutaneous fixation of Lisfranc joint injuries: A systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6939019/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Inconsistent radiographic diagnostic criteria for lisfranc injuries: a systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10680278/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lisfranc fracture-dislocations: current management (EFORT Open Rev 2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6667981/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "High- and Low-Energy Lisfranc Injuries: A Prospective Study",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12861123/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Anatomical Pathology of Subtle Lisfranc Injury (Sci Rep 2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6795995/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Classification, investigation, and management of midfoot sprains (Nunley & Vertullo 2002, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12435655/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     "M1–M2 diastazı 1–5 mm (karşı tarafa göre)",
+     "M1–M2 diastazı 2–5 mm (karşı tarafa göre) – sitedeki hâli",
+     "M1–M2 diastazı 1–5 mm (karşı tarafa göre; bazı kaynaklarda 2–5 mm)"
+    ]
+   },
+   {
+    "yer": "Evre II – ölçüm yeri",
+    "sitede": "M1–M2 diastazı 2–5 mm",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Okunan derlemelerin çoğu birinci–ikinci metatars arasını ölçüyor (site ile uyumlu); yalnız bir olgu serisi medial kuneiform–ikinci metatars tabanı diyor. Milimetre eşiği ayrı maddede.",
+    "alinti": "diastasis between the first and second metatarsals of 2 mm to 5 mm on the AP radiographs on weight-bearing",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Lisfranc fracture-dislocations: current management (EFORT Open Rev 2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6667981/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "From Missed Diagnosis to Optimal Outcomes: A Comprehensive Review of Lisfranc Injuries",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12616291/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lisfranc Sprain with Second Metatarsal Base Adaptive Stress Response",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8853817/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Evre II – ark ve tedavi",
+    "sitede": "ark yüksekliği kaybı yok. → Cerrahi stabilizasyon.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Evre II: ark kaybı olmayan diastaz; anatomik redüksiyon ve tespit.",
+    "alinti": "anatomic reduction with fixation for stage II (diastasis with no arch height loss)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classification, investigation, and management of midfoot sprains (Nunley & Vertullo 2002, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12435655/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre III – eşik",
+    "sitede": "Diastaz + ark yüksekliği kaybı",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Derlemeler evre III’te >5 mm diastaz ve ark kaybı veriyor. Özgün özet yalnız “ark kaybıyla diastaz” diyor.",
+    "alinti": "Stage III injuries show greater than 5 mm diastasis with loss of longitudinal arch height.",
+    "oneri": "Diastaz >5 mm + ark yüksekliği kaybı",
+    "kaynaklar": [
+     {
+      "baslik": "From Missed Diagnosis to Optimal Outcomes: A Comprehensive Review of Lisfranc Injuries",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12616291/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lisfranc Sports Injuries: What Do We Know So Far?",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10641664/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lisfranc fracture-dislocations: current management (EFORT Open Rev 2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6667981/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lisfranc complex injuries management and treatment: current knowledge",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301181/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Classification, investigation, and management of midfoot sprains (Nunley & Vertullo 2002, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12435655/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre III – ark ölçümü",
+    "sitede": "lateral grafide medial kuneiform ile 5. metatars plantar yüzü arasındaki mesafenin azalması/negatifleşmesi",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "5. metatars ile medial kuneiform plantar kenarları arası mesafe azalır. Medial kuneiform plantar kenarının 5. metatarsın altına inmesi (negatifleşme) ayrı derlemede instabilite bulgusu.",
+    "alinti": "decrease in the distance between the plantar border of the fifth metatarsal and the plantar border of the first cuneiform bone",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Lisfranc fracture-dislocations: current management (EFORT Open Rev 2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6667981/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Updates on Lisfranc Complex Injuries (Foot Ankle Orthop 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8702936/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "yük verilemiyorsa stres grafi veya yük taşıyan BT kullanılabilir.",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Yük veremeyen hastada grafi 2. haftada yinelenir, yine veremezse anestezi altında stres incelemesi yapılır. Yük taşıyan BT yüklenme gerektirir; yük veremeyen hastada seçenek değildir.",
+    "alinti": "repeat weightbearing radiographs should be attempted at the 2-week follow-up",
+    "oneri": "yük verilemiyorsa grafi 2. haftada yinelenir; yine verilemiyorsa anestezi altında stres incelemesi yapılır. Yük taşıyan BT, yük verebilen hastada kullanılabilir.",
+    "kaynaklar": [
+     {
+      "baslik": "Updates on Lisfranc Complex Injuries (Foot Ankle Orthop 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8702936/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lisfranc Injuries: Latest Updates on Diagnostics and Management",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12782322/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Nunley & Vertullo 2002 (Am J Sports Med 30:871–878): evre II alt sınırı 1 mm mi 2 mm mi; tam metin erişime kapalı."
+  ]
+ },
+ {
+  "id": "sangeorzan-navikuler-govde-kiriklari",
+  "ad": "Sangeorzan naviküler gövde kırıkları",
+  "sonuc": "fark var",
+  "ozet": "Üç tipin düzlemi ve ön ayak deplasman yönü özgün özetle uyumlu. Tip 3’te kalkaneokuboid eklem tutulumunun sıklığı literatür derlemesinde destekleniyor. Tip 1–2 için koşulsuz ORIF ifadesi eksik.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "kırık hattı yönü, ön ayak deplasmanı ve çevre eklem tutulumuna göre sınıflaması",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kırık hattının yönü, çevre eklemlerin bozulma paterni ve ayağın deplasman yönü.",
+    "alinti": "the direction of the fracture line, the pattern of disruption of the surrounding joints, and the direction of displacement of the foot",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Displaced intra-articular fractures of the tarsal navicular (Sangeorzan 1989, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2592390/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 1",
+    "sitede": "Koronal düzlemde transvers kırık; dorsal parça <%50; ön ayakta açılanma yok.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Özgün özet: koronal düzlem, ön ayakta açılanma yok. <%50 dorsal parça ölçütü ikincil kaynaktan; özette yok.",
+    "alinti": "the fracture line is in the coronal plane and there is no angulation of the fore part of the foot",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Displaced intra-articular fractures of the tarsal navicular (Sangeorzan 1989, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2592390/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Complications and radiographic outcomes of operatively treated navicular fractures (OTA Int 2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058650/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 1 – prognoz",
+    "sitede": "Prognoz iyi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip 1’lerin tümünde yeterli redüksiyon; kırık tipi sonuçla ilişkili.",
+    "alinti": "was achieved in all Type-1 injuries",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Displaced intra-articular fractures of the tarsal navicular (Sangeorzan 1989, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2592390/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 2",
+    "sitede": "Dorsolateralden plantar-mediale uzanan kırık; ön ayak mediale deplase",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Yön doğru; özgün tanımda ön ayakla birlikte büyük parça da mediale deplase.",
+    "alinti": "the major fragment and the fore part of the foot are displaced medially",
+    "oneri": "Dorsolateralden plantar-mediale uzanan kırık; büyük parça ve ön ayak mediale deplase",
+    "kaynaklar": [
+     {
+      "baslik": "Displaced intra-articular fractures of the tarsal navicular (Sangeorzan 1989, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2592390/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip 2 – sıklık",
+    "sitede": "(en sık tip)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Ders kitabı bölümü tip II’yi en sık tip olarak veriyor. Özgün serideki tip dağılımı görülemedi.",
+    "alinti": "a type II fracture, the most common type, has a dorsolateral to plantarmedial fracture line",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Midfoot Injuries - Musculoskeletal Key",
+      "url": "https://musculoskeletalkey.com/midfoot-injuries/",
+      "tur": "ders kitabı bölümü (ikincil)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 3",
+    "sitede": "Sagittal düzlemde parçalı kırık; ön ayak laterale deplase",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Naviküler gövdenin sagittal düzlemde parçalı kırığı; ön ayak laterale deplase.",
+    "alinti": "there is a comminuted fracture in the sagittal plane of the body of the tarsal navicular",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Displaced intra-articular fractures of the tarsal navicular (Sangeorzan 1989, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2592390/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 3 – kalkaneokuboid",
+    "sitede": "sıklıkla kalkaneokuboid eklem yaralanması ile",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Literatür derlemesi tip III’e (ve tip II’ye) sıklıkla kalkaneokuboid eklem gibi orta ayak yaralanmalarının eşlik ettiğini yazıyor. Özgün serideki oran görülemedi.",
+    "alinti": "are often associated with other midfoot injuries (calcaneocuboid joint and naviculocuneiform ligaments",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Tarsal Navicular Fracture in a Parkour Practitioner: Case Report and Literature Review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6923641/",
+      "tur": "olgu sunumu + derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Tip 3 – prognoz",
+    "sitede": "Prognoz en kötü.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Yeterli redüksiyon tip 1’de %100, tip 2’de %67, tip 3’te %50; tip sonuçla ilişkili. 2025 serisi (38 hasta) tipler arasında fark bulmadı.",
+    "alinti": "Both the type of fracture and the accuracy of the operative reduction directly correlated with the final clinical outcome.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Displaced intra-articular fractures of the tarsal navicular (Sangeorzan 1989, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2592390/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Complications and radiographic outcomes of operatively treated navicular fractures (OTA Int 2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058650/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – Tip 1–2",
+    "sitede": "Tip 1–2 ORIF",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Deplase olmayan, medial kolonu stabil kırık konservatif izlenebilir. Cerrahi: eklem uyumsuzluğu ≥2 mm, medial kolon kısalığı >3 mm, redüksiyonun sağlanamaması vb. Özgün seri yalnız deplase kırıkları içeriyor.",
+    "alinti": "joint incongruity ≥ 2 mm; medial column shortening > 3 mm; inability to attain or maintain joint reduction",
+    "oneri": "Tip 1–2 deplase ise (eklem uyumsuzluğu ≥2 mm veya medial kolon kısalığı >3 mm) ORIF, deplase değil ve medial kolon stabilse konservatif",
+    "kaynaklar": [
+     {
+      "baslik": "Tarsal Navicular Fracture in a Parkour Practitioner: Case Report and Literature Review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6923641/",
+      "tur": "olgu sunumu + derleme"
+     },
+     {
+      "baslik": "Displaced intra-articular fractures of the tarsal navicular (Sangeorzan 1989, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2592390/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – Tip 3",
+    "sitede": "tip 3’te ORIF ± köprüleyici plak/eksternal fiksatör ile medial kolon uzunluğunun korunması, ağır olgularda primer artrodez",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Medial kolon instabilse ORIF’e eksternal fiksatör eklenebilir; rekonstrükte edilemeyen olguda primer artrodez düşünülür.",
+    "alinti": "usually a non-reconstructable unstable and displaced fracture, primary arthrodesis should be considered",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Tarsal Navicular Fracture in a Parkour Practitioner: Case Report and Literature Review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6923641/",
+      "tur": "olgu sunumu + derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – Saxena",
+    "sitede": "Naviküler stres kırıkları için ayrıca Saxena BT evrelemesi kullanılır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "BT tabanlı: tip I dorsal korteks, tip II gövdeye uzanım, tip III ikinci kortekse uzanım.",
+    "alinti": "dorsal cortical break (type I), fracture propagation into the navicular body (type II), and fracture propagation into another cortex (type III)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Results of treatment of 22 navicular stress fractures (Saxena 2000, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10789100/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Sangeorzan 1989 (JBJS Am 71:1504–1510): tiplere göre hasta sayısı ve tip 3’te kalkaneokuboid tutulum oranı; tam metin erişime kapalı."
+  ]
+ },
+ {
+  "id": "main-jowett-midtarsal-chopart-yaralanmalari",
+  "ad": "Main–Jowett midtarsal (Chopart) yaralanmaları",
+  "sonuc": "fark var",
+  "ozet": "Beş kuvvet yönü ve “swivel” yaralanması özgün özette doğrulandı; swivel sitede yok. Lateral oran 12/71 (%17) ile doğrulandı. Medial ~%30 ve longitudinal ~%40 okunan hiçbir kaynakta teyit edilemedi; medial için “en sık” sitenin kendi oranlarıyla çelişiyor.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "yaralanmalarını kuvvet yönüne göre sınıflar",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "71 yaralanma deforme edici kuvvetin yönüne göre: medial, longitudinal kompresyon, lateral, plantar, ezilme.",
+    "alinti": "Seventy-one injuries have been classified according to the direction of the deforming force",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Injuries of the midtarsal joint (Main & Jowett 1975, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/234971/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Medial – sıklık",
+    "sitede": "(en sık, ~%30)",
+    "bulgu": "doğrulanamadı",
+    "onem": "orta",
+    "kaynakta": "Grup sıklıkları okunabilen kaynaklarda verilmiyor (lateral dışında); ilk turun kaynak sayfası açılmadı ya da oranı içermiyor. Yine de site longitudinali ~%40 yazdığı için “en sık” kendi içinde çelişkili.",
+    "alinti": "",
+    "oneri": "(~%30)",
+    "kaynaklar": [
+     {
+      "baslik": "Injuries of the midtarsal joint (Main & Jowett 1975, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/234971/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "teyit edilemedi",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Medial – mekanizma",
+    "sitede": "Ön ayağın inversiyonu/addüksiyonu",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Medial stres yaralanması ayağın inversiyonuyla oluşur.",
+    "alinti": "caused by inversion of the foot",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Midtarsal Fracture : Wheeless' Textbook of Orthopaedics",
+      "url": "https://www.wheelessonline.com/ortho/midtarsal_frx",
+      "tur": "Wheeless"
+     },
+     {
+      "baslik": "Chopart dislocations: a review of diagnosis, treatment and outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774188/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Medial – yapılar",
+    "sitede": "naviküler, talus başı veya medial yapıların avülsiyon/kompresyonu",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Derlemenin Main–Jowett tablosu: hafif burkulma; orta naviküler kırığı ve/veya talonaviküler çıkık; ağır medial swivel çıkığı. Talus başı okunan tabloda yok.",
+    "alinti": "Moderate—Navicular fracture and/or TNJ dislocation",
+    "oneri": "burkulma, naviküler kırığı ve/veya talonaviküler çıkık",
+    "kaynaklar": [
+     {
+      "baslik": "Chopart dislocations: a review of diagnosis, treatment and outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774188/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Swivel yaralanması",
+    "sitede": "Talonaviküler ve kalkaneokuboid eklemlerin (Chopart) yaralanmalarını kuvvet yönüne göre sınıflar.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Özgün özet medial ve lateral tiplerin içinde ilk kez tanımlanan “swivel” yaralanmasını vurguluyor. Talonaviküler eklem çıkar, kalkaneokuboid eklem sağlam kalır, kalkaneus interosseöz talokalkaneal bağ üzerinde döner.",
+    "alinti": "Included in the medial and lateral types is a hitherto undescribed tarsal rotation or \"swivel\" injury.",
+    "oneri": "Talonaviküler ve kalkaneokuboid eklemlerin (Chopart) yaralanmalarını kuvvet yönüne göre sınıflar. Medial ve lateral tipler “swivel” çıkığını da içerir: talonaviküler eklem çıkar, kalkaneokuboid eklem sağlam kalır, kalkaneus interosseöz talokalkaneal bağ üzerinde döner.",
+    "kaynaklar": [
+     {
+      "baslik": "Injuries of the midtarsal joint (Main & Jowett 1975, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/234971/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "A Fixed, Unreducible, Unstable Medial Swivel Dislocation of the Talonavicular Joint",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8219441/",
+      "tur": "olgu sunumu"
+     },
+     {
+      "baslik": "Medial swivel dislocation of the talonavicular joint",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2739503/",
+      "tur": "olgu sunumu"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Longitudinal",
+    "sitede": "Aksiyel yük ile naviküler sıkışması/parçalanması",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Longitudinal kompresyon naviküler gövde kırığına yol açar; saf longitudinal ve medial bileşenli iki alt türün prognozu farklı.",
+    "alinti": "The mechanism whereby longitudinal compression causes fractures of the body of the navicular is described",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Injuries of the midtarsal joint (Main & Jowett 1975, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/234971/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Chopart dislocations: a review of diagnosis, treatment and outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774188/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Longitudinal – sıklık",
+    "sitede": "(~%40)",
+    "bulgu": "doğrulanamadı",
+    "onem": "düşük",
+    "kaynakta": "Oran okunabilen hiçbir kaynakta görülmedi.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Injuries of the midtarsal joint (Main & Jowett 1975, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/234971/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "teyit edilemedi",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Lateral",
+    "sitede": "naviküler tüberozite avülsiyonu (~%17)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "71 olgunun 12’si lateral (%17). Naviküler tüberozite avülsiyonu lateral stres yaralanmasında sık.",
+    "alinti": "Out of 71 cases, only 12 were caused by lateral displacement of the forefoot.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "An Unusual Midfoot Dislocation Involving Naviculocuneiform and Calcaneocuboid Joint",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7815663/",
+      "tur": "olgu sunumu"
+     },
+     {
+      "baslik": "Midtarsal Fracture : Wheeless' Textbook of Orthopaedics",
+      "url": "https://www.wheelessonline.com/ortho/midtarsal_frx",
+      "tur": "Wheeless"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Lateral – nutcracker mekanizması",
+    "sitede": "kuboidin kalkaneus ile ezilmesi",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Kuboid, kalkaneus ile 4. ve 5. metatars tabanları arasında ezilir.",
+    "alinti": "cuboid is crushed between calcaneus and 4th & 5th metatarsals",
+    "oneri": "kuboidin kalkaneus ile 4–5. metatars tabanları arasında ezilmesi",
+    "kaynaklar": [
+     {
+      "baslik": "Midtarsal Fracture : Wheeless' Textbook of Orthopaedics",
+      "url": "https://www.wheelessonline.com/ortho/midtarsal_frx",
+      "tur": "Wheeless"
+     },
+     {
+      "baslik": "Cuboid Injuries",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5961267/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Plantar",
+    "sitede": "Plantar fleksiyon kuvveti; dorsal kenar avülsiyonları, kalkaneokuboid veya talonaviküler subluksasyon.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Hafif: burkulma. Ağır: genellikle iki eklemin birlikte çıkığı ya da kırıklı çıkığı. Dorsal kenar avülsiyonu okunan tabloda yok.",
+    "alinti": "Fracture-dislocation/pure-dislocation typically of both TNJ and CCJ with associated midfoot fracture",
+    "oneri": "Plantar yönlü kuvvet; burkulma ya da genellikle talonaviküler ve kalkaneokuboid eklemlerin birlikte çıkığı/kırıklı çıkığı.",
+    "kaynaklar": [
+     {
+      "baslik": "Chopart dislocations: a review of diagnosis, treatment and outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774188/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Ezilme",
+    "sitede": "Değişken patern; genellikle açık ve yüksek enerjili.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Yüksek enerjili, rastgele yönlü kuvvetler; kırık, saf çıkık ve kırıklı çıkık. “Genellikle açık” görülmedi; ilk turun ~%6 oranı da teyit edilemedi.",
+    "alinti": "Random forces of high velocity/energy causing fractures, pure-dislocations and fracture-dislocations",
+    "oneri": "Değişken patern (kırık, saf çıkık veya kırıklı çıkık); yüksek enerjili.",
+    "kaynaklar": [
+     {
+      "baslik": "Chopart dislocations: a review of diagnosis, treatment and outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774188/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – kuboid",
+    "sitede": "Kuboid nutcracker kırığında lateral kolon uzunluğunun (kemik grefti, köprü plak) korunması kritiktir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Cerrahinin amacı lateral kolon uzunluğunu korumak; greft sıklıkla gerekir.",
+    "alinti": "to maintain the length of the lateral column and restore the congruency of the articular surfaces",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Cuboid Injuries",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5961267/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – gözden kaçma",
+    "sitede": "Chopart çıkıkları standart grafide gözden kaçabilir; BT önerilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Özgün özet sık yanlış tanı aldığını yazıyor; derleme rutin BT öneriyor.",
+    "alinti": "Diagnostic recommendations included routine imaging to contain computed tomography (CT)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Chopart dislocations: a review of diagnosis, treatment and outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774188/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Injuries of the midtarsal joint (Main & Jowett 1975, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/234971/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Main & Jowett 1975 (JBJS Br 57:89–97): medial, longitudinal, plantar ve ezilme gruplarının sayıları; tam metin erişime kapalı."
+  ]
+ },
+ {
+  "id": "lawrence-botte-besinci-metatars-proksimal-kiriklari",
+  "ad": "Lawrence–Botte beşinci metatars proksimal kırıkları",
+  "sonuc": "fark var",
+  "ozet": "Üç bölgenin tanımı ve tedavisi uyumlu; “psödo-Jones” adı doğrulandı. Tek düzeltme adlandırma cümlesinde (düşük önem).",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Beşinci metatars tabanında üç anatomik bölge",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Özgün özet: Jones kırığı, proksimal diyafiz stres kırığı ve tüberozite avülsiyonu.",
+    "alinti": "At least three fracture types occur in the proximal fifth metatarsal",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Jones' fractures and related fractures of the proximal fifth metatarsal (Lawrence & Botte 1993, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8406253/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Proximal Fifth Metatarsal Fractures: Anatomy, Classification, Treatment and Complications",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5251206/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Zon 1 – tanım",
+    "sitede": "Peroneus brevis / lateral plantar fasya bandı avülsiyonu; kubo-metatarsal ekleme uzanabilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tüberozite avülsiyonu; tarsometatarsal eklem tutulabilir ya da tutulmaz.",
+    "alinti": "avulsion fractures of the tuberosity with or without involvement of the tarsometatarsal articulation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Proximal Fifth Metatarsal Fractures: Anatomy, Classification, Treatment and Complications",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5251206/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Zon 1 – sıklık ve tedavi",
+    "sitede": "En sık; iyi kaynar → semptomatik tedavi, sert taban ayakkabı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "%90’dan fazlası; konservatif tedavi, sert tabanlı ayakkabı seçenek.",
+    "alinti": "most common, accounting for more than 90% of the fifth metatarsal fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Fifth metatarsal fractures: an update on management, complications, and outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8788151/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Fifth metatarsal fractures and current treatment",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155254/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Zon 1 – ad",
+    "sitede": "(psödo-Jones)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Zon 1 için “pseudojones” adı derlemede geçiyor.",
+    "alinti": "Tuberosity avulsion fractures with or without involvement of the tarsometatarsal articulation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Fifth metatarsal fractures: an update on management, complications, and outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8788151/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Zon 2 – tanım",
+    "sitede": "Metafiz–diyafiz bileşkesi; 4–5. intermetatarsal ekleme uzanır. Vasküler havza bölgesi → kaynamama riski.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Metafiz–diyafiz bileşkesi, 4–5. intermetatarsal faset; havza bölgesi kaynamama riskini artırır.",
+    "alinti": "fractures at the metaphysis-diaphysis junction, which extend into the fourth-fifth intermetatarsal facet",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Proximal Fifth Metatarsal Fractures: Anatomy, Classification, Treatment and Complications",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5251206/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Zon 2 – tedavi",
+    "sitede": "Sporcuda intramedüller vida; diğerlerinde 6–8 hafta yük verdirmeden alçı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "6–8 hafta yük verdirmeden kısa bacak alçı; sporcuda intramedüller vida düşünülür.",
+    "alinti": "Acute zone two fractures are managed with nonweightbearing in a short leg cast for 6 to 8 wk.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Fifth metatarsal fractures and current treatment",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155254/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Zon 3 – tanım",
+    "sitede": "İntermetatarsal eklemin 1,5 cm distaline kadar",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "4–5. intermetatarsal fasetin distalinde, cismin proksimal 1,5 cm’si.",
+    "alinti": "distal to the fourth–fifth intermetatarsal facet, that is in the proximal 1.5 cm of the metatarsal shaft",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Fifth metatarsal fractures: an update on management, complications, and outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8788151/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Zon 3 – tedavi",
+    "sitede": "stres kaynaklı, kaynamama riski yüksek → sıklıkla intramedüller vida (± greft). Kavus/varus hizalanmasına dikkat.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Sporcuda intramedüller vida; gecikmiş kaynama/kaynamamada greftli ya da greftsiz cerrahi. Arka ayak varusu düzeltilmeli.",
+    "alinti": "surgical treatment with or without bone grafting is recommended",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Proximal Fifth Metatarsal Fractures: Anatomy, Classification, Treatment and Complications",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5251206/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Fifth metatarsal fractures and current treatment",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155254/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – adlandırma",
+    "sitede": "Zon 2 ve 3 sıklıkla birlikte “Jones bölgesi” olarak anılır",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "“Jones bölgesi” terimi görülmedi; “Jones kırığı” adı zon 2 ve 3 için tutarsız kullanılıyor.",
+    "alinti": "has been inconsistently used to include both Zone 2 and Zone 3 fractures",
+    "oneri": "“Jones kırığı” adı yayınlarda hem zon 2 hem zon 3 için tutarsız kullanılır",
+    "kaynaklar": [
+     {
+      "baslik": "Fifth metatarsal fractures: an update on management, complications, and outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8788151/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – erken cerrahi",
+    "sitede": "aktif hastada erken cerrahi kaynama süresini ve spora dönüşü kısaltır",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Erken cerrahi tespit kaynama ve spora dönüş süresini kısaltır.",
+    "alinti": "Early surgical fixation reduces time to healing and time to return to sports.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Diagnosis and Management of Metatarsal Fractures (AAFP 2007)",
+      "url": "https://www.aafp.org/pubs/afp/issues/2007/0915/p817.html",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Proximal Fifth Metatarsal Fractures: Anatomy, Classification, Treatment and Complications",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5251206/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Lawrence & Botte 1993 (Foot Ankle 14:358–365): zon 3’ün distal sınırının özgün metindeki hâli; tam metin erişime kapalı."
+  ]
+ },
+ {
+  "id": "torg-besinci-metatars-proksimal-diyafiz-stres-kiriklari",
+  "ad": "Torg beşinci metatars proksimal diyafiz (stres) kırıkları",
+  "sonuc": "fark var",
+  "ozet": "Üç tipin temel ölçütleri özgün özetle uyumlu. Tip II’de iki korteks tutulumu yazılmamış. Tip III’te Torg’un yöntemi küretaj + inlay grefttir; vida ayrı bir seçenektir.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Tüberozite distalindeki proksimal diyafiz kırıklarının radyolojik kronikliğe göre sınıflaması.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tüberozite distalindeki 46 kırık, radyolojik ölçütlerle akut, gecikmiş kaynama ve kaynamama olarak ayrılmış.",
+    "alinti": "Roentgenographic criteria were used to define three types of fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Fractures of the base of the fifth metatarsal distal to the tuberosity (Torg 1984, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6693447/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Dar kırık hattı, keskin kenarlar, intramedüller skleroz yok; minimal periost reaksiyonu.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Dar kırık hattı, intramedüller skleroz yok; kortikal hipertrofi/periost reaksiyonu minimal (derlemeler).",
+    "alinti": "acute fractures characterized by a narrow fracture line and absence of intramedullary sclerosis",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Fractures of the base of the fifth metatarsal distal to the tuberosity (Torg 1984, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6693447/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Fifth metatarsal fractures: an update on management, complications, and outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8788151/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Fractures of the Proximal Fifth Metatarsal (AAFP 1999)",
+      "url": "https://www.aafp.org/pubs/afp/issues/1999/0501/p2516.html",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Genişlemiş kırık hattı, periostal yeni kemik, intramedüller skleroz başlangıcı.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Hat iki korteksi de tutar; periostal yeni kemik, komşu radyolusensi, intramedüller skleroz. İlk turdaki “kanalı kısmen kapatan” ifadesi okunan kaynaklarda yok, öneriden çıkarıldı.",
+    "alinti": "a fracture line that involves both cortices with associated periosteal new bone, a widened fracture line with adjacent radiolucency",
+    "oneri": "İki korteksi de tutan, genişlemiş kırık hattı ve komşu radyolusensi; periostal yeni kemik; intramedüller skleroz.",
+    "kaynaklar": [
+     {
+      "baslik": "Fractures of the Proximal Fifth Metatarsal (AAFP 1999)",
+      "url": "https://www.aafp.org/pubs/afp/issues/1999/0501/p2516.html",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Fifth metatarsal fractures: an update on management, complications, and outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8788151/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Fractures of the base of the fifth metatarsal distal to the tuberosity (Torg 1984, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6693447/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Geniş kırık hattı, medüller kanalı tıkayan belirgin skleroz.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Tanımlayıcı ölçüt medüller kanalın sklerotik kemikle tamamen kapanması.",
+    "alinti": "non-union and complete obliteration of the medullary canal by sclerotic bone",
+    "oneri": "Geniş kırık hattı, periostal yeni kemik; medüller kanalın sklerotik kemikle tamamen kapanması.",
+    "kaynaklar": [
+     {
+      "baslik": "Fractures of the base of the fifth metatarsal distal to the tuberosity (Torg 1984, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6693447/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Fractures of the Proximal Fifth Metatarsal (AAFP 1999)",
+      "url": "https://www.aafp.org/pubs/afp/issues/1999/0501/p2516.html",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – Tip I",
+    "sitede": "Tip I yük verdirmeden alçı (veya sporcuda vida)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Yük verdirmeden alçılanan 15 akut kırığın 14’ü ortalama 7 haftada kaynadı. Sporcuda vida önerisi derlemede.",
+    "alinti": "fifteen were treated with a non-weight-bearing toe-to-knee cast, and fourteen of them healed in a mean of seven weeks",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Fractures of the base of the fifth metatarsal distal to the tuberosity (Torg 1984, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6693447/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Fifth metatarsal fractures and current treatment",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155254/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – Tip II",
+    "sitede": "tip II alçı ya da intramedüller vida",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Fonksiyonel beklentiye göre konservatif ya da cerrahi.",
+    "alinti": "Type II fractures can be treated conservatively or operatively depending on the functional demand",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Proximal Fifth Metatarsal Fractures: Anatomy, Classification, Treatment and Complications",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5251206/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Fractures of the Proximal Fifth Metatarsal (AAFP 1999)",
+      "url": "https://www.aafp.org/pubs/afp/issues/1999/0501/p2516.html",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – Tip III",
+    "sitede": "tip III intramedüller vida + kemik grefti (inlay greft)",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Torg serisi: küretaj ve delme sonrası otojen kortikokansellöz inlay greft, 20 kırığın 19’u kaynadı; özette vida yok. Derlemeler inlay grefti ve intramedüller vidayı ayrı seçenekler olarak veriyor; vidaya greft eklenebilir.",
+    "alinti": "autogenous corticocancellous graft that was inlaid after thorough curettage and drilling of the sclerotic bone",
+    "oneri": "tip III medüller küretaj + inlay kemik grefti (Torg yöntemi) veya intramedüller vida (± greft)",
+    "kaynaklar": [
+     {
+      "baslik": "Fractures of the base of the fifth metatarsal distal to the tuberosity (Torg 1984, özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6693447/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Proximal Fifth Metatarsal Fractures: Anatomy, Classification, Treatment and Complications",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5251206/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Fifth metatarsal fractures: an update on management, complications, and outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8788151/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Fifth metatarsal fractures and current treatment",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155254/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Torg 1984 (JBJS Am 66:209–214): tip II ölçütlerinin özgün metindeki tam hâli; tam metin erişime kapalı."
+  ]
+ }
+]

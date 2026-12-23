@@ -1,0 +1,1605 @@
+[
+ {
+  "id": "geissler-artroskopik-interkarpal-bag-derecelendirmesi",
+  "ad": "Geissler artroskopik interkarpal bağ derecelendirmesi",
+  "sonuc": "fark var",
+  "ozet": "Dört derecenin tablosu dört makalede okundu: sitede derece II’ye yazılan radiokarpal + midkarpal basamak derece III’e aittir; derece II’de basamak yalnız midkarpaldir. Tedavi cümlesi Geissler’in önerisine yakın, kapsülodez kaynakta yok.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Skafolunat ve lunotrikuetral bağ yaralanmalarının radiokarpal ve midkarpal portallerden artroskopik derecelendirmesi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Özgün çalışma deplase intraartiküler distal radius kırıklı 60 hastada; skafolunat ve lunotrikuetral bağ yırtıkları artroskopiyle belirlenmiş. Derece tabloları radiokarpal ve midkarpal bulguyu ayrı ayrı veriyor.",
+    "alinti": "Sixty patients who had a displaced intra-articular fracture of the distal end of the radius",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Geissler 1996, J Bone Joint Surg Am",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8613442/",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Andersson 2017, EFORT Open Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5644424/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Derece I",
+    "sitede": "Bağda hemoraji/ödem (radiokarpal görüntü); midkarpal eklemde basamak yok.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Radiokarpal aralıktan bağda incelme/gevşeme (attenuation) veya hemoraji; midkarpal eklemde uyumsuzluk yok. Kaynaklarda 'ödem' değil 'attenuation' geçiyor.",
+    "alinti": "Attenuation and/or haemorrhage of the interosseous ligament as observed from RC space. No incongruence of carpal alignment in MC space",
+    "oneri": "Radiokarpal görüntüde interosseöz bağda gevşeme/incelme (attenüasyon) veya hemoraji; midkarpal eklemde uyumsuzluk yok.",
+    "kaynaklar": [
+     {
+      "baslik": "Andersson 2017, EFORT Open Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5644424/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "El bileği artroskopisi derlemesi, Tablo 3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4796527/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Kastenberger 2020, Arch Orthop Trauma Surg",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7181439/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Derece II",
+    "sitede": "Radiokarpal ve midkarpal görüntüde inkongrüans/basamak; karpal kemikler arasında prob sokulabilecek aralık yok veya hafif.",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Derece II’de basamak yalnız midkarpal eklemdedir; radiokarpal görüntüde bağda incelme/hemoraji vardır. Radiokarpal + midkarpal basamak derece III ve IV’ün ölçütüdür. Dört makalenin tablosu okundu; üçü midkarpal, biri (Cha 2021) yalnız \"carpal space\" yazıyor. Özgün 1996 tablosu açık erişim değil.",
+    "alinti": "Incongruence/step-off seen from the midcarpal space. A slight gap (less than the width of a probe) between carpals may be present",
+    "oneri": "Radiokarpal görüntüde bağda incelme veya hemoraji; midkarpal eklemde inkongrüans/basamak. Karpal kemikler arasında prob genişliğinden az (<2 mm) hafif aralık olabilir.",
+    "kaynaklar": [
+     {
+      "baslik": "Kastenberger 2020, Arch Orthop Trauma Surg",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7181439/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Andersson 2017, EFORT Open Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5644424/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "El bileği artroskopisi derlemesi, Tablo 3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4796527/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Cha 2021, Clin Orthop Surg",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8173243/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Derece III",
+    "sitede": "Karpal kemikler arasında aralık; prob (2 mm) geçebilir.",
+    "bulgu": "eksik",
+    "onem": "yüksek",
+    "kaynakta": "Prob geçişi (>2 mm aralık) uyumlu; ancak derece III'ü II'den ayıran 'hem radiokarpal hem midkarpal aralıkta inkongrüans/basamak' ölçütü sitede yok (derece II'ye yazılmış).",
+    "alinti": "Incongruence and/or step-off of the carpal alignment are observed in both the RC and MC space. The probe may rotate and pass through the gap",
+    "oneri": "Hem radiokarpal hem midkarpal eklemde inkongrüans/basamak; prob (2 mm) karpal kemikler arasındaki aralıktan geçebilir.",
+    "kaynaklar": [
+     {
+      "baslik": "Andersson 2017, EFORT Open Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5644424/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Kastenberger 2020, Arch Orthop Trauma Surg",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7181439/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "El bileği artroskopisi derlemesi, Tablo 3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4796527/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Derece IV",
+    "sitede": "Belirgin instabilite; 2,7 mm artroskop karpal kemikler arasından geçer (“drive-through” işareti).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Her iki eklemde basamak, manipülasyonla belirgin instabilite, 2,7 mm artroskop aralıktan geçer. \"Drive-through\" ifadesi derece IV satırındadır; ilk turdaki derece III kuşkusu yersiz.",
+    "alinti": "Gross instability with manipulation is noted. A 2.7-mm arthroscope may be passed through the gap between the carpal bones",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Andersson 2017, EFORT Open Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5644424/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Kastenberger 2020, Arch Orthop Trauma Surg",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7181439/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: derece I tedavisi",
+    "sitede": "Grade I genellikle immobilizasyon",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Geissler: küçük burkulma sayılır, basit immobilizasyonla geçer. Andersson 2017 de immobilizasyon öneriyor.",
+    "alinti": "Geissler suggested immobilization of grade I injuries",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Kastenberger 2020, Arch Orthop Trauma Surg",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7181439/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Andersson 2017, EFORT Open Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5644424/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: derece II–IV tedavisi",
+    "sitede": "II–III artroskopik redüksiyon + perkütan pinleme veya kapsülodez; IV açık onarım/rekonstrüksiyon.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Geissler: II artroskopik redüksiyon + K-teli; III artroskopik veya açık redüksiyon + K-teli; IV açık redüksiyon ve onarım. Sitedeki ayrım büyük ölçüde bununla uyumlu; kapsülodez Geissler’in önerisinde yok. Kastenberger 2020 I–III’te ameliyatsız tedavi öneriyor ve III’ün tartışmalı olduğunu yazıyor; Ogawa 2013 II’yi tedavisiz bırakmış.",
+    "alinti": "arthroscopic reduction, and K-wire pinning for grade II injuries, arthroscopic or open reduction and K-wire pinning for grade III injuries",
+    "oneri": "Geissler’in önerisi: II artroskopik redüksiyon + perkütan pinleme; III artroskopik veya açık redüksiyon + pinleme; IV açık redüksiyon ve onarım. Distal radius kırığına eşlik eden I–III yaralanmalarda immobilizasyonu yeterli bulan yazarlar da vardır.",
+    "kaynaklar": [
+     {
+      "baslik": "Kastenberger 2020, Arch Orthop Trauma Surg",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7181439/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Andersson 2017, EFORT Open Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5644424/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Ogawa 2013",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3849852/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not: distal radius kırığı",
+    "sitede": "Distal radius kırıklarında eşlik eden bağ yaralanmaları sıktır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "60 hastanın 41'inde (%68) yumuşak doku yaralanması: 26 TFCC, 19 skafolunat, 9 lunotrikuetral. Yani %68 rakamı TFCC'yi de kapsıyor.",
+    "alinti": "Forty-one patients (68 per cent) had soft-tissue injuries of the wrist",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Geissler 1996, J Bone Joint Surg Am",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8613442/",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Geissler 1996 özgün tablosu (açık erişim değil; ikincil tablolar birbiriyle uyumlu)."
+  ]
+ },
+ {
+  "id": "mayo-karpal-instabilite-siniflamasi-cid-cind-cic-cia",
+  "ad": "Mayo karpal instabilite sınıflaması (CID, CIND, CIC, CIA)",
+  "sonuc": "fark var",
+  "ozet": "Dört grubun tanımı doğru. Kapitolunat açının normali kaynaklarda <30°; Larsen 1995 altı kategorili bir tanımlama şemasıdır.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Karpal instabilitenin anatomik ve patomekanik sınıflaması. [E46]",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Larsen 1995 instabiliteyi altı kategoride tanımlar; CID/CIND/CIC/CIA adları özette geçmiyor. \"Mayo sınıflaması\" adı dört grup için van der Heijden 2026’da kullanılıyor; Lee ve Elfar dört paterni Dobyns ve Linscheid’e bağlıyor.",
+    "alinti": "using six categories describing chronicity, constancy, etiology, location, direction, and pattern of the instability",
+    "oneri": "Karpal instabiliteyi patern bakımından dört gruba ayıran Mayo sınıflaması. Larsen ve ark. (1995) instabilitenin kronisite, süreklilik, etiyoloji, yerleşim, yön ve patern olmak üzere altı başlıkta tanımlanmasını önermiştir. [E46]",
+    "kaynaklar": [
+     {
+      "baslik": "Larsen 1995, J Hand Surg Am",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8522741/",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "van der Heijden 2026, EFORT Open Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13150333/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lee ve Elfar, karpal instabilite derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4514919/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "CID",
+    "sitede": "Aynı sıra içindeki kemikler arasında bağ yırtığı: skafolunat (DISI paterni) veya lunotrikuetral (VISI paterni) disosiyasyon; skafoid kaynamaması.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Aynı karpal sıradaki kemikler arasında bozulma; SL ve LT disosiyasyonu, skafoid kırığı/kaynamaması ve enflamatuvar hastalık nedenler arasında. LT yırtığı–VISI ilişkisi görüntüleme derlemesinde geçiyor. Skafoid kaynamaması bağ yırtığı değil, sıra içi kemik devamsızlığıdır; cümle bunu bağ yırtığı örneği gibi veriyor.",
+    "alinti": "CID may arise from a number of etiologies including scapholunate dissociation (SLD), lunotriquetral dissociation, scaphoid fracture, nonunion, and inflammatory disease",
+    "oneri": "Aynı sıra içindeki kemikler arasındaki bağlantının bozulması: skafolunat (DISI paterni) veya lunotrikuetral (VISI paterni) disosiyasyon; skafoid kırığı/kaynamaması.",
+    "kaynaklar": [
+     {
+      "baslik": "Lee ve Elfar, karpal instabilite derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4514919/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "van der Heijden 2026, EFORT Open Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13150333/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Andersson 2017, EFORT Open Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5644424/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "CIND",
+    "sitede": "Sıralar arası (radiokarpal veya midkarpal) instabilite; sıra içi bağlar sağlam. Örn. palmar midkarpal instabilite.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Midkarpal ve/veya radiokarpal eklemde işlev bozukluğu, aynı sıradaki kemikler arasında ayrılma yok. Alt gruplar: palmar, dorsal, kombine, adaptif.",
+    "alinti": "abnormal motion between adjacent carpal rows or between the carpus and the forearm, while alignment within individual carpal rows remains preserved",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "van der Heijden 2026, EFORT Open Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13150333/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lee ve Elfar, karpal instabilite derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4514919/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Wolfe 2012, J Am Acad Orthop Surg",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22941800/",
+      "tur": "derleme (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "CIC",
+    "sitede": "CID + CIND birlikte; perilunat çıkıklar.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "CID ve CIND özellikleri birlikte; Lee ve Elfar bu grupta perilunat çıkık ve kırıklı çıkıkların yanında aksiyel çıkıkları da sayar. Site metni yanlış değil.",
+    "alinti": "CIC represents a combination of CID and CIND instability patterns",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "van der Heijden 2026, EFORT Open Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13150333/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lee ve Elfar, karpal instabilite derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4514919/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "CIA",
+    "sitede": "Karpus dışı nedenle (örn. distal radius malunionu) gelişen uyumsal karpal malalignment.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Neden karpus dışındadır, en sık distal radius malunionu; bağ yırtığı yoktur. Not: 2012 derlemesi 'adaptif'i CIND alt grubu olarak da sayıyor.",
+    "alinti": "a derangement outside of the wrist causes the carpal malalignment, most commonly in the setting of a malunion of a distal radius fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Lee ve Elfar, karpal instabilite derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4514919/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "van der Heijden 2026, EFORT Open Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13150333/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: SL açısı normal",
+    "sitede": "SL açısı normal 30–60°",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Okoro 2023 ve Zhou 2024: 30–60°. Lee ve Elfar 45–60° yazıyor.",
+    "alinti": "The normal limits of the scapholunate angle are between 30° and 60°",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Okoro 2023, Life",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10381215/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Zhou 2024, J Hand Surg Glob Online",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11133945/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lee ve Elfar, karpal instabilite derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4514919/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: DISI eşiği",
+    "sitede": ">70° DISI",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "düşük",
+    "kaynakta": ">70° iki kaynakta doğrudan var (Zhou 2024; Lee ve Elfar). Andersson 2017 >60°; Tischler 2014 60–80° kuşkulu, >80° DISI. DISI için lunatumun dorsale eğilmesi de aranır.",
+    "alinti": "greater than 70º is consistent with a DISI deformity",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Zhou 2024, J Hand Surg Glob Online",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11133945/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lee ve Elfar, karpal instabilite derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4514919/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Andersson 2017, EFORT Open Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5644424/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Tischler 2014, Insights Imaging",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4141341/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     ">70° DISI (mevcut metin kalsın; Zhou 2024, Lee ve Elfar)",
+     ">60° (Andersson 2017)",
+     "60–80° kuşkulu, >80° DISI (Tischler 2014)"
+    ]
+   },
+   {
+    "yer": "Klinik not: kapitolunat açı",
+    "sitede": "kapitolunat açı <15–20°",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Normal sınır 0–30°; DISI için eşik >30° (Okoro 2023, Andersson 2017, Kompoliti 2021). 15–20° üst sınırını veren bir makale okunmadı.",
+    "alinti": "The normal limits of the capitolunate angle are between 0° and 30°",
+    "oneri": "kapitolunat açı <30°",
+    "kaynaklar": [
+     {
+      "baslik": "Okoro 2023, Life",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10381215/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Andersson 2017, EFORT Open Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5644424/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Kompoliti 2021, Tomography",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8544666/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not: SL aralığı",
+    "sitede": "SL aralığı >3 mm (Terry Thomas)",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "düşük",
+    "kaynakta": "Andersson 2017 >3 mm; Tischler 2014 >4 mm (2–4 mm kuşkulu); Lee ve Elfar >5 mm. Sitedeki >3 mm desteklenen eşiklerden biri.",
+    "alinti": "SL gap of > 3 mm and an SL angle of > 60°",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Andersson 2017, EFORT Open Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5644424/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Tischler 2014, Insights Imaging",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4141341/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lee ve Elfar, karpal instabilite derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4514919/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru",
+    "secenekler": [
+     ">3 mm (mevcut metin kalsın)",
+     ">4 mm (2–4 mm kuşkulu)",
+     ">5 mm"
+    ]
+   },
+   {
+    "yer": "Klinik not: halka işareti",
+    "sitede": "kortikal halka işareti",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Skafoidin fleksiyona dönmesiyle PA grafide halka görünümü (signet ring). Normal bileklerde de görülebildiği belirtiliyor; tek başına tanı koydurmaz.",
+    "alinti": "A so-called cortical ring sign may be produced by the foreshortened distal pole of the flexed scaphoid",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Lee ve Elfar, karpal instabilite derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4514919/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Tischler 2014, Insights Imaging",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4141341/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Larsen 1995 tam metni: CID/CIND/CIC/CIA tanımlarının makalede verilip verilmediği."
+  ]
+ },
+ {
+  "id": "lichtman-kienbock-hastaligi-evrelemesi",
+  "ad": "Lichtman Kienböck hastalığı evrelemesi",
+  "sonuc": "fark var",
+  "ozet": "Evre I, II, IIIA, IIIB, IV ve 2010 atfı uyumlu. IIIC’nin ölçütü koronal düzlem kırığıdır, çok parçalı kollaps değil. Evre I’de immobilizasyon ve IIIC tedavisi eksik.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Lunat osteonekrozunun grafi ve MR temelli evrelemesi; evre III’ün A/B ayrımı skafoid rotasyonunu (karpal kollaps) yansıtır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "IIIA’da sabit karpal instabilite yok, IIIB’de var. A/B ayrımı 1977 sınıflamasına 1993’te eklenmiş.",
+    "alinti": "In 1993, stage III was divided into two stages: 3A and 3B",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Chojnowski 2022, J Clin Med",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8836398/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lichtman ve Pientka 2025, J Bone Joint Surg Am",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12160086/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre I",
+    "sitede": "Grafi normal (veya lineer kırık); MR’da T1 hipointensite.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Heydari-Kamjani 2019’daki evre tablosu evre I için normal grafi ± lineer kırık çizgisi ve T1’de sinyal azalması veriyor; site metniyle uyumlu.",
+    "alinti": "Normal Radiographs. +/- linear fracture lines. MRI shows uniform signal decrease on T1-weighted images.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Heydari-Kamjani 2019, Cureus, evre tablosu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860740/",
+      "tur": "olgu sunumu"
+     },
+     {
+      "baslik": "Lichtman ve Pientka 2025, J Bone Joint Surg Am",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12160086/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Chojnowski 2022, J Clin Med",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8836398/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Evre II",
+    "sitede": "Lunat sklerozu; şekil ve yükseklik korunmuş.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Skleroz var, kollaps yok, lunat normal şeklini korur. Kırık çizgisi eşlik edebilir.",
+    "alinti": "Lunate sclerosis without any collapse. Preservation of carpal bone alignment",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Al-Habsi 2025, Cureus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12754621/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lichtman ve Pientka 2025, J Bone Joint Surg Am",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12160086/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Heydari-Kamjani 2019, Cureus, evre tablosu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860740/",
+      "tur": "olgu sunumu"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre IIIA",
+    "sitede": "Lunat kollapsı/fragmantasyon; karpal yükseklik ve skafoid dizilimi korunmuş.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Lunat kollapsı, karpal dizilim ve yükseklik değişmemiş; radioskafoid açı <60°.",
+    "alinti": "the lunate is collapsed but its carpal alignment and height remain unchanged",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Chojnowski 2022, J Clin Med",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8836398/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lichtman ve Pientka 2025, J Bone Joint Surg Am",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12160086/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre IIIB",
+    "sitede": "Lunat kollapsı + skafoidin sabit fleksiyonu (halka işareti), radioskafoid açı >60°, karpal yükseklik kaybı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Skafoid palmar fleksiyonda, radioskafoid açı >60°, halka işareti; Lichtman ve Pientka 2025 \"fixed carpal instability\" diyor. 60° ölçütü gözlemciler arası uyumu artırmış (Goldfarb 2003, kappa 0,63’ten 0,81’e).",
+    "alinti": "Lunate collapse with scaphoid palmar flexion (radioscaphoid angle > 60°)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Chojnowski 2022, J Clin Med",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8836398/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lichtman ve Pientka 2025, J Bone Joint Surg Am",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12160086/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Goldfarb 2003, J Hand Surg Am",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12563641/",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre IIIC: tanım",
+    "sitede": "Lunatın koronal kırığı/çok parçalı kollapsı",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "IIIC’yi tanımlayan ölçüt lunatumun koronal düzlem kırığıdır (Lichtman ve Pientka 2025: \"Coronal lunate fracture\"; Chojnowski 2022: tam koronal ayrılma, kronik). Çok parçalı kollaps tanım ölçütü değildir.",
+    "alinti": "stage IIIC in cases of lunate fracture in coronal plane irrespective of lunate morphology and carpal instability",
+    "oneri": "Lunatumun koronal düzlemde (kronik) kırığı; lunatum morfolojisi ve karpal instabiliteden bağımsız",
+    "kaynaklar": [
+     {
+      "baslik": "Kienböck hastalığı derlemesi (2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7355093/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lichtman ve Pientka 2025, J Bone Joint Surg Am",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12160086/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Chojnowski 2022, J Clin Med",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8836398/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Evre IIIC: kaynak",
+    "sitede": "(Lichtman 2010 algoritması)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Chojnowski 2022, IIIC’nin 2010’da eklendiğini yazıyor; 2010 atfı uyumlu. Lichtman 2010’un özeti dört evreli sistemden söz ediyor, IIIC’yi anmıyor; tam metni okunamadı.",
+    "alinti": "it was further modified in 2010 with the addition of stage 3C",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Chojnowski 2022, J Clin Med",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8836398/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lichtman 2010, J Hand Surg Eur",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20621943/",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Evre IV",
+    "sitede": "Perilunat dejeneratif artrit.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Karpal kollaps + perilunat (radiokarpal veya midkarpal) artroz.",
+    "alinti": "Lunate collapse with radiocarpal or midcarpal degenerative arthritis",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Chojnowski 2022, J Clin Med",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8836398/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lichtman ve Pientka 2025, J Bone Joint Surg Am",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12160086/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tablo: evre 0",
+    "sitede": "",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Güncel Lichtman şemasında evre 0 da var: aralıklı iskemi, MR negatif.",
+    "alinti": "stage 0 to represent intermittent or stress-induced ischemia of lunate bone in MRI negative individuals",
+    "oneri": "0 (sonradan) | Aralıklı veya yüklenmeyle ortaya çıkan lunatum iskemisi; grafi ve MR normal.",
+    "kaynaklar": [
+     {
+      "baslik": "Kienböck hastalığı derlemesi (2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7355093/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lichtman, Pientka, Bain 2017, J Wrist Surg",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5258126/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: evre I–IIIA",
+    "sitede": "Evre I–IIIA’da ulnar negatif varyansta radius kısaltma osteotomisi, nötr/pozitif varyansta kapitatum kısaltma veya vaskülarize kemik grefti",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Erken evrede en az üç ay immobilizasyon, yakınma sürerse ameliyat. Negatif varyansta radius, nötr/pozitif varyansta kapitatum kısaltma uyumlu.",
+    "alinti": "Immobilization with a splint or short arm cast (for at least three months) is the initial treatment option",
+    "oneri": "Evre I’de önce en az üç ay immobilizasyon denenir; yakınma sürerse ve evre II–IIIA’da ulnar negatif varyansta radius kısaltma osteotomisi, nötr/pozitif varyansta kapitatum kısaltma veya vaskülarize kemik grefti",
+    "kaynaklar": [
+     {
+      "baslik": "Chojnowski 2022, J Clin Med",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8836398/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lichtman, Pientka, Bain 2017, J Wrist Surg",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5258126/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Lichtman ve Pientka 2025, J Bone Joint Surg Am",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12160086/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: evre IIIB",
+    "sitede": "IIIB’de STT veya SC artrodez, proksimal sıra karpektomi",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "SC veya STT füzyonu ve PRC öneriliyor. Ek: IIIB'de radius kısaltmanın da kullanılabildiğini bildiren seriler var.",
+    "alinti": "PRC or STT or SC arthrodesis",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Lichtman ve Pientka 2025, J Bone Joint Surg Am",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12160086/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Chojnowski 2022, J Clin Med",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8836398/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Croog ve Stern 2008, J Hand Surg Am",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18762108/",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: evre IIIC",
+    "sitede": "IIIB’de STT veya SC artrodez, proksimal sıra karpektomi;",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Lichtman tablosu IIIC için lunatum eksizyonu + STT/SC artrodez veya PRC veriyor. Birleşik algoritmada damarlanması korunmuş, kurtarılabilir lunatumda ORIF; kurtarılamayanda PRC ya da SC/STT artrodez.",
+    "alinti": "Excision of lunate with STT or SC arthrodesis or PRC",
+    "oneri": "IIIB’de STT veya SC artrodez, proksimal sıra karpektomi; IIIC’de lunatum kurtarılabilir ve damarlanması korunmuşsa ORIF, değilse proksimal sıra karpektomi veya SC/STT artrodez;",
+    "kaynaklar": [
+     {
+      "baslik": "Lichtman ve Pientka 2025, J Bone Joint Surg Am",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12160086/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Chojnowski 2022, J Clin Med",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8836398/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not: evre IV",
+    "sitede": "IV’te kurtarma işlemleri.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Evre IV: bilek artrodezi veya artroplasti. Croog ve Stern evre IV’te PRC için dikkat öneriyor.",
+    "alinti": "Wrist arthrodesis or arthroplasty",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Lichtman ve Pientka 2025, J Bone Joint Surg Am",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12160086/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Croog ve Stern 2008, J Hand Surg Am",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18762108/",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Lichtman 2010 tam metni: IIIC’nin özgün cümlesi."
+  ]
+ },
+ {
+  "id": "gedda-bennett-kirigi-ve-rolando-kirigi",
+  "ad": "Gedda Bennett kırığı ve Rolando kırığı",
+  "sonuc": "fark var",
+  "ozet": "Gedda tipleri, Rolando ve tedavi uyumlu. Şaftın dorsale yer değiştirmesi eksik; \"Rolando benzeri\" adı doğrulanamadı.",
+  "maddeler": [
+   {
+    "yer": "Giriş: parça",
+    "sitede": "volar-ulnar parça (anterior oblik bağ ile trapeziuma bağlı kalır)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Küçük volar-ulnar parça; anterior (volar) oblik bağla trapeziumda tutulur.",
+    "alinti": "remains fixed and undisplaced due to its attachment to the trapezium via the volar oblique ligament",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Younis 2025, Cureus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Marcovici 2021, Arthrosc Tech",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8322571/",
+      "tur": "cerrahi teknik makalesi"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş: deforme edici kuvvetler",
+    "sitede": "metakarp şaftı APL ile proksimal-radiale, adduktor pollisis ile supinasyona/addüksiyona çekilir.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Adduktor pollisis addüksiyon/supinasyon; APL ile EPL birlikte proksimal, DORSAL ve radial çeker. Dorsal yer değiştirme sitede yok. Bazı yazarların APL'nin deforme edici kuvvet olmadığını savunduğu da belirtiliyor.",
+    "alinti": "The abductor pollicis longus, innervated by the posterior interosseous nerve (PIN), applies proximal, dorsal, and radial forces on the distal shaft",
+    "oneri": "metakarp şaftı APL ve EPL ile proksimale, dorsale ve radiale, adduktor pollisis ile supinasyona/addüksiyona çekilir.",
+    "kaynaklar": [
+     {
+      "baslik": "Younis 2025, Cureus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Sood ve Granick 2014, Eplasty",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4052793/",
+      "tur": "olgu sunumu"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Gedda 1",
+    "sitede": "Büyük tek ulnar parça + metakarp tabanının subluksasyonu.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Büyük tek ulnar parça + metakarp tabanı subluksasyonu.",
+    "alinti": "Large single ulnar fragment with subluxation of metacarpal base",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Marcovici 2021, Arthrosc Tech",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8322571/",
+      "tur": "cerrahi teknik makalesi"
+     },
+     {
+      "baslik": "Younis 2025, Cureus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Gedda 2",
+    "sitede": "İmpaksiyon kırığı; subluksasyon yok.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Eklem içi, impakte olabilen kırık; KMK subluksasyonu yok.",
+    "alinti": "Impaction fracture without subluxation of thumb metacarpal",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Marcovici 2021, Arthrosc Tech",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8322571/",
+      "tur": "cerrahi teknik makalesi"
+     },
+     {
+      "baslik": "Younis 2025, Cureus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Gedda 3",
+    "sitede": "Küçük ulnar avülsiyon parçası + metakarp çıkığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Küçük ulnar avülsiyon parçası + metakarp çıkığı (Marcovici 2021 tablosu; Younis 2025).",
+    "alinti": "Small ulnar avulsion fracture fragment in association with metacarpal dislocation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Marcovici 2021, Arthrosc Tech",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8322571/",
+      "tur": "cerrahi teknik makalesi"
+     },
+     {
+      "baslik": "Younis 2025, Cureus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Rolando: tanım",
+    "sitede": "Üç veya daha fazla parçalı (Y veya T şekilli) eklem içi taban kırığı",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kominüte eklem içi taban kırığı, tipik olarak üç parça; Y veya T biçimli. Gedda sınıflamasının parçası değildir.",
+    "alinti": "Rolando fractures are intra-articular and present as complete intra-articular fractures with a Y- or T-shaped configuration",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Younis 2025, Cureus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Sood ve Granick 2014, Eplasty",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4052793/",
+      "tur": "olgu sunumu"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Rolando: adlandırma",
+    "sitede": "kominüte olanlar “Rolando benzeri” olarak anılır.",
+    "bulgu": "doğrulanamadı",
+    "onem": "düşük",
+    "kaynakta": "\"Rolando benzeri\" adı okunan makalelerde geçmiyor. Sood ve Granick: 1910 tanımı üç parçalı Y kırıktır; terim bugün ileri derecede parçalı kırıkları da kapsıyor.",
+    "alinti": "has come to mean all intra-articular thumb metacarpal base fractures with 3 or more segments, with highly comminuted fractures often placed in this category",
+    "oneri": "özgün tanım üç parçalı Y kırıktır, terim bugün çok parçalı (kominüte) kırıklar için de kullanılır.",
+    "kaynaklar": [
+     {
+      "baslik": "Sood ve Granick 2014, Eplasty",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4052793/",
+      "tur": "olgu sunumu"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Ekstraartiküler: Winterstein",
+    "sitede": "Transvers/oblik (Winterstein) baz kırıkları",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Ekstraartiküler taban kırığı transvers veya kısa obliktir. Younis 2025 Winterstein adını bu grupta palmar kominüsyonla birlikte anıyor.",
+    "alinti": "A transverse or short oblique fracture line defines extra-articular fractures of the first metacarpal base",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Younis 2025, Cureus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Ekstraartiküler: açılanma",
+    "sitede": "~30° açılanmaya kadar tolere edilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "30°’ye kadar açılanma tolere edilebilir; fazlası MKF hiperekstansiyonunu önlemek için redüksiyon gerektirir. Ek düzeltme gerekmiyor.",
+    "alinti": "While angular deformity of up to 30° may be tolerated due to TMJ compensation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Younis 2025, Cureus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not: Bennett eşiği",
+    "sitede": "Bennett’te >1–2 mm eklem basamağı veya subluksasyonda",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "düşük",
+    "kaynakta": "Younis 2025 ve Malisorn 2024 tedavi eşiği olarak >1 mm veriyor; Malisorn 1–2 mm’den fazla basamakta prognozun kötüleştiğini, Yin 2021 >2 mm’yi anatomik olmayan redüksiyon saydığını yazıyor. Sitedeki >1–2 mm bu aralıkla uyumlu.",
+    "alinti": "when Bennett fractures present with an articular step-off exceeding 1 mm",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Younis 2025, Cureus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Malisorn 2024, Cureus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764075/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Yin 2021, BMC Musculoskelet Disord",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7783999/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     ">1–2 mm (mevcut metin kalsın)",
+     ">1 mm (Younis 2025, Malisorn 2024)"
+    ]
+   },
+   {
+    "yer": "Klinik not: pinleme",
+    "sitede": "kapalı redüksiyon + perkütan pinleme (birinci metakarptan trapeziuma veya ikinci metakarpa) ya da ORIF.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Transartiküler (trapeziuma) ve/veya intermetakarpal (ikinci metakarpa) K-teli; ilk turda görülemeyen trapezium seçeneği de doğrulandı.",
+    "alinti": "closed reduction and percutaneous pinning (CRPP) with trans-articular and/or intermetacarpal Kirschner (K)-wires",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Younis 2025, Cureus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: Rolando tedavisi",
+    "sitede": "Rolando’da büyük parçalar varsa ORIF, kominüsyonda eksternal fiksasyon/traksiyon.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Vidaya uygun büyük parçada internal tespit; ileri kominüsyon ve yumuşak doku hasarında distraksiyonla eksternal fiksasyon.",
+    "alinti": "ORIF is preferred for large fragments, permitting anatomical reduction and stable fixation through lag screws and locking T-plates",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Younis 2025, Cureus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Sood ve Granick 2014, Eplasty",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4052793/",
+      "tur": "olgu sunumu"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Gedda 1954 monografisi."
+  ]
+ },
+ {
+  "id": "stener-lezyonu-basparmak-mkf-ulnar-kollateral-bag",
+  "ad": "Stener lezyonu (başparmak MKF ulnar kollateral bağ)",
+  "sonuc": "fark var",
+  "ozet": "Yer değiştirme yönü \"proksimaline ve yüzeyeline\" olmalı; Skier’s thumb eş ad değil, UCL yaralanmasının genel adı. Avülsiyon eşiği kaynaklara göre değişiyor.",
+  "maddeler": [
+   {
+    "yer": "Tanım",
+    "sitede": "Başparmak MKF eklemi ulnar kollateral bağının (UCL) distal yapışma yerinden kopup adduktor pollisis aponevrozunun yüzeyine (proksimaline) yer değiştirmesi; bağ ile yapışma yeri arasına aponevroz girer.",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Bağ ucu aponevrozun hem proksimaline hem yüzeyeline geçer. Sitedeki \"yüzeyine (proksimaline)\" iki ayrı yönü eş anlamlı gibi veriyor.",
+    "alinti": "becomes entrapped proximal and superficial to the adductor aponeurosis",
+    "oneri": "Başparmak MKF eklemi ulnar kollateral bağının (UCL) distal yapışma yerinden kopup adduktor pollisis aponevrozunun proksimaline ve yüzeyeline yer değiştirmesi; bağ ile yapışma yeri arasına aponevroz girer.",
+    "kaynaklar": [
+     {
+      "baslik": "Knisely 2023, J Ultrason",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10668926/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Heyman 1997, J Am Acad Orthop Surg",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10797225/",
+      "tur": "derleme (özet)"
+     },
+     {
+      "baslik": "Beutel 2019",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30865860/",
+      "tur": "derleme (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Eş ad: Skier's thumb",
+    "sitede": "",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "\"Skier’s thumb\" akut UCL yaralanmasının genel adıdır; Stener lezyonu bunun aponevrozun araya girdiği komplet yırtık alt grubudur. Eş ad değildir (\"gamekeeper’s thumb\" kronik biçim için kullanılır).",
+    "alinti": "The interposition of the adductor aponeurosis distinguishes the Stener lesion from other UCL injuries",
+    "oneri": "Skier’s thumb (akut UCL yaralanmasının genel adı)",
+    "kaynaklar": [
+     {
+      "baslik": "Beutel 2019",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30865860/",
+      "tur": "derleme (özet)"
+     },
+     {
+      "baslik": "Başparmak UCL yaralanması derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6583257/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Mahajan ve Rhemrev 2013",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3765347/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Parsiyel yırtık",
+    "sitede": "Valgus stresinde açılma <30° veya karşı tarafa göre <15° fark; sert son nokta → atel/alçı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Açılma <30° veya sağlam tarafa göre <15° fazla; sert son nokta genellikle korunur; immobilizasyon.",
+    "alinti": "less than 30 degrees of laxity or less than 15 degrees more laxity than in the noninjured thumb",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Heyman 1997, J Am Acad Orthop Surg",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10797225/",
+      "tur": "derleme (özet)"
+     },
+     {
+      "baslik": "Başparmak UCL yaralanması derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6583257/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Komplet yırtık: eşik",
+    "sitede": "Tam ekstansiyon ve 30° fleksiyonda >30–35° açılma veya karşı tarafa göre >15° fark; son nokta yok.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "30° fleksiyondaki açılma asıl (proper) UCL’yi, ekstansiyondaki açılma aksesuar bağı sınar; ekstansiyonda volar plak da gergindir. Eşik >35° ya da >15° fark (Heyman: >30°). Sert son noktanın yokluğu sabit açıdan daha güvenilir.",
+    "alinti": "in flexion denotes a tear of the primary UCL and in extension a tear of the accessory part of the UCL",
+    "oneri": ">30–35° açılma veya karşı tarafa göre >15° fark; 30° fleksiyonda açılma asıl (proper) UCL, tam ekstansiyonda açılma aksesuar UCL yırtığını gösterir; sert son nokta yok.",
+    "kaynaklar": [
+     {
+      "baslik": "Başparmak UCL yaralanması derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6583257/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Mahajan ve Rhemrev 2013",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3765347/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Heyman 1997, J Am Acad Orthop Surg",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10797225/",
+      "tur": "derleme (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Stener lezyonu satırı",
+    "sitede": "Komplet yırtıkla birlikte bağın aponevroz üzerine deplasmanı; palpabl kitle; iyileşme beklenmez → cerrahi onarım.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Kendiliğinden iyileşmez, cerrahi gerekir. Palpabl kitle düşündürür ama patognomonik değildir.",
+    "alinti": "a swelling at the MCP does suggest a Stener lesion but is not specific for one",
+    "oneri": "Komplet yırtıkla birlikte bağın aponevroz üzerine deplasmanı; palpabl kitle olabilir (özgül değil); iyileşme beklenmez → cerrahi onarım.",
+    "kaynaklar": [
+     {
+      "baslik": "Mahajan ve Rhemrev 2013",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3765347/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Beutel 2019",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30865860/",
+      "tur": "derleme (özet)"
+     },
+     {
+      "baslik": "Heyman 1997, J Am Acad Orthop Surg",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10797225/",
+      "tur": "derleme (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Kemik avülsiyon",
+    "sitede": "Proksimal falanks tabanı ulnar avülsiyonu; deplase (>2–3 mm) veya rotasyonlu ise ORIF.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Eşik kaynağa göre değişiyor: >1 mm veya malrotasyon, ya da eklem yüzünün >1/3’ü (Mahajan); >5 mm veya eklem yüzünün ≥%25’i (UCL derlemesi); ≥2 mm deplasman ameliyatla ilişkili (Turnow’un aktardığı çalışma). Avülsiyon parçası morfoloji çalışmasında ameliyatla ilişkili etken parça boyutu değil MKF instabilitesi. \">3 mm\" için kemik parçaya ait bir ölçüt okunmadı.",
+    "alinti": "A fragment is considered to be dislocated if it is displaced more than 1 mm or if it is malrotated",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Mahajan ve Rhemrev 2013",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3765347/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Başparmak UCL yaralanması derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6583257/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Turnow 2026, J Hand Surg Glob Online",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13883558/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "UCL avülsiyon parçası morfolojisi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11672362/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     "deplase (>1 mm), malrotasyonlu ya da eklem yüzünün >1/3’ünü tutan parçada cerrahi (Mahajan ve Rhemrev 2013)",
+     ">5 mm deplasman veya eklem yüzünün ≥%25’i (UCL derlemesi)",
+     "sabit mm eşiği yerine: deplase, rotasyonlu veya MKF eklemi instabil ise cerrahi tespit"
+    ]
+   },
+   {
+    "yer": "Klinik not: görüntüleme",
+    "sitede": "US/MR Stener lezyonunu göstermede yardımcıdır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Muayene kuşkuluysa US veya MR önerilir. Knisely’nin aktardığı meta-analizde MR duyarlılığı %93, özgüllüğü %98.",
+    "alinti": "Both ultrasound and high-resolution magnetic resonance imaging are extremely useful in evaluating these critical structures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Knisely 2023, J Ultrason",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10668926/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Beutel 2019",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30865860/",
+      "tur": "derleme (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not: kronik yetmezlik",
+    "sitede": "Kronik yetmezlikte bağ rekonstrüksiyonu veya MKF artrodezi gerekebilir.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Kronik olguda dinamik (tendon transferi) veya statik (greft) rekonstrüksiyon; artrodez/artroplasti MKF osteoartriti varsa.",
+    "alinti": "MCP arthrodesis or arthroplasty can be reserved for cases where MCP joint osteoarthritis is present",
+    "oneri": "Kronik yetmezlikte bağ rekonstrüksiyonu, MKF eklemi artritinde artrodez gerekebilir.",
+    "kaynaklar": [
+     {
+      "baslik": "Beutel 2019",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30865860/",
+      "tur": "derleme (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Stener 1962 tam metni."
+  ]
+ },
+ {
+  "id": "wehbe-schneider-kemik-mallet-kiriklari",
+  "ad": "Wehbé–Schneider kemik mallet kırıkları",
+  "sonuc": "fark var",
+  "ozet": "Tip ve alt tipler uyumlu. Yazarların kendisi çoğu kırıkta konservatif tedaviyi yeterli bulmuş; cerrahi endikasyon cümlesi bunu yansıtmıyor.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Distal falanks dorsal tabanı (ekstansör yapışma yeri) kırıkları; tip DIF subluksasyonunu, alt tip eklem yüzü tutulumunu gösterir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip eklem subluksasyonu/fizis durumuna, alt tip eklem yüzü oranına göre (toplam dokuz alt grup).",
+    "alinti": "Each type is further divided into three subtypes",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Arch Plast Surg 2018;45(4):351",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6062697/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Mallet parmak derlemesi (2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344866/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Erişkinde akut kapalı mallet parmak derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4807168/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "DIF ekleminde volar subluksasyon yok.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "DIF subluksasyonu yok.",
+    "alinti": "type I, no volar subluxation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Arch Plast Surg 2018;45(4):351",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6062697/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Mallet parmak derlemesi (2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344866/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Distal falanksın volar subluksasyonu var.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Distal falanksın volar subluksasyonu.",
+    "alinti": "type II, volar subluxation of the distal phalangeal joint",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Arch Plast Surg 2018;45(4):351",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6062697/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Mallet parmak derlemesi (2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344866/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Epifiz/fizis yaralanması (çocukta).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Büyüme plağı veya epifiz kırığı.",
+    "alinti": "type III, growth plate fracture or epiphyseal fractures of the distal phalanx",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Arch Plast Surg 2018;45(4):351",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6062697/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Alt tip A",
+    "sitede": "Parça eklem yüzünün <1/3’ü.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Eklem yüzünün 1/3'ünden az.",
+    "alinti": "A, the fracture fragment size is less than one-third of the articular surface",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Arch Plast Surg 2018;45(4):351",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6062697/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Mallet parmak derlemesi (2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344866/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Alt tip B",
+    "sitede": "Parça eklem yüzünün 1/3–2/3’ü.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "1/3 ile 2/3 arası.",
+    "alinti": "the fragment size is from one-third to two-thirds of the articular surface",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Arch Plast Surg 2018;45(4):351",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6062697/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Mallet parmak derlemesi (2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344866/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Alt tip C",
+    "sitede": "Parça eklem yüzünün >2/3’ü.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "2/3'ten fazla.",
+    "alinti": "the fragment size is more than two-thirds of the articular surface",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Arch Plast Surg 2018;45(4):351",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6062697/",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Mallet parmak derlemesi (2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344866/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: konservatif tedavi",
+    "sitede": "Çoğu kemik mallet (özellikle subluksasyonsuz) ateli ile tedavi edilebilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Özgün makale de çoğunun konservatif tedavi edilebileceğini söylüyor, ama subluksasyon koşulu koymuyor. Yazım: 'ateli ile' yerine 'atel ile'.",
+    "alinti": "most mallet fractures can be treated conservatively, ignoring joint subluxation and the size and amount of displacement of the bone fragment",
+    "oneri": "Çoğu kemik mallet (özellikle subluksasyonsuz) atel ile tedavi edilebilir.",
+    "kaynaklar": [
+     {
+      "baslik": "Wehbé ve Schneider 1984, J Bone Joint Surg Am",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6725314/",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Mallet parmak derlemesi (2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344866/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: cerrahi endikasyon",
+    "sitede": "Volar subluksasyon (tip II) ve büyük parça (genellikle >%30–50 eklem yüzü) cerrahi endikasyon olarak kabul edilir",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Sitedeki %30–50 aralığı 2014 derlemesinde var (ilk turun itirazı düştü). Ancak sınıflamanın yazarları 21 kırıkta ameliyatın üstünlüğünü bulmamış ve subluksasyon ile parça boyutuna bakmadan konservatif tedaviyi önermiş; 2014 derlemesinin \"IIB/IIC’de cerrahi önerirler\" aktarımı özgün özetle çelişiyor. Wada ve Oda 2015: cerrahinin üstünlüğü için kanıt yetersiz.",
+    "alinti": "Wehbé and Schneider reported successful non-operative treatment of bony mallets with large articular fragments and volar subluxation",
+    "oneri": "Volar subluksasyon (tip II) ve büyük parça (genellikle >%30–50 eklem yüzü) sık kullanılan cerrahi endikasyonlardır; ancak Wehbé ve Schneider subluksasyon ve parça boyutundan bağımsız olarak çoğu kırıkta konservatif tedaviyi önermiştir ve cerrahinin üstünlüğüne ilişkin kanıt yetersizdir",
+    "kaynaklar": [
+     {
+      "baslik": "Mallet parmak derlemesi (2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344866/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Wehbé ve Schneider 1984, J Bone Joint Surg Am",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6725314/",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Mallet parmak derlemesi (2014)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4022957/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Wada ve Oda 2015",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25336471/",
+      "tur": "derleme (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not: Ishiguro",
+    "sitede": "ekstansiyon blok pinleme (Ishiguro) sık kullanılır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kapalı ekstansiyon blok K-teli tekniği; DIF subluksasyonu, >%30 eklem yüzü ve >2 mm deplasmanda kullanılmış.",
+    "alinti": "Extension block k-wire pinning is usually performed by closed methods",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Mallet parmak derlemesi (2014)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4022957/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Vlach 2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40862587/",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Arch Plast Surg 2018;45(4):351",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6062697/",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Wehbé ve Schneider 1984 tam metni (özeti okundu)."
+  ]
+ }
+]

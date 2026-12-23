@@ -1,0 +1,1362 @@
+[
+ {
+  "id": "gustilo-anderson-acik-kirik-siniflamasi-gustilo-mendoza-tip-iii-alt-gr",
+  "ad": "Gustilo–Anderson açık kırık sınıflaması (Gustilo–Mendoza tip III alt grupları)",
+  "sonuc": "fark var",
+  "ozet": "Tip I–III’ün esas tanımları ve enfeksiyon aralıkları kaynaklarla uyumlu. Tip II’de \"minimal kominüsyon\" yerine okunan kaynaklar \"orta\" diyor; IIIA’daki ağır kontaminasyon/çiftlik ifadesi 1984 özetiyle örtüşmüyor. 1984 serisinin oranları ve penisilin önerisi eklenebilir.",
+  "maddeler": [
+   {
+    "yer": "Genel açıklama",
+    "sitede": "Kesin sınıflama yara sınırları dahil kemik ve yumuşak doku debridmanından SONRA (ameliyathanede) yapılmalıdır",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Derin yumuşak doku hasarının başlangıçta çoğu kez olduğundan az değerlendirildiği bildiriliyor; bu, kesin derecelendirmenin debridman sonrasına bırakılmasını destekler.",
+    "alinti": "The full extent of deep soft-tissue injury and its viability is often underestimated",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Resad Ferati & Ganta 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11149748/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Yara <1 cm, temiz; minimal yumuşak doku hasarı, basit kırık paterni",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "1 cm altı temiz yara; içeriden dışarı oluşum ve minimal kominüsyon ikincil kaynakta açıkça yazılı (ilk turda doğrulanamamıştı).",
+    "alinti": "wound of 1 cm (or less) on the skin, with minimal detachment of periosteum or soft tissues. Minimal comminution. Inside out.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Villa ve ark. 2013",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6565851/",
+      "tur": "özgün araştırma"
+     },
+     {
+      "baslik": "Kim & Leopold 2012, Gustilo–Anderson sınıflaması",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3462875/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip II – yara boyutu",
+    "sitede": "Yara 1–10 cm; orta derecede yumuşak doku hasarı, flep/avülsiyon yok",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "1976 tanımında yalnız \">1 cm\" var (Kim & Leopold aktarımı); 1–10 cm biçimi sonraki hakemli kaynaklarda yaygın. Sitedeki metin bu kaynaklarla aynı.",
+    "alinti": "wound 1–10 cm, moderate soft-tissue injury (without extensive soft-tissue damage, flaps, or avulsions)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Miller & Stawicki 2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6792396/",
+      "tur": "editoryal"
+     },
+     {
+      "baslik": "Kim & Leopold 2012, Gustilo–Anderson sınıflaması",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3462875/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Giglio ve ark. 2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4519576/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip II – kominüsyon",
+    "sitede": "minimal kominüsyon",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Kominüsyon derecesi veren okunan kaynaklar tip II için \"orta\" diyor (Resad Ferati & Ganta: tip I minimal, II orta, III ağır). 1976 tanımının Kim & Leopold aktarımında kominüsyon ölçütü yok; özgün tam metin görülemedi.",
+    "alinti": "describing fracture comminution as “minimal,” “moderate,” and “severe” in type I, II, and III fractures, respectively",
+    "oneri": "orta derecede kominüsyon",
+    "kaynaklar": [
+     {
+      "baslik": "Resad Ferati & Ganta 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11149748/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Giglio ve ark. 2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4519576/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Shugie ve ark. 2025, tablo",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11832642/",
+      "tur": "özgün araştırma"
+     },
+     {
+      "baslik": "Glueck ve ark. 2009, tablo",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2724624/",
+      "tur": "özgün araştırma"
+     },
+     {
+      "baslik": "Kim & Leopold 2012, Gustilo–Anderson sınıflaması",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3462875/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip IIIA",
+    "sitede": "Geniş yumuşak doku hasarına rağmen kemik yeterli yumuşak dokuyla örtülebilir; yüksek enerji",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "1984 özeti: geniş laserasyon veya fleplere rağmen kırık kemiğin yeterli yumuşak doku örtüsü ya da yara boyutundan bağımsız yüksek enerjili travma.",
+    "alinti": "Adequate soft-tissue coverage of a fractured bone despite extensive soft-tissue laceration or flaps, or high-energy trauma irrespective of the size of the wound",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Gustilo, Mendoza, Williams 1984 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6471139/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IIIA – kontaminasyon",
+    "sitede": "yüksek enerji, segmental/parçalı kırıklar ve yara boyutundan bağımsız olarak ağır kontaminasyon (çiftlik yaralanması) dahil.",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "1984 özetinde \"yara boyutundan bağımsız\" ifadesi yüksek enerjili travmaya ait; masif kontaminasyon IIIB ile ilişkili. Çiftlik yaralanması tip III’ün genel özel kategorisi. Segmental/ağır parçalı kırığın IIIA’da sayılması Kamat 2011’de var. Karşı kaynak: Miller & Stawicki 2019 çiftlik yaralanmasını IIIA satırında veriyor.",
+    "alinti": "Special categories in Type III were gunshot injuries, any open fracture caused by a farm injury",
+    "oneri": "yara boyutundan bağımsız olarak yüksek enerjili travma, segmental veya ağır parçalı kırıklar dahil. Çiftlik yaralanması, alt gruptan bağımsız olarak tip III sayılır.",
+    "kaynaklar": [
+     {
+      "baslik": "Kim & Leopold 2012, Gustilo–Anderson sınıflaması",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3462875/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Gustilo, Mendoza, Williams 1984 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6471139/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Kamat 2011",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3205596/",
+      "tur": "özgün araştırma"
+     },
+     {
+      "baslik": "Miller & Stawicki 2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6792396/",
+      "tur": "editoryal"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip IIIB",
+    "sitede": "Periost sıyrılması ve kemik açıkta; örtü için lokal veya serbest flep gerekir; genellikle ağır kontaminasyon.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "1984 özetiyle aynı; masif kontaminasyon da özette var. Flep gereksinimi Chen 2013 gibi ikincil kaynaklarda.",
+    "alinti": "Extensive soft-tissue injury loss with periosteal stripping and bone exposure. This is usually associated with massive contamination.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Gustilo, Mendoza, Williams 1984 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6471139/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Chen ve ark. 2013, CORR",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3773127/",
+      "tur": "özgün araştırma"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IIIC",
+    "sitede": "Yara boyutundan bağımsız olarak onarım gerektiren arteriyel yaralanma.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "1984 özeti: onarım gerektiren arter yaralanmasıyla birlikte açık kırık.",
+    "alinti": "Open fracture associated with arterial injury requiring repair",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Gustilo, Mendoza, Williams 1984 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6471139/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – antibiyotik",
+    "sitede": "Antibiyotik (ilk saatte): tip I–II sefazolin; tip III’te Gram-negatif kapsam eklenir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "EAST 2011 aktarımı sitedekiyle uyumlu; BOAST: en kısa sürede, ideal olarak yaralanmadan sonraki 1 saat içinde (BOAST metni okundu).",
+    "alinti": "A first-generation cephalosporin is recommended for type I and II fractures, a first-generation cephalosporin plus aminoglycoside is recommended for type III fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "You & Schneider 2020 (EAST 2011 aktarımı)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8081492/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "BOAST Open Fractures",
+      "url": "https://www.BSSH.ac.uk/_userfiles/pages/files/professionals/Radius/BOAST-Open-Fractures.pdf",
+      "tur": "kılavuz"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – klostridiyal risk",
+    "sitede": "tip III’te Gram-negatif kapsam eklenir (BOAST 4 / EAST önerileri farklılık gösterebilir; kurum protokolü).",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "EAST önerisi iki hakemli kaynakta aynı biçimde aktarılıyor (EAST sayfası açılmadı).",
+    "alinti": "penicillin is added if there is potential fecal or clostridial contamination",
+    "oneri": "tip III’te Gram-negatif kapsam, fekal/klostridiyal kontaminasyon riskinde (ör. çiftlik yaralanması) ayrıca yüksek doz penisilin eklenir (BOAST 4 / EAST önerileri farklılık gösterebilir; kurum protokolü).",
+    "kaynaklar": [
+     {
+      "baslik": "You & Schneider 2020 (EAST 2011 aktarımı)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8081492/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Polytrauma kılavuzu 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7095955/",
+      "tur": "kılavuz"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – gözlemciler arası uyum",
+    "sitede": "Gözlemciler arası uyum orta düzeydedir (~%60).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "245 cerrah, 12 olgu: ortalama uyum %60 (olgu başına %42–94). Doğru künye Brumback & Jones 1994; ilk turun bağlantısı aynı başlıklı 1995 mektubuydu. Kim & Leopold bunu orta–zayıf diye niteliyor.",
+    "alinti": "The average agreement among the observers for all twelve fractures was 60 percent.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Brumback & Jones 1994 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8056796/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Kim & Leopold 2012, Gustilo–Anderson sınıflaması",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3462875/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – enfeksiyon oranları (I, II)",
+    "sitede": "Enfeksiyon oranları: I ~%0–2, II ~%2–7",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Sitedeki aralıklar Chen 2013 ve Miller & Stawicki 2019’da aynen var.",
+    "alinti": "Type I fractures have an infection rate of 0% to 2%, Type II fractures 2% to 7%",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Chen ve ark. 2013, CORR",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3773127/",
+      "tur": "özgün araştırma"
+     },
+     {
+      "baslik": "Miller & Stawicki 2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6792396/",
+      "tur": "editoryal"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – enfeksiyon oranları (III)",
+    "sitede": "IIIA ~%7, IIIB ~%10–50, IIIC ~%25–50; IIIC’de amputasyon oranı yüksektir.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "İlk turda kaynağı bulunamayan aralıklar literatürde aynen var (Chen 2013, Miller & Stawicki 2019); yanlış değiller. Kaydın gösterdiği 1984 makalesinin oranları ise IIIA %4, IIIB %52, IIIC %42.",
+    "alinti": "Type IIIA fractures have an infection rate of 7%, Type IIIB fractures have an infection rate of 10% to 50%",
+    "oneri": "IIIA ~%7, IIIB ~%10–50, IIIC ~%25–50 (özgün 1984 serisinde sırasıyla %4, %52 ve %42); IIIC’de amputasyon oranı yüksektir (1984 serisinde %42).",
+    "kaynaklar": [
+     {
+      "baslik": "Chen ve ark. 2013, CORR",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3773127/",
+      "tur": "özgün araştırma"
+     },
+     {
+      "baslik": "Miller & Stawicki 2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6792396/",
+      "tur": "editoryal"
+     },
+     {
+      "baslik": "Gustilo, Mendoza, Williams 1984 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6471139/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – amputasyon",
+    "sitede": "IIIC’de amputasyon oranı yüksektir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "1984: amputasyon IIIA %0, IIIB %16, IIIC %42.",
+    "alinti": "while amputation rates were, respectively, 0%, 16%, and 42%",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Gustilo, Mendoza, Williams 1984 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6471139/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Gustilo & Anderson 1976 tam metni: tip II’de kominüsyon ölçütü geçiyor mu? (özette yok)",
+   "Gustilo, Mendoza, Williams 1984 tam metni: çiftlik yaralanmasının alt grubu (özette yok)"
+  ]
+ },
+ {
+  "id": "rettig-raskin-galeazzi-kirikli-cikiklari",
+  "ad": "Rettig–Raskin Galeazzi kırıklı çıkıkları",
+  "sonuc": "fark var",
+  "ozet": "7,5 cm eşiği ve instabilite oranları (12/22, 1/18) özgün özetle uyumlu. Uzaklığın öngörücülüğü sınırlı; stabil DRUJ’de ameliyat sonrası atel/hareket konusunda kaynaklar ayrışıyor.",
+  "maddeler": [
+   {
+    "yer": "Tip I",
+    "sitede": "Radius kırığı distal eklem yüzeyine ≤7,5 cm; ORIF sonrası DRUJ instabilitesi ~%55.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Distal üçte birde, distal radius midartiküler yüzeyine 7,5 cm içinde 22 kırık; 12'sinde ameliyat sırasında DRUJ instabilitesi.",
+    "alinti": "Twenty-two type I fractures were in the distal third of the radius within 7.5 cm of the midarticular surface of the distal radius",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Rettig & Raskin 2001 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11279568/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Radius kırığı distal eklem yüzeyine >7,5 cm; ORIF sonrası DRUJ instabilitesi ~%6.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Radius şaftı orta üçte birinde, midartiküler yüzeye 7,5 cm'den uzak 18 kırık; yalnızca birinde instabilite.",
+    "alinti": "Eighteen type II fractures were in the middle third of the radial shaft more than 7.5 cm from the midarticular surface of the distal radius.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Rettig & Raskin 2001 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11279568/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Genel açıklama",
+    "sitede": "kırığın radius eklem yüzeyine uzaklığı DRUJ instabilitesi riskini öngörür.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "66 hastada 7,5 cm gibi ölçütler yalnız orta derecede doğru bulunmuş. Korompilias (95 hasta) ise kırık yerleşiminin riski tahminde kullanılabileceğini bildiriyor. İlk turun \"universally predictive\" alıntısı bu özette yok.",
+    "alinti": "Surgeons should be aware of these associations but rely primarily on intraoperative assessment of the DRUJ after radial fixation to determine treatment.",
+    "oneri": "kırığın radius eklem yüzeyine uzaklığı DRUJ instabilitesi riski hakkında fikir verir; karar, radius tespiti sonrası ameliyat içi DRUJ değerlendirmesine dayanır.",
+    "kaynaklar": [
+     {
+      "baslik": "Tsismenakis & Tornetta 2016 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27138839/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Korompilias ve ark. 2011 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21435802/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – DRUJ testi",
+    "sitede": "Radius anatomik olarak plaklandıktan sonra DRUJ supinasyon/pronasyonda stabilite açısından test edilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "AO: ulna başının redüksiyonu için önce radiusun anatomik ve stabil tespiti şart; derleme DRUJ stabilitesinin rijit tespitten sonra supinasyonda değerlendirilmesini yazıyor.",
+    "alinti": "Stability is tested manually by rotating the forearm from pronation to supination whilst palpating the ulnar head.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference, DRUJ stabilizasyonu (Galeazzi)",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/forearm-shaft/basic-technique/druj-stabilization-galeazzi-fracture-dislocation",
+      "tur": "kılavuz"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – stabil DRUJ",
+    "sitede": "Stabil → erken hareket",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "AO stabil eklemde 3 hafta çıkarılabilir atel, Sivakumaran 2021 3 hafta uzun kol alçısı yazıyor; altı hastalık balistik seride kısa atel sonrası erken hareket uygulanmış. Ateli hiç anmayan \"erken hareket\" için kaynak görülmedi. İlk turun \"stabil eklemde iki K teli\" alıntısı PMC7444983 metninde bulunamadı; orada stabil eklemde ek girişim gerekmediği yazıyor.",
+    "alinti": "Provided stability is assured, it is recommended to immobilize the DRUJ for 3 weeks in a removable splint, which controls forearm rotation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference, DRUJ stabilizasyonu (Galeazzi)",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/forearm-shaft/basic-technique/druj-stabilization-galeazzi-fracture-dislocation",
+      "tur": "kılavuz"
+     },
+     {
+      "baslik": "Sivakumaran ve ark. 2021",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8355905/",
+      "tur": "olgu sunumu"
+     },
+     {
+      "baslik": "Westbrooks ve ark. 2026, balistik Galeazzi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13161967/",
+      "tur": "olgu serisi"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     "Stabil → yaklaşık 3 hafta önkol rotasyonunu kontrol eden çıkarılabilir atel (AO)",
+     "Stabil → kısa süreli atel, ardından erken hareket"
+    ]
+   },
+   {
+    "yer": "Klinik not – redükte edilebilir ama instabil",
+    "sitede": "redükte edilebilir ama instabil → supinasyonda pinleme/atel veya TFCC onarımı",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Rettig–Raskin serisinde 10 hastada pinleme, 3 hastada TFCC onarımı yapılmış; sitedeki seçenekler doğru. AO ateli eklemin en stabil olduğu konumda öneriyor ve pinlemeyi son çare sayıyor.",
+    "alinti": "Transfixation of the DRUJ with one or more K-wires has been used but has to be regarded as the last resort.",
+    "oneri": "redükte edilebilir ama instabil → en stabil rotasyon konumunda atel, TFCC onarımı veya supinasyonda geçici pinleme (AO pinlemeyi son çare sayar)",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference, DRUJ stabilizasyonu (Galeazzi)",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/forearm-shaft/basic-technique/druj-stabilization-galeazzi-fracture-dislocation",
+      "tur": "kılavuz"
+     },
+     {
+      "baslik": "Rettig & Raskin 2001 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11279568/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Alajmi ve ark. 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7444983/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – irredüktibl DRUJ",
+    "sitede": "redükte edilemez → ECU/ulnar stiloid/TFCC interpozisyonu için açık redüksiyon",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "En sık interpoze yapı ECU; EDM ve EDC tendonları ile ulnar stiloid parçası da bildirilmiş. AO, radius anatomik tespit edildikten sonra redükte olmayan DRUJ'nin hemen eksplore edilmesini öneriyor.",
+    "alinti": "Anatomical structures causing interposition of the DRUJ included the extensor carpi ulnaris (ECU) (10 cases), extensor digiti minimi (EDM) (3 cases)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "İrredüktibl Galeazzi olgusu ve derleme",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6668188/",
+      "tur": "olgu sunumu"
+     },
+     {
+      "baslik": "AO Surgery Reference, DRUJ stabilizasyonu (Galeazzi)",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/forearm-shaft/basic-technique/druj-stabilization-galeazzi-fracture-dislocation",
+      "tur": "kılavuz"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Rettig & Raskin 2001 tam metni: stabil DRUJ’de ameliyat sonrası protokol (özette yok)"
+  ]
+ },
+ {
+  "id": "thomas-smith-kiriklari-volar-acilanmis-distal-radius",
+  "ad": "Thomas Smith kırıkları (volar açılanmış distal radius)",
+  "sonuc": "fark var",
+  "ozet": "Üç tipin tanımı da Wolfe’un Thomas şekliyle uyumlu; tip III’te değişiklik zorunlu değil. Tip III’ün her zaman plakla tedavi edileceği cümlesi Fernandez & Mäder 1977 ile çelişiyor.",
+  "maddeler": [
+   {
+    "yer": "Genel açıklama",
+    "sitede": "Distal radius parçasının volar deplasmanı/açılanması olan kırıklar",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Üç tipin ortak özelliği volar deplasman; Thomas 1957 özetinde üç tipli sınıflama önerildiği doğrulanıyor.",
+    "alinti": "Figure 17.13 illustrates three types of fractures of the distal radius with volar displacement",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Wolfe, Distal Radius Fractures (Green’s bölümü), Şekil 17.13",
+      "url": "https://www.scottwolfemd.com/pdf/distal-radius-fractures-chapter.pdf",
+      "tur": "kitap bölümü"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Eklem dışı transvers kırık, distal parça volar deplase ve açılanmış.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Eklem dışı transvers distal radius kırığı; en sık tip (~%85).",
+    "alinti": "A type I Smith fracture is an extra-articular fracture with palmar angulation and displacement of the distal",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Wolfe, Distal Radius Fractures (Green’s bölümü), Şekil 17.13",
+      "url": "https://www.scottwolfemd.com/pdf/distal-radius-fractures-chapter.pdf",
+      "tur": "kitap bölümü"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Eklem içi oblik kırık; distal parça karpal kemiklerle birlikte volar ve proksimale deplase (volar Barton).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Eklem içi oblik kırık; distal parça karpusla birlikte volar ve proksimale deplase, volar (ters) Barton eşdeğeri (~%13).",
+    "alinti": "A type II Smith fracture is an intra-articular fracture with volar and proximal displacement of the distal fragment along with the carpus.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Wolfe, Distal Radius Fractures (Green’s bölümü), Şekil 17.13",
+      "url": "https://www.scottwolfemd.com/pdf/distal-radius-fractures-chapter.pdf",
+      "tur": "kitap bölümü"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Genel açıklama – Barton eşleşmesi",
+    "sitede": "Volar Barton tip II olarak da sınıflanır.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "düşük",
+    "kaynakta": "Wolfe volar Barton’u tip II sayıyor; Wheeless farklı numaralandırma ile tip III’e eşitliyor.",
+    "alinti": "Volar Barton's Fracture = Smith's type III",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Wheeless, Smith’s fracture",
+      "url": "https://www.wheelessonline.com/joints/wrist/smiths-fracture/",
+      "tur": "ikincil kaynak"
+     },
+     {
+      "baslik": "Wolfe, Distal Radius Fractures (Green’s bölümü), Şekil 17.13",
+      "url": "https://www.scottwolfemd.com/pdf/distal-radius-fractures-chapter.pdf",
+      "tur": "kitap bölümü"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru",
+    "secenekler": [
+     "Mevcut metin kalsın (Wolfe: volar Barton = tip II)"
+    ]
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Eklem dışı oblik kırık; distal parça ve karpus volar deplase.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "düşük",
+    "kaynakta": "Wolfe sitedekiyle aynı: eklem dışı, distal parça ve karpus volar deplase, çizgi tip I’den daha oblik. Okunabilen tek karşı kaynak Wheeless (tip III ekleme girer), ama onun numaralandırması baştan farklı. Radiopaedia ve StatPearls gövdesi okunamadı; juxta-artiküler tanımı teyit edilemedi.",
+    "alinti": "A type III Smith fracture is an extra-articular fracture with volar displacement of the distal fragment and carpus.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Wolfe, Distal Radius Fractures (Green’s bölümü), Şekil 17.13",
+      "url": "https://www.scottwolfemd.com/pdf/distal-radius-fractures-chapter.pdf",
+      "tur": "kitap bölümü"
+     },
+     {
+      "baslik": "Wheeless, Smith’s fracture",
+      "url": "https://www.wheelessonline.com/joints/wrist/smiths-fracture/",
+      "tur": "ikincil kaynak"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     "Mevcut metin kalsın (Wolfe’un Thomas şekliyle aynı: eklem dışı, tip I’den daha oblik)",
+     "Tanıma \"bazı kaynaklar tip III’ü radyokarpal ekleme uzanan kırık olarak verir\" notu eklensin"
+    ]
+   },
+   {
+    "yer": "Klinik not – instabilite ve tedavi",
+    "sitede": "Tip II ve III doğası gereği instabildir; volar buttress plak standart tedavidir.",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Fernandez & Mäder: internal tespit tüm tip II ve instabil tip III için; tip I ve III’te anatomik, stabil redüksiyon sağlanırsa konservatif tedavi. Wolfe eklem dışı Smith kırıklarını genellikle instabil sayıyor; yani tip III çoğu kez instabildir ama plak hepsi için standart değildir. 1977 tarihli tek makalenin özeti.",
+    "alinti": "Conservative treatment is usually sufficient for types I and III, provided that reduction is anatomic and stable.",
+    "oneri": "Tip II’de internal tespit endikedir; volar buttress plak standart tedavidir. Tip III’te redüksiyon anatomik ve stabilse konservatif tedavi çoğu kez yeterlidir, instabilse internal tespit gerekir.",
+    "kaynaklar": [
+     {
+      "baslik": "Fernandez & Mäder 1977 (özet)",
+      "url": "https://link.springer.com/article/10.1007/BF00415095",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Wolfe, Distal Radius Fractures (Green’s bölümü), Şekil 17.13",
+      "url": "https://www.scottwolfemd.com/pdf/distal-radius-fractures-chapter.pdf",
+      "tur": "kitap bölümü"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – alçı",
+    "sitede": "Alçıda redüksiyon korunması güçtür.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Wolfe: eklem dışı Smith kırıkları genellikle instabildir; ekstansiyon ve 45–60° supinasyonda atelle ancak bazen stabilize edilebilir. Alçıda korunmanın güç olduğu cümlesini destekliyor.",
+    "alinti": "extra-articular Smith’s fractures are generally un-",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Wolfe, Distal Radius Fractures (Green’s bölümü), Şekil 17.13",
+      "url": "https://www.scottwolfemd.com/pdf/distal-radius-fractures-chapter.pdf",
+      "tur": "kitap bölümü"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "çürütüldü"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Thomas 1957 tam metni: tip III’ün özgün tanımı (yalnız künyesi görüldü, özeti yok)"
+  ]
+ },
+ {
+  "id": "rikli-regazzoni-uc-kolon-kavrami-distal-radius-ulna",
+  "ad": "Rikli–Regazzoni üç kolon kavramı (distal radius–ulna)",
+  "sonuc": "fark var",
+  "ozet": "Üç kolonun sınırları ve işlevleri uyumlu; \"fragman spesifik fiksasyonun temeli\" ifadesi savunulabilir. \"Lateral köprüleme\" karşılıksız, karpal subluksasyon cümlesi fazla kesin.",
+  "maddeler": [
+   {
+    "yer": "Radial kolon – içerik",
+    "sitede": "Radial stiloid ve skafoid fossa; brakioradialis tutunması.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Radial kolon: radial stiloid ve skafoid fossa. Wolfe brakioradialisin radial stiloide yapıştığını yazıyor.",
+    "alinti": "a radial column (radial styloid and scaphoid fossa)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Distal radius kırığı derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13769408/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Mader & Pennig 2006",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2780584/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Wolfe, Distal Radius Fractures (Green’s bölümü), Şekil 17.13",
+      "url": "https://www.scottwolfemd.com/pdf/distal-radius-fractures-chapter.pdf",
+      "tur": "kitap bölümü"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Radial kolon – cerrahi",
+    "sitede": "Lateral köprüleme, radial stiloid plakları.",
+    "bulgu": "doğrulanamadı",
+    "onem": "düşük",
+    "kaynakta": "Radial (özgün adıyla lateral) kolonun ayrı plakla tespiti destekleniyor; \"lateral köprüleme\" ifadesine hiçbir kaynakta rastlanmadı.",
+    "alinti": "two 2.0 AO titanium plates placed on each of the 'lateral' and the 'intermediate' columns of the wrist",
+    "oneri": "Radial kolon (radial stiloid) plağı ile tespit.",
+    "kaynaklar": [
+     {
+      "baslik": "Rikli & Regazzoni 1996 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8682826/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Wolfe, Distal Radius Fractures (Green’s bölümü), Şekil 17.13",
+      "url": "https://www.scottwolfemd.com/pdf/distal-radius-fractures-chapter.pdf",
+      "tur": "kitap bölümü"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "İntermedi kolon – içerik",
+    "sitede": "Lunat fossa ve sigmoid çentik; aksiyel yükün ana iletimi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Lunat fossa ve sigmoid çentik; Brink & Rikli'ye göre aksiyel kompresif yükün yarıdan fazlasını taşıyor.",
+    "alinti": "The intermediate column that takes a large part (> 50%) of the axial compressive forces",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Brink & Rikli, dört köşe kavramı",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4838463/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Mader & Pennig 2006",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2780584/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "İntermedi kolon – köşeler",
+    "sitede": "Dorsal ulnar köşe ve volar lunat parçası (kritik köşe) burada yer alır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Dorsal ulnar köşe sigmoid çentiğin kemik kenarını oluşturuyor ve intermediate kolonda; volar lunat faset de lunat fossanın parçası.",
+    "alinti": "fragments at the intermediate column include volar rim, dorsal ulnar corner (DUC), dorsal wall, and free intra-articular fragments",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Distal radius DUC haritalama çalışması",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11684110/",
+      "tur": "özgün araştırma"
+     },
+     {
+      "baslik": "Volar rim olgu sunumu (\"critical corner\")",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13747533/",
+      "tur": "olgu sunumu"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Ulnar kolon",
+    "sitede": "Distal ulna, TFCC ve DRUJ; rotasyonel stabilite ve ikincil yük iletimi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Mader & Pennig: medial (ulnar) kolon distal ulna, triangular fibrokartilaj ve DRUJ. Sitedekiyle aynı.",
+    "alinti": "medial column is the distal ulna, the triangular fibrocartilage and the DRUJ",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Mader & Pennig 2006",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2780584/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Brink & Rikli, dört köşe kavramı",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4838463/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Genel açıklama",
+    "sitede": "fragman spesifik fiksasyonun temelini oluşturur",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Wolfe fragman spesifik fiksasyonu kolonlar boyunca yerleştirilen düşük profilli implantlar olarak tanımlıyor; Kumar 2026 önce Rikli–Regazzoni’yi, sonra gerekçeyi güçlendiren Medoff & Kopylov’u sayıyor. İfade savunulabilir.",
+    "alinti": "two or more low-profile implants placed strategically along the columns of the distal",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Wolfe, Distal Radius Fractures (Green’s bölümü), Şekil 17.13",
+      "url": "https://www.scottwolfemd.com/pdf/distal-radius-fractures-chapter.pdf",
+      "tur": "kitap bölümü"
+     },
+     {
+      "baslik": "Kumar ve ark. 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12972944/",
+      "tur": "özgün araştırma"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Klinik not – volar marjinal parça",
+    "sitede": "Volar marjinal (kritik köşe) parça kaçırılırsa volar plağa rağmen karpal subluksasyon gelişir",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Tespit kaybı karpal subluksasyon/çıkığa yol açıyor; tespit başarısızlığı serilerde %4–13, yani kaçınılmaz değil.",
+    "alinti": "because it results in carpal subluxation or dislocation and subsequent impaired function",
+    "oneri": "Volar marjinal (kritik köşe) parça kaçırılırsa volar plağa rağmen karpal subluksasyon gelişebilir",
+    "kaynaklar": [
+     {
+      "baslik": "Volar lunat faset parçası çalışması",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7384358/",
+      "tur": "özgün araştırma"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – watershed",
+    "sitede": "parçanın watershed çizgisinin distalinde olması özel plak/çengel teknik gerektirir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Watershed çizgisinin distalindeki volar marjinal parça standart volar plakla yakalanamayabiliyor; çengel plak tarif edilmiş.",
+    "alinti": "stabilization of small volar ulnar corner (VUC) fragments remains challenging without using an adjunct to most plating systems",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Szapary ve ark. 2026, çengelli volar plak",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13839446/",
+      "tur": "olgu sunumu"
+     },
+     {
+      "baslik": "Volar rim olgu sunumu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13747533/",
+      "tur": "olgu sunumu"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – ulnar kolon",
+    "sitede": "Ulnar kolon değerlendirmesi DRUJ stabilitesi için ayrıca yapılmalıdır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Brink & Rikli ulnar köşeyi (ulna başı/stiloidi) DRUJ stabilitesi için önemli buluyor.",
+    "alinti": "Its integrity should be assessed deliberately in every DRF, both at presentation and again after fixation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Distal radius kırığı derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13769408/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Brink & Rikli, dört köşe kavramı",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4838463/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": []
+ },
+ {
+  "id": "biyani-distal-ulna-kiriklari-distal-radius-kirigina-eslik-eden",
+  "ad": "Biyani distal ulna kırıkları (distal radius kırığına eşlik eden)",
+  "sonuc": "fark var",
+  "ozet": "Tip 1 ve 4 uyumlu. Tip 2 ve 3 karışmış: ters T/Y şekilli kırık tip 2, stiloid avülsiyonunun eşlik ettiği kırık tip 3. Üç açık erişim makaleyle teyit edildi.",
+  "maddeler": [
+   {
+    "yer": "Genel açıklama",
+    "sitede": "Distal radius kırığına eşlik eden ulnar stiloid dışı distal ulna (baş/boyun) kırıkları.",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Sınıflama distal ulna metafiz kırıkları içindir; stiloid kırığı eşlik edebilir (tip 2 ve 3’te vardır). Biyani 1995 özeti: 320 distal radius kırığının 19’unda distal ulnar metafiz kırığı.",
+    "alinti": "Biyani et al. described a classification system for distal ulna metaphysis fractures, with or without associated ulnar styloid fractures.",
+    "oneri": "Distal radius kırığına eşlik eden distal ulna metafiz (boyun) kırıkları; ulnar stiloid kırığı eşlik edebilir, izole stiloid kırıkları kapsam dışıdır.",
+    "kaynaklar": [
+     {
+      "baslik": "Wang & Chen 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11355552/",
+      "tur": "özgün araştırma"
+     },
+     {
+      "baslik": "Moloney ve ark. 2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9016747/",
+      "tur": "özgün araştırma"
+     },
+     {
+      "baslik": "Biyani ve ark. 1995 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7561413/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 1",
+    "sitede": "Ulna boynunun basit ekstraartiküler kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Minimal kominüsyonlu basit eklem dışı distal ulna kırığı. (Arama sonucu özetinden aktarım; birebir alıntı değil.)",
+    "alinti": "type 1 simple extra-articular fracture of the distal end of ulna with minimal comminution",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Biyani ve ark. 1995 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7561413/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Wang & Chen 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11355552/",
+      "tur": "özgün araştırma"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 2",
+    "sitede": "Ulna boynu kırığı + ulnar stiloidin ters oblik kırığı.",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Üç açık erişim makale aynı tanımı veriyor (Gauthier: ters T kırığı). \"Ters oblik stiloid kırığı\" hiçbirinde yok.",
+    "alinti": "Type 2: inverted T or Y-shaped fracture with an ulnar styloid fragment, including a portion of the metaphysis.",
+    "oneri": "Ters T veya Y şeklinde kırık; ulnar stiloid parçası metafizin bir bölümünü de içerir.",
+    "kaynaklar": [
+     {
+      "baslik": "Wang & Chen 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11355552/",
+      "tur": "özgün araştırma"
+     },
+     {
+      "baslik": "Arvidsson ve ark. 2025, Şekil 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12357178/",
+      "tur": "özgün araştırma"
+     },
+     {
+      "baslik": "Gauthier ve ark. 2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9381665/",
+      "tur": "özgün araştırma"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 3",
+    "sitede": "Ulna boynu kırığı + stiloidin tabanından ayrılan kırığı (T şekilli).",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Alt uç kırığına eşlik eden stiloid avülsiyonu. T şekli tip 3’ün değil tip 2’nin özelliği.",
+    "alinti": "Type 3: fracture of the lower end of the ulna with an avulsion fracture of the ulnar styloid.",
+    "oneri": "Ulna alt uç (boyun) kırığı + ulnar stiloidin avülsiyon kırığı.",
+    "kaynaklar": [
+     {
+      "baslik": "Wang & Chen 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11355552/",
+      "tur": "özgün araştırma"
+     },
+     {
+      "baslik": "Arvidsson ve ark. 2025, Şekil 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12357178/",
+      "tur": "özgün araştırma"
+     },
+     {
+      "baslik": "Jeffs ve ark. 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13089131/",
+      "tur": "özgün araştırma"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 4",
+    "sitede": "Ulna boynunun parçalı kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Ulna alt metafizinin parçalı kırığı; stiloid kırığı eşlik edebilir ya da etmeyebilir. (Arama sonucu özetinden aktarım; birebir alıntı değil.)",
+    "alinti": "Type 4: comminuted fracture of the lower ulnar metaphysis, with or without a styloid fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Wang & Chen 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11355552/",
+      "tur": "özgün araştırma"
+     },
+     {
+      "baslik": "Arvidsson ve ark. 2025, Şekil 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12357178/",
+      "tur": "özgün araştırma"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – konservatif yaklaşım",
+    "sitede": "Distal radius stabil fiksasyonu sonrası ulna boyun kırığı genellikle redükte ve stabildir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "277 hastalık seride distal radius kırığına eşlik eden ulna boyun kırıklarının %80'i ameliyatsız izlenmiş; yaşlılarda da radius plağı sonrası ulnaya girişimsiz izlem iyi seçenek olarak bildirilmiş.",
+    "alinti": "it seems that the distal ulna aligns adequately when the distal radius is aligned and fixed with a plate and screws",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Ulna boyun kırığı kohortu (277 hasta)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5788759/",
+      "tur": "özgün araştırma"
+     },
+     {
+      "baslik": "Sato ve ark. 2018 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30243674/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – kilitli plak",
+    "sitede": "instabil veya ağır deplase olgularda distal ulna kilitli plağı kullanılabilir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İnstabil distal ulna kırıklarında distal ulna kilitli plağıyla prospektif seri var.",
+    "alinti": "All fractures treated with open reduction and internal fixation using the Distal Ulna Locking Plate healed within 6 months",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Stock ve ark. 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10191927/",
+      "tur": "özgün araştırma"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – distal ulna eksizyonu",
+    "sitede": "Yaşlı ve ağır parçalı olgularda primer distal ulna eksizyonu (Darrach) bir seçenektir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Parçalı distal ulna kırıklarında, distal radius tespitiyle aynı seansta primer distal ulna rezeksiyonu 11 hastalık seride uygun seçilmiş hastalar için güvenilir seçenek olarak bildirilmiş.",
+    "alinti": "11 consecutive patients, mean age 62 years (range, 30–75) were treated for concomitant closed, comminuted, unstable fractures of the distal radius and ulna metaphysis",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Akut primer distal ulna rezeksiyonu serisi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2787210/",
+      "tur": "özgün araştırma"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Biyani 1995 tam metni: tip 2 ve 3’ün özgün şekli (özette yalnız tip 1 ve 4 anılıyor)"
+  ]
+ },
+ {
+  "id": "palmer-tfcc-lezyonlari",
+  "ad": "Palmer TFCC lezyonları",
+  "sonuc": "fark var",
+  "ozet": "Dokuz alt tipin tamamı uyumlu. Yalnız Atzei sınıflamasının yılı ve kapsamı düzeltilmeli: beş sınıflı şema 2009’da tanımlandı.",
+  "maddeler": [
+   {
+    "yer": "Genel açıklama",
+    "sitede": "travmatik (sınıf 1) ve dejeneratif (sınıf 2) olarak sınıflaması",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Özgün özet: travmatik lezyonlar yerleşime, dejeneratifler değişikliklerin yeri ve ağırlığına göre sınıflanır.",
+    "alinti": "Traumatic lesions are classified according to their location.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Palmer 1989 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2666492/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "1A",
+    "sitede": "Santral perforasyon (avasküler bölge) — artroskopik debridman.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Santral perforasyon; avasküler disk, tedavi artroskopik debridman.",
+    "alinti": "Since the avascular articular disc has limited healing capacity, arthroscopic debridement",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "TFCC 3T MR derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5600038/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "TFCC tedavi derlemesi, Tablo 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13198896/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "1B",
+    "sitede": "Ulnar avülsiyon (± ulnar stiloid kırığı); vasküler bölge — onarım (DRUJ instabilitesiyle ilişkili).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Ulnar fovea/stiloid yapışmasından avülsiyon; stiloid taban kırığı eşlik edebilir, DRUJ instabilitesi sık.",
+    "alinti": "Class 1B lesions represent traumatic avulsions of the TFCC from its insertion onto the ulnar fovea and styloid process",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "TFCC 3T MR derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5600038/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "1C",
+    "sitede": "Distal avülsiyon (ulnokarpal bağlardan; ulnolunat/ulnotrikuetral).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Ulnolunat ve ulnotrikuetral bağları tutan distal avülsiyon.",
+    "alinti": "distal disruption of the TFCC involving the ulnocarpal ligaments (1C)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Liu & Zhou 2026, TFCC derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668832/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "TFCC 3T MR derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5600038/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "1D",
+    "sitede": "Radial avülsiyon (sigmoid çentikten, ± kırık).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Sigmoid çentik kırıklı ya da kırıksız radial avülsiyon.",
+    "alinti": "Class 1D lesions are traumatic avulsions of the TFCC from its radial attachment at the distal aspect of the sigmoid notch.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "TFCC 3T MR derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5600038/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "2A",
+    "sitede": "TFCC incelmesi/aşınması.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Santral diskin perforasyon olmaksızın aşınması/incelmesi.",
+    "alinti": "Class 2A lesions represent degenerative wear or thinning of the central disc of the TFCC, without perforation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "TFCC 3T MR derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5600038/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "2B",
+    "sitede": "2A + lunat ve/veya ulna başında kondromalazi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Santral disk aşınması + lunat ve/veya ulnada kondromalazi.",
+    "alinti": "degenerative wear of the central disc of the TFCC with additional chondromalacia of the lunate and/or ulna",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "TFCC 3T MR derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5600038/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "2C",
+    "sitede": "TFCC perforasyonu + kondromalazi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "TFCC perforasyonu + lunat/ulnar kondromalazi.",
+    "alinti": "TFCC perforation and lunate/ulnar chondromalacia (II-C)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "TFCC tedavi derlemesi, Tablo 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13198896/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "TFCC 3T MR derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5600038/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "2D",
+    "sitede": "2C + lunotrikuetral bağ perforasyonu.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Palmer 2C + lunotrikuetral bağ yırtığı.",
+    "alinti": "addition of lunotriquetral ligament perforation (II-D)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "TFCC tedavi derlemesi, Tablo 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13198896/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "TFCC 3T MR derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5600038/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "2E",
+    "sitede": "2D + ulnokarpal artrit.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Palmer 2D + ulnokarpal artrit.",
+    "alinti": "associated ulnocarpal arthritis (II-E)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "TFCC tedavi derlemesi, Tablo 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13198896/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "TFCC 3T MR derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5600038/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – sınıf 2 tedavisi",
+    "sitede": "Sınıf 2 lezyonlar ulnokarpal sıkışma sendromunun evreleridir; ulnar pozitif varyansta ulnar kısaltma osteotomisi veya wafer işlemi düşünülür.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Pozitif ulnar varyansta kısaltma osteotomisi veya wafer; 2A–2E ulnar impaksiyonun ilerleyen evreleri.",
+    "alinti": "Palmer II-A, II-B and II-C lesions are usually managed with arthroscopic debridement and/or a wafer procedure,36,41 or USO in patients with a positive ulnar variance.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "TFCC tedavi derlemesi, Tablo 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13198896/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "TFCC 3T MR derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5600038/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – Atzei",
+    "sitede": "Atzei (2011) foveal yırtıkları ayrı tanımlayan güncel bir artroskopik sınıflama önermiştir.",
+    "bulgu": "hata",
+    "onem": "düşük",
+    "kaynakta": "Beş sınıflı şema 2009 makalesinde tanımlı; 2011 makalesi (Atzei & Luchetti) tedavi algoritmasını sunuyor. Tarih 2009 olmalı.",
+    "alinti": "1) repairable distal tears; 2) repairable complete tears; 3) repairable proximal tears; 4) non-repairable tears; and 5) tears associated with DRUJ arthritis",
+    "oneri": "Atzei (2009) periferik (1B) yırtıkları onarılabilir distal, komplet ve proksimal (foveal) yırtık, onarılamaz yırtık ve DRUJ artritli yırtık olarak beş sınıfa ayıran, tedaviye yönelik bir sınıflama önermiştir.",
+    "kaynaklar": [
+     {
+      "baslik": "Atzei 2009 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19620186/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Atzei & Luchetti 2011 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21871349/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Zhao ve ark. 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10787402/",
+      "tur": "özgün araştırma"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": []
+ }
+]

@@ -1,0 +1,1386 @@
+[
+ {
+  "id": "doyle-mallet-parmak-siniflamasi",
+  "ad": "Doyle mallet parmak sınıflaması",
+  "sonuc": "fark var",
+  "ozet": "Tüm tip tanımları ve %20–50 / >%50 eşikleri tam metin tabloyla uyumlu; tip II yerleşimi de doğrulandı. İki fark klinik notta: gece atelinin ek yararı randomize çalışmada gösterilememiş; IVA ile Seymour kırığı eş anlamlı değil.",
+  "maddeler": [
+   {
+    "yer": "Tip I",
+    "sitede": "Kapalı veya künt yaralanma; tendon devamlılığı kaybı ± küçük dorsal avülsiyon kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kapalı yaralanma, küçük dorsal avülsiyon kırığı olabilir ya da olmayabilir.",
+    "alinti": "Closed injury, with or without small dorsal avulsion fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Mallet ve jersey parmak derlemesi (Tablo 1)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344866/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Crawford 2018, Doyle tablosu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5965146/",
+      "tur": "olgu sunumu (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "tendon laserasyonu",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Laserasyona bağlı açık yaralanma, tendon devamlılığı bozulmuş.",
+    "alinti": "Open injury, laceration of tendon",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Mallet ve jersey parmak derlemesi (Tablo 1)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344866/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Crawford 2018, Doyle tablosu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5965146/",
+      "tur": "olgu sunumu (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II (yerleşim)",
+    "sitede": "DIF düzeyinde veya proksimalinde",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Doyle 1993’e atıf yapan sayfada tip II: DIF ekleminde veya proksimalinde laserasyon, tendon devamlılığı kaybı. Siteyle aynı.",
+    "alinti": "laceration at or proximal to the distal interphalangeal joint",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Mallet finger (Cambridge Orthopaedics, Doyle sınıflaması)",
+      "url": "https://www.cambridgeorthopaedics.com/easytrauma/classification/hand/mallet.htm",
+      "tur": "eğitim sitesi"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Derin abrazyon; cilt, cilt altı ve tendon dokusu kaybı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Yumuşak doku ve tendon dokusu kaybı olan açık yaralanma; StatPearls derin abrazyon, cilt kaybı ve tendon devamlılığı kaybı diyor.",
+    "alinti": "Open injury with loss of skin, subcutaneous cover, and tendon substance",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Mallet ve jersey parmak derlemesi (Tablo 1)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344866/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Mallet finger (Cambridge Orthopaedics, Doyle sınıflaması)",
+      "url": "https://www.cambridgeorthopaedics.com/easytrauma/classification/hand/mallet.htm",
+      "tur": "eğitim sitesi"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IVA",
+    "sitede": "Çocukta transepifizer (fizis) kırık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Çocukta transfizyal kırık.",
+    "alinti": "Transepiphyseal plate fracture in children",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Mallet ve jersey parmak derlemesi (Tablo 1)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344866/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Mallet finger (Cambridge Orthopaedics, Doyle sınıflaması)",
+      "url": "https://www.cambridgeorthopaedics.com/easytrauma/classification/hand/mallet.htm",
+      "tur": "eğitim sitesi"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IVB",
+    "sitede": "Hiperfleksiyon yaralanması; eklem yüzünün %20–50’sini içeren kırık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Hiperfleksiyon yaralanması, eklem yüzünün %20–50'si.",
+    "alinti": "Hyperflexion injury with fracture of articular surface of 20 to 50%",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Mallet ve jersey parmak derlemesi (Tablo 1)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344866/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Mallet finger (Cambridge Orthopaedics, Doyle sınıflaması)",
+      "url": "https://www.cambridgeorthopaedics.com/easytrauma/classification/hand/mallet.htm",
+      "tur": "eğitim sitesi"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IVC",
+    "sitede": "Hiperekstansiyon yaralanması; eklem yüzünün >%50’si, genellikle erken/geç volar subluksasyon.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Hiperekstansiyon yaralanması, eklem yüzünün >%50’si, distal falanksta erken veya geç volar subluksasyon. Cambridge sayfasında “genellikle” sözcüğü subluksasyonu değil %50 oranını niteliyor.",
+    "alinti": "Hyperextension injury with fracture of the articular surface >50% and with early or late volar subluxation of distal phalanx",
+    "oneri": "Hiperekstansiyon yaralanması; genellikle eklem yüzünün >%50’sini içeren kırık, distal falanksta erken veya geç volar subluksasyon.",
+    "kaynaklar": [
+     {
+      "baslik": "Mallet ve jersey parmak derlemesi (Tablo 1)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344866/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Mallet finger (Cambridge Orthopaedics, Doyle sınıflaması)",
+      "url": "https://www.cambridgeorthopaedics.com/easytrauma/classification/hand/mallet.htm",
+      "tur": "eğitim sitesi"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: atel",
+    "sitede": "Tip I için 6–8 hafta kesintisiz DIF ekstansiyon ateli + 2–4 hafta gece ateli standarttır.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "6–8 hafta kesintisiz atel sistematik derlemeyle destekleniyor. Birçok yazar ardından 2–4 hafta gece ateli öneriyor; 51 hastalık randomize çalışmada (Gruber 2014) ek gece ateli ekstansiyon kaybını, özürlülüğü ve memnuniyeti iyileştirmemiş.",
+    "alinti": "A level I study has proven, however, wearing a night splint does not affect the outcome of treatment",
+    "oneri": "Tip I için 6–8 hafta kesintisiz DIF ekstansiyon ateli önerilir; ardından 2–4 hafta gece ateli yaygın uygulamadır, ancak ek yararı randomize çalışmada gösterilememiştir.",
+    "kaynaklar": [
+     {
+      "baslik": "Salazar Botero ve ark. 2016: kapalı mallet parmak derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4807168/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Gruber, Bot, Ring 2014: gece ateli randomize çalışması",
+      "url": "https://europepmc.org/article/MED/24839414",
+      "tur": "randomize çalışma (özet)"
+     },
+     {
+      "baslik": "Valdes ve ark. 2015: mallet parmakta konservatif tedavi",
+      "url": "https://europepmc.org/article/MED/26003015",
+      "tur": "sistematik derleme (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: Seymour",
+    "sitede": "IVA (Seymour lezyonu, tırnak yatağı yaralanmasıyla birlikte açık fizis yaralanması) açık kırık gibi yıkama ve antibiyotik gerektirir.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Seymour kırığı açık, deplase, tırnak yatağı laserasyonlu jukstaepifizer kırıktır; Doyle IVA ise yalnızca “çocukta transepifizer kırık” olarak tanımlı, ikisi eş anlamlı değil. Seymour kırığında antibiyotik, yıkama ve debridman destekleniyor.",
+    "alinti": "Seymour fractures are open, displaced juxta-epiphyseal fractures of the distal phalanx, with an overlying nail bed laceration",
+    "oneri": "IVA’nın açık, deplase ve tırnak yatağı yaralanmalı biçimi Seymour kırığıdır; açık kırık gibi yıkama, debridman ve antibiyotik gerektirir.",
+    "kaynaklar": [
+     {
+      "baslik": "Kiely ve ark. 2020: Seymour kırığı sistematik derleme protokolü",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313162/",
+      "tur": "sistematik derleme protokolü (tam metin)"
+     },
+     {
+      "baslik": "Ross ve ark. 2026: Seymour Fractures Revisited",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13351397/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Mallet ve jersey parmak derlemesi (Tablo 1)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344866/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": []
+ },
+ {
+  "id": "leddy-packer-fdp-avulsiyonu-jersey-finger",
+  "ad": "Leddy–Packer FDP avülsiyonu (jersey finger)",
+  "sonuc": "fark var",
+  "ozet": "Tip I–V tanımları tam metinlerle uyumlu; “IV (Smith)” doğru. Tip II için yazılan 6 haftalık sınır okunan hiçbir kaynakta yok.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "en sık yüzük parmak",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "En sık yüzük parmak.",
+    "alinti": "It is commonly seen in the ring finger FDP due to tethering effect of the FDP tendon by lumbricals in the palm",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Narang ve ark. 2019: FDP avülsiyonu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6742862/",
+      "tur": "olgu sunumu (tam metin)"
+     },
+     {
+      "baslik": "Type IV FDP Avulsion: Lessons Learned Clinically and Through Review of the Literature",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2787222/",
+      "tur": "olgu serisi ve derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Tendon avuç içine çekilir; her iki vinkula kopmuş → kanlanma kötü; 7–10 gün içinde onarım.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kemik parçası yok, iki vinkula kopuk, tendon avuç içinde; onarım 7–10 gün içinde.",
+    "alinti": "No bony fragment, rupture of both vinculae and tendon retraction into palm",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Kapalı zon I FDP yaralanması makalesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5111013/",
+      "tur": "makale (tam metin)"
+     },
+     {
+      "baslik": "Type IV FDP Avulsion: Lessons Learned Clinically and Through Review of the Literature",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2787222/",
+      "tur": "olgu serisi ve derleme (tam metin)"
+     },
+     {
+      "baslik": "Pappas ve ark. 2011: tip III FDP avülsiyonu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3126944/",
+      "tur": "olgu sunumu (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Tendon PIF düzeyine çekilir (uzun vinkula sağlam); sıklıkla küçük kemik parçası;",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tendon PIF düzeyine çekilir ve sağlam uzun vinkula tarafından orada tutulur; küçük kemik parçası olabilir.",
+    "alinti": "Small fragment, with proximal tendon end held by long vinculum at the level of PIPJ",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Kapalı zon I FDP yaralanması makalesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5111013/",
+      "tur": "makale (tam metin)"
+     },
+     {
+      "baslik": "Type IV FDP Avulsion: Lessons Learned Clinically and Through Review of the Literature",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2787222/",
+      "tur": "olgu serisi ve derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II (süre)",
+    "sitede": "6 haftaya kadar onarılabilir.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "6 hafta sınırı okunan metinlerin hiçbirinde yok. Tip II için “haftalar, hatta aylar sonra”, “birkaç aya kadar” ve “>3 hafta gecikmeyle” onarılabilir deniyor; bir derleme 4–6 haftadan sonra başvuranları kronik sayıyor. İlk turun “tercihen ilk 2–3 hafta” önerisi doğrulanamadı.",
+    "alinti": "These injuries can be reconstructed weeks or even months later",
+    "oneri": "uzun vinkula kanlanmayı koruduğundan gecikmiş onarım olanaklıdır (bildirilen süreler haftalardan aylara değişir).",
+    "kaynaklar": [
+     {
+      "baslik": "Type IV FDP Avulsion: Lessons Learned Clinically and Through Review of the Literature",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2787222/",
+      "tur": "olgu serisi ve derleme (tam metin)"
+     },
+     {
+      "baslik": "Mallet ve jersey parmak derlemesi (Tablo 1)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344866/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Pappas ve ark. 2011: tip III FDP avülsiyonu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3126944/",
+      "tur": "olgu sunumu (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Büyük kemik parçası A4 makarasında takılır; tendon distalde kalır → parçanın ORIF’i.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Büyük kemik parçası A4 makarasında takılır; her iki vinkula sağlamdır (vinkula durumu sitede belirtilmemiş).",
+    "alinti": "Large bony fragment caught at A4 pulley and both vinculae intact",
+    "oneri": "Büyük kemik parçası A4 makarasında takılır; her iki vinkula sağlam, tendon distalde kalır → parçanın ORIF’i.",
+    "kaynaklar": [
+     {
+      "baslik": "Kapalı zon I FDP yaralanması makalesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5111013/",
+      "tur": "makale (tam metin)"
+     },
+     {
+      "baslik": "Pappas ve ark. 2011: tip III FDP avülsiyonu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3126944/",
+      "tur": "olgu sunumu (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IV (tanım)",
+    "sitede": "Kemik parça + tendonun ayrıca parçadan ayrılması; hem kemik hem tendon onarımı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Büyük kemik parçası avülsiyonuna tendonun parçadan ayrılması eşlik eder; önce kırık tespiti, sonra tendon tespiti yapılır. Kaynaklar tendonun çoğunlukla avuç içine çekildiğini ekliyor.",
+    "alinti": "Tendon separates from bony fragment, retracts to palm (subtype I) or PIP (subtype II)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Type IV FDP Avulsion: Lessons Learned Clinically and Through Review of the Literature",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2787222/",
+      "tur": "olgu serisi ve derleme (tam metin)"
+     },
+     {
+      "baslik": "Hoppe ve ark. 2024: tip V jersey parmak, 44 hasta",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11546659/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IV (ad)",
+    "sitede": "IV (Smith)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İlk bildirim Robins ve Dobyns (1974); tip IV adını öneren Smith (1981). Sitedeki “IV (Smith)” doğru.",
+    "alinti": "Subsequently, a Type IV injury was added by Smith, where the tendon was also separated from the avulsed bony fragment",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Narang ve ark. 2019: FDP avülsiyonu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6742862/",
+      "tur": "olgu sunumu (tam metin)"
+     },
+     {
+      "baslik": "Type IV FDP Avulsion: Lessons Learned Clinically and Through Review of the Literature",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2787222/",
+      "tur": "olgu serisi ve derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Tip V",
+    "sitede": "Distal falanks eklem dışı/içi kırığı ile birlikte avülsiyon; alt tipleri tanımlıdır.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Al-Qattan’ın özetinde avülsiyona distal falanksın ikinci, belirgin bir kırığı eşlik ediyor; tam metin aktarımlarında Va eklem dışı, Vb eklem içi. İlk turun “parçalı kırık” koşulu özgün özette yok.",
+    "alinti": "resulting in an extraarticular (type Va) or an intraarticular avulsion fracture (type Vb)",
+    "oneri": "Avülsiyona distal falanksın ek bir kırığı eşlik eder; Va eklem dışı, Vb eklem içi.",
+    "kaynaklar": [
+     {
+      "baslik": "Hoppe ve ark. 2024: tip V jersey parmak, 44 hasta",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11546659/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "Narang ve ark. 2019: FDP avülsiyonu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6742862/",
+      "tur": "olgu sunumu (tam metin)"
+     },
+     {
+      "baslik": "Al-Qattan 2001: Type 5 avulsion",
+      "url": "https://europepmc.org/article/MED/11560423",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "Tip I’de geç kalınmış olgularda DIF artrodezi veya iki aşamalı tendon grefti gündeme gelir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kronik olguda DIF eklemi esnekse aşamalı FDP rekonstrüksiyonu, ağrılı ya da instabil eklemde DIF artrodezi.",
+    "alinti": "staged FDP reconstruction may be a reasonable option",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Mallet ve jersey parmak derlemesi (Tablo 1)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344866/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Leddy ve Packer 1977 (E53; özeti yok): tip II onarımı için yazarların kendi süre ifadesi."
+  ]
+ },
+ {
+  "id": "pif-dorsal-kirikli-cikiklari-kiefhaber-stern-hastings",
+  "ad": "PIF dorsal kırıklı çıkıkları (Kiefhaber–Stern / Hastings)",
+  "sonuc": "fark var",
+  "ozet": "<%30, %30–50, >%50 ve 30° eşikleri ile stabil grubun fleksiyon koşulu tam metinlerle uyumlu. Tek hata ek ad alanındaki “Keifhaber” yazımı.",
+  "maddeler": [
+   {
+    "yer": "Ek ad",
+    "sitede": "",
+    "bulgu": "hata",
+    "onem": "düşük",
+    "kaynakta": "Sitenin “esad” (ek ad) alanında “Keifhaber–Stern” yazıyor. PubMed ve Crossref künyesi ile tam metin makalelerde ad “Kiefhaber”. Başlık ve E54 künyesi doğru yazılmış.",
+    "alinti": "The classification scheme of Kiefhaber and Stern",
+    "oneri": "Kiefhaber–Stern",
+    "kaynaklar": [
+     {
+      "baslik": "Donovan ve ark. 2019: volar dudak parçasının ölçümü",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6900680/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "Kiefhaber ve Stern 1998 künyesi",
+      "url": "https://europepmc.org/article/MED/9620177",
+      "tur": "künye"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Sınıflamanın kökeni",
+    "sitede": "volar eklem yüzü tutulum yüzdesine göre stabilite.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "1998’de Kiefhaber ve Stern volar taban kırıklarını eklem yüzü tutulumuna göre üç gruba ayırdı: stabil, tenuous, instabil.",
+    "alinti": "suggested guidelines for the treatment of PIP fracture-dislocations",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Oflazoglu ve ark. 2022: PIF dorsal subluksasyonu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8721804/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "Donovan ve ark. 2019: volar dudak parçasının ölçümü",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6900680/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Stabil (eşik)",
+    "sitede": "Volar eklem yüzü tutulumu <%30;",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "<%30 stabil. Aynı makale genel öğretide stabil sınırının <%15–20 olduğunu da yazıyor.",
+    "alinti": "articular involvement of less than 30% was categorized as stable",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Oflazoglu ve ark. 2022: PIF dorsal subluksasyonu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8721804/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "Donovan ve ark. 2019: volar dudak parçasının ölçümü",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6900680/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "PIF eklem kırıklı çıkıkları derlemesi (stabilite tablosu)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5823287/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Stabil (fleksiyon)",
+    "sitede": "redüksiyon fleksiyon gerektirmeden korunur",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Stabilite tablosunda <%30 tutulum “tam aktif harekette stabil” olarak tanımlı; sitedeki ifadeyle uyumlu.",
+    "alinti": "Stable with full active ROM",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "PIF eklem kırıklı çıkıkları derlemesi (stabilite tablosu)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5823287/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Tenuous",
+    "sitede": "Tutulum %30–50; redüksiyon ancak <30° fleksiyonda korunur",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "%30–50 tutulum; redüksiyonun korunması için ≤30° fleksiyon gerekir.",
+    "alinti": "articular involvement of 30% to 50% as tenuous",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Oflazoglu ve ark. 2022: PIF dorsal subluksasyonu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8721804/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "PIF eklem kırıklı çıkıkları derlemesi (stabilite tablosu)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5823287/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "İnstabil",
+    "sitede": "Tutulum >%50 veya redüksiyon >30° fleksiyon gerektirir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": ">%50 tutulum ya da redüksiyon için >30° fleksiyon gereği instabil sayılıyor. Makaleler arasında çelişki yok.",
+    "alinti": "over 50% of the articular surface or more than 30° of flexion is required to maintain a reduced joint",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Giugale ve ark. 2017: PIF dorsal kırıklı çıkıkta ORIF",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5676008/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "PIF eklem kırıklı çıkıkları derlemesi (stabilite tablosu)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5823287/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Oflazoglu ve ark. 2022: PIF dorsal subluksasyonu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8721804/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "İnstabil (tedavi)",
+    "sitede": "hemi-hamat greft, volar plak artroplastisi, ORIF, dinamik eksternal fiksatör.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Hemi-hamat greft >%50 tutulumda ya da daha az tutulumda eklem instabil kalırsa öneriliyor; diğer seçenekler Giugale’nin makalesinde sayılıyor.",
+    "alinti": "When greater than 50% of the volar base of the middle phalanx is fractured",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Williams ve ark. 2003: hemi-hamat otogreft",
+      "url": "https://europepmc.org/article/MED/14507519",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Giugale ve ark. 2017: PIF dorsal kırıklı çıkıkta ORIF",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5676008/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: V işareti",
+    "sitede": "dorsal V işareti persistan subluksasyonu gösterir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Lateral grafide V işareti dorsal eklem aralığı açılmasını gösterir; redüksiyona rağmen sürmesi cerrahi ölçütü olarak kullanılmış.",
+    "alinti": "indicates the presence of dorsal instability, signify that the PIPJ is not concentrically reduced",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "PIF eklem kırıklı çıkıkları derlemesi (stabilite tablosu)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5823287/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Federer ve ark. 2020: transvers volar plak",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7076617/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: pilon",
+    "sitede": "Pilon tipi kırıklarda dinamik traksiyon eksternal fiksatörü kullanışlıdır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Pilon tipi hem volar hem dorsal dudağı tutar; dinamik fiksatörle dizilim ve stabilite sağlandığı 21 hastalık retrospektif seride bildirilmiş.",
+    "alinti": "restores joint alignment and stability in unstable pilonoidal PIP joint",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Parabolik dinamik fiksatör, 21 hasta",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942001/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Kiefhaber ve Stern 1998 (E54; özeti yok): eşiklerin özgün ifadesi; ikincil tam metinler birbiriyle tutarlı."
+  ]
+ },
+ {
+  "id": "weiss-hastings-proksimal-falanks-unikondiler-kiriklari",
+  "ad": "Weiss–Hastings proksimal falanks unikondiler kırıkları",
+  "sonuc": "fark var",
+  "ozet": "Tip IV tanımı ve tespit ilkesi özgün özetten doğrulandı. Tip I–III düzlemleri okunabilen kaynaklarda bulunamadı. Çoklu K-teli/mini vida önerisi ve tip IV’ün en kötü hareketi sitede eksik; tip IV’teki kanlanma uyarısının dayanağı bulunamadı.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "bu kırıklar doğası gereği instabildir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Atelle izlenen deplase olmayan 7 kırığın 5’i deplase olmuş (38 kırıklık seri).",
+    "alinti": "Five of seven nondisplaced fractures treated with splinting",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Weiss ve Hastings 1993",
+      "url": "https://europepmc.org/article/MED/8349964",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Volar oblik düzlem.",
+    "bulgu": "doğrulanamadı",
+    "onem": "düşük",
+    "kaynakta": "Sınıfın düzlemi okunabilen hiçbir metinde geçmedi; özgün özet dört sınıf olduğunu yazıyor ama ilk üçünü tanımlamıyor. İlk turun dayanağı olan 2023 derlemesi açılamadı (403). Çelişen bilgi görülmedi.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [],
+    "teyit": "teyit edilemedi",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Uzun sagittal düzlem.",
+    "bulgu": "doğrulanamadı",
+    "onem": "düşük",
+    "kaynakta": "Sınıfın düzlemi okunabilen hiçbir metinde geçmedi; özgün özet dört sınıf olduğunu yazıyor ama ilk üçünü tanımlamıyor. İlk turun dayanağı olan 2023 derlemesi açılamadı (403). Çelişen bilgi görülmedi.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [],
+    "teyit": "teyit edilemedi",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Dorsal koronal düzlem.",
+    "bulgu": "doğrulanamadı",
+    "onem": "düşük",
+    "kaynakta": "Sınıfın düzlemi okunabilen hiçbir metinde geçmedi; özgün özet dört sınıf olduğunu yazıyor ama ilk üçünü tanımlamıyor. İlk turun dayanağı olan 2023 derlemesi açılamadı (403). Çelişen bilgi görülmedi.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [],
+    "teyit": "teyit edilemedi",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip IV",
+    "sitede": "Volar koronal düzlem.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Class IV: palmar koronal ayrılma.",
+    "alinti": "Class IV fractures with a small palmar coronal fragment had the poorest final motion",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Weiss ve Hastings 1993",
+      "url": "https://europepmc.org/article/MED/8349964",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: tespit",
+    "sitede": "Deplase olmasa da sekonder deplasman riski yüksek olduğundan çoğunlukla perkütan vida veya K-teli ile tespit edilir;",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Çoklu K-teli ya da mini vida öneriliyor; redüksiyon ve tek K-teliyle tespit edilen 10 deplase kırığın 4’ü yeniden deplase olmuş. Sitedeki “K-teli” tek teli de kapsıyor.",
+    "alinti": "We recommend multiple Kirschner wire or miniscrew fixation of these fractures as the most predictable method of treatment",
+    "oneri": "Deplase olmasa da sekonder deplasman riski yüksektir; birden çok K-teli veya mini vida ile tespit önerilir (tek K-teliyle yeniden deplasman sık);",
+    "kaynaklar": [
+     {
+      "baslik": "Weiss ve Hastings 1993",
+      "url": "https://europepmc.org/article/MED/8349964",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: tip IV",
+    "sitede": "tip IV parçaları küçük olup kanlanma sorunu açısından dikkat gerektirir.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Özgün özet tip IV için küçük palmar koronal parçayı ve en kötü son hareketi bildiriyor; kanlanmadan söz etmiyor. Tip IV’e özgü kanlanma sorunu okunan hiçbir metinde yok; ilk turun kondil kanlanması cümlesi de doğrulanamadı.",
+    "alinti": "Class IV fractures with a small palmar coronal fragment had the poorest final motion",
+    "oneri": "tip IV’te parça küçüktür ve son PIF hareketi en kötü olan gruptur.",
+    "kaynaklar": [
+     {
+      "baslik": "Weiss ve Hastings 1993",
+      "url": "https://europepmc.org/article/MED/8349964",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Weiss ve Hastings 1993 (E55) tam metni: class I–III düzlem tanımları ve tip IV’te kanlanma uyarısı olup olmadığı."
+  ]
+ },
+ {
+  "id": "campanacci-dev-hucreli-tumor-radyolojik-evrelemesi",
+  "ad": "Campanacci dev hücreli tümör radyolojik evrelemesi",
+  "sonuc": "fark var",
+  "ozet": "Üç derecenin tanımı, yerleşim ve adjuvanlar tam metinlerle uyumlu. Önemli eksik: küretaj öncesi denosumabla lokal nüks artışı uyarısı; meta-analizlerin çoğu artış bildiriyor, 2025–2026 analizleri kısmen çelişiyor, tek randomize çalışma üstünlük göstermiyor.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "genellikle epifiz–metafiz; distal femur, proksimal tibia, distal radius",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Metaepifizer yerleşim; en sık distal femur, ardından proksimal tibia ve distal radius.",
+    "alinti": "the most common site is the distal femur (23–30%) followed by the proximal tibia (20–25%), distal radius (10–12%)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Dev hücreli tümör derlemesi (SICOT-J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5598212/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Campanacci ve ark. 1987",
+      "url": "https://europepmc.org/article/MED/3805057",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Grade I",
+    "sitede": "İyi sınırlı, ince sklerotik kenar; korteks sağlam veya minimal incelmiş.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İnce olgun kemik kenarı olan iyi sınırlı lezyon; korteks sağlam ya da hafif incelmiş, deforme değil.",
+    "alinti": "well-marginated border of a thin rim of mature bone and the cortex is intact or slightly thinned but not deformed",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Takeuchi ve ark. 2016 (JMOG)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4957292/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "Dev hücreli tümör derlemesi (SICOT-J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5598212/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Grade II",
+    "sitede": "Sınırları belirgin ama sklerotik kenar yok; korteks incelmiş ve ekspanse, ancak devamlılık korunmuş.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Sınır görece belirgin, radyoopak kenar yok; korteks ve reaktif kemik kenarı ince, orta derecede ekspanse ama hâlâ mevcut.",
+    "alinti": "a relatively well-defined margin but no radiopaque rim, and the cortex is thinned and moderately expanded",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Dev hücreli tümör derlemesi (SICOT-J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5598212/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Takeuchi ve ark. 2016 (JMOG)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4957292/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "Diz çevresi Campanacci III serisi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5582821/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Grade III",
+    "sitede": "Sınırları belirsiz, korteks harabiyeti ve yumuşak doku uzanımı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Belirsiz sınır ve korteks yıkımı; diz serisinde periostu aşıp çevre dokulara uzanım olarak da tanımlanıyor.",
+    "alinti": "has indistinct borders and cortical destruction",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Dev hücreli tümör derlemesi (SICOT-J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5598212/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Diz çevresi Campanacci III serisi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5582821/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "Takeuchi ve ark. 2016 (JMOG)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4957292/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Derece adları",
+    "sitede": "Latent",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Latent, aktif ve agresif adları kaynaklarda aynı derecelerle eşleşiyor. 1987 özeti derecelemeyi Enneking evrelemesiyle kabaca karşılaştırılabilir buluyor.",
+    "alinti": "a grade 1 lesion (latent) has a well-defined margin and an intact cortex",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Dev hücreli tümör derlemesi (SICOT-J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5598212/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Diz çevresi Campanacci III serisi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5582821/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş: derecenin anlamı",
+    "sitede": "radyolojik agresiflik derecesi.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "1987 özgün serisinde sonuçlar dereceyle ilişkisiz. Buna karşın 158 hastalık Japon serisinde derece lokal nüksle ilişkili (p=0,034). Grade II–III ayrımında değerlendiriciler arası farkın yüksek olduğu bildiriliyor.",
+    "alinti": "large tumor-grading variance has been reported among raters using the Campanacci classification, especially for grade II and grade III tumors",
+    "oneri": "radyolojik agresiflik derecesi. Özgün seride sonuçlar dereceyle ilişkili bulunmamıştır, sonraki serilerin bulguları çelişkilidir; grade II–III ayrımında değerlendiriciler arası farklılık yüksektir.",
+    "kaynaklar": [
+     {
+      "baslik": "Zhou ve ark. 2021: küretaj sonrası nükste BT",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8143997/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "Campanacci ve ark. 1987",
+      "url": "https://europepmc.org/article/MED/3805057",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Urakawa ve ark. 2018 (Japonya anketi)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6083623/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not: küretaj ve adjuvan",
+    "sitede": "genişletilmiş intralezyonel küretaj + adjuvan (yüksek hızlı frez, fenol/sıvı nitrojen/argon) + PMMA/greft;",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Yüksek hızlı frezle küretaj; fenol, argon ve sıvı nitrojen adjuvanları derlemede açıkça sayılıyor; PMMA Japon serisinde.",
+    "alinti": "The use of adjuvants (e.g., phenol, ethanol, argon beam coagulator, microwave [14], cautery, and liquid nitrogen) is also recommended",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Tsukamoto ve ark. 2024: güncel kavramlar",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11048866/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Diz çevresi Campanacci III serisi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5582821/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "Urakawa ve ark. 2018 (Japonya anketi)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6083623/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: grade III",
+    "sitede": "grade III ve patolojik kırıkla eklem yüzü harap olanlarda geniş rezeksiyon + rekonstrüksiyon",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Büyük kemik dışı uzanımlı evre 3’te en bloc rezeksiyon; diz çevresinde tümör protezi, distal radiusta ulna translokasyonu ve artrodez seçenekler arasında.",
+    "alinti": "EBR is indicated for GCTB with large extraosseous lesions at Campanacci stage 3",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Tsukamoto ve ark. 2024: güncel kavramlar",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11048866/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Diz çevresi Campanacci III serisi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5582821/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "Distal radius: geniş rezeksiyon, ulna translokasyonu ve artrodez",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8202813/",
+      "tur": "olgu sunumu (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: denosumab",
+    "sitede": "Denosumab seçilmiş olgularda neoadjuvan olarak kullanılabilir.",
+    "bulgu": "eksik",
+    "onem": "yüksek",
+    "kaynakta": "Küretaj öncesi denosumabda lokal nüks artışı: Zhao 2021 (9 çalışma, OR 3,04), Sun 2023 (OR 2,29). Chen 2020’de tüm cerrahilerde OR 2,37, yalnız küretajda anlamlı değil (OR 2,13; p=0,07). Karşı kanıt: Barreto 2025 fark bulmamış; Daher 2026’da genel nüks artmış (OR 1,82) ama yalnız ameliyat öncesi alanlarda artış anlamlı değil. Tek randomize çalışma JCOG1610 (18 hasta, erken sonlandırıldı) üstünlük göstermemiş. Çalışmaların çoğu geriye dönük; denosumab daha agresif tümörlere verilmiş. 2024 derlemesi eklemi korunabilecek ekstremite olgularında küretaj öncesi önermiyor.",
+    "alinti": "Preoperative denosumab may increase the risk of local recurrence of GCTB treated with curettage and should be used with caution",
+    "oneri": "Denosumab, rezeke edilemeyen veya cerrahisi ağır morbidite doğuracak seçilmiş olgularda kullanılabilir; küretaj öncesi verildiğinde lokal nüksü artırabileceği bildirilmiştir (meta-analizler çelişkili), eklemi korunabilecek olgularda küretaj öncesi rutin önerilmez.",
+    "kaynaklar": [
+     {
+      "baslik": "Zhao ve ark. 2021: küretaj öncesi denosumab",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7739008/",
+      "tur": "meta-analiz (tam metin)"
+     },
+     {
+      "baslik": "Chen ve ark. 2020: ameliyat öncesi denosumab",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7171828/",
+      "tur": "meta-analiz (tam metin)"
+     },
+     {
+      "baslik": "Sun ve ark. 2023: ameliyat öncesi denosumab",
+      "url": "https://europepmc.org/article/MED/37006039",
+      "tur": "meta-analiz (özet)"
+     },
+     {
+      "baslik": "Daher ve ark. 2026 (JBJS Am)",
+      "url": "https://europepmc.org/article/MED/41662446",
+      "tur": "meta-analiz (özet)"
+     },
+     {
+      "baslik": "Barreto ve ark. 2025",
+      "url": "https://europepmc.org/article/MED/40124723",
+      "tur": "meta-analiz (özet)"
+     },
+     {
+      "baslik": "JCOG1610, Urakawa ve ark. 2022",
+      "url": "https://europepmc.org/article/MED/35472141",
+      "tur": "randomize çalışma (özet)"
+     },
+     {
+      "baslik": "Tsukamoto ve ark. 2024: güncel kavramlar",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11048866/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Campanacci 1987 (E118) tam metni: derece tanımlarının özgün ifadesi ve patolojik kırıklı lezyonların ayrıca derecelendirilip derecelendirilmediği."
+  ]
+ },
+ {
+  "id": "anderson-d-alonzo-odontoid-kiriklari-grauer-tip-ii-alt-gruplari",
+  "ad": "Anderson–D’Alonzo odontoid kırıkları (Grauer tip II alt grupları)",
+  "sonuc": "fark var",
+  "ozet": "Tip I–III, IIA–IIC tanımları, kırık hattı yönleri ve >10° açılanma eşiği doğrulandı. Eksikler: Grauer’in tip II–III faset ölçütü ve IIA’da kominüsyonsuzluk. Kaynamamanın kanlanmaya bağlanması tartışmalı; deplasman ve yaş eşikleri kaynaklara göre değişiyor.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Grauer (2005) tip II’yi anterior vida uygunluğuna göre ayırmıştır.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Grauer iki değişiklik önermiş: (1) tip II ile tip III'ü C1–C2 faset (C2 üst eklem yüzü) tutulumuna göre ayırmak, (2) tip II'yi kırık hattı eğimi, deplasman ve kominüsyona göre alt gruplamak. Site yalnız ikincisini, o da tek ölçütle aktarıyor.",
+    "alinti": "A more precise distinction between Type II and III fractures based on the presence/absence of C1-C2 facet involvement is proposed",
+    "oneri": "Grauer (2005) tip II ile III’ü C2 üst eklem yüzü tutulumuna göre ayırmış, tip II’yi kırık hattı eğimi, deplasman ve kominüsyona göre tedaviye yönelik alt gruplara bölmüştür.",
+    "kaynaklar": [
+     {
+      "baslik": "Grauer ve ark. 2005",
+      "url": "https://europepmc.org/article/MED/15749611",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Dantas ve ark. 2025: odontoid sınıflamalarının sistematik derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11870227/",
+      "tur": "sistematik derleme (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Dens ucunun oblik avülsiyonu (alar bağ); transvers ligamentin üstünde. Genellikle stabil; ancak oksipitoservikal dissosiyasyonu dışlayın.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Dens üst bölümünün oblik kırığı, alar bağ avülsiyonu; genellikle stabil, ancak oksipitoservikal instabilite aranmalı. “Transvers ligamentin üstünde” ifadesi okunan metinlerde ayrıca geçmedi; çelişen bilgi yok.",
+    "alinti": "an oblique fracture through the upper part of the odontoid process itself and represents an avulsion fracture of the alar ligament",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Dantas ve ark. 2025: odontoid sınıflamalarının sistematik derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11870227/",
+      "tur": "sistematik derleme (tam metin)"
+     },
+     {
+      "baslik": "Cervical spine trauma derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2989526/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II (yerleşim)",
+    "sitede": "Dens tabanı/beli kırığı;",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Odontoid çıkıntının tabanında; en sık tip.",
+    "alinti": "a fracture at the junction of the odontoid process with the vertebral body of C2",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Dantas ve ark. 2025: odontoid sınıflamalarının sistematik derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11870227/",
+      "tur": "sistematik derleme (tam metin)"
+     },
+     {
+      "baslik": "Cervical spine trauma derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2989526/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II (kaynamama nedeni)",
+    "sitede": "Dens tabanı/beli kırığı; kanlanma havzası nedeniyle en yüksek kaynamama riski.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Derlemeler (Lee 2024, Dantas 2025) kaynamamayı zayıf kanlanmaya bağlıyor. Govender 2000’de 18 hastanın selektif vertebral anjiyografisinde (10 akut, 8 kaynamama) odontoid kanlanması bozulmamış; vasküler foramen çalışması da kanlanma eksikliği göstermeyip kansellöz kemik azlığını öne sürüyor. Riskin yüksekliği tartışmasız, nedeni tartışmalı.",
+    "alinti": "no histological evidence of avascular necrosis in resected non-union dens",
+    "oneri": "Dens tabanı/beli kırığı; en yüksek kaynamama riski bu tiptedir. Zayıf kanlanma öne sürülse de anjiyografi serisinde kanlanmanın bozulmadığı bildirilmiştir; bölgedeki kansellöz kemiğin azlığı da neden olarak gösterilir.",
+    "kaynaklar": [
+     {
+      "baslik": "Vascular Foramina of C2 and its Odontoid Process",
+      "url": "https://garrettng.github.io/3164-vascular-foramina-of-c2-and-its-odontoid-process-application-to-better-understanding-of-type-ii-odontoid-fractures.pdf",
+      "tur": "özgün çalışma (tam metin)"
+     },
+     {
+      "baslik": "Govender ve ark. 2000: 183 odontoid kırığı",
+      "url": "https://europepmc.org/article/MED/11132275",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Lee ve ark. 2024: C2 kırıkları derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10788552/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Dantas ve ark. 2025: odontoid sınıflamalarının sistematik derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11870227/",
+      "tur": "sistematik derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "IIA",
+    "sitede": "Deplase olmayan transvers kırık → eksternal immobilizasyon.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Deplasman <1 mm, kominüsyonsuz, transvers kırık. Sitedeki “transvers” doğru; eksik olan kominüsyonsuzluk ve <1 mm sınırı.",
+    "alinti": "nondisplaced fractures, transverse fractures without comminution and with less than 1 mm displacement",
+    "oneri": "Deplase olmayan (<1 mm), kominüsyonsuz transvers kırık → eksternal immobilizasyon.",
+    "kaynaklar": [
+     {
+      "baslik": "Dantas ve ark. 2025: odontoid sınıflamalarının sistematik derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11870227/",
+      "tur": "sistematik derleme (tam metin)"
+     },
+     {
+      "baslik": "Lee ve ark. 2024: C2 kırıkları derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10788552/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "IIB",
+    "sitede": "Deplase, kırık hattı anterosuperiordan posteroinferiora (veya transvers) → anterior odontoid vida için uygun.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Anterosuperiordan posteroinferiora uzanan ya da deplase (>1 mm) transvers kırık; anterior odontoid vida kullanılabilir.",
+    "alinti": "fractures that pass from anterior superior to posterior inferior or displaced transverse fractures (greater than 1 mm)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Dantas ve ark. 2025: odontoid sınıflamalarının sistematik derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11870227/",
+      "tur": "sistematik derleme (tam metin)"
+     },
+     {
+      "baslik": "C2 kırıkları sınıflamaları derlemesi 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11415952/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Lee ve ark. 2024: C2 kırıkları derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10788552/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "IIC",
+    "sitede": "Kırık hattı anteroinferiordan posterosuperiora veya belirgin kominüsyon → anterior vida uygun değil; posterior C1–C2 artrodez.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Anteroinferiordan posterosuperiora uzanan ya da kominütif kırık; 69 hastalık seride 8 IIC olgusunun 7’si posterior vida tespitiyle tedavi edilmiş.",
+    "alinti": "fractures that pass from anterior inferior to posterior superior or comminuted fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Dantas ve ark. 2025: odontoid sınıflamalarının sistematik derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11870227/",
+      "tur": "sistematik derleme (tam metin)"
+     },
+     {
+      "baslik": "C2 kırıkları sınıflamaları derlemesi 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11415952/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Grauer sınıflamasının klinik uygulaması, 69 hasta",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5518434/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III (tanım)",
+    "sitede": "Kırık C2 gövdesine (kansellöz kemik) uzanır;",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Anderson–D’Alonzo tanımı olarak uyumlu. Ancak Grauer’e göre tip III için C2 üst eklem yüzlerinden en az biri tutulmalı; faseti tutmayan sığ taban kırıkları tip II sayılır. Aynı kırık iki sisteme göre farklı tip ve farklı tedavi grubuna girebilir.",
+    "alinti": "any fracture through the odontoid base that did not involve the superior C2 facet was categorized as a type II fracture",
+    "oneri": "Kırık C2 gövdesine (kansellöz kemik) uzanır (Grauer’e göre en az bir C2 üst eklem yüzü tutulmalıdır; faseti tutmayan taban kırıkları tip II sayılır);",
+    "kaynaklar": [
+     {
+      "baslik": "Dantas ve ark. 2025: odontoid sınıflamalarının sistematik derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11870227/",
+      "tur": "sistematik derleme (tam metin)"
+     },
+     {
+      "baslik": "C2 kırıkları sınıflamaları derlemesi 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11415952/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Grauer ve ark. 2005",
+      "url": "https://europepmc.org/article/MED/15749611",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III (tedavi)",
+    "sitede": "çoğunlukla eksternal immobilizasyon (halo/kolar) ile kaynar.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Ameliyatsız izlenen 74 tip III kırığın tümü kaynamış, 16’sında gecikmeli.",
+    "alinti": "All type-III fractures united, but in 16 patients union was delayed",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Govender ve ark. 2000: 183 odontoid kırığı",
+      "url": "https://europepmc.org/article/MED/11132275",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: deplasman ve yaş",
+    "sitede": "Tip II’de kaynamama risk faktörleri: >5–6 mm deplasman, posterior deplasman, ileri yaş (>50–60), gecikmiş tedavi, açılanma >10°.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Govender: yaş >40, anterior deplasman >4 mm, posterior deplasman, geç başvuru. Koivikko: kırık aralığı >1 mm, posterior deplasman >5 mm; yaş ve anterior deplasman ilişkisiz. Dantas 2025: yaş >50, aralık >2 mm, deplasman >5 mm. Cloney 2023: ≥3 mm deplasman ve kominüsyon ilişkisiz, açılanma >10° ilişkili. 6 mm ve 60 yaş eşiği okunan metinlerde yok.",
+    "alinti": "an age of more than 40 years, anterior displacement of more than 4 mm, posterior displacement and late presentation contribute towards nonunion",
+    "oneri": "Tip II’de bildirilen kaynamama risk faktörleri: deplasman (>4–5 mm), posterior deplasman, kırık aralığı (>1–2 mm), açılanma >10°, gecikmiş tedavi ve ileri yaş (>40–50); deplasman ve yaşın etkisi her çalışmada doğrulanmamıştır.",
+    "kaynaklar": [
+     {
+      "baslik": "Govender ve ark. 2000: 183 odontoid kırığı",
+      "url": "https://europepmc.org/article/MED/11132275",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Koivikko ve ark. 2004: halo ile izlenen 69 hasta",
+      "url": "https://europepmc.org/article/MED/15568528",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Cloney ve ark. 2023: kırık morfolojisi ve kaynamama",
+      "url": "https://europepmc.org/article/MED/37393701",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Dantas ve ark. 2025: odontoid sınıflamalarının sistematik derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11870227/",
+      "tur": "sistematik derleme (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: gecikme",
+    "sitede": "gecikmiş tedavi",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tedavinin 4 günden geç başlaması ve geç başvuru kaynamama ile ilişkili.",
+    "alinti": "delayed start of treatment (> 4 days)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Koivikko ve ark. 2004: halo ile izlenen 69 hasta",
+      "url": "https://europepmc.org/article/MED/15568528",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Govender ve ark. 2000: 183 odontoid kırığı",
+      "url": "https://europepmc.org/article/MED/11132275",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: açılanma",
+    "sitede": "açılanma >10°",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Cloney 2023: kırık açısının >10° olması ameliyatsız izlenen olgularda kaynamamayı anlamlı artırıyor. Sitedeki eşik doğru.",
+    "alinti": "significantly increase nonunion among nonoperatively managed isolated traumatic odontoid fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Cloney ve ark. 2023: kırık morfolojisi ve kaynamama",
+      "url": "https://europepmc.org/article/MED/37393701",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Klinik not: fibröz kaynama",
+    "sitede": "Yaşlı hastada fibröz stabil kaynama kabul edilebilir bir sonuç olabilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "307 hastalık çok merkezli kohort: stabil fibröz kaynamamada kolar sonrası yeni nörolojik kayıp görülmemiş, instabil kaynamamada %6.",
+    "alinti": "Fibrous nonunion is a viable outcome in conservatively managed type II odontoid fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Omara ve ark. 2025: 307 hasta",
+      "url": "https://europepmc.org/article/MED/40154636",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Anderson ve D’Alonzo 1974 (E120; özeti yok): tip II’de kaynamama nedenine ilişkin özgün yorum."
+  ]
+ }
+]

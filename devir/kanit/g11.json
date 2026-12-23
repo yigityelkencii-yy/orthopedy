@@ -1,0 +1,1697 @@
+[
+ {
+  "id": "mcpherson-periprostetik-eklem-enfeksiyonu-evrelemesi",
+  "ad": "McPherson periprostetik eklem enfeksiyonu evrelemesi",
+  "sonuc": "fark var",
+  "ozet": "Üç eksenli yapı, süre eşikleri ve faktör listeleri iki tabloyla uyumlu. Yerel faktörlerdeki “travmatik artrit” kaynakta “eklem çevresi travması”; klinik nottaki prognoz cümlesi kaynaklardan daha kesin.",
+  "maddeler": [
+   {
+    "yer": "Enfeksiyon tipi I",
+    "sitede": "Erken postoperatif enfeksiyon (<4 hafta).",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "Tip I: erken postoperatif enfeksiyon, ameliyattan sonra 4 haftadan kısa.",
+    "alinti": "Early postoperative infection (< 4 weeks postoperatively)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "McPherson evreleme tabloları (Cureus, PMC8520454)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8520454/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "McPherson evrelemesiyle tek/iki aşamalı kalça serisi (PMC4071490)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4071490/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Enfeksiyon tipi II",
+    "sitede": "Hematojen enfeksiyon (semptom süresi <4 hafta).",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "Tip II: hematojen enfeksiyon, süre 4 haftadan kısa.",
+    "alinti": "Hematogenous infection (< 4 weeks' duration)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "McPherson evreleme tabloları (Cureus, PMC8520454)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8520454/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "McPherson evrelemesiyle tek/iki aşamalı kalça serisi (PMC4071490)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4071490/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Enfeksiyon tipi III",
+    "sitede": "Geç kronik enfeksiyon (>4 hafta).",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "Tip III: geç kronik enfeksiyon, süre 4 haftadan uzun.",
+    "alinti": "Late chronic infection (> 4 weeks' duration)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "McPherson evreleme tabloları (Cureus, PMC8520454)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8520454/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "McPherson evrelemesiyle tek/iki aşamalı kalça serisi (PMC4071490)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4071490/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Konak A",
+    "sitede": "Kompromize olmayan konak.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "A: kompromize edici faktör yok.",
+    "alinti": "Uncompromised (no compromising factors)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "McPherson evreleme tabloları (Cureus, PMC8520454)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8520454/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Konak B – faktör sayısı",
+    "sitede": "Kompromize konak: 1–2 sistemik faktör",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "B: 1–2 kompromize edici faktör.",
+    "alinti": "Compromised (1 to 2 compromising factors)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "McPherson evreleme tabloları (Cureus, PMC8520454)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8520454/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Konak B – görülebilen faktörler",
+    "sitede": "kronik malnütrisyon",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "İki ayrı tabloda malnütrisyon ölçütü albümin <3,0 g/dL.",
+    "alinti": "Chronic malnutrition (albumin < 3.0gm/dl)",
+    "oneri": "kronik malnütrisyon (albümin <3,0 g/dL)",
+    "kaynaklar": [
+     {
+      "baslik": "McPherson evreleme tabloları (Cureus, PMC8520454)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8520454/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Tek aşamalı revizyon derlemesi, Tablo 4 (PMC7745489)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7745489/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Konak B – kalan faktörler",
+    "sitede": "alkolizm, kronik dermatit/selülit",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Sitedeki sistemik faktörlerin tamamı iki tabloda tek tek görüldü.",
+    "alinti": "Chronic active dermatitis or cellulitis",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "McPherson evreleme tabloları (Cureus, PMC8520454)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8520454/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Tek aşamalı revizyon derlemesi, Tablo 4 (PMC7745489)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7745489/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Konak C",
+    "sitede": "Ağır kompromize konak: >2 faktör veya şunlardan biri: nötrofil <1000/mm³, CD4 <100/mm³, IV ilaç kullanımı, başka yerde kronik aktif enfeksiyon, immün sistem displazisi/neoplazisi.",
+    "bulgu": "uyumlu",
+    "onem": "yüksek",
+    "kaynakta": "C: >2 faktör veya mutlak nötrofil <1000, CD4 T hücresi <100, damar içi ilaç kullanımı, başka yerde kronik aktif enfeksiyon, immün sistem displazisi/neoplazisinden biri.",
+    "alinti": "Absolute neutrophil count <1000",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "McPherson evreleme tabloları (Cureus, PMC8520454)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8520454/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Tek aşamalı revizyon derlemesi, Tablo 4 (PMC7745489)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7745489/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Lokal ekstremite 1",
+    "sitede": "Kompromize olmayan.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "1: kompromize değil.",
+    "alinti": "Uncompromised (no compromising factors",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "McPherson evreleme tabloları (Cureus, PMC8520454)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8520454/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Lokal ekstremite 2",
+    "sitede": "Kompromize: 1–2 lokal faktör (aktif enfeksiyon >3–4 ay, çok sayıda insizyon/köprü cilt, yumuşak doku kaybı, subkütan apse >8 cm², sinovyal-kutanöz fistül",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "Sayılan yerel faktörler tabloyla aynı; “travmatik artrit” ayrı maddede.",
+    "alinti": "Active infection present > 3-4 months",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "McPherson evreleme tabloları (Cureus, PMC8520454)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8520454/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Lokal ekstremite 3",
+    "sitede": "Ağır kompromize: >2 lokal faktör.",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "3: >2 kompromize edici faktör.",
+    "alinti": "Significant compromise (> 2 compromising factors)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "McPherson evreleme tabloları (Cureus, PMC8520454)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8520454/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – örnek kayıt",
+    "sitede": "Örnek kayıt: “III-B-2”",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Evre = enfeksiyon tipi + sistemik konak derecesi + lokal ekstremite derecesi; örnek olarak I-A-1 ve III-B-2 veriliyor.",
+    "alinti": "these are then used together to assign a status; for example, II, B, and 1",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Coughlan & Taylor 2020, CORR (PMC7282566)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7282566/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – prognoz",
+    "sitede": "Konak C ve ekstremite 3 grubunda revizyon başarısı belirgin düşer ve amputasyon/artrodez oranı artar.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "E119 (50 kalça): kötü konakta ölüm ve amputasyon daha olası, sağlıklı hastada reimplantasyon daha başarılı; kötü yerel yara kas flebi gereksinimiyle, her ikisi komplikasyonla ilişkili. Aynı düzeni yineleyen 60 kalçalık seride konak derecesiyle amputasyon/ölüm arasında ilişki yok. 245 dizde konak C risk etkeni, ekstremite 2 ile 3 arasında fark yok. Tek aşamalı kalça grubunda ekstremite derecesi sonucu etkiliyor, iki aşamalıda etkilemiyor. Artrodez oranı görülmedi.",
+    "alinti": "Patients who were very medically ill were far more likely to die or have their leg amputated.",
+    "oneri": "Özgün kalça serisinde ağır konak kompromizasyonu ölüm ve amputasyonla, kötü lokal ekstremite derecesi kas flebi gereksinimi ve komplikasyonla ilişkilidir; sonraki serilerin sonuçları değişkendir.",
+    "kaynaklar": [
+     {
+      "baslik": "McPherson 2002 özeti (E119)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12360001/",
+      "tur": "makale özeti"
+     },
+     {
+      "baslik": "Coughlan & Taylor 2020, CORR (PMC7282566)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7282566/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "McPherson evrelemesiyle tek/iki aşamalı kalça serisi (PMC4071490)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4071490/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Giriş – tedaviyi yönlendirme",
+    "sitede": "prognoz ve tedavi seçimini (DAIR, tek/iki aşamalı revizyon, artrodez/amputasyon) yönlendirir.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Evrelemeyi uygulayan iyi tasarlanmış ileriye dönük seri yok; yayınların çoğu geriye dönük olgu serisi.",
+    "alinti": "To date, there are no well-designed prospective series applying this system",
+    "oneri": "prognoz tahmininde ve tedavi seçiminde (DAIR, tek/iki aşamalı revizyon, artrodez/amputasyon) yardımcı olur; kanıt çoğunlukla geriye dönük serilere dayanır.",
+    "kaynaklar": [
+     {
+      "baslik": "Coughlan & Taylor 2020, CORR (PMC7282566)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7282566/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Kaynakça",
+    "sitede": "[E119]",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Evreleme ilk kez 1999’da 70 enfekte TDP’de yayımlanmış (Am J Orthop 28(3):161–165); E119 yalnız kalçayı kapsar.",
+    "alinti": "Outcome of infected total knee utilizing a staging system for prosthetic joint infection.",
+    "oneri": "[E119; McPherson EJ ve ark., Am J Orthop 1999;28(3):161–165]",
+    "kaynaklar": [
+     {
+      "baslik": "McPherson evrelemesiyle tek/iki aşamalı kalça serisi (PMC4071490)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4071490/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Coughlan & Taylor 2020, CORR (PMC7282566)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7282566/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "ilk_tur": "yeni",
+    "yer": "Lokal ekstremite 2 – kırık/travma maddesi",
+    "sitede": "eklem çevresi kırık/travmatik artrit öyküsü",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Kaynaktaki faktör geçirilmiş periartiküler kırık veya eklem çevresi travması (özellikle ezilme); travmatik artrit değil.",
+    "alinti": "Prior periarticular fracture or trauma about joint (especially crush injury)",
+    "oneri": "eklem çevresi kırık veya travma öyküsü (özellikle ezilme yaralanması)",
+    "teyit": "ikincil kaynak",
+    "kaynaklar": [
+     {
+      "baslik": "McPherson evreleme tabloları (Cureus, PMC8520454)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8520454/",
+      "tur": "hakemli makale"
+     }
+    ]
+   }
+  ],
+  "tam_metin_gerek": [
+   "McPherson 2002 (E119) tam metni: artrodez oranının konak ve ekstremite derecesine göre dağılımı (erişilemedi)."
+  ]
+ },
+ {
+  "id": "ao-ota-eklem-ucu-kiriklari-ortak-mantik-13-33-41-43",
+  "ad": "AO/OTA eklem ucu kırıkları – ortak mantık (13, 33, 41, 43)",
+  "sonuc": "fark var",
+  "ozet": "B ve C grupları dört bölgede de AO/OTA ile uyumlu. A grubunun ortak tanımı distal tibiaya (43) uymuyor: 43A1 basit, 43A2 kama, 43A3 çok parçalı.",
+  "maddeler": [
+   {
+    "yer": "A – 43 (distal tibia)",
+    "sitede": "A1 basit/avülsiyon (13A1 epikondil, 41A1 avülsiyon), A2 basit metafizer, A3 parçalı/kama metafizer.",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "43A1 basit (spiral, oblik, transvers), 43A2 kama, 43A3 çok parçalı; avülsiyon grubu yok. 13, 33 ve 41’de A1 avülsiyon, A2 basit, A3 kama veya çok parçalı.",
+    "alinti": "43-A1 simple; 43-A2 wedge; 43-A3 complex.",
+    "oneri": "13, 33 ve 41: A1 avülsiyon (13A1 epikondil, 41A1 avülsiyon), A2 basit metafizer, A3 kama veya çok parçalı metafizer. 43: A1 basit, A2 kama, A3 çok parçalı.",
+    "kaynaklar": [
+     {
+      "baslik": "Sitnik 2017, EFORT Open Rev (PMC5590002)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5590002/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-tibia/extraarticular-simple-fracture/definition",
+      "tur": "AO başvuru sayfası"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-tibia/extraarticular-wedge-fracture/definition",
+      "tur": "AO başvuru sayfası"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-tibia/extraarticular-multifragmentary-fracture/definition",
+      "tur": "AO başvuru sayfası"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-tibia/wedge-or-multifragmentary-extraarticular-fracture/definition",
+      "tur": "AO başvuru sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "A – 13",
+    "sitede": "13A1 epikondil",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "AO bölge sayfası ekstraartiküler grubu avülsiyon, basit, kama veya çok parçalı diye sıralıyor; 13A2.2 basit oblik. Epikondil ayrıntısı ikinci okumada ayrıca görülmedi.",
+    "alinti": "Wedge or multifragmentary",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-humerus",
+      "tur": "AO başvuru sayfası"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-humerus/extraarticular-simple-oblique/definition",
+      "tur": "AO başvuru sayfası"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "A – 41",
+    "sitede": "41A1 avülsiyon",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "41A1.1 kapsül yapışma yeri, 41A1.2 tüberkül, 41A1.3 tibial eminensia avülsiyonu; 41A2 basit; 41A3 kama veya çok parçalı.",
+    "alinti": "classified by the AO/OTA as 41A1.2 fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-tibia/avulsion-fracture-of-the-tibial-tubercle/definition",
+      "tur": "AO başvuru sayfası"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-tibia/avulsion-fracture-of-the-tibial-spine/definition",
+      "tur": "AO başvuru sayfası"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-tibia/simple-extraarticular-fracture/definition",
+      "tur": "AO başvuru sayfası"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-tibia/wedge-or-multifragmentary-extraarticular-fracture/definition",
+      "tur": "AO başvuru sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "A – 33",
+    "sitede": "A2 basit metafizer, A3 parçalı/kama metafizer",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "33A2 basit, 33A3 kama veya çok parçalı.",
+    "alinti": "33A2 Extraarticular fracture, simple",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-femur/extraarticular-fracture-simple/definition",
+      "tur": "AO başvuru sayfası"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-femur",
+      "tur": "AO başvuru sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "B – 13",
+    "sitede": "13: B1 lateral sagittal, B2 medial sagittal, B3 frontal/koronal (kapitellum–troklea).",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "13B1 lateral sagittal, 13B2 medial sagittal, 13B3 frontal/koronal (B3.1 kapitellum, B3.2 troklea, B3.3 ikisi birlikte).",
+    "alinti": "13B1 Partial articular, lateral sagittal fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-humerus/partial-articular-lateral-sagittal/definition",
+      "tur": "AO başvuru sayfası"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-humerus/partial-articular-medial-sagittal-fragmentary-transtrochlear/definition",
+      "tur": "AO başvuru sayfası"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-humerus/partial-articular-frontal-coronal-plane/definition",
+      "tur": "AO başvuru sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "B – 33B1 ve 33B2",
+    "sitede": "33: B1 lateral kondil sagittal, B2 medial kondil sagittal",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "B1 lateral kondil sagittal, B2 medial kondil sagittal.",
+    "alinti": "B1 Lateral condyle, sagittal",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-femur",
+      "tur": "AO başvuru sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "B – 33B3",
+    "sitede": "B3 koronal (Hoffa)",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Hoffa kırığı 33B3.2 (tek kondil) ve 33B3.3 (iki kondil) olarak kodlanıyor.",
+    "alinti": "33B3.2 for a unicondylar Hoffa fracture and a 33B3.3 for a bicondylar Hoffa fracture",
+    "oneri": "B3 koronal (Hoffa: tek kondil 33B3.2, iki kondil 33B3.3)",
+    "kaynaklar": [
+     {
+      "baslik": "Mushtaq 2022, Hoffa derlemesi (PMC9458991)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9458991/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Chen 2025, Front Surg (PMC12146395)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12146395/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "B – 41",
+    "sitede": "41: B1 saf split, B2 saf depresyon, B3 split-depresyon.",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "41B1 split, 41B2 saf depresyon, 41B3 split-depresyon.",
+    "alinti": "Pure depression fractures are classified by the AO/OTA as 41B2 fractures.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-tibia/depression-fracture/definition",
+      "tur": "AO başvuru sayfası"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-tibia/lateral-plateau-split-depression-fracture/definition",
+      "tur": "AO başvuru sayfası"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-tibia",
+      "tur": "AO başvuru sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "B – 43",
+    "sitede": "43: B1 saf split, B2 split-depresyon, B3 parçalı depresyon.",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "43B1 split, 43B2 split-depresyon, 43B3 depresyon (eklem yüzü kısmen çökmüş ve birkaç parçaya ayrılmış). 41 ile 43'te B2/B3 sırasının ters olması doğru yansıtılmış.",
+    "alinti": "43-B1 pure split; 43-B2 split depression; 43-B3 multifragmentary depression.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Sitnik 2017, EFORT Open Rev (PMC5590002)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5590002/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-tibia/partial-articular-depression-fracture/definition",
+      "tur": "AO başvuru sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "C1",
+    "sitede": "C1 basit eklem + basit metafiz",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "13C1, 33C1, 41C1 ve 43C1: eklem ve metafiz bileşenleri basit.",
+    "alinti": "43-C1 articular simple, metaphyseal simple",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Sitnik 2017, EFORT Open Rev (PMC5590002)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5590002/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-femur/complete-articular-fracture-simple-articular-simple-methaphyseal/definition",
+      "tur": "AO başvuru sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "C2",
+    "sitede": "C2 basit eklem + parçalı metafiz",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "13C2 ve 33C2 kama veya çok parçalı metafiz; 41C2 ve 43C2 çok parçalı metafiz.",
+    "alinti": "13C2 Complete articular fracture, simple articular, wedge or multifragmentary metaphyseal",
+    "oneri": "C2 basit eklem + parçalı metafiz (13C2 ve 33C2 kama metafizi de kapsar)",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-humerus/complete-articular-simple-articular-fragmentary-metaphyseal/definition",
+      "tur": "AO başvuru sayfası"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-femur",
+      "tur": "AO başvuru sayfası"
+     },
+     {
+      "baslik": "Thamyongkit 2022, 41-C2 (PMC8790864)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8790864/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-tibia/complete-simple-articular-multifragmentary-metaphyseal-fracture/definition",
+      "tur": "AO başvuru sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "C3",
+    "sitede": "C3 parçalı eklem (± metafiz).",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "C3: eklem yüzü çok parçalı; 33C3 metafize göre basit/kama/çok parçalı diye ayrılıyor.",
+    "alinti": "43-C3 articular multifragmentary",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Sitnik 2017, EFORT Open Rev (PMC5590002)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5590002/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-femur/complete-articular-fracture-multifragmentary-articular-simple-metaphyseal/definition",
+      "tur": "AO başvuru sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Distal radius göndermesi",
+    "sitede": "Distal radius (2R3) için dosyadaki ayrı AO kayıtlarına bakın.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Distal radius için 2R3 kodu hakemli makalede bu biçimde kullanılıyor.",
+    "alinti": "dorsally displaced AO/OTA 2R3 A or C type fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Hassellund 2023 (PMC10041711)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10041711/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "Pilon (43C) ve plato (41C) kırıklarında yumuşak doku zamanlaması (geçici eksternal fiksatör) sınıflamadan bağımsız olarak kararı belirler.",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "Pilonda geçici eksternal fiksatör ve yumuşak doku düzelince kesin tespit öneriliyor; plato kırığında da geçici köprüleyici eksternal fiksasyon stratejisi tanımlı.",
+    "alinti": "The condition of the soft tissues plays a key role in the treatment of distal tibial fractures.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Sitnik 2017, EFORT Open Rev (PMC5590002)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5590002/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Sirkin 1999 özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10052780/",
+      "tur": "makale özeti"
+     },
+     {
+      "baslik": "Narayan 2006, plato kırıkları (PMC2780586)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2780586/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "ilk_tur": "yeni",
+    "yer": "Klinik not – tip C redüksiyon sırası",
+    "sitede": "tip C’de önce eklem bloğu yeniden kurulup sonra diyafize bağlanır.",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "Pilon derlemesinde eklem yüzü kurulduktan sonra eklem bloğu tibia şaftına tespit ediliyor.",
+    "alinti": "the joint block must now be reduced and fixed to the tibial shaft",
+    "oneri": "",
+    "teyit": "tam metin",
+    "kaynaklar": [
+     {
+      "baslik": "Sitnik 2017, EFORT Open Rev (PMC5590002)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5590002/",
+      "tur": "hakemli makale"
+     }
+    ]
+   }
+  ],
+  "tam_metin_gerek": [
+   "AO/OTA Compendium 2018 PDF’si açılamadı; gruplar AO Surgery Reference ve hakemli makalelerden doğrulandı."
+  ]
+ },
+ {
+  "id": "winquist-hansen-femur-saft-kominusyonu",
+  "ad": "Winquist–Hansen femur şaft kominüsyonu",
+  "sonuc": "fark var",
+  "ozet": "Tip 0–IV tanımları ve %50 kortikal temas eşiği doğru. Tip III cümlesi belirsiz; sınıflamanın 1980 tarihli ilk yayını kaynakçada yok; derece kaynama süresinden çok kaynamama riskiyle ilişkili.",
+  "maddeler": [
+   {
+    "yer": "Tip 0",
+    "sitede": "Kominüsyon yok.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "0: kominüsyon yok.",
+    "alinti": "Type 0: no third fragment between the two ends of the fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Yin 2024, Sci Rep (PMC11303383)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11303383/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Önemsiz küçük kelebek parça.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "I: küçük kelebek parça. Radiopaedia parçayı kemik genişliğinin <%25'i olarak sınırlıyor ve tip 0 ile I tanımları orada örtüşüyor.",
+    "alinti": "the third fragment is small and has no effect on fracture stability",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Yin 2024, Sci Rep (PMC11303383)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11303383/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Liebs 2022, Children (PMC8947705)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8947705/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Ana parçalar arasında korteks çevresinin ≥%50’si temas halinde.",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "Yaygın tanım: büyük üçüncü parça, uçlar arasında kortikal temas %50’den fazla. Bir çocuk serisi ölçütü parça genişliği (≤%50) olarak veriyor. Sitedeki yön ve eşik doğru.",
+    "alinti": "more than 50% cortical contact remains between the two ends of the fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Yin 2024, Sci Rep (PMC11303383)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11303383/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Liebs 2022, Children (PMC8947705)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8947705/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Ana parçalar arasında korteks temasının <%50’si.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Eşik doğru; sitedeki “temasın <%50’si” ifadesi belirsiz ve büyük kelebek parça belirtilmemiş.",
+    "alinti": "the third fragment is large, but less than 50% cortical contact between the two ends",
+    "oneri": "Büyük kelebek parça; ana parçalar arasında korteks çevresinin %50'sinden azı temas halinde.",
+    "kaynaklar": [
+     {
+      "baslik": "Yin 2024, Sci Rep (PMC11303383)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11303383/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Liebs 2022, Children (PMC8947705)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8947705/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip IV",
+    "sitede": "Segmental kominüsyon; ana parçalar arasında kortikal temas yok.",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "IV: segmental kominüsyon, ana parçalar arasında doğrudan kortikal temas yok.",
+    "alinti": "comminuted fracture of the femoral fracture end, without cortical contact",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Yin 2024, Sci Rep (PMC11303383)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11303383/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Liebs 2022, Children (PMC8947705)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8947705/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş – yayın yılı",
+    "sitede": "stabilite öngörüsü için tanımlanmıştır. [E73]",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Sınıflama makalelerde Winquist & Hansen 1980’e (Orthop Clin North Am 11:633–648) dayandırılıyor; E73 1984 tarihli çivileme serisi.",
+    "alinti": "Comminuted fractures of the femoral shaft treated by intramedullary nailing",
+    "oneri": "stabilite öngörüsü için tanımlanmıştır. [E73; Winquist RA, Hansen ST Jr. Orthop Clin North Am 1980;11(3):633–648]",
+    "kaynaklar": [
+     {
+      "baslik": "Karadamar 2026, J Orthop Surg Res (PMC12903328)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12903328/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Yin 2024, Sci Rep (PMC11303383)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11303383/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – çivi seçimi",
+    "sitede": "Statik kilitli intramedüller çivi ile tüm tipler tedavi edilebilir",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "Statik kilitleme kabul edilen standart; kaynama oranı dinamik kilitlemeye yakın.",
+    "alinti": "Static locking has been shown to yield nearly the same high union rates as dynamic locking and is now the accepted standard.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Winquist 1993, JAAOS özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10675860/",
+      "tur": "makale özeti"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – kaynama süresi",
+    "sitede": "kaynama süresi beklentisi için kullanılır.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "87 olguluk seride derece arttıkça kaynamama riski artıyor, kaynama süresiyle anlamlı ilişki yok.",
+    "alinti": "A one-point increase in the Winquist and Hansen classification score tripled the risk of nonunion.",
+    "oneri": "kaynamama riski öngörüsü için kullanılır.",
+    "kaynaklar": [
+     {
+      "baslik": "Karadamar 2026, J Orthop Surg Res (PMC12903328)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12903328/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Winquist & Hansen 1980 özgün metni: 0. derece ve %50 ölçütünün özgün ifadesi (erişilemedi)."
+  ]
+ },
+ {
+  "id": "letenneur-hoffa-kiriklari",
+  "ad": "Letenneur Hoffa kırıkları",
+  "sonuc": "fark var",
+  "ozet": "Tip I ve III doğru. Tip II hattı “horizontal” değil, posterior korteks çizgisine paraleldir; IIa/b/c parça büyüklüğüyle (%75/%50/%25) ayrılır. AVN riski kuramsaldır; tip II’de PA vida daha stabildir.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Femur kondilinin koronal düzlem kırığı (Hoffa; AO 33B3).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Femur kondilinin koronal kırığı; AO/OTA 33B3.2 ve 33B3.3.",
+    "alinti": "Hoffa fractures are coronal-plane fractures of the femoral condyle",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Hoffa kırığı derlemesi, Medicine (PMC6408088)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6408088/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Mushtaq 2022, Hoffa derlemesi (PMC9458991)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9458991/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş – sıklık",
+    "sitede": "Lateral kondil daha sık tutulur.",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "Kırıklar çoğunlukla lateral femur kondilini tutar; bir seride olguların %83'ü lateral.",
+    "alinti": "Lateral condylar fractures account for about 78%–85% of Hoffa fractures.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Patel & Tejwani 2018 (PMC5990301)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5990301/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Neumann-Langen 2024, AOTS (PMC10822794)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10822794/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Kırık hattı femur şaftının posterior korteksine paralel ve ona yakın; tüm posterior kondil.",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "Femur posterior korteksine paralel dikey hat, kondilin tamamını içerir.",
+    "alinti": "a vertical fracture line parallel to the posterior cortex of the femur",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Hoffa kırığı derlemesi, Medicine (PMC6408088)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6408088/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Peez 2024, Acta Orthop (PMC11177862)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11177862/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II – hattın yönü",
+    "sitede": "Kırık hattı posterior korteks çizgisinin posteriorunda, horizontal",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Tip II hattı posterior korteks çizgisinin arkasında ve ona paralel, yani koronal; parça tümüyle eklem içi. Bir derleme aynı hattı “posterior kondil tabanına” göre tarif ediyor; tek başına “horizontal” koronal kırığı transvers gibi gösteriyor.",
+    "alinti": "an osteotomy was performed parallel to the posterior cortex",
+    "oneri": "Kırık hattı posterior korteks çizgisinin posteriorunda ve ona paralel; tümüyle eklem içi osteokondral parça",
+    "kaynaklar": [
+     {
+      "baslik": "Peez 2024, Acta Orthop (PMC11177862)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11177862/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Chen 2025, Front Surg (PMC12146395)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12146395/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Koronal distal femur kırığı derlemesi (PMC10695599)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10695599/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Hoffa kırığı derlemesi, Medicine (PMC6408088)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6408088/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip IIa/IIb/IIc",
+    "sitede": "IIa (posterior korteks çizgisine en yakın), IIb, IIc (en posteriorda, en küçük parça) alt tipleri.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Hat posteriora kaydıkça parça küçülüyor: IIa %75, IIb %50, IIc %25. Sitedeki sıra doğru, oranlar eksik.",
+    "alinti": "IIa, IIb, and IIc—involving 75%, 50%, and 25% of the posterior femoral condyle",
+    "oneri": "IIa (posterior korteks çizgisine en yakın, posterior kondilin ~%75’i), IIb (~%50), IIc (en posteriorda, en küçük parça, ~%25) alt tipleri.",
+    "kaynaklar": [
+     {
+      "baslik": "Peez 2024, Acta Orthop (PMC11177862)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11177862/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Koronal distal femur kırığı derlemesi (PMC10695599)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10695599/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Oblik kırık hattı.",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "Oblik hat; yumuşak doku bağlantısı korunduğu için beslenmesi tip II'ye göre daha iyi. Bir derleme hattın eklem kapsülü ve ana bağ/tendonların anteriorunda kaldığını yazıyor.",
+    "alinti": "Type III is an oblique fracture of the femoral condyle",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Hoffa kırığı derlemesi, Medicine (PMC6408088)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6408088/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Peez 2024, Acta Orthop (PMC11177862)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11177862/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – yumuşak doku",
+    "sitede": "Tip II c’de parça küçük ve kapsüler/bağ yapışmaları az",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "c çizgisinin posteriorundaki parçada yumuşak doku yapışması yok; düzeltme AVN maddesindeki cümlede.",
+    "alinti": "There is no soft tissue attachment to the fracture fragments located posterior to dotted line c.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Hoffa kırığı derlemesi, Medicine (PMC6408088)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6408088/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – AVN",
+    "sitede": "Tip II c’de parça küçük ve kapsüler/bağ yapışmaları az olduğundan AVN riski yüksektir.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Tip II’de osteonekroz ve kaynamama riski kuramsal olarak yüksek, kanıtlanmamış; çok merkezli 2024 serisinde osteonekroz hiçbir tespit grubunda görülmemiş.",
+    "alinti": "although this fact has not been proven in the literature",
+    "oneri": "Tip IIc’de parça küçüktür ve yumuşak doku yapışması yoktur; bu nedenle kaynamama ve AVN riskinin yüksek olduğu düşünülür, ancak bu ilişki kanıtlanmamıştır.",
+    "kaynaklar": [
+     {
+      "baslik": "Koronal distal femur kırığı derlemesi (PMC10695599)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10695599/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Neumann-Langen 2024, AOTS (PMC10822794)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10822794/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Hoffa kırığı derlemesi, Medicine (PMC6408088)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6408088/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Mushtaq 2022, Hoffa derlemesi (PMC9458991)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9458991/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – görüntüleme",
+    "sitede": "Standart grafide kolayca kaçırılır",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "95 olguluk bir çalışmada kırıkların yalnızca %69'u grafide saptanmış; tanı ve planlama için BT öneriliyor.",
+    "alinti": "only 69% of them were identified on radiographs",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Patel & Tejwani 2018 (PMC5990301)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5990301/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Hoffa kırığı derlemesi, Medicine (PMC6408088)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6408088/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – rutin BT",
+    "sitede": "distal femur kırıklarında BT rutin önerilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "2026 derlemesi distal femur kırığının tam değerlendirmesi için BT’yi gerekli sayıyor.",
+    "alinti": "Computed tomography is essential to evaluate articular involvement, the presence of coronal fracture lines",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Fogagnolo 2026, distal femur derlemesi (PMC13246244)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13246244/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Patel & Tejwani 2018 (PMC5990301)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5990301/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Klinik not – tespit",
+    "sitede": "Tespit anteroposterior başsız vidalar ± posterior antiglide plak ile yapılır.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Tip II’de çapraz PA vidalar kadavrada AP vidalardan daha stabil; tip I’de fark yok. Vida türü olarak başsız dışında kortikal ve kanüle spongioz da kullanılıyor.",
+    "alinti": "Irrespective of the size of Letenneur type II fractures, crossed PA screw fixation provided greater biomechanical stability than AP-configured screws",
+    "oneri": "Tespit anteroposterior veya posteroanterior kompresyon vidaları ± posterior antiglide plak ile yapılır; tip II parçalarda posteroanterior vidalar biyomekanik olarak daha stabildir.",
+    "kaynaklar": [
+     {
+      "baslik": "Peez 2024, Acta Orthop (PMC11177862)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11177862/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Koronal distal femur kırığı derlemesi (PMC10695599)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10695599/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Neumann-Langen 2024, AOTS (PMC10822794)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10822794/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Letenneur 1978 (E76) özgün metni ve şekli (çevrimiçi erişilemedi); tanımlar onu kaynak gösteren makalelerden doğrulandı."
+  ]
+ },
+ {
+  "id": "ao-ota-patella-kiriklari-34",
+  "ad": "AO/OTA patella kırıkları (34)",
+  "sonuc": "fark var",
+  "ozet": "34B, 34C1 ve 34C3 doğru. 2018’de 34A2 yoktur ve 34C2 kama kırığıdır; sitedeki iki tanım 2018 sürümüne uymuyor. Endikasyon cümlesinde ekstansör yetmezlik tek başına yeterlidir.",
+  "maddeler": [
+   {
+    "yer": "34A1",
+    "sitede": "A1 avülsiyon (proksimal/distal kutup)",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "34A1 eklem dışı avülsiyon; anlatım distal kutup üzerinden, proksimal kutup ayrıca belirtilmiyor.",
+    "alinti": "This fracture type is biomechanically equivalent to patellar tendon rupture.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/patella/extraarticular-avulsion-fracture/definition",
+      "tur": "AO başvuru sayfası"
+     },
+     {
+      "baslik": "Chen 2026, BMC Musculoskelet Disord (PMC13218046)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13218046/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "34A2",
+    "sitede": "A1 avülsiyon (proksimal/distal kutup); A2 izole gövde kırığı (eklem dışı).",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "2018 AO/OTA patella tipleri 34A1, 34B1, 34B2, 34C1, 34C2 ve 34C3 olarak sıralanıyor; 34A2 yok.",
+    "alinti": "34A1: Extra-articular avulsion fracture; 34B1",
+    "oneri": "A1 avülsiyon (proksimal/distal kutup).",
+    "kaynaklar": [
+     {
+      "baslik": "Chen 2026, BMC Musculoskelet Disord (PMC13218046)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13218046/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/patella/extraarticular-avulsion-fracture/definition",
+      "tur": "AO başvuru sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "34B",
+    "sitede": "B1 lateral vertikal; B2 medial vertikal.",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "34B1 lateral sagittal, 34B2 medial sagittal; “vertikal” aynı düzlemi anlatır.",
+    "alinti": "34B2: Partial intra-articular fracture, sagittal plane, medial",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Chen 2026, BMC Musculoskelet Disord (PMC13218046)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13218046/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/patella/partial-articular-lateral-sagittal-simple-fracture/definition",
+      "tur": "AO başvuru sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "34B – ekstansör mekanizma",
+    "sitede": "Ekstansör mekanizma genellikle sağlam.",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "Sagittal patella kırıkları genellikle stabil, ekstansör işlevi bozmaz.",
+    "alinti": "reflecting both the typically intact extensor mechanism and the uncertainty surrounding optimal surgical techniques",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AlHossan 2026, sagittal patella (PMC13050434)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13050434/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "34C1",
+    "sitede": "C1 transvers (orta 1/3, proksimal 1/3, distal 1/3)",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "34C1 basit frontal/koronal: 34C1.1 ve C1.2 orta ve proksimal üçte bir, 34C1.3 distal üçte bir.",
+    "alinti": "A transverse fracture through the middle third and proximal third of the patella",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/patella/complete-articular-frontal-coronal-simple-fracture-of-the-middle-and-proximal-third/definition",
+      "tur": "AO başvuru sayfası"
+     },
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/patella/complete-articular-frontal-coronal-simple-fracture-of-the-distal-third/definition",
+      "tur": "AO başvuru sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "34C2",
+    "sitede": "C2 transvers + ikinci parça",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "2018’de 34C2 tam eklem içi, frontal/koronal kama kırığı. 2016 tarihli bir makale 34-C2’yi “hafif parçalı transvers” diye kullanıyor; sitedeki ifade bu eski kullanıma yakın.",
+    "alinti": "34C2 Complete articular, frontal/coronal wedge fracture",
+    "oneri": "C2 kama (frontal/koronal)",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/patella/complete-articular-frontal-coronal-wedge-fracture/definition",
+      "tur": "AO başvuru sayfası"
+     },
+     {
+      "baslik": "Chen 2026, BMC Musculoskelet Disord (PMC13218046)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13218046/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Khan 2016, Malays Orthop J (PMC5333652)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5333652/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "34C3",
+    "sitede": "C3 kompleks/çok parçalı.",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "34C3: tam eklem içi, frontal/koronal, çok parçalı.",
+    "alinti": "34C3 Complete articular, frontal/coronal multifragmentary fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/patella/complete-articular-frontal-coronal-multifragmentary-fracture/definition",
+      "tur": "AO başvuru sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – endikasyonun kuruluşu",
+    "sitede": "≥2 mm eklem basamağı veya ≥3 mm ayrışma ve ekstansör yetmezlik cerrahi endikasyondur.",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Ekstansör mekanizma bozulması, basamak ve ayrışma ayrı ayrı cerrahi nedeni; sitedeki “ve” birlikte olmaları gerekir izlenimi veriyor.",
+    "alinti": "Those resulting in disruption of the extensor mechanism, more than 2 to 3 mm of articular step-off, more than 2 to 4 mm fragment displacement",
+    "oneri": "≥2 mm eklem basamağı, ≥3 mm ayrışma veya ekstansör yetmezlikten herhangi biri cerrahi endikasyondur.",
+    "kaynaklar": [
+     {
+      "baslik": "Dadpey 2026 (PMC13385258)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13385258/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Patella kırıkları derlemesi, Tablo 1 (PMC12576355)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12576355/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – eşikler",
+    "sitede": "≥2 mm eklem basamağı veya ≥3 mm ayrışma",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "düşük",
+    "kaynakta": "Basamak eşiği >2–3 mm; ayrışma eşiği kaynağa göre >2–4 mm ya da >4 mm. Sitedeki değerler aralığın içinde.",
+    "alinti": "Displaced fracture (>4 mm fracture gap or >2-3 mm step)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Patella kırıkları derlemesi, Tablo 1 (PMC12576355)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12576355/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Dadpey 2026 (PMC13385258)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13385258/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru",
+    "secenekler": [
+     "Mevcut eşikler kalsın: ≥2 mm basamak, ≥3 mm ayrışma",
+     "Aralık verilsin: >2–3 mm basamak, >2–4 mm ayrışma"
+    ]
+   },
+   {
+    "yer": "Klinik not – distal kutup",
+    "sitede": "Distal kutup kırıklarında eksizyon yerine korunması (sepet plak, ayrık gergi bandı) önerilir",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Parsiyel patellektomi artık seyrek; plak, ayrık dikey tel, gergi bandı, sütür ankor ve transosseöz onarım kullanılıyor. Kaynaktaki teknik adı “ayrık dikey tel”.",
+    "alinti": "Removal of fragments and shortening of the patella length result in increased patellofemoral pressure",
+    "oneri": "Distal kutup kırıklarında eksizyon yerine korunması (plak, ayrık dikey tel, sütür ankor) önerilir",
+    "kaynaklar": [
+     {
+      "baslik": "Alt kutup kırığı derlemesi (PMC10234962)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10234962/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – kanüle vida",
+    "sitede": "yapılandırılmış gergi bandı kanüle vidalarla güçlendirilebilir.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Kanüle vidalı gergi bandı K-telliye göre hareket, işlev, yeniden ameliyat ve komplikasyonda üstün (11 çalışma, 1.358 hasta). “Yapılandırılmış” yerine “modifiye” olmalı.",
+    "alinti": "CSTB offers significant advantages over KWTB in terms of postoperative knee ROM, functional outcomes, reoperation rates, and overall complication rates",
+    "oneri": "modifiye gergi bandı K-teli yerine kanüle vidalarla kurulduğunda yeniden ameliyat ve komplikasyon oranı daha düşüktür.",
+    "kaynaklar": [
+     {
+      "baslik": "Deng 2026 meta-analiz özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41906831/",
+      "tur": "makale özeti"
+     },
+     {
+      "baslik": "Patella kırıkları derlemesi, Tablo 1 (PMC12576355)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12576355/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "AO/OTA Compendium 2018 patella sayfası (PDF açılamadı): 34A1’in proksimal/distal kutup ayrımı ve 34C2 alt tipleri."
+  ]
+ },
+ {
+  "id": "patella-yuksekligi-indeksleri-insall-salvati-caton-deschamps",
+  "ad": "Patella yüksekliği indeksleri (Insall–Salvati, Caton–Deschamps)",
+  "sonuc": "fark var",
+  "ozet": "Ölçüm tanımları doğru. Caton’a göre sınır değerler de patolojiktir (≥1,2 / ≤0,6). Blackburne–Peel’in özgün normal aralığı 0,54–1,06’dır; sitedeki >1,0 sonraki kullanımdır. TKA sonrası yalancı baja uyarısı eksik.",
+  "maddeler": [
+   {
+    "yer": "Insall–Salvati",
+    "sitede": "Patellar tendon uzunluğu / patella diagonal uzunluğu (≈30° fleksiyon). Normal 0,8–1,2; >1,2 alta, <0,8 baja.",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "Tabloda <0,8 / 0,8–1,2 / >1,2. Başka bir makale 0,75–0,99 ve >1,0 kullanıyor. Özgün 1971 metni görülemedi.",
+    "alinti": "0.8–1.2",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Patella yüksekliği tablosu (PMC7841216)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7841216/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Patella yüksekliği yöntemleri, Tablo 1 (PMC3224627)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3224627/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Modifiye Insall–Salvati – ölçüm",
+    "sitede": "Patella eklem yüzü alt ucu–tüberkül mesafesi / patella eklem yüzü uzunluğu; >2,0 alta.",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "Eklem yüzü alt kenarı–patellar tendon yapışma yeri / eklem yüzü uzunluğu; normal ile alta arasındaki sınır 2.",
+    "alinti": "The cutoff point between normal and alta for this modified Insall-Salvati ratio is 2.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Grelsamer & Meadows 1992 özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1516309/",
+      "tur": "makale özeti"
+     },
+     {
+      "baslik": "Patella yüksekliği tablosu (PMC7841216)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7841216/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Modifiye Insall–Salvati – alt sınır",
+    "sitede": ">2,0 alta.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Diğer satırlarda normal aralık veriliyor, burada yok: tabloda infera <1,2, normal 1,2–2,0, alta >2,0.",
+    "alinti": "1.2–2.0",
+    "oneri": ">2,0 alta, <1,2 baja (normal 1,2–2,0).",
+    "kaynaklar": [
+     {
+      "baslik": "Patella yüksekliği tablosu (PMC7841216)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7841216/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Caton–Deschamps – ölçüm",
+    "sitede": "Patella eklem yüzü alt ucu–tibia platonun anterosuperior köşesi mesafesi / patella eklem yüzü uzunluğu.",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "Eklem yüzünün en alt noktasından tibia platosunun üst köşesine uzaklık (AT) / eklem yüzü uzunluğu (AP).",
+    "alinti": "the distance between the distal point of the patellar articular surface and the anterosuperior border of the tibia",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Patella yüksekliği yöntemleri, Tablo 1 (PMC3224627)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3224627/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Blackburne–Peel ve tibial eğim (PMC8129056)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8129056/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Caton–Deschamps – eşikler",
+    "sitede": "Normal 0,6–1,2; >1,2 alta, <0,6 baja.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "İndeksi tanımlayan Caton’un 2010 makalesi: normal ≈1; ≥1,2 alta, ≤0,6 infera. Başka makalelerde alta >1,3 ya da normal alt sınır 0,8 olarak da geçiyor.",
+    "alinti": "When the ratio is equal or superior to 1.2 it is defined as patella alta",
+    "oneri": "Normal ≈1 (0,6–1,2 arası); ≥1,2 alta, ≤0,6 baja.",
+    "kaynaklar": [
+     {
+      "baslik": "Caton & Dejour 2010, Int Orthop (PMC2899368)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2899368/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Patella yüksekliği tablosu (PMC7841216)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7841216/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Patella yüksekliği yöntemleri, Tablo 1 (PMC3224627)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3224627/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Blackburne–Peel ve tibial eğim (PMC8129056)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8129056/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Blackburne–Peel – ölçüm",
+    "sitede": "Patella eklem yüzü alt ucunun tibia plato tanjantına dik uzaklığı / eklem yüzü uzunluğu.",
+    "bulgu": "uyumlu",
+    "onem": "orta",
+    "kaynakta": "Eklem yüzü alt ucunun tibia plato çizgisinden yüksekliği ile eklem yüzü uzunluğu oranlanır; tibial eğim arttıkça indeks düşer.",
+    "alinti": "the perpendicular distance from a line projected anteriorly off of the tibial plateau slope to the inferior patellar articular surface",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Blackburne–Peel ve tibial eğim (PMC8129056)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8129056/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Patella yüksekliği yöntemleri, Tablo 1 (PMC3224627)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3224627/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Blackburne–Peel – eşikler",
+    "sitede": "Normal ~0,8; >1,0 alta.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Özgün 1977 özeti: normal 0,54–1,06. Sonraki tablolar normali 0,8–1,0 ya da 0,6–1,0, alta eşiğini >1,0 alıyor. Sitede baja sınırı yok.",
+    "alinti": "Normal values lie between 0-54 and 1-06.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Blackburne & Peel 1977 özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/873986/",
+      "tur": "makale özeti"
+     },
+     {
+      "baslik": "Patella yüksekliği tablosu (PMC7841216)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7841216/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Patella yüksekliği yöntemleri, Tablo 1 (PMC3224627)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3224627/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Blackburne–Peel ve tibial eğim (PMC8129056)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8129056/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     "Özgün eşik: Normal 0,54–1,06; >1,06 alta, <0,54 baja.",
+     "Sonraki kullanım: Normal 0,8–1,0; >1,0 alta, <0,8 baja.",
+     "Sonraki kullanım: Normal 0,6–1,0; >1,0 alta, <0,6 baja."
+    ]
+   },
+   {
+    "yer": "Klinik not – osteotomi",
+    "sitede": "Caton–Deschamps ve Blackburne–Peel tibial tüberkül osteotomisi",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Caton–Deschamps tibial tüberkül osteotomisi planlamasında kullanılıyor.",
+    "alinti": "determination of the vertical patellar height using the Caton–Deschamps index",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Caton & Dejour 2010, Int Orthop (PMC2899368)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2899368/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – TDP sonrası",
+    "sitede": "Caton–Deschamps ve Blackburne–Peel tibial tüberkül osteotomisi ve TKA sonrası değişiklikleri izlemede daha uygundur (tüberküle değil eklem çizgisine referanslıdır).",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Eklem çizgisi yükselince Blackburne–Peel ve Caton–Deschamps düşer, Insall–Salvati normal kalır (yalancı baja). Bir makale Blackburne–Peel’in artroplasti ve yüksek tibial osteotomi sonrası gerçek yüksekliği iyi yansıtmadığını yazıyor.",
+    "alinti": "The combination of these two indices will help to more comprehensively evaluate PB",
+    "oneri": "Caton–Deschamps ve Blackburne–Peel tüberküle değil eklem çizgisine referanslıdır; tibial tüberkül osteotomisi sonrası değişikliği gösterir. TKA sonrası eklem çizgisi yükselince de düşerler; gerçek patella baja ile yalancı bajayı ayırmak için Insall–Salvati ile birlikte değerlendirilmelidir.",
+    "kaynaklar": [
+     {
+      "baslik": "TDP sonrası patella baja (PMC5727872)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5727872/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Schreiner 2023, Skeletal Radiol (PMC9666313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9666313/",
+      "tur": "hakemli makale"
+     },
+     {
+      "baslik": "Patella yüksekliği yöntemleri, Tablo 1 (PMC3224627)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3224627/",
+      "tur": "hakemli makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Caton 1982 (E78) ve Insall–Salvati 1971 (E77) özgün metinleri (erişilemedi)."
+  ]
+ }
+]

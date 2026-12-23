@@ -1,0 +1,1506 @@
+[
+ {
+  "id": "edwards-jupiter-essex-lopresti-yaralanmalari",
+  "ad": "Edwards–Jupiter Essex–Lopresti yaralanmaları",
+  "sonuc": "fark var",
+  "ozet": "Üç tip özgün makalenin özetinden doğrulandı. Tip I kominüsyonsuz ya da çok az kominüsyonludur; sitedeki “parçalı” sözü bunu tersine okutabilir. Tip III redükte edilemeyen migrasyondur. Kontrendike olan, protezsiz tek başına eksizyondur.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Radius başı kırığı + interosseöz membran yırtığı + DRUJ çıkığı (longitudinal radioulnar instabilite).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Üç öge aynı.",
+    "alinti": "fracture of the radial head, disruption of the forearm interosseous membrane (IOM), and dislocation of the distal radioulnar joint (DRUJ)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Essex-Lopresti yaralanması derlemesi (PMC4959902)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4959902/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Edwards & Jupiter 1988, Clin Orthop 234:61–69 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3409602/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Radius başının büyük, deplase, rekonstrükte edilebilir parçalı kırığı.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Büyük, deplase radius başı parçaları; kominüsyon yok ya da çok az; parçalar arası tespite uygun. Sitedeki “parçalı kırık” kominüte kırık diye okunabilir.",
+    "alinti": "Type I fractures had large displaced radial head fragments with minimal or no comminution and amenable to interfragmentary fixation",
+    "oneri": "Radius başında büyük, deplase kırık parçaları; kominüsyon yok ya da çok az, internal tespite uygun.",
+    "kaynaklar": [
+     {
+      "baslik": "Edwards & Jupiter 1988, Clin Orthop 234:61–69 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3409602/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "A Historical Perspective on the Essex-Lopresti Injury",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4157731/",
+      "tur": "derleme, tam metin"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Ağır parçalanmış, rekonstrüksiyona uygun olmayan radius başı kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Ağır kominüsyon; radius başı eksizyonu ve protez gerekir.",
+    "alinti": "Type II fractures had severe comminution requiring radial head excision and prosthetic replacement",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Edwards & Jupiter 1988, Clin Orthop 234:61–69 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3409602/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "A Historical Perspective on the Essex-Lopresti Injury",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4157731/",
+      "tur": "derleme, tam metin"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Kronik/geç tanılı yaralanma; radius proksimale migre olmuş, ulnar pozitif varyans ve DRUJ bozukluğu.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Eski yaralanma ve radiusun redükte edilemeyen proksimal migrasyonu; tedavisi ulnar kısaltma ve radius başı protezi. Ulnar pozitif varyans ile DRUJ bozukluğu özetteki tip III tanımında ayrıca geçmiyor.",
+    "alinti": "Type III were old injuries with irreducible proximal migration of the radius managed by ulnar shortening and radial head prosthetic replacement",
+    "oneri": "Eski (kronik/geç tanılı) yaralanma; radiusun redükte edilemeyen proksimal migrasyonu.",
+    "kaynaklar": [
+     {
+      "baslik": "Edwards & Jupiter 1988, Clin Orthop 234:61–69 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3409602/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "A Historical Perspective on the Essex-Lopresti Injury",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4157731/",
+      "tur": "derleme, tam metin"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – eksizyon",
+    "sitede": "Radius başı asla eksize edilmemelidir (proksimal migrasyon).",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Kontrendike olan, protez konmadan tek başına eksizyondur; tip II’nin tedavisi zaten eksizyon + protezdir. İlk turdaki “akut dönemde” sınırlaması özgün özette yok.",
+    "alinti": "Radial head excision alone, though contraindicated, may be restructured by ulnar shortening and radial head prosthetic replacement",
+    "oneri": "Radius başı, yerine protez konmadan tek başına eksize edilmemelidir (proksimal migrasyon).",
+    "kaynaklar": [
+     {
+      "baslik": "Edwards & Jupiter 1988, Clin Orthop 234:61–69 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3409602/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "The Essex-Lopresti lesion",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3482440/",
+      "tur": "derleme, tam metin"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – akut tedavi",
+    "sitede": "Akut olgularda radius başı onarımı veya protezi + DRUJ redüksiyonu/pinlemesi",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Akut olgularda en sık bildirilen tedavi aynı.",
+    "alinti": "Studies on acute patients most often reported radial head osteosynthesis/replacement and DRUJ pinning",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Defining acute Essex-Lopresti injuries is problematic and variable: a systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9619391/",
+      "tur": "sistematik derleme, tam metin"
+     },
+     {
+      "baslik": "Essex-Lopresti yaralanması derlemesi (PMC4959902)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4959902/",
+      "tur": "derleme, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – kronik tedavi",
+    "sitede": "kronik olgularda tedavi zordur (ulnar kısaltma, IOM rekonstrüksiyonu, önkol tek kemik)",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Kronik olgularda en sık bildirilenler arasında radius başı artroplastisi de var; tip III’ün özgün tedavisinin de parçası. Tek kemik önkol kurtarma girişimidir.",
+    "alinti": "studies on chronic patients most often reported radial head arthroplasty, IOM reconstruction and ulnar shortening osteotomy",
+    "oneri": "kronik olgularda tedavi zordur (radius başı protezi, ulnar kısaltma, IOM rekonstrüksiyonu; kurtarma girişimi olarak tek kemik önkol)",
+    "kaynaklar": [
+     {
+      "baslik": "Defining acute Essex-Lopresti injuries is problematic and variable: a systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9619391/",
+      "tur": "sistematik derleme, tam metin"
+     },
+     {
+      "baslik": "Edwards & Jupiter 1988, Clin Orthop 234:61–69 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3409602/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "The One-Bone Forearm: A Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35321571/",
+      "tur": "derleme özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – tanı",
+    "sitede": "“radius çekme testi” ve US/MR ile IOM değerlendirmesi yardımcıdır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Radius çekme testinde 9,1 kg traksiyonla 3 mm radial migrasyon IOM yırtığını gösterir; US ve MR ek görüntüleme olarak anılıyor.",
+    "alinti": "3 mm of radial migration is indicative of IOM disruption",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Essex-Lopresti yaralanması derlemesi (PMC4959902)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4959902/",
+      "tur": "derleme, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Edwards & Jupiter 1988 tam metni açılamadı; tipler özgün özetten ve tarihsel derlemenin tam metninden doğrulandı."
+  ]
+ },
+ {
+  "id": "pediatrik-radius-boynu-kiriklari-judet-ve-o-brien",
+  "ad": "Pediatrik radius boynu kırıkları: Judet ve O’Brien",
+  "sonuc": "fark var",
+  "ozet": "Bütün açı eşikleri doğru. İlk turun Judet III–IV’e translasyon ekleme önerisi tartışmalı: ayrıntılı derleme translasyonu Metaizeau değişikliğine bağlıyor. Klinik notta translasyon sınırı (<%50) ve iskelet olgunluğu uyarısı eksik.",
+  "maddeler": [
+   {
+    "yer": "Giriş – sınıflama ölçütü",
+    "sitede": "Radius boynu kırıklarında açılanma derecesine göre sınıflama",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Judet ve O’Brien sütunlarında yalnız açı var; translasyon Metaizeau değişikliğinde veriliyor.",
+    "alinti": "Commonly used are the Judet classification, Metaizeau's modification of the Judet classification, and the O'Brien classification",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Macken 2022, World J Orthop 13:238–249",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8935328/",
+      "tur": "derleme, tam metin ve tablo 1"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Giriş – epifiz",
+    "sitede": "(radius başı epifizi çocukta genellikle sağlam kalır)",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Kırık metafizde ya da fizistedir; çoğu metafizde olur, fizis tutulduğunda en sık tip Salter–Harris II’dir. Bir seride 22 olgunun 14’ü Salter–Harris II. Sitedeki cümle fizisin tutulmadığı izlenimini verebilir.",
+    "alinti": "anatomical location: metaphyseal, physeal (most common Salter-Harris type II)",
+    "oneri": "(kırık metafizde ya da fizistedir; fizis tutulduğunda en sık Salter–Harris tip II görülür)",
+    "kaynaklar": [
+     {
+      "baslik": "Radial neck fractures – Royal Children's Hospital",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Radial_neck_fractures_Emergency_Department_setting/",
+      "tur": "hastane kılavuzu"
+     },
+     {
+      "baslik": "Radius boynu kırıkları sistematik derlemesi (PMC7394816)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7394816/",
+      "tur": "sistematik derleme, tam metin"
+     },
+     {
+      "baslik": "Trabelsi 2020, Pan Afr Med J (Metaizeau tekniği)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7436640/",
+      "tur": "özgün makale, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Judet I",
+    "sitede": "Deplasman yok.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Deplase değil; Macken 2022 tablosu buna yatay kaymayı da ekliyor.",
+    "alinti": "Nondisplaced or horizontal shift",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Macken 2022, World J Orthop 13:238–249",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8935328/",
+      "tur": "derleme, tam metin ve tablo 1"
+     },
+     {
+      "baslik": "Yallapragada & Maripuri 2020, J Orthop 17:127–133",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6919370/",
+      "tur": "özgün makale, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Judet II",
+    "sitede": "Lateral translasyon < şaft genişliğinin 1/2’si, açılanma <30°.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "düşük",
+    "kaynakta": "Children 2024 tablosu siteyle birebir aynı. Macken 2022 ise Judet II’yi yalnız <30° diye verir, <%50 translasyonu Metaizeau değişikliğine yazar. Açı eşiği hepsinde aynı.",
+    "alinti": "lateral displacement <50% shaft diameter, angulation <30°",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Bašković 2024, Children 11:906",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11352739/",
+      "tur": "derleme, tam metin ve tablo"
+     },
+     {
+      "baslik": "Macken 2022, World J Orthop 13:238–249",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8935328/",
+      "tur": "derleme, tam metin ve tablo 1"
+     },
+     {
+      "baslik": "Kim 2026, J Orthop Surg Res 21:357",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277176/",
+      "tur": "özgün makale, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     "Site metni olduğu gibi kalır (Children 2024 tablosu aynı tanımı Judet adıyla verir).",
+     "Yalnız “Açılanma <30°.” yazılır; <%50 translasyon Metaizeau değişikliği olarak belirtilir (Macken 2022)."
+    ]
+   },
+   {
+    "yer": "Judet III",
+    "sitede": "Açılanma 30–60°.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "düşük",
+    "kaynakta": "Açı doğru. Translasyon tartışmalı: Children 2024 <%100, Kanar 2025 >%50 yazar; Macken 2022 translasyonu Judet’ye değil Metaizeau değişikliğine bağlar.",
+    "alinti": "lateral displacement <100% shaft diameter, angulation 30°–60°",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Bašković 2024, Children 11:906",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11352739/",
+      "tur": "derleme, tam metin ve tablo"
+     },
+     {
+      "baslik": "Kanar 2025, J Child Orthop 19:20–28",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11577328/",
+      "tur": "özgün makale, tam metin ve tablo 1"
+     },
+     {
+      "baslik": "Macken 2022, World J Orthop 13:238–249",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8935328/",
+      "tur": "derleme, tam metin ve tablo 1"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     "Özgün Judet yalnız açıya dayanır, translasyon Metaizeau değişikliğine aittir (Macken 2022 tablosu): sitedeki açı ölçütü olduğu gibi kalır.",
+     "Açılanma 30–60°, translasyon <%100 (Children 2024 tablosu)."
+    ]
+   },
+   {
+    "yer": "Judet IVa",
+    "sitede": "Açılanma 60–80°.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "düşük",
+    "kaynakta": "Açı doğru. Children 2024 ve Kanar 2025 tam deplasmanı ekler; Macken 2022 bunu Metaizeau değişikliğine bağlar ve %80 translasyonlu bir olguyu Judet IVb sayar.",
+    "alinti": "complete displacement, angulation 60°–80°",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Bašković 2024, Children 11:906",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11352739/",
+      "tur": "derleme, tam metin ve tablo"
+     },
+     {
+      "baslik": "Kanar 2025, J Child Orthop 19:20–28",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11577328/",
+      "tur": "özgün makale, tam metin ve tablo 1"
+     },
+     {
+      "baslik": "Macken 2022, World J Orthop 13:238–249",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8935328/",
+      "tur": "derleme, tam metin ve tablo 1"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     "Özgün Judet yalnız açıya dayanır, translasyon Metaizeau değişikliğine aittir (Macken 2022 tablosu): sitedeki açı ölçütü olduğu gibi kalır.",
+     "Açılanma 60–80°, tam deplasman (Children 2024 tablosu)."
+    ]
+   },
+   {
+    "yer": "Judet IVb",
+    "sitede": "Açılanma >80°.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": ">80°; üst sınır verilmiyor.",
+    "alinti": "complete displacement, angulation >80°",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Bašković 2024, Children 11:906",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11352739/",
+      "tur": "derleme, tam metin ve tablo"
+     },
+     {
+      "baslik": "Macken 2022, World J Orthop 13:238–249",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8935328/",
+      "tur": "derleme, tam metin ve tablo 1"
+     },
+     {
+      "baslik": "Kanar 2025, J Child Orthop 19:20–28",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11577328/",
+      "tur": "özgün makale, tam metin ve tablo 1"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "O’Brien I",
+    "sitede": "Açılanma <30°.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip I <30°.",
+    "alinti": "Type I | < 30",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Macken 2022, World J Orthop 13:238–249",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8935328/",
+      "tur": "derleme, tam metin ve tablo 1"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "O’Brien II",
+    "sitede": "Açılanma 30–60°.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip II 30–60°.",
+    "alinti": "Type II | 30-60",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Macken 2022, World J Orthop 13:238–249",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8935328/",
+      "tur": "derleme, tam metin ve tablo 1"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "O’Brien III",
+    "sitede": "Açılanma >60°.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip III >60°.",
+    "alinti": "Type III | > 60",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Macken 2022, World J Orthop 13:238–249",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8935328/",
+      "tur": "derleme, tam metin ve tablo 1"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – kabul sınırı",
+    "sitede": "<30° açılanma kabul edilebilir (özellikle <10 yaş)",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Açının yanında translasyon <%50 (ya da <3 mm) aranır. RCH kılavuzu iskelet olgunluğu yaklaştıkça >15° açılanmanın kabul edilemeyebileceğini yazar; bir olgu sunumu 10 yaş üstünde sınırı 15° verir. RCH’nin <%10 ölçütü acil servis tedavisine ait gruptur, genel kabul sınırı değildir.",
+    "alinti": "an angulation of less than 30 degrees and translation of less than 50% is generally accepted",
+    "oneri": "<30° açılanma ve <%50 translasyon genellikle kabul edilebilir; iskelet olgunluğuna yakın çocukta >15° açılanma kabul edilemeyebilir",
+    "kaynaklar": [
+     {
+      "baslik": "Macken 2022, World J Orthop 13:238–249",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8935328/",
+      "tur": "derleme, tam metin ve tablo 1"
+     },
+     {
+      "baslik": "Radius boynu kırıkları sistematik derlemesi (PMC7394816)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7394816/",
+      "tur": "sistematik derleme, tam metin"
+     },
+     {
+      "baslik": "Radial neck fractures – Royal Children's Hospital",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Radial_neck_fractures_Emergency_Department_setting/",
+      "tur": "hastane kılavuzu"
+     },
+     {
+      "baslik": "Kiepura & Dutka 2023, Int J Surg Case Rep 111:108805",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10514410/",
+      "tur": "olgu sunumu, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – kapalı redüksiyon",
+    "sitede": "30–60° kapalı redüksiyon (Patterson, Israeli manevrası)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İki manevra da tanımlanıyor. Patterson: dirsek ekstansiyonda, önkol supinasyonda, traksiyon ve varus altında radius başına bası. Israeli: dirsek fleksiyonda, önkol pronasyona getirilirken bası.",
+    "alinti": "Patterson maneuver: With the elbow in extension and the forearm supinated, distal traction and varus force is applied",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Macken 2022, World J Orthop 13:238–249",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8935328/",
+      "tur": "derleme, tam metin ve tablo 1"
+     },
+     {
+      "baslik": "Yallapragada & Maripuri 2020, J Orthop 17:127–133",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6919370/",
+      "tur": "özgün makale, tam metin"
+     },
+     {
+      "baslik": "Bašković 2024, Children 11:906",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11352739/",
+      "tur": "derleme, tam metin ve tablo"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – girişim eşiği",
+    "sitede": "kalan >30–45° ya da tam deplasmanda perkütan joystick veya Metaizeau intramedüller teknik",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "45° gerçekten açılanma eşiği olarak geçiyor; ilk turun “rotasyonla karışmış” kuşkusu yersiz. Translasyon eşiği ise tam deplasman değil, >%50. 30° ve <%50’ye redükte edilemeyen kırıkta girişim öneriliyor.",
+    "alinti": "displacement is >45° angulation or >50% translation, surgical intervention maybe warranted",
+    "oneri": "kalan >30–45° açılanma ya da >%50 translasyonda perkütan joystick veya Metaizeau intramedüller teknik",
+    "kaynaklar": [
+     {
+      "baslik": "Hill & Cooke 2017, Common Paediatric Elbow Injuries",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721346/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Macken 2022, World J Orthop 13:238–249",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8935328/",
+      "tur": "derleme, tam metin ve tablo 1"
+     },
+     {
+      "baslik": "Radius boynu kırıkları sistematik derlemesi (PMC7394816)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7394816/",
+      "tur": "sistematik derleme, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – açık redüksiyon",
+    "sitede": "açık redüksiyon son seçenek (AVN ve sinostoz riski).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Açık redüksiyon osteonekroz ve sinostoz artışıyla ilişkilendiriliyor; kaynak ağır kırıkların karıştırıcı etkisini de belirtiyor.",
+    "alinti": "increased rates of osteonecrosis and synostosis compared to closed reduction techniques",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Macken 2022, World J Orthop 13:238–249",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8935328/",
+      "tur": "derleme, tam metin ve tablo 1"
+     },
+     {
+      "baslik": "Radius boynu kırıkları sistematik derlemesi (PMC7394816)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7394816/",
+      "tur": "sistematik derleme, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Judet 1962 özgün metni: translasyon ölçütü özgün tanımda var mı? (Açık erişim kaynaklar çelişiyor.)"
+  ]
+ },
+ {
+  "id": "mayo-olekranon-kiriklari-morrey",
+  "ad": "Mayo olekranon kırıkları (Morrey)",
+  "sonuc": "fark var",
+  "ozet": "Tip I–III ve A/B alt tipleri tam metinden doğrulandı. “>3 mm” eşiği okunabilen hiçbir kaynakta bulunamadı. Sistem ilk kez 1993’te Cabanela ve Morrey tarafından tanımlanmış.",
+  "maddeler": [
+   {
+    "yer": "Giriş – köken",
+    "sitede": "Deplasman, kominüsyon ve ulnohumeral stabiliteye göre tedaviyi yönlendiren sınıflama.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Üç ölçüt aynı; sistem 1993’te Cabanela ve Morrey tarafından tanıtılmış. Sitedeki kaynak Morrey 1995.",
+    "alinti": "Cabanela and Morrey [5] first introduced the Mayo classification in 1993",
+    "oneri": "Cabanela ve Morrey’nin 1993’te tanımladığı, deplasman, kominüsyon ve ulnohumeral stabiliteye göre tedaviyi yönlendiren sınıflama.",
+    "kaynaklar": [
+     {
+      "baslik": "Sullivan & Desai 2019, Classifications in Brief: Mayo Classification of Olecranon Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6437371/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Memon 2026, Olecranon Fractures: Patterns, Fixation Types, and Outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13135781/",
+      "tur": "özgün makale, tam metin ve tablo 1"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "A: kominüsyon yok; B: kominüte. Tedavi genellikle konservatif.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Deplase değil; A kominüsyonsuz, B kominüte; genellikle ameliyatsız.",
+    "alinti": "Type I injuries typically are treated nonoperatively with a short period of immobilization",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Sullivan & Desai 2019, Classifications in Brief: Mayo Classification of Olecranon Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6437371/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Olekranon kırıkları derlemesi (PMC3492613)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3492613/",
+      "tur": "derleme, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II – stabilite",
+    "sitede": "kollateral bağlar sağlam, ulna humerusa göre stabil.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Deplase, ulnohumeral eklem stabil, bağlar sağlam.",
+    "alinti": "displaced with a stable ulnohumeral joint indicating intact ligamentous structures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Sullivan & Desai 2019, Classifications in Brief: Mayo Classification of Olecranon Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6437371/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Memon 2026, Olecranon Fractures: Patterns, Fixation Types, and Outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13135781/",
+      "tur": "özgün makale, tam metin ve tablo 1"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II – 3 mm eşiği",
+    "sitede": "Proksimal parça >3 mm deplase",
+    "bulgu": "doğrulanamadı",
+    "onem": "orta",
+    "kaynakta": "Mayo’yu anlatan ve okunabilen derlemeler (Sullivan 2019, EFORT 2019, Memon 2026) yalnız “deplase” diyor, mm eşiği vermiyor. İlk turun StatPearls alıntısı açılamadı.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [],
+    "teyit": "teyit edilemedi",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip II – tedavi",
+    "sitede": "A: basit (gergi bandı / intramedüller vida), B: kominüte (plak).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "IIA gergi bandı, IIB ve III plak.",
+    "alinti": "Type IIA injuries can be treated with tension band wiring",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Sullivan & Desai 2019, Classifications in Brief: Mayo Classification of Olecranon Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6437371/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Olekranon kırıkları derlemesi (PMC3492613)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3492613/",
+      "tur": "derleme, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Ulnohumeral eklem instabil (kırıklı çıkık). A: kominüsyon yok, B: kominüte.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Deplase kırık, instabil ulnohumeral eklem, yırtık kollateral bağlar; A kominüsyonsuz, B kominüte.",
+    "alinti": "Type III injuries have a displaced olecranon fracture with an unstable ulnohumeral joint and torn collateral ligaments",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Sullivan & Desai 2019, Classifications in Brief: Mayo Classification of Olecranon Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6437371/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Memon 2026, Olecranon Fractures: Patterns, Fixation Types, and Outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13135781/",
+      "tur": "özgün makale, tam metin ve tablo 1"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III – tedavi",
+    "sitede": "Tedavi: plak + gerekirse bağ/koronoid onarımı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Plak önerisi açık. Koronoid parçalarının ve ayrılmış stabilizan yapıların onarımı aynı konudaki EFORT derlemesinde vurgulanıyor.",
+    "alinti": "failed/missed reattachment of elbow stabilizing structures will otherwise result in persistent pain, poor function",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Siebenlist 2019, EFORT Open Rev 4:1–9",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6362340/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Sullivan & Desai 2019, Classifications in Brief: Mayo Classification of Olecranon Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6437371/",
+      "tur": "derleme, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – gergi bandı",
+    "sitede": "Gergi bandı yalnızca transvers, kominüsyonsuz ve koronoid proksimalindeki kırıklarda uygundur",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Basit, kominüsyonsuz transvers kırıkta uygun; koronoidi tutan kırık plak grubunda. EFORT derlemesi stabil oblik kırıkta da kullanılabildiğini yazar, yani “yalnızca” sözü katı.",
+    "alinti": "stable fixation with a high union rate for simple noncomminuted transverse olecranon fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Olekranon kırıkları derlemesi (PMC3492613)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3492613/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Siebenlist 2019, EFORT Open Rev 4:1–9",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6362340/",
+      "tur": "derleme, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – plak",
+    "sitede": "oblik veya koronoid seviyesine uzanan kırıklarda plak tercih edilir.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Plak: kominüte kırık, trokleer çentiğin orta noktasının distalindeki oblik kırık, koronoidi tutan kırık ve kırıklı çıkık. Kundu 2009 bütün oblik kırıklarda plak der.",
+    "alinti": "comminuted fractures, oblique fractures distal to the midpoint of the trochlear notch, fractures involving the coronoid process",
+    "oneri": "kominüte, trokleer çentiğin orta noktasının distalindeki oblik veya koronoidi tutan kırıklarda plak tercih edilir.",
+    "kaynaklar": [
+     {
+      "baslik": "Olekranon kırıkları derlemesi (PMC3492613)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3492613/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Kundu 2009, Indian J Orthop 43:50–54",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2739494/",
+      "tur": "özgün makale, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – yaşlı",
+    "sitede": "Düşük talepli yaşlıda deplase kırıkta konservatif tedavi de makul sonuç verebilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Randomize çalışma ameliyatsız tedaviyi destekliyor; erken durdurulduğu için eşdeğerlik kanıtlanamamış.",
+    "alinti": "further support the role of primary non-operative management of isolated displaced fractures of the olecranon in the elderly",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Bone Joint J 2017;99-B:964–72 (özet)",
+      "url": "https://doi.org/10.1302/0301-620X.99B7.BJJ-2016-1112.R2",
+      "tur": "randomize çalışma özeti"
+     },
+     {
+      "baslik": "Siebenlist 2019, EFORT Open Rev 4:1–9",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6362340/",
+      "tur": "derleme, tam metin"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Morrey 1995 (E30) ya da Cabanela–Morrey 1993: “>3 mm” eşiği özgün tanımda var mı?"
+  ]
+ },
+ {
+  "id": "colton-olekranon-kiriklari",
+  "ad": "Colton olekranon kırıkları",
+  "sonuc": "fark var",
+  "ozet": "Tip I ve IIA–IID adları ikincil kaynaklarla uyumlu. IID’deki “ön kol çıkığı” yön olarak yanlış okunabilir. IIA parça boyu ile IIB’nin trokleer çentikteki yeri doğrulanamadı; 1973 makalesinin özeti bile yok.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Erişkin olekranon kırıklarının deplasman ve kırık hattı morfolojisine göre klasik sınıflaması.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Deplasman ve kırık biçimi (Brüggemann 2022). Sullivan 2019 mekanizma ve ulnohumeral stabiliteyi de sayar. Künye doğru: Injury 1973;5(2):121–129.",
+    "alinti": "The Colton classification was based on fracture morphology, mechanism of injury, and stability of the ulnohumeral joint",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Sullivan & Desai 2019, Classifications in Brief: Mayo Classification of Olecranon Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6437371/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Brüggemann 2022, Eur J Trauma Emerg Surg 48:2255–2263",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9192377/",
+      "tur": "özgün makale, tam metin"
+     },
+     {
+      "baslik": "Colton 1973, Injury 5(2):121–129 (künye; özeti yok)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/4774763/",
+      "tur": "özgün makale künyesi"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "<2 mm ayrışma, 90° fleksiyonda artmaz, aktif ekstansiyon yerçekimine karşı mümkün.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Üç ölçüt de birlikte geçiyor; kaynak bunları deplase olmayan kırık tanımı olarak veriyor, Colton adını anmıyor. Orthobullets Colton I için “fleksiyonla artmaz” der.",
+    "alinti": "less 2 mm and does not increase with 90° flexion of the elbow and patient is able to actively extend the elbow against gravity",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Kundu 2009, Indian J Orthop 43:50–54",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2739494/",
+      "tur": "özgün makale, tam metin"
+     },
+     {
+      "baslik": "Olecranon Fractures – Orthobullets",
+      "url": "https://www.orthobullets.com/trauma/1022/olecranon-fractures",
+      "tur": "Orthobullets"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip IIA – ad",
+    "sitede": "IIA – Avülsiyon",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Deplase avülsiyon kırığı.",
+    "alinti": "Avulsion (displaced)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Olecranon Fractures – Orthobullets",
+      "url": "https://www.orthobullets.com/trauma/1022/olecranon-fractures",
+      "tur": "Orthobullets"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IIA – tanım",
+    "sitede": "Proksimal küçük transvers parça (yaşlıda triseps avülsiyonu).",
+    "bulgu": "doğrulanamadı",
+    "onem": "düşük",
+    "kaynakta": "Proksimal avülsiyonun triseps çekmesiyle, çoğunlukla osteoporozlu yaşlıda olduğu ve parçanın küçük olduğu doğrulandı; ancak kaynak Colton IIA’yı tanımlamıyor.",
+    "alinti": "Triceps contraction may cause a proximal avulsion fracture of the olecranon, mostly occurring in elderly people with osteoporosis",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Qi 2022, Front Surg 9:1019767",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9886313/",
+      "tur": "özgün makale, tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IIB – ad",
+    "sitede": "IIB – Oblik/transvers",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Deplase oblik ve transvers kırık.",
+    "alinti": "Oblique and Transverse (displaced)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Olecranon Fractures – Orthobullets",
+      "url": "https://www.orthobullets.com/trauma/1022/olecranon-fractures",
+      "tur": "Orthobullets"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IIB – tanım",
+    "sitede": "Trokleer çentiğin ortasına uzanan oblik/transvers kırık.",
+    "bulgu": "doğrulanamadı",
+    "onem": "orta",
+    "kaynakta": "Colton IIB için kırık hattının trokleer çentikteki yerini veren okunabilir kaynak bulunamadı.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [],
+    "teyit": "teyit edilemedi",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IIC",
+    "sitede": "Kominüte kırık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Deplase kominüte kırık.",
+    "alinti": "Comminuted (displaced)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Olecranon Fractures – Orthobullets",
+      "url": "https://www.orthobullets.com/trauma/1022/olecranon-fractures",
+      "tur": "Orthobullets"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IID",
+    "sitede": "Olekranon kırığı + ön kol çıkığı (transolekranon kırıklı çıkık).",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Kaynak: kırıklı çıkık (transolekranon). “Ön kol çıkığı” anatomik terim değil; ayrı yazım “öne çıkık” diye de okunabilir. Çıkan eklem dirsektir. Colton’un yalnız öne çıkığı kastettiği doğrulanamadı.",
+    "alinti": "Fracture-dislocation (Transolecranon)",
+    "oneri": "Olekranon kırığı + dirsek çıkığı (transolekranon kırıklı çıkık).",
+    "kaynaklar": [
+     {
+      "baslik": "Olecranon Fractures – Orthobullets",
+      "url": "https://www.orthobullets.com/trauma/1022/olecranon-fractures",
+      "tur": "Orthobullets"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "Pratikte Mayo sınıflaması daha çok tedaviye yön verir; Colton morfolojiyi daha ayrıntılı tanımlar.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Mayo’nun tedavi algoritması verdiği, Colton’un morfolojiye dayandığı doğrulandı. Gözlemciler arası uyum bir çalışmada Colton’da daha iyi (κ 0,67’ye karşı 0,19).",
+    "alinti": "The Mayo classification [5] provides a treatment algorithm and prognosis based on fracture type",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Sullivan & Desai 2019, Classifications in Brief: Mayo Classification of Olecranon Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6437371/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Benetton 2015, J Shoulder Elbow Surg 24:358–363 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25591457/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Colton 1973 tam metni: IIA parça tanımı, IIB kırık hattının trokleer çentikteki yeri, IID’nin çıkık yönü."
+  ]
+ },
+ {
+  "id": "jupiter-posterior-monteggia-bado-ii-alt-tipleri",
+  "ad": "Jupiter posterior Monteggia (Bado II alt tipleri)",
+  "sonuc": "fark var",
+  "ozet": "IIA–IIC doğru; IIB ile IIC’yi ters yazan tek kaynak bir olgu sunumu (Papaioannou 2018). IID olekranondan diyafize uzanır; sitede olekranon belirtilmemiş. Osteoporoz ifadesi okunan kaynaklarda yok, ileri yaş ve düşük enerjili travma var.",
+  "maddeler": [
+   {
+    "yer": "Giriş – ölçüt",
+    "sitede": "Bado tip II (posterior) Monteggia lezyonlarında ulna kırık seviyesine göre alt sınıflama",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Ulna kırığının yeri ve tipine göre; kaynak radius başı yaralanma biçimini de ölçüt sayıyor.",
+    "alinti": "Based on the location and type of ulna fracture sustained as well as the pattern of radial head injury Jupiter defined four subtypes",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Siebenlist 2019, EFORT Open Rev 4:1–9",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6362340/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Suarez 2016, Acta Ortop Bras 24:48–51",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4775490/",
+      "tur": "özgün makale, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş – osteoporoz",
+    "sitede": "çoğunlukla osteoporotik erişkinlerde ve sıklıkla radius başı ve koronoid kırığı ile birliktedir.",
+    "bulgu": "doğrulanamadı",
+    "onem": "orta",
+    "kaynakta": "Osteoporoz ifadesi okunan kaynaklarda geçmiyor. 44 olguluk seride olguların %68’i ileri yaşta, düşük enerjili travmayla; bunların çoğu tip II. Jupiter 1991: 13 erişkin, ortalama 56 yaş.",
+    "alinti": "In 30 cases (68%) Monteggia lesions were due to a low-energy trauma in older patients",
+    "oneri": "çoğunlukla ileri yaştaki erişkinlerde düşük enerjili travmayla görülür ve sıklıkla radius başı ve koronoid kırığı ile birliktedir.",
+    "kaynaklar": [
+     {
+      "baslik": "Suarez 2016, Acta Ortop Bras 24:48–51",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4775490/",
+      "tur": "özgün makale, tam metin"
+     },
+     {
+      "baslik": "Jupiter 1991, J Orthop Trauma 5:395–402 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1761999/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş – eşlik eden kırıklar",
+    "sitede": "sıklıkla radius başı ve koronoid kırığı ile birliktedir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Jupiter 1991’de 13 olgunun 10’unda radius başı kırığı; Ring 1998’de Bado II’lerin %68’inde radius başı kırığı, bunların 10’unda koronoid kırığı da var.",
+    "alinti": "fractures of the coronoid process and the radial head, which are common with Bado type-II Monteggia fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Ring 1998, JBJS Am 80:1733–1744 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9875931/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Jupiter 1991, J Orthop Trauma 5:395–402 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1761999/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "IIA",
+    "sitede": "Ulna kırığı trokleer çentik seviyesinde, distal olekranon ve koronoidi içerir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Distal olekranon ve koronoid çıkıntı.",
+    "alinti": "ulna fracture involving the distal end of the olecranon and the coronoid process",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Suarez 2016, Acta Ortop Bras 24:48–51",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4775490/",
+      "tur": "özgün makale, tam metin"
+     },
+     {
+      "baslik": "Santoso 2021, Medicine 100:e24928",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8133208/",
+      "tur": "olgu sunumu, tam metin"
+     },
+     {
+      "baslik": "Siebenlist 2019, EFORT Open Rev 4:1–9",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6362340/",
+      "tur": "derleme, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "IIB",
+    "sitede": "Ulna kırığı metafiz–diyafiz birleşiminde, koronoidin distalinde.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "EFORT 2019, Suarez 2016, Guerra 2023, Santoso 2021 ve Zanganeh 2026 siteyle aynı. IIB’yi diyafiz diye yazan yalnız Papaioannou 2018 olgu sunumu.",
+    "alinti": "type IIB fractures occur at the ulnar metaphyseal–diaphyseal junction, distal to the coronoid process",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Siebenlist 2019, EFORT Open Rev 4:1–9",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6362340/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Suarez 2016, Acta Ortop Bras 24:48–51",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4775490/",
+      "tur": "özgün makale, tam metin"
+     },
+     {
+      "baslik": "Guerra 2023, Acta Ortop Bras 31:e267308",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10353875/",
+      "tur": "özgün makale, tam metin"
+     },
+     {
+      "baslik": "Santoso 2021, Medicine 100:e24928",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8133208/",
+      "tur": "olgu sunumu, tam metin"
+     },
+     {
+      "baslik": "Zanganeh 2026, J Orthop Case Rep 16:348–351",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13552147/",
+      "tur": "olgu sunumu, tam metin"
+     },
+     {
+      "baslik": "Papaioannou 2018, J Orthop Case Rep 8:77–80",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6298714/",
+      "tur": "olgu sunumu, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "IIC",
+    "sitede": "Ulna kırığı diyafizde.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı beş kaynak diyafiz der; yalnız Papaioannou 2018 IIB ile yer değiştirmiş.",
+    "alinti": "type IIC fractures occur at the diaphyseal level",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Siebenlist 2019, EFORT Open Rev 4:1–9",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6362340/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Suarez 2016, Acta Ortop Bras 24:48–51",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4775490/",
+      "tur": "özgün makale, tam metin"
+     },
+     {
+      "baslik": "Guerra 2023, Acta Ortop Bras 31:e267308",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10353875/",
+      "tur": "özgün makale, tam metin"
+     },
+     {
+      "baslik": "Santoso 2021, Medicine 100:e24928",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8133208/",
+      "tur": "olgu sunumu, tam metin"
+     },
+     {
+      "baslik": "Zanganeh 2026, J Orthop Case Rep 16:348–351",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13552147/",
+      "tur": "olgu sunumu, tam metin"
+     },
+     {
+      "baslik": "Papaioannou 2018, J Orthop Case Rep 8:77–80",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6298714/",
+      "tur": "olgu sunumu, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "IID",
+    "sitede": "Ulnanın proksimal üçte birinden ortasına uzanan parçalı kırık.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Olekranondan ulna diyafizine uzanan parçalı kırık; koronoidi de tutar. Kapsam bazı kaynaklarda “proksimal yarı” diye geçiyor. Sitede olekranon belirtilmediği için IIC ile karışabilir.",
+    "alinti": "type IID fractures are comminuted, extending from the olecranon to the ulnar diaphysis",
+    "oneri": "Olekranondan ulna diyafizine uzanan, koronoidi de tutan parçalı kırık.",
+    "kaynaklar": [
+     {
+      "baslik": "Siebenlist 2019, EFORT Open Rev 4:1–9",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6362340/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Zanganeh 2026, J Orthop Case Rep 16:348–351",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13552147/",
+      "tur": "olgu sunumu, tam metin"
+     },
+     {
+      "baslik": "Guerra 2023, Acta Ortop Bras 31:e267308",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10353875/",
+      "tur": "özgün makale, tam metin"
+     },
+     {
+      "baslik": "Santoso 2021, Medicine 100:e24928",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8133208/",
+      "tur": "olgu sunumu, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – redüksiyon/PUDA",
+    "sitede": "Ulnanın anatomik redüksiyonu (proksimal ulna dorsal açılanması — PUDA dahil)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Uzunluk ve PUDA’nın eski hâline getirilmesi temel hedef.",
+    "alinti": "the accurate restoration of the normal contour and dimension of the proximal ulna (length, PUDA, ODA, OW) must be the primary goal",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Siebenlist 2019, EFORT Open Rev 4:1–9",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6362340/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Rouleau 2010, The proximal ulna dorsal angulation (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19788958/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – koronoid ve radius başı",
+    "sitede": "koronoid tespiti ve radius başı onarımı/protezi instabilite ve kötü sonuçları azaltır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "EFORT derlemesi radius başı onarımı/protezini zorunlu sayıyor; Ring 1998 iyi sonucu koronoid parçalarını da içeren stabil tespite bağlıyor.",
+    "alinti": "Radial head reconstruction or replacement is essential in Monteggia-like lesions to restore normal elbow function",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Siebenlist 2019, EFORT Open Rev 4:1–9",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6362340/",
+      "tur": "derleme, tam metin"
+     },
+     {
+      "baslik": "Ring 1998, JBJS Am 80:1733–1744 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9875931/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – plak",
+    "sitede": "Ulnanın dorsal kortikal yüzeyine plak önerilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Dorsal konturlu plak, dizilimi bozulmuş 17 posterior Monteggia olgusunda başarılı kurtarma yöntemi; birincil tedavi için karşılaştırma okunmadı.",
+    "alinti": "Dorsal contoured plating of the ulna in combination with other procedures can help salvage a malaligned posterior Monteggia fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Ring 2004, J Hand Surg Am 29:694–702 (özet)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15249096/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Jupiter 1991 tam metni açılamadı; özgün özette alt tip tanımları ve osteoporoz geçmiyor."
+  ]
+ },
+ {
+  "id": "ao-ota-diyafiz-kiriklari-ortak-kodlama-12-22-32-42",
+  "ad": "AO/OTA diyafiz kırıkları – ortak kodlama (12, 22, 32, 42)",
+  "sonuc": "fark var",
+  "ozet": "A/B/C grupları, 30° eşiği ve temas ölçütü doğru. Bölge kodu yanlış: 2018’de yer .1/.2/.3 ile değil, parantez içinde (a)/(b)/(c) niteleyicisiyle yazılır ve önkolda da kullanılır.",
+  "maddeler": [
+   {
+    "yer": "Kemik ve segment numaraları",
+    "sitede": "1 humerus, 2 radius/ulna (2R, 2U), 3 femur, 4 tibia (4F fibula); segment 2 = diyafiz.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kitapçıktaki iskelet şeması aynı: 12, 2R2, 2U2, 32, 42, 4F2.",
+    "alinti": "Paired long bones are coded separately.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO/OTA 2018 Revisions – bilgi kitapçığı",
+      "url": "https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Info_Booklet_T12_18011901.pdf",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Örnek kod",
+    "sitede": "42B2 = tibia diyafizi, sağlam kama.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "This fracture is classified as AO/OTA 42B2 fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Intact wedge, tibial shaft – AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/tibial-shaft/intact-wedge/definition",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "A – Basit",
+    "sitede": "A1 spiral; A2 oblik (≥30°); A3 transvers (<30°).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kitapçıkta spiral (1), oblik (2), transvers (3); AO sayfasında 42A3 transvers, <30°. Kitapçığın bir örneği transvers femur kırığını 32A2(b) yazıyor; bu, kendi grup listesiyle çelişiyor.",
+    "alinti": "A transverse fracture line is defined as having an inclination of less than 30º to the perpendicular axis of the tibia",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Simple transverse, tibial shaft – AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/tibial-shaft/simple-transverse/definition",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "AO/OTA 2018 Revisions – bilgi kitapçığı",
+      "url": "https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Info_Booklet_T12_18011901.pdf",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "A – bölge kodu",
+    "sitede": "Alt tiplerde .1/.2/.3 = proksimal/orta/distal bölge (humerus, femur, tibia).",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Yer küçük harfli niteleyiciyle ve parantez içinde yazılır: a proksimal, b orta, c distal üçte bir. Önkolda da geçerli: 2R2A3(a) 2U2A3(a). Kitapçık femurda 32…(b), kama kırığında 2R2B2(c) örneğini verir; niteleyici isteğe bağlıdır.",
+    "alinti": "If the fracture occurs in the proximal third, this is indicated in the AO/OTA system with the qualifier (a).",
+    "oneri": "Kırığın yeri parantez içinde küçük harfli niteleyiciyle belirtilir: (a) proksimal, (b) orta, (c) distal üçte bir; örn. 32A3(b).",
+    "kaynaklar": [
+     {
+      "baslik": "Simple fracture of the radius and the ulna – AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/forearm-shaft/simple-fracture-of-the-radius-and-the-ulna/definition",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "AO/OTA 2018 Revisions – bilgi kitapçığı",
+      "url": "https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Info_Booklet_T12_18011901.pdf",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "B – Kama",
+    "sitede": "B2 sağlam (intact) kama; B3 parçalı (fragmenter) kama.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "changed into only B2 intact wedge and B3 fragmentary wedge",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Park 2024, Clin Orthop Surg 16:688–693 (2018 AO/OTA femur şaftı güvenilirliği)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11444943/",
+      "tur": "özgün makale, tam metin"
+     },
+     {
+      "baslik": "AO/OTA 2018 Revisions – bilgi kitapçığı",
+      "url": "https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Info_Booklet_T12_18011901.pdf",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "B – temas ölçütü",
+    "sitede": "Redüksiyon sonrası ana parçalar arasında temas vardır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kama kırığında redüksiyondan sonra proksimal ve distal ana parçalar temas eder.",
+    "alinti": "Once the fracture is reduced, there is contact between the proximal and distal fragments",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Intact wedge, tibial shaft – AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/tibial-shaft/intact-wedge/definition",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "AO/OTA 2018 Revisions – bilgi kitapçığı",
+      "url": "https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Info_Booklet_T12_18011901.pdf",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "C – Çok parçalı",
+    "sitede": "C2 sağlam segmental; C3 parçalı segmental. Redüksiyon sonrası ana parçalar arasında temas yoktur.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı: 42C2 sağlam segmental, 42C3 parçalı segmental; ana parçalar temas etmez.",
+    "alinti": "There is no contact between the main proximal and distal fragments",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Intact segmental, tibial shaft – AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/tibial-shaft/intact-segmental/definition",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Fragmentary segmental, tibial shaft – AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/tibial-shaft/fragmentary-segmental/definition",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "AO/OTA 2018 Revisions – bilgi kitapçığı",
+      "url": "https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Info_Booklet_T12_18011901.pdf",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – kaldırılan gruplar",
+    "sitede": "2018 revizyonunda eski B1 (spiral kama) ve C1 (kompleks spiral) grupları kaldırılmıştır",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Açıkça yazıyor. Gerekçe: B1 spiral ve B2 eğilme kaması ayrımı tutarsızdı. Eski B2 eğilme kamasıydı; kodun anlamı da değişti.",
+    "alinti": "previous distinction between B1 spiral wedge and B2 bending wedge was inconsistent, and therefore changed into only B2 intact wedge and B3 fragmentary wedge",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Park 2024, Clin Orthop Surg 16:688–693 (2018 AO/OTA femur şaftı güvenilirliği)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11444943/",
+      "tur": "özgün makale, tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – önkol",
+    "sitede": "Önkol kırıklarında radius ve ulna ayrı kodlanır (2R2, 2U2)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "When both bones are fractured, they are classified independently according to the morphology of each fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Simple fracture of the radius and the ulna – AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/forearm-shaft/simple-fracture-of-the-radius-and-the-ulna/definition",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – Monteggia/Galeazzi",
+    "sitede": "Monteggia ve Galeazzi için ek niteleyiciler kullanılır.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Doğru, ama harfler yazılmamış: Monteggia (m), Galeazzi (g).",
+    "alinti": "These are coded using the qualifications (g) and (m).",
+    "oneri": "Monteggia için (m), Galeazzi için (g) niteleyicisi kullanılır; örn. 2U2A3(m), 2R2A2(g).",
+    "kaynaklar": [
+     {
+      "baslik": "AO/OTA 2018 Revisions – bilgi kitapçığı",
+      "url": "https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Info_Booklet_T12_18011901.pdf",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Monteggia, önkol diyafizi – AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/forearm-shaft/simple-fracture-of-the-ulna-with-dislocation-of-proximal-radioulnar-joint-monteggia/definition",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Galeazzi, önkol diyafizi – AO Surgery Reference",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/forearm-shaft/simple-fracture-of-the-radius-with-dislocation-of-distal-radioulnar-joint-galeazzi/definition",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "2018 kompendiyumunun PDF’i açılamadı (ota.org bağlantısı 404, dergi 403): C grubu niteleyicilerinin (i, j, k) tam listesi görülmedi."
+  ]
+ }
+]

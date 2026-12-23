@@ -1,0 +1,1416 @@
+[
+ {
+  "id": "levine-edwards-c2-travmatik-spondilolistezisi-hangman-kirigi",
+  "ad": "Levine–Edwards C2 travmatik spondilolistezisi (hangman kırığı)",
+  "sonuc": "fark var",
+  "ozet": "Dört tipin tanımı, tip IIA'da traksiyon yasağı ve tip III'te tek/iki taraflı faset çıkığı doğrulandı. Tip II tedavisinde özgün seri (traksiyon + halo) ile DGOU önerisi (cerrahi) ayrışıyor; tip IIA redüksiyonunda kompresyon eksik.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Effendi sınıflamasının modifikasyonu",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Levine ve Edwards sınıflaması Effendi sınıflamasına dayanır; tip IIA eklenmiştir.",
+    "alinti": "modified Effendi5 classification, described by Levine and Edwards1 in 1985",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Aksis halka kırıkları: DGOU önerileri 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130108/",
+      "tur": "kılavuz/öneri"
+     },
+     {
+      "baslik": "Traumatic Spondylolisthesis of the Axis Vertebra in Adults 2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4516758/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I (tanım)",
+    "sitede": "Translasyon <3 mm, açılanma yok; hiperekstansiyon + aksiyel yük.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "3 mm'den az kayma, açılanma yok, C2–C3 diski sağlam. Özgün özet: mekanizma hiperekstansiyon–aksiyel yüklenme.",
+    "alinti": "Hairline fracture, no angulation, dislocation < 3 mm",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Traumatic Spondylolisthesis of the Axis Vertebra in Adults 2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4516758/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Levine & Edwards 1985 (özet)",
+      "url": "https://europepmc.org/article/MED/3968113",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I (tedavi)",
+    "sitede": "Stabil → servikal kolar.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Özgün seride tip I stabil sayılıp kolarla tedavi edilmiş; DGOU rijit kolar, en çok 6 hafta öneriyor.",
+    "alinti": "Type-I fractures were stable injuries and were treated with collar protection.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Levine & Edwards 1985 (özet)",
+      "url": "https://europepmc.org/article/MED/3968113",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Aksis halka kırıkları: DGOU önerileri 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130108/",
+      "tur": "kılavuz/öneri"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip II (tanım)",
+    "sitede": "Translasyon >3 mm ve belirgin açılanma; C2–C3 diski yırtık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "3 mm'den fazla kayma ve belirgin açılanma, C2–C3 diski yırtık. Levine ve Edwards açılanma için sayı vermemiş; >11° sonraki yayınlardan geliyor, bu yüzden siteye eklenmesi gerekmez.",
+    "alinti": "Significant angulation, dislocation > 3 mm",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Traumatic Spondylolisthesis of the Axis Vertebra in Adults 2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4516758/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Aksis halka kırıkları: DGOU önerileri 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130108/",
+      "tur": "kılavuz/öneri"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II (tedavi)",
+    "sitede": "→ Traksiyon/redüksiyon + halo; instabilitede cerrahi.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Özgün seride tip II'lerin çoğu halo traksiyonla redükte edilip halo yelekle tespit edilmiş (sitedekiyle aynı). DGOU 2018 tip II'de cerrahiyi, çoğunlukla anterior C2–C3 füzyonu öneriyor; halo yalnız cerrahiye engel varsa.",
+    "alinti": "Levine-Edwards type II fractures will be predominately treated by anterior C2/3 fusion.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Aksis halka kırıkları: DGOU önerileri 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130108/",
+      "tur": "kılavuz/öneri"
+     },
+     {
+      "baslik": "Levine & Edwards 1985 (özet)",
+      "url": "https://europepmc.org/article/MED/3968113",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru",
+    "secenekler": [
+     "→ Traksiyon/redüksiyon + halo; instabilitede cerrahi. (özgün seri; metin aynen kalır)",
+     "→ Özgün seride traksiyonla redüksiyon + halo; DGOU önerisi cerrahi (çoğunlukla anterior C2–C3 füzyon), halo cerrahiye engel varsa."
+    ]
+   },
+   {
+    "yer": "Tip IIA",
+    "sitede": "→ hafif ekstansiyonda halo.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Tanım ve traksiyon yasağı doğru: traksiyonda deplasman artmış. Özgün redüksiyon halo yelekte hafif ekstansiyon ve kompresyonla; sitede kompresyon yok.",
+    "alinti": "as they showed increased displacement in traction, were reduced with gentle extension and compression in a halo vest",
+    "oneri": "→ hafif ekstansiyon ve kompresyonla halo yelek.",
+    "kaynaklar": [
+     {
+      "baslik": "Levine & Edwards 1985 (özet)",
+      "url": "https://europepmc.org/article/MED/3968113",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Traumatic Spondylolisthesis of the Axis Vertebra in Adults 2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4516758/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip III (tanım)",
+    "sitede": "Tip II + tek/iki taraflı C2–C3 faset çıkığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İki hakemli kaynak tip III'ü tek ya da iki taraflı kilitli C2–C3 faset eklemi olarak tanımlıyor.",
+    "alinti": "Uni- or bilaterally locked facet joint",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Traumatic Spondylolisthesis of the Axis Vertebra in Adults 2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4516758/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Aksis halka kırıkları: DGOU önerileri 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130108/",
+      "tur": "kılavuz/öneri"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Tip III (tedavi)",
+    "sitede": "→ Açık redüksiyon ve posterior/anterior stabilizasyon.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Özgün özet: ileri derecede instabil, cerrahi stabilizasyon gerekir. DGOU: kapalı redüksiyon olanaksızsa açık redüksiyon ve posterior tespit/füzyon; redükte edilebilirse anterior C2–C3 füzyon.",
+    "alinti": "Type-III injuries were grossly unstable and required surgical stabilization.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Levine & Edwards 1985 (özet)",
+      "url": "https://europepmc.org/article/MED/3968113",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Aksis halka kırıkları: DGOU önerileri 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130108/",
+      "tur": "kılavuz/öneri"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not (nörolojik risk)",
+    "sitede": "Kanal genişlediğinden nörolojik hasar oranı göreceli olarak düşüktür.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Gövde öne kayarken kanal genişler; nörolojik defisit oranı düşüktür. Özgün seride 52 hastanın 4'ü.",
+    "alinti": "This low incidence of neurologic deficit occurs due to the body of the axis moving forward and enlarging the spinal canal",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Al-Mahfoudh ve ark. 2016, tipik ve atipik hangman kırıkları",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4836940/",
+      "tur": "klinik seri"
+     },
+     {
+      "baslik": "Traumatic Spondylolisthesis of the Axis Vertebra in Adults 2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4516758/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Levine & Edwards 1985 (özet)",
+      "url": "https://europepmc.org/article/MED/3968113",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not (atipik kırık)",
+    "sitede": "Atipik hangman kırıklarında (kırık hattının C2 gövdesine uzanması) nörolojik risk daha yüksektir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kırık hattı C2 gövdesinin arka korteksini tuttuğunda kord gövde arka korteksine sıkışabilir. 46 atipik olgunun 12'sinde (%26,1) defisit bildirilmiş; kanıt küçük geriye dönük serilere dayanıyor.",
+    "alinti": "Atypical fractures may compress the spinal cord against the posterior cortex of the C2 body, causing a higher rate of neurologic deficit.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Al-Mahfoudh ve ark. 2016, tipik ve atipik hangman kırıkları",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4836940/",
+      "tur": "klinik seri"
+     },
+     {
+      "baslik": "Li ve ark. 2017, atipik hangman kırıkları",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5515766/",
+      "tur": "klinik seri"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Levine & Edwards 1985 tam metni: yalnız özet okunabildi; milimetre eşiği ve tek/iki taraflı ifadesi ikincil kaynaklardan."
+  ]
+ },
+ {
+  "id": "gehweiler-atlas-c1-kiriklari-ve-transvers-ligament",
+  "ad": "Gehweiler atlas (C1) kırıkları ve transvers ligament",
+  "sonuc": "fark var",
+  "ozet": "Beş Gehweiler tipi doğrulandı. “En sık tip II” desteklenmiyor: 189 hastalık seride en sık tip III. Tip IV'ün sagital yarık biçiminin instabil olduğu sitede yok.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "stabilite transvers atlantal ligament (TAL) bütünlüğüne bağlıdır.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "İnstabilite yalnız TAL'a bağlı değil: lateral kitlenin sagital yarık kırığı, TAL sağlamken de instabil sayılıyor (Bransford, 6 olgu; DGOU önerisi).",
+    "alinti": "Unstable atlas fractures (type 3b and sagittal split type 4 fractures) should be treated by surgical stabilization.",
+    "oneri": "stabilite başlıca transvers atlantal ligament (TAL) bütünlüğüne bağlıdır; lateral kitlenin sagital yarık (split) kırığı TAL sağlamken de instabil olabilir.",
+    "kaynaklar": [
+     {
+      "baslik": "Atlas kırıkları: DGOU önerileri 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130103/",
+      "tur": "kılavuz/öneri"
+     },
+     {
+      "baslik": "Bransford ve ark. 2009, C1 lateral kitle sagital yarık kırığı (özet)",
+      "url": "https://europepmc.org/article/MED/19442009",
+      "tur": "klinik seri (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "İzole anterior ark kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip 1 izole anterior ark kırığıdır.",
+    "alinti": "A type 1 atlas fracture is an isolated fracture of the anterior arch",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Atlas kırıkları: DGOU önerileri 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130103/",
+      "tur": "kılavuz/öneri"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II (tanım)",
+    "sitede": "İzole posterior ark kırığı",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip 2 izole, çoğunlukla iki taraflı posterior ark kırığıdır.",
+    "alinti": "a type 2 atlas fracture is an isolated, predominately bilateral, fracture of the posterior atlas ring",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Atlas kırıkları: DGOU önerileri 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130103/",
+      "tur": "kılavuz/öneri"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II (sıklık)",
+    "sitede": "en sık; hiperekstansiyon",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "“En sık” desteklenmiyor. 189 hastalık seride tip 3 %32,8, tip 1 %23,3, tip 2 %22,2, tip 4 %19,0, tip 5 %1,1; başka bir seride izole atlas kırıklarında en sık tip 4. DGOU metni sıklık vermiyor. Tek ark kırığında hiperekstansiyon mekanizması destekleniyor.",
+    "alinti": "23.3% type 1, 22.2% type 2, 32.8% type 3, 19.0% type 4 and 1.1% type 5",
+    "oneri": "çoğunlukla iki taraflı; hiperekstansiyon",
+    "kaynaklar": [
+     {
+      "baslik": "Fiedler ve ark. 2020, atlas kırığı epidemiyolojisi (189 hasta, özet)",
+      "url": "https://europepmc.org/article/MED/32002697",
+      "tur": "klinik seri (özet)"
+     },
+     {
+      "baslik": "Cloney ve ark. 2023, atlas ve dens kırıkları",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10805171/",
+      "tur": "klinik seri"
+     },
+     {
+      "baslik": "Kweh ve ark. 2026, üst servikal sınıflamalar derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12176786/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Anterior ve posterior ark birlikte (Jefferson patlama kırığı). IIIa: TAL sağlam (stabil); IIIb: TAL rüptürü (instabil).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip 3 anterior ve posterior arkı birlikte tutar (klasik Jefferson); 3a'da TAL sağlam ve stabil, 3b'de TAL lezyonu var ve instabil.",
+    "alinti": "In stable injuries the TAL is intact (type 3a).",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Atlas kırıkları: DGOU önerileri 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130103/",
+      "tur": "kılavuz/öneri"
+     },
+     {
+      "baslik": "Kweh ve ark. 2026, üst servikal sınıflamalar derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12176786/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IV",
+    "sitede": "Lateral kitle kırığı.",
+    "bulgu": "eksik",
+    "onem": "yüksek",
+    "kaynakta": "Tip 4 lateral kitle kırığıdır; çoğu az deplasedir ve rijit kolarla izlenir. Sagital yarık biçimi instabildir; konservatif izlemde geç “cock-robin” deformitesi bildirilmiş, DGOU cerrahi öneriyor.",
+    "alinti": "Patients with a unilateral sagittal split of the C-1 lateral mass have unstable injuries",
+    "oneri": "Lateral kitle kırığı; çoğu az deplase ve konservatif izlenir, sagital yarık (split) biçimi instabildir.",
+    "kaynaklar": [
+     {
+      "baslik": "Bransford ve ark. 2009, C1 lateral kitle sagital yarık kırığı (özet)",
+      "url": "https://europepmc.org/article/MED/19442009",
+      "tur": "klinik seri (özet)"
+     },
+     {
+      "baslik": "Atlas kırıkları: DGOU önerileri 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130103/",
+      "tur": "kılavuz/öneri"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip V",
+    "sitede": "Transvers çıkıntı kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip 5 izole C1 transvers çıkıntı kırığıdır.",
+    "alinti": "Type 5 fractures are isolated fractures of the C1 transverse process",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Atlas kırıkları: DGOU önerileri 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130103/",
+      "tur": "kılavuz/öneri"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Dickman Tip I",
+    "sitede": "Tip I: ligamentin orta kısım/periost içi yırtığı (iyileşme beklenmez → C1–C2 artrodez)",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "1a ligamentin orta bölümünün, 1b lateral kitleye yakın yapışma yerinin yırtığıdır; “periost içi” bunu anlatmıyor. Özgün özet: internal tespitsiz iyileşmez; DGOU: atlantoaksiyel füzyon.",
+    "alinti": "involves a central lesion (type 1a), while a lesion close to the lateral mass is referred to as a type 1b injury",
+    "oneri": "Tip I: ligamentin kendisinin yırtığı (Ia orta kısım, Ib lateral kitleye yakın yapışma yeri; iyileşme beklenmez → C1–C2 artrodez)",
+    "kaynaklar": [
+     {
+      "baslik": "Atlas kırıkları: DGOU önerileri 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130103/",
+      "tur": "kılavuz/öneri"
+     },
+     {
+      "baslik": "Dickman ve ark. 1996 (özet)",
+      "url": "https://europepmc.org/article/MED/8747950",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Dickman Tip II",
+    "sitede": "lateral kitle tüberkülünden kemik avülsiyonu (immobilizasyonla ~%75 kaynama)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "C1 lateral kitlesindeki yapışma tüberkülünü tutan kırık/avülsiyon; rijit servikal ortezle %74 başarı.",
+    "alinti": "they had a 74% success rate nonoperatively",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Dickman ve ark. 1996 (özet)",
+      "url": "https://europepmc.org/article/MED/8747950",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Atlas kırıkları: DGOU önerileri 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130103/",
+      "tur": "kılavuz/öneri"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not (Spence)",
+    "sitede": "Ağız açık grafide iki lateral kitlenin toplam taşması >6,9 mm (Spence kuralı; büyütme ile 8,1 mm) TAL rüptürünü düşündürür",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "6,9 mm Spence eşiği; 8,1 mm radyografik büyütme için Heller ve ark.'nın düzeltmesi.",
+    "alinti": "it has been proposed by Heller et al that this number be adjusted to 8.1 mm to account for radiographic magnification factors",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Eun ve Oh 2021, TAL yaralanması ve radyolojik ölçütler",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8663853/",
+      "tur": "klinik seri"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not (duyarlılık)",
+    "sitede": "duyarlılığı düşüktür; MR ile doğrudan değerlendirme tercih edilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "97 hastalık seride ≥7 mm taşmanın duyarlılığı %48,2; DGOU TAL için MR öneriyor. 30 hastalık küçük bir seri ise >8,1 mm için %90 duyarlılık bildirmiş.",
+    "alinti": "LMD > 7 mm on CT is not sensitive for TAL injury.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Cloney ve ark. 2022, izole atlas kırıkları (97 hasta, özet)",
+      "url": "https://europepmc.org/article/MED/36083183",
+      "tur": "klinik seri (özet)"
+     },
+     {
+      "baslik": "Atlas kırıkları: DGOU önerileri 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130103/",
+      "tur": "kılavuz/öneri"
+     },
+     {
+      "baslik": "Eun ve Oh 2021, TAL yaralanması ve radyolojik ölçütler",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8663853/",
+      "tur": "klinik seri"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not (atlantodental aralık)",
+    "sitede": "Atlantodental aralık erişkinde >3 mm patolojiktir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "DGOU fonksiyonel yan grafide >3 mm'yi instabilite ölçütü sayıyor. BT'de erişkinlerin %95'inde aralık 2 mm'nin altında.",
+    "alinti": "widening of the anterior atlanto-dental interval to more than 3 mm in functional lateral X-rays",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Atlas kırıkları: DGOU önerileri 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130103/",
+      "tur": "kılavuz/öneri"
+     },
+     {
+      "baslik": "Rojas ve ark. 2007 (AJNR), BT normal değerleri",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8134200/",
+      "tur": "özgün ölçüm çalışması"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Gehweiler 1980 kitabı ve Dickman 1996 tam metni açık değil; tipler DGOU önerisi ve özetten doğrulandı."
+  ]
+ },
+ {
+  "id": "anderson-montesano-oksipital-kondil-ve-traynelis-atlanto-oksipital-dis",
+  "ad": "Anderson–Montesano oksipital kondil ve Traynelis atlanto-oksipital dissosiyasyon",
+  "sonuc": "fark var",
+  "ozet": "Altı tipin tanımı ve yönü doğru. CNS kılavuzu traksiyonu atlanto-oksipital çıkığın tümünde önermiyor; site yalnız tip II'de uyarıyor. E126 künyesinde dördüncü yazar yanlış.",
+  "maddeler": [
+   {
+    "yer": "Kaynak E126 (künye)",
+    "sitede": "",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Sitedeki dördüncü yazar “Morris JH” yanlış; Crossref kaydında Traynelis, Marano, Dunker ve Kaufman. Dergi, yıl, cilt ve sayfa doğru.",
+    "alinti": "Kaufman",
+    "oneri": "Traynelis VC, Marano GD, Dunker RO, Kaufman HH. Traumatic atlanto-occipital dislocation: case report. J Neurosurg. 1986;65(6):863–870.",
+    "kaynaklar": [
+     {
+      "baslik": "Traynelis ve ark. 1986, Crossref künyesi",
+      "url": "https://api.crossref.org/works/10.3171/jns.1986.65.6.0863",
+      "tur": "künye"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş",
+    "sitede": "BT ile tanı, MR ile bağ değerlendirmesi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Derleme BT'yi ilk görüntüleme, MR'ı bağ yaralanmasının değerlendirilmesi için gösteriyor.",
+    "alinti": "Magnetic resonance imaging is essential for accurately identifying and characterizing ligamentous injuries.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Cirillo ve ark., Occipitocervical dissociation derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13042529/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "AM Tip I",
+    "sitede": "Aksiyel yükle oksipital kondilin kominüte impaksiyon kırığı; stabil.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip I oksipital kondilin impaksiyon kırığı; mekanizma aksiyel yük; stabil.",
+    "alinti": "Type I and II are stable, and the authors recommend treatment with a semiconstrained cervical orthosis.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Anderson & Montesano 1988 (özet)",
+      "url": "https://europepmc.org/article/MED/3194779",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Kweh ve ark. 2026, üst servikal sınıflamalar derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12176786/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "AM Tip II",
+    "sitede": "Bazilar kafatası kırığının kondile uzanımı; genellikle stabil.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip II kondili de içeren bazilar kafatası kırığı; stabil.",
+    "alinti": "one with a basilar skull fracture that included an occipital condyle fracture (Type II)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Anderson & Montesano 1988 (özet)",
+      "url": "https://europepmc.org/article/MED/3194779",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "AM Tip III",
+    "sitede": "Alar bağ avülsiyon kırığı; potansiyel instabil (kraniyoservikal dissosiyasyonla ilişkili olabilir).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip III avülsiyon kırığı; alar bağ bütünlüğü bozulabileceğinden potansiyel instabil, rijit immobilizasyon gerekir.",
+    "alinti": "potentially unstable since loss of integrity of alar ligaments may coexist",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Anderson & Montesano 1988 (özet)",
+      "url": "https://europepmc.org/article/MED/3194779",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Kweh ve ark. 2026, üst servikal sınıflamalar derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12176786/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Traynelis Tip I",
+    "sitede": "Oksiputun atlasa göre anterior translasyonu.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip 1 oksiputun anterior dislokasyonudur.",
+    "alinti": "type 1 is anterior dislocation of the occiput, type 2 longitudinal dislocation and type 3 is posterior dislocation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Kweh ve ark. 2026, üst servikal sınıflamalar derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12176786/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Atlanto-Occipital Dislocation: A Case Report",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6495583/",
+      "tur": "olgu/derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Traynelis Tip II (tanım)",
+    "sitede": "Longitudinal distraksiyon",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip 2 longitudinal ayrılmadır.",
+    "alinti": "type I (anterior dislocation), type II (longitudinal separation), and type III (posterior dislocation)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Atlanto-Occipital Dislocation: A Case Report",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6495583/",
+      "tur": "olgu/derleme"
+     },
+     {
+      "baslik": "Kweh ve ark. 2026, üst servikal sınıflamalar derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12176786/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Traynelis (traksiyon)",
+    "sitede": "Kesin tedavi oksipitoservikal füzyondur.",
+    "bulgu": "eksik",
+    "onem": "yüksek",
+    "kaynakta": "CNS/AANS kılavuzu (Düzey III) traksiyonu yalnız tip II'de değil, atlanto-oksipital çıkığın tümünde önermiyor; traksiyonla kötüleşme yaklaşık %10. Site uyarıyı yalnız tip II'ye yazıyor.",
+    "alinti": "Traction is not recommended in the management of patients with AOD, and is associated with a 10% risk of neurological deterioration.",
+    "oneri": "Servikal traksiyon atlanto-oksipital çıkığın hiçbir tipinde önerilmez (yaklaşık %10 nörolojik kötüleşme riski). Kesin tedavi oksipitoservikal füzyondur.",
+    "kaynaklar": [
+     {
+      "baslik": "CNS/AANS atlanto-oksipital çıkık kılavuzu 2013",
+      "url": "https://www.cns.org/Assets/fa15a5fd-e0fb-400f-9917-ed461e4fa0a3/636985304147100000/the-diagnosis-and-management-of-traumatic-14-pdf",
+      "tur": "kılavuz"
+     },
+     {
+      "baslik": "Atlanto-Occipital Dislocation: A Case Report",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6495583/",
+      "tur": "olgu/derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Traynelis Tip III",
+    "sitede": "Oksiputun posterior translasyonu.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip 3 oksiputun posterior dislokasyonudur.",
+    "alinti": "type 1 is anterior dislocation of the occiput, type 2 longitudinal dislocation and type 3 is posterior dislocation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Kweh ve ark. 2026, üst servikal sınıflamalar derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12176786/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Atlanto-Occipital Dislocation: A Case Report",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6495583/",
+      "tur": "olgu/derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not (Harris)",
+    "sitede": "Erişkinde Harris BAI–BDI kuralı (>12 mm)",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "12 mm sınırı yan servikal direkt grafi içindir; Harris'e göre erişkinlerin %95'inden fazlasında BDI ve BAI 12 mm'nin altında.",
+    "alinti": ">95% of adults in their study population had a BDI and BAI less than 12 mm",
+    "oneri": "Erişkinde yan grafide Harris BAI–BDI kuralı (>12 mm)",
+    "kaynaklar": [
+     {
+      "baslik": "Rojas ve ark. 2007 (AJNR), BT normal değerleri",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8134200/",
+      "tur": "özgün ölçüm çalışması"
+     },
+     {
+      "baslik": "CNS/AANS atlanto-oksipital çıkık kılavuzu 2013",
+      "url": "https://www.cns.org/Assets/fa15a5fd-e0fb-400f-9917-ed461e4fa0a3/636985304147100000/the-diagnosis-and-management-of-traumatic-14-pdf",
+      "tur": "kılavuz"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not (BT'de BDI)",
+    "sitede": "BT’de baziyon–dens aralığı >8,5–10 mm",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aralığın iki ucu da kaynaklarda var: Rojas BT'de %95 üst sınırını 8,5 mm bulmuş (en yüksek 9,1 mm); Mead derlemesi BT'de tanı için >10–12 mm yazıyor.",
+    "alinti": "Ninety-five percent of the population was found to have a BDI less than 8.5 mm",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Rojas ve ark. 2007 (AJNR), BT normal değerleri",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8134200/",
+      "tur": "özgün ölçüm çalışması"
+     },
+     {
+      "baslik": "Mead ve ark. 2016, C1 fractures derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958388/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Klinik not (kondil–C1 aralığı)",
+    "sitede": "kondil–C1 aralığı artışı dissosiyasyonu düşündürür.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Uyumlu, ama eşik yok. Erişkin BT çalışması (22 AOD, 59 kontrol) CCI için 1,5 mm, kondiler toplam için 3,0 mm eşiğini öneriyor.",
+    "alinti": "The revised CCI (1.5 mm) and condylar sum (3.0 mm) cutoff values have the highest sensitivity and specificity",
+    "oneri": "kondil–C1 aralığı artışı (erişkin BT’de ≥1,5 mm) dissosiyasyonu düşündürür.",
+    "kaynaklar": [
+     {
+      "baslik": "Martinez-del-Campo ve ark. 2016, erişkinde CCI (özet)",
+      "url": "https://europepmc.org/article/MED/26682597",
+      "tur": "özgün ölçüm çalışması (özet)"
+     },
+     {
+      "baslik": "Rojas ve ark. 2007 (AJNR), BT normal değerleri",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8134200/",
+      "tur": "özgün ölçüm çalışması"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not (tedavi)",
+    "sitede": "Kesin tedavi oksipitoservikal füzyondur.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kılavuz akut travmatik olguda kraniyoservikal tespit ve füzyonu öneriyor.",
+    "alinti": "Craniocervical fixation and fusion is recommended for the treatment of patients with acute traumatic AOD.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "CNS/AANS atlanto-oksipital çıkık kılavuzu 2013",
+      "url": "https://www.cns.org/Assets/fa15a5fd-e0fb-400f-9917-ed461e4fa0a3/636985304147100000/the-diagnosis-and-management-of-traumatic-14-pdf",
+      "tur": "kılavuz"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Traynelis 1986 tam metni: tip I ve III için traksiyon hakkında ne yazdığı görülemedi."
+  ]
+ },
+ {
+  "id": "slic-subaksiyel-servikal-yaralanma-siniflamasi-ve-skoru",
+  "ad": "SLIC – Subaksiyel servikal yaralanma sınıflaması ve skoru",
+  "sonuc": "fark var",
+  "ozet": "Puanlar ve eşikler iki ayrı makalenin tablosuyla birebir uyumlu. Yalnız erken dekompresyon için süre (24 saat) eklenebilir.",
+  "maddeler": [
+   {
+    "yer": "Morfoloji",
+    "sitede": "Anormallik yok 0; kompresyon 1; patlama +1 (=2); distraksiyon (faset perche, hiperekstansiyon) 3; rotasyon/translasyon (faset çıkığı, instabil teardrop, ileri fleksiyon-kompresyon) 4.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İki ayrı makalenin tablosu sitedeki puanların aynısını veriyor. 2/3 puanı yazan 2014 derlemesi kendi olgu örneğinde distraksiyona 3 puan veriyor; tablosu kendi içinde tutarsız.",
+    "alinti": "Rotation/translation (eg, facet dislocation, unstable teardrop or advanced staged flexion compression injury) | 4",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Stone ve ark. 2010, SLIC puan tablosu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3427957/",
+      "tur": "güvenilirlik çalışması"
+     },
+     {
+      "baslik": "Jain ve ark. 2018, SLIC puan tablosu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6347342/",
+      "tur": "klinik seri"
+     },
+     {
+      "baslik": "Subaxial Cervical Spine Trauma derlemesi 2014",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3908983/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "DLC",
+    "sitede": "Sağlam 0; belirsiz (izole interspinöz genişleme, yalnız MR sinyal değişikliği) 1; bozulmuş (disk aralığının anterior genişlemesi, faset perche/çıkık) 2.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Puanlar ve örnekler aynı; tablo “disk aralığında genişleme” diyor, “anterior” sözcüğü tabloda yok.",
+    "alinti": "Indeterminate (eg, isolated interspinous widening, MRI signal change only) | 1",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Stone ve ark. 2010, SLIC puan tablosu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3427957/",
+      "tur": "güvenilirlik çalışması"
+     },
+     {
+      "baslik": "Jain ve ark. 2018, SLIC puan tablosu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6347342/",
+      "tur": "klinik seri"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Nörolojik durum",
+    "sitede": "Sağlam 0; kök hasarı 1; komplet kord hasarı 2; inkomplet kord hasarı 3; nörolojik defisitle birlikte süren kord basısı +1.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Sağlam 0, kök 1, komplet kord 2, inkomplet kord 3; defisitle birlikte süren kord basısı +1.",
+    "alinti": "Continuous cord compression in setting of neurodeficit (‘neuromodifier’) | +1",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Stone ve ark. 2010, SLIC puan tablosu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3427957/",
+      "tur": "güvenilirlik çalışması"
+     },
+     {
+      "baslik": "Subaxial Cervical Spine Trauma derlemesi 2014",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3908983/",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Karar",
+    "sitede": "Toplam ≤3: konservatif; 4: belirsiz (cerrah takdiri); ≥5: cerrahi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "4'ün altı konservatif, 4 cerrah takdiri, 5 ve üstü cerrahi.",
+    "alinti": "A score of less than 4 points supports conservative treatment and 5 or more points supports surgical treatment.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Subaxial Cervical Spine Trauma derlemesi 2014",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3908983/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Jain ve ark. 2018, SLIC puan tablosu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6347342/",
+      "tur": "klinik seri"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not (dekompresyon)",
+    "sitede": "İnkomplet kord yaralanması + devam eden bası (disk herniasyonu) erken dekompresyon gerektirir.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "2024 kılavuzu, tıbben olanaklıysa düzeyden bağımsız olarak ilk 24 saatte cerrahi öneriyor; komplet/inkomplet ayrımı yapmıyor. Sitede süre yok.",
+    "alinti": "undergo surgery within 24 hours after injury when medically feasible",
+    "oneri": "İnkomplet kord yaralanması + devam eden bası (disk herniasyonu) erken dekompresyon gerektirir (tıbben olanaklıysa ilk 24 saat).",
+    "kaynaklar": [
+     {
+      "baslik": "Fehlings ve ark. 2024, akut omurilik yaralanması kılavuzu",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10964895/",
+      "tur": "kılavuz"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not (AS/DISH)",
+    "sitede": "Ankilozan spondilit/DISH’te düşük enerjili kırıklar bile instabildir; puanlamada ayrıca düşünülmelidir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Ankiloze omurgada düşük enerjili travma bile instabil kırığa yol açar; AO, DISH'te B3 yaralanmayı ileri derecede instabil sayıyor.",
+    "alinti": "reduced capability for deformation, resulting in unstable spinal fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Ankilozan omurga hastalıklarında servikal kırıklar 2017",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544161/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "AO Surgery Reference: AO Spine subaksiyel sınıflama",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/further-reading/classification",
+      "tur": "AO kaynağı"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Vaccaro 2007 tam metni: puan tablosu özgün makaleden değil, onu aktaran iki makaleden okundu."
+  ]
+ },
+ {
+  "id": "ao-spine-subaksiyel-servikal-siniflama-faset-ve-modifikatorlerle",
+  "ad": "AO Spine subaksiyel servikal sınıflama (faset ve modifikatörlerle)",
+  "sonuc": "fark var",
+  "ozet": "A, B, C, F tipleri ve 1 cm / %40 eşikleri AO kaynağıyla uyumlu. Örnek gösterim AO yazımına uymuyor (parantez ve noktalı virgül); N basamakları, “+” ve M1 açıklaması eksik.",
+  "maddeler": [
+   {
+    "yer": "A0–A4",
+    "sitede": "A0 minör/çıkıntı kırığı veya yapısal önemi olmayan; A1 tek son plak kompresyonu (arka duvar sağlam); A2 iki son plak (split/pincer), arka duvar sağlam; A3 tek son plak + arka duvar (inkomplet patlama); A4 iki son plak + arka duvar (komplet patlama).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Beş basamağın tanımı aynı; A4 iki son plağı tutan sagital yarık kırığını da kapsar.",
+    "alinti": "Type A4 is a burst fracture or sagittal split injury involving both endplates.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference: AO Spine subaksiyel sınıflama",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/further-reading/classification",
+      "tur": "AO kaynağı"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "B1–B3",
+    "sitede": "B1 posterior gergi bandının yalnız kemikten geçen yaralanması; B2 posterior kapsüloligamentöz veya kemik-bağ gergi bandı yaralanması; B3 anterior gergi bandı (hiperekstansiyon) yaralanması.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "B1 yalnız kemikten geçen posterior, B2 posterior kapsüloligamentöz ya da kemik-bağ, B3 anterior gergi bandı yaralanması.",
+    "alinti": "Type B2 is a complete disruption of the posterior capsuloligamentous or bony capsuloligamentous structures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference: AO Spine subaksiyel sınıflama",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/further-reading/classification",
+      "tur": "AO kaynağı"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "C",
+    "sitede": "Herhangi bir eksende translasyon/çıkık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Bir omur gövdesinin diğerine göre herhangi bir yönde yer değiştirmesi (vertikal distraksiyon dahil).",
+    "alinti": "displacement or translation of one vertebral body relative to another in any direction",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference: AO Spine subaksiyel sınıflama",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/further-reading/classification",
+      "tur": "AO kaynağı"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "F1",
+    "sitede": "F1 deplase olmayan faset kırığı (parça <1 cm, lateral kitlenin <%40’ı)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı tanım ve eşikler.",
+    "alinti": "Fracture fragments are smaller than 1 cm and comprise less than 40% of the lateral mass.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference: AO Spine subaksiyel sınıflama",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/further-reading/classification",
+      "tur": "AO kaynağı"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "F2",
+    "sitede": "F2 potansiyel instabil faset kırığı (parça >1 cm veya >%40 ya da deplase)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı tanım ve eşikler.",
+    "alinti": "larger than 1 cm, comprise more than 40% of the lateral mass, or there are signs of displacement",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference: AO Spine subaksiyel sınıflama",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/further-reading/classification",
+      "tur": "AO kaynağı"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "F3",
+    "sitede": "F3 floating lateral mass (pedikül + lamina kırığı)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Pedikül ve lamina kırığıyla üst ve alt artiküler çıkıntılar birbirinden ayrılır.",
+    "alinti": "F3 is a disruption of the pedicle and lamina resulting in disconnection of superior and inferior articular processes",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference: AO Spine subaksiyel sınıflama",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/further-reading/classification",
+      "tur": "AO kaynağı"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "F4 ve BL",
+    "sitede": "F4 patolojik subluksasyon/perched/çıkık faset. BL: iki taraflı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "F4 kırıklı ya da kırıksız her faset subluksasyonu/çıkığı; BL aynı omurda iki yanda aynı tip faset yaralanması için.",
+    "alinti": "any subluxation or dislocation of the facet joint, with or without fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference: AO Spine subaksiyel sınıflama",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/further-reading/classification",
+      "tur": "AO kaynağı"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "N0–N4, NX",
+    "sitede": "N0–N4, NX",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Basamaklar sitede açıklanmamış: N0 sağlam, N1 muayenede tümüyle düzelmiş geçici defisit, N2 radikülopati, N3 inkomplet, N4 komplet kord yaralanması, NX değerlendirilemiyor.",
+    "alinti": "N1: transient neurologic deficit that has completely resolved by the time of clinical examination",
+    "oneri": "N0 sağlam; N1 geçici, düzelmiş defisit; N2 radikülopati; N3 inkomplet kord; N4 komplet kord; NX değerlendirilemiyor",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference: AO Spine subaksiyel sınıflama",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/further-reading/classification",
+      "tur": "AO kaynağı"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "+ işareti",
+    "sitede": "+: devam eden kord basısı.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "AO “+” işaretini inkomplet defisit ya da sinir yaralanması varken süren kord basısı için kullanıyor.",
+    "alinti": "given in the case of ongoing cord compression in setting of incomplete neurologic deficit or nerve injury",
+    "oneri": "+: inkomplet nörolojik defisit veya sinir yaralanmasıyla birlikte devam eden kord basısı.",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference: AO Spine subaksiyel sınıflama",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/further-reading/classification",
+      "tur": "AO kaynağı"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "M1",
+    "sitede": "M1 posterior kapsüloligamentöz kompleks belirsiz yaralanma",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "M1: kemik açısından stabil görünen, posterior bağ kompleksinde tam kopma olmadan yaralanma bulgusu; çoğu kez MR'da saptanır.",
+    "alinti": "this is a posterior capsuloligamentous injury without complete disruption, mainly seen on the MRI",
+    "oneri": "M1 posterior kapsüloligamentöz kompleksin tam kopma olmadan yaralanması",
+    "kaynaklar": [
+     {
+      "baslik": "Subaksiyel servikal kırıklar: DGOU önerileri 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130109/",
+      "tur": "kılavuz/öneri"
+     },
+     {
+      "baslik": "AO Surgery Reference: AO Spine subaksiyel sınıflama",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/further-reading/classification",
+      "tur": "AO kaynağı"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "M2",
+    "sitede": "M2 kritik disk herniasyonu",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Yaralı düzeyde alttaki omur gövdesinin arka sınırından çizilen dikey çizginin gerisine taşan nükleus pulpozus.",
+    "alinti": "protruding posteriorly to a vertical line drawn along the posterior border of the inferior vertebral body at the injured level",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference: AO Spine subaksiyel sınıflama",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/further-reading/classification",
+      "tur": "AO kaynağı"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "M3",
+    "sitede": "M3 sert/metabolik kemik hastalığı (DISH, AS, OPLL)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Omurgayı sertleştiren ya da metabolik kemik hastalığı: DISH, AS, OPLL, OLF.",
+    "alinti": "Stiffening/metabolic bone disease",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference: AO Spine subaksiyel sınıflama",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/further-reading/classification",
+      "tur": "AO kaynağı"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "M4",
+    "sitede": "M4 vertebral arter anormalliği.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "AO Surgery Reference “vertebral arter yaralanması bulguları”, AO Spine modifikatör derlemesi “vertebral arter anormalliği” diyor; sitedeki sözcük dayanaklı.",
+    "alinti": "used to denote vertebral artery abnormality",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AOSpine: The Value of Modifiers 2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6512201/",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "AO Surgery Reference: AO Spine subaksiyel sınıflama",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/further-reading/classification",
+      "tur": "AO kaynağı"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not (sıra)",
+    "sitede": "Yaralanmalar en ağır morfolojiden başlanarak yazılır",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Önce düzey, sonra C, B, A sırasıyla birincil yaralanma yazılır.",
+    "alinti": "Injuries are first classified by their level and either C, B, or A in this order.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference: AO Spine subaksiyel sınıflama",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/further-reading/classification",
+      "tur": "AO kaynağı"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not (örnek)",
+    "sitede": "örn. “C6–7: C, F4 BL, N3, M2”",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "AO'da birincil tip dışındaki her şey tek parantez içinde ve noktalı virgülle ayrılır; AO örneği: “C5-C6: C (C6:A4; F4 BL; N4)”.",
+    "alinti": "C5-C6: C (C6:A4; F4 BL; N4)",
+    "oneri": "örn. “C6–C7: C (F4 BL; N3; M2)”",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference: AO Spine subaksiyel sınıflama",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/further-reading/classification",
+      "tur": "AO kaynağı"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Vaccaro 2016 tam metni açık değil; tanımlar AO Surgery Reference'tan okundu."
+  ]
+ },
+ {
+  "id": "rommens-hofmann-ffp-pelvis-frajilite-kiriklari",
+  "ad": "Rommens–Hofmann FFP (pelvis frajilite kırıkları)",
+  "sonuc": "uyumlu",
+  "ozet": "Dört ana tip, bütün alt tipler ve tedavi basamakları aynı yazar grubunun açık erişim makaleleriyle uyumlu.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "morfoloji ve instabilite derecesine göre kademeli sınıflama (BT esaslı)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Özgün özet: 245 hastadan türetilen, morfolojiye dayanan ve instabilite derecesiyle örtüşen sınıflama. BT gerekliliği aynı grubun sonraki makalelerinde.",
+    "alinti": "This classification is based on morphological criteria and it corresponds with the degree of instability.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Rommens & Hofmann 2013 (özet)",
+      "url": "https://europepmc.org/article/MED/23871193",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Rommens ve ark. 2015, Clinical pathways for FFP",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306730/",
+      "tur": "aynı yazar grubunun derlemesi"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "FFP I",
+    "sitede": "Yalnız anterior halka. Ia: tek taraflı, Ib: iki taraflı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Yalnız anterior halka; Ia tek, Ib iki taraflı.",
+    "alinti": "FFP Type Ia is a unilateral anterior lesion and FFP Type Ib is a bilateral anterior lesion.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Rommens ve ark. 2015, Clinical pathways for FFP",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306730/",
+      "tur": "aynı yazar grubunun derlemesi"
+     },
+     {
+      "baslik": "Rommens ve ark. 2019, FFP derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6394185/",
+      "tur": "aynı yazar grubunun derlemesi"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "FFP II",
+    "sitede": "Deplase olmayan posterior halka yaralanması. IIa: yalnız posterior deplase olmayan; IIb: sakral ala çökmesi (crush) + anterior yaralanma; IIc: deplase olmayan sakrum, SI veya ilium kırığı + anterior yaralanma.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Üç alt tipin tanımı aynı.",
+    "alinti": "FFP Type IIc is a non-displaced sacral, sacroiliac or iliac fracture with anterior disruption",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Rommens ve ark. 2015, Clinical pathways for FFP",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306730/",
+      "tur": "aynı yazar grubunun derlemesi"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "FFP III",
+    "sitede": "Tek taraflı deplase posterior yaralanma + anterior yaralanma. IIIa: deplase ilium; IIIb: deplase SI eklem; IIIc: deplase sakrum.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "IIIa ilium, IIIb sakroiliak, IIIc sakrum; hepsi tek taraflı deplase + anterior yaralanma.",
+    "alinti": "FFP Type IIIa involves a displaced unilateral ilium fracture (n = 20), FFP Type IIIb is a displaced unilateral sacroiliac disruption (n = 4)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Rommens ve ark. 2015, Clinical pathways for FFP",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306730/",
+      "tur": "aynı yazar grubunun derlemesi"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "FFP IV",
+    "sitede": "İki taraflı deplase posterior yaralanma. IVa: iki taraflı ilium veya SI; IVb: spinopelvik dissosiyasyon (U/H sakrum); IVc: farklı posterior instabilitelerin kombinasyonu.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "IVa iki taraflı ilium ya da sakroiliak, IVb spinopelvik dissosiyasyon, IVc farklı posterior instabilitelerin birleşimi.",
+    "alinti": "FFP Type IVa have bilateral iliac fractures or bilateral sacroiliac disruptions (n = 2).",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Rommens ve ark. 2015, Clinical pathways for FFP",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306730/",
+      "tur": "aynı yazar grubunun derlemesi"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not (tedavi)",
+    "sitede": "FFP I konservatif; FFP II’de başarısız mobilizasyon sonrası perkütan sakroiliak vida/transsakral bar; FFP III–IV cerrahi stabilizasyon (lumbopelvik fiksasyon dahil).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip I konservatif; tip II'de konservatif tedavi başarısızsa perkütan tespit; tip III ve IV cerrahi.",
+    "alinti": "When conservative treatment fails, percutaneous fixation is performed. FFP Type III and FFP Type IV are treated operatively.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Rommens ve ark. 2019, FFP derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6394185/",
+      "tur": "aynı yazar grubunun derlemesi"
+     },
+     {
+      "baslik": "Rommens ve ark. 2015, Clinical pathways for FFP",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306730/",
+      "tur": "aynı yazar grubunun derlemesi"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not (ilerleme)",
+    "sitede": "Lezyonlar zaman içinde ilerleyebilir; ağrının sürdüğü olguda BT tekrarı önerilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Ağrı günler–haftalar içinde azalmıyorsa BT tekrarı ya da MR öneriliyor; 79 hastanın 18'inde ilerleme görülmüş ve uzamış ağrıyla ilişkili.",
+    "alinti": "we recommended repeating the CT-scan evaluation in order to rule out fracture types of higher instability",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Rommens ve ark. 2015, Clinical pathways for FFP",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306730/",
+      "tur": "aynı yazar grubunun derlemesi"
+     },
+     {
+      "baslik": "Ueda ve ark. 2021 (özet)",
+      "url": "https://europepmc.org/article/MED/31111165",
+      "tur": "klinik seri (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Rommens & Hofmann 2013 tam metni: alt tip tanımları aynı yazarların 2015 makalesinden okundu."
+  ]
+ }
+]

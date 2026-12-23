@@ -1,0 +1,1381 @@
+[
+ {
+  "id": "ogden-tibial-tuberkul-avulsiyonu-modifikasyonlarla",
+  "ad": "Ogden tibial tüberkül avülsiyonu (modifikasyonlarla)",
+  "sonuc": "fark var",
+  "ozet": "Tip I–III tanımları uyumlu. Tip V bileşeni IIIB + IV olmalı; eş adda “McCoy” yerine “McKoy”. Donahue adı gerçek bir modifikasyona dayanıyor, silinmemeli. A/B harflerinin tanımı kaynaklar arasında gerçekten değişiyor.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Adölesanda (genellikle 12–16 yaş erkek) kuadriseps kasılmasıyla tibia tüberkülü apofiz kırıkları.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Frey serisi: ortalama 13,7 yaş, 18 erkek/1 kız; erkekte mekanik olarak duyarlı dönem yaklaşık 13–16 yaş. Aralık yaklaşık uyuyor.",
+    "alinti": "The age range for the mechanically vulnerable period in males is approximately 13–16 years",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Tibial tüberkül kırıkları olgu serisi (PMC2656872)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2656872",
+      "tur": "olgu serisi"
+     },
+     {
+      "baslik": "Ogden Type I to III tibial tubercle fractures (PMC8670545)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8670545",
+      "tur": "olgu serisi"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Alt tipler A/B",
+    "sitede": "Ogden alt tipleri A (deplase değil/minimal) ve B (deplase/parçalı) olarak ayırdı.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "EFORT 2020: tip I’de ayrım deplasman derecesiyle, tip III’te tek parça/parçalı oluşla. 2026 derlemesi: A deplase değil, B deplase; aynı makalenin şekil yazısında IIB–IIIB parçalı. 2023 derlemesi: A deplase, B parçalı. PMC8670545: B = parçalı. 1980 özeti harfleri tanımlamıyor.",
+    "alinti": "Type IIIA is a unitary fracture while type IIIB is a comminuted fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Tibial tüberkül kırıkları derlemesi (EFORT Open Rev 2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7265087",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "An update on tibial tubercle avulsion fractures (2026)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12889561",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Adolescent Tibial Tubercle Fracture: Review of Outcomes and Complications (2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10427568",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Ogden Type I to III tibial tubercle fractures (PMC8670545)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8670545",
+      "tur": "olgu serisi"
+     },
+     {
+      "baslik": "Fractures of the tibial tuberosity in adolescents (Ogden 1980)",
+      "url": "https://europepmc.org/article/MED/7358751",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru",
+    "secenekler": [
+     "Mevcut cümle kalsın.",
+     "Ogden alt tipleri A (tek parça) ve B (parçalı) olarak ayırdı; tip I’de ayrım ön deplasman derecesine göredir (IA hafif, IB belirgin)."
+    ]
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Tüberkülün distal ucu (sekonder ossifikasyon merkezi) kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kırık, proksimal tibia epifizi ile tüberkül ossifikasyon merkezlerinin birleşiminin distalindedir.",
+    "alinti": "Fracture distal to junction of ossification center of proximal tibial epiphysis and tuberosity",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Ogden Type I to III tibial tubercle fractures (PMC8670545)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8670545",
+      "tur": "olgu serisi"
+     },
+     {
+      "baslik": "Tibial tüberkül kırıkları derlemesi (EFORT Open Rev 2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7265087",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Kırık proksimal tibia fizisinin anterior bölümüne (tüberkül ve proksimal epifiz birleşimine) uzanır; eklem dışı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kırık proksimal epifize uzanır, eklem tutulmaz.",
+    "alinti": "Fracture propagates from the tibial tubercle into the proximal tibial epiphysis without articular involvement",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "An update on tibial tubercle avulsion fractures (2026)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12889561",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Ogden Type I to III tibial tubercle fractures (PMC8670545)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8670545",
+      "tur": "olgu serisi"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Kırık proksimale ilerleyip eklem içine (anterior tibia plato) uzanır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kırık proksimal tibia epifizinden geçip ekleme ulaşır.",
+    "alinti": "Fracture extends through the proximal tibial epiphysis into the tibial plateau (intra-articular)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "An update on tibial tubercle avulsion fractures (2026)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12889561",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Tibial tüberkül kırıkları derlemesi (EFORT Open Rev 2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7265087",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IV",
+    "sitede": "Tüm proksimal tibia fizisinin posteriora uzanan ayrışması (Salter–Harris II benzeri).",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Kırık fiz boyunca posteriora ilerler; arkada fiz düzeyinden ya da distalde metafizden çıkar. Sitede yalnız metafizden çıkan biçim anılıyor.",
+    "alinti": "exiting posteriorly either at the physeal level or distally through the metaphyseal bone",
+    "oneri": "Tüm proksimal tibia fizisinin posteriora uzanan ayrışması; arkada fiz düzeyinden ya da metafizden çıkar.",
+    "kaynaklar": [
+     {
+      "baslik": "Ogden Type I to III tibial tubercle fractures (PMC8670545)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8670545",
+      "tur": "olgu serisi"
+     },
+     {
+      "baslik": "An update on tibial tubercle avulsion fractures (2026)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12889561",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip V",
+    "sitede": "Tip III + tip IV kombinasyonu (“Y” şekilli).",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "McKoy–Stanitski tip V, tip IIIB + tip IV olarak aktarılıyor (Frey; 2026 derlemesi IIIB + Salter–Harris IV bileşeni). PMC8670545 yalnız “III + IV” diyor. İlk turdaki periost kılıfı avülsiyonu tanımı erişilebilir makalelerde görülmedi.",
+    "alinti": "Type IIIB fracture with an associated Type IV fracture creating a",
+    "oneri": "Tip IIIB + tip IV kombinasyonu (“Y” şekilli).",
+    "kaynaklar": [
+     {
+      "baslik": "Tibial tüberkül kırıkları olgu serisi (PMC2656872)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2656872",
+      "tur": "olgu serisi"
+     },
+     {
+      "baslik": "An update on tibial tubercle avulsion fractures (2026)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12889561",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Tibial tüberkül kırıkları derlemesi (EFORT Open Rev 2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7265087",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Ogden Type I to III tibial tubercle fractures (PMC8670545)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8670545",
+      "tur": "olgu serisi"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Eş adlar",
+    "sitede": "",
+    "bulgu": "hata",
+    "onem": "düşük",
+    "kaynakta": "Eş ad alanındaki “McCoy” yanlış; tip V’in yazarı Brodie E. McKoy (McKoy ve Stanitski 2003, Crossref künyesiyle de teyitli). Donahue ve ark. 2003 sınıflamaya bir tip IV varyantı ekledi, Curtis 2001 “Y” biçimini tanımladı; ikisi de kalabilir. İlk turun Donahue’yu çıkarma önerisi çürütüldü.",
+    "alinti": "They modified the Watson-Jones/Ogden classification by adding a type IV variant",
+    "oneri": "Watson-Jones – Ogden – Curtis – Donahue – McKoy",
+    "kaynaklar": [
+     {
+      "baslik": "Classification of proximal tibial fractures in children (Mubarak 2009)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2686808",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Tibial tüberkül kırıkları olgu serisi (PMC2656872)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2656872",
+      "tur": "olgu serisi"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – kompartman sendromu",
+    "sitede": "Kompartman sendromu (anterior tibial rekürren arter yaralanması) açısından dikkat.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Mekanizma, tüberkülün lateral kenarından geçen anterior tibial rekürren arter dalının yaralanmasıdır.",
+    "alinti": "lesion of the recurrent branch of the anterior tibial artery that runs along the lateral border of the anterior tuberosity",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Tibial tüberkül kırıkları derlemesi (EFORT Open Rev 2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7265087",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Adolescent Tibial Tubercle Fracture: Review of Outcomes and Complications (2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10427568",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – tedavi",
+    "sitede": "Deplase olanlar ORIF; tip III’te eklem içi menisküs/kıkırdak hasarı için artroskopi düşünülür.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Menisküs yaralanmaları çoğunlukla tip III ve IV’tedir; artroskopi redüksiyona yardımcı seçenektir.",
+    "alinti": "Most meniscal injuries occur in type III and IV fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Tibial tüberkül kırıkları derlemesi (EFORT Open Rev 2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7265087",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Fractures of the tibial tuberosity in adolescents (Ogden 1980)",
+      "url": "https://europepmc.org/article/MED/7358751",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – Osgood–Schlatter",
+    "sitede": "Osgood–Schlatter öyküsü sık eşlik eder.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "düşük",
+    "kaynakta": "EFORT 2020: olguların en çok %23’ünde, ilişki kesinleşmemiş. Frey: %15,7. Ogden 1980: önceden var olan hastalığın sıklığı artmış görünüyor.",
+    "alinti": "has been reported to occur in up to 23% of cases",
+    "oneri": "Osgood–Schlatter öyküsü olguların %23’e varan bölümünde bildirilmiştir; nedensel ilişki net değildir.",
+    "kaynaklar": [
+     {
+      "baslik": "Tibial tüberkül kırıkları derlemesi (EFORT Open Rev 2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7265087",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Tibial tüberkül kırıkları olgu serisi (PMC2656872)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2656872",
+      "tur": "olgu serisi"
+     },
+     {
+      "baslik": "Fractures of the tibial tuberosity in adolescents (Ogden 1980)",
+      "url": "https://europepmc.org/article/MED/7358751",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Ogden 1980 tam metni: A ve B harflerinin özgün tanımı."
+  ]
+ },
+ {
+  "id": "ao-ota-malleol-kiriklari-44-2018",
+  "ad": "AO/OTA malleol kırıkları (44) – 2018",
+  "sonuc": "fark var",
+  "ozet": "Bütün grup tanımları AO Surgery Reference sayfalarından doğrulandı; yanlış tip yok. 44C’de medial lezyon ve sindesmoz yaralanmasının eşlik ettiği yazılmamış.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Fibula kırık seviyesinin sindesmoza göre yerleşimi (Danis–Weber mantığı) ve eşlik eden medial/posterior yaralanmalar.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Gruplar fibula kırığının sindesmoza göre düzeyi ve medial/posterior yaralanmayla ayrılıyor. “Danis–Weber” adı okunan AO sayfalarında geçmiyor.",
+    "alinti": "Simple suprasyndesmotic diaphyseal fibular fractures combined with a medial lesion are classified as AO/OTA 44C1 fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "44C1 – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/malleoli/suprasyndesmotic-simple-fibular-fracture-medial-injury-posterior-fracture/definition",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "44A1 – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/malleoli/infrasyndesmotic-lateral-isolated-fracture/definition",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "44A1",
+    "sitede": "A1 izole lateral (fibula/lateral kollateral bağ)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Medial taraf sağlam, izole lateral yaralanma.",
+    "alinti": "Isolated lateral side injuries, with the medial side intact, are classified as AO/OTA group 44A1",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "44A1 – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/malleoli/infrasyndesmotic-lateral-isolated-fracture/definition",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "44A2",
+    "sitede": "A2 + medial malleol",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Lateral yaralanma + medial malleol kırığı (oblik ya da vertikal).",
+    "alinti": "with a medial malleolar fracture (oblique or vertical)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "44A2 – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/malleoli/infrasyndesmotic-medial-fracture-with-lateral-fracture-avulsion/definition",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "44A3",
+    "sitede": "A3 + posteromedial kırık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Lateral yaralanma + posteromedial malleol kırığı.",
+    "alinti": "with a posteromedial malleolar fracture, this is classified as an AO/OTA 44A3.1 fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "44A3 – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/malleoli/infrasyndesmotic-posteromedial-fracture-with-lcl-rupture/definition",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "44B1",
+    "sitede": "B1 izole fibula",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Sindesmoz düzeyinde izole basit fibula kırığı.",
+    "alinti": "If there is a simple fracture at the level of the syndesmotic ligaments",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "44B1 – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/malleoli/transsyndesmotic-lateral-isolated-simple-fracture/definition",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "44B2",
+    "sitede": "B2 + medial yaralanma (malleol veya deltoid bağ)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "B2.1 medial kollateral bağ yırtığı, B2.2 medial malleol kırığı.",
+    "alinti": "associated with a rupture of the medial collateral ligament, this is classified as an AO/OTA 44B2.1 fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "44B2.1 – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/malleoli/transsyndesmotic-lateral-simple-fracture-with-deltoid-rupture/definition",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "44B2.2 – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/malleoli/transsyndesmotic-lateral-simple-fracture-with-medial-fracture/definition",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "44B3",
+    "sitede": "B3 + medial yaralanma + posterolateral tibia (Volkmann) kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Fibula + posterior malleol kırığı; medial yaralanma genellikle eşlik eder.",
+    "alinti": "associated with a posterior malleolar fracture, this is classified as an AO/OTA 44B3.3 fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "44B3 – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/malleoli/transsyndesmotic-posterior-lateral-multifragmentary-and-medial-fractures/definition",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "44C1 – C2",
+    "sitede": "C1 basit fibula diyafiz kırığı; C2 çok parçalı fibula diyafiz kırığı",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "C1 basit, C2 çok parçalı suprasindesmotik diyafiz kırığı.",
+    "alinti": "Multifragmentary suprasyndesmotic diaphyseal fibular fractures combined with a medial lesion are classified as AO/OTA 44C2 fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "44C2 – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/malleoli/suprasyndesmotic-multifragmentary-fibula-medial-injury-posterior-fracture/definition",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "44C1 – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/malleoli/suprasyndesmotic-simple-fibular-fracture-medial-injury-posterior-fracture/definition",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "44C3",
+    "sitede": "C3 proksimal fibula yaralanması (Maisonneuve).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "C3 proksimal fibula kırığı + medial lezyon. AO sayfası Maisonneuve adını kullanmıyor; bir olgu yazısı Maisonneuve benzeri proksimal fibula kırığını 44C3 sayıyor.",
+    "alinti": "Multifragmentary suprasyndesmotic proximal fibular fractures combined with a medial lesion are classified as AO/OTA 44C3 fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "44C3 – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/malleoli/suprasyndesmotic-proximal-fibular-fracture-medial-injury-posterior-fracture/definition",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Ayak bileği kırıklı çıkığı olgu sunumu ve derleme (PMC6230424)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6230424",
+      "tur": "olgu sunumu"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "44C – eşlik eden yaralanma",
+    "sitede": "C3 proksimal fibula yaralanması (Maisonneuve).",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "AO tanımında C1–C3’ün hepsi medial lezyonla birliktedir ve sindesmoz yırtıktır (C3’te ön ve interosseöz bağlar her zaman). Sitedeki satır yalnız fibulayı anlatıyor.",
+    "alinti": "The syndesmotic complex is always disrupted",
+    "oneri": "C3 proksimal fibula yaralanması (Maisonneuve). Üçünde de medial lezyon ve sindesmoz yaralanması eşlik eder.",
+    "kaynaklar": [
+     {
+      "baslik": "44C1 – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/malleoli/suprasyndesmotic-simple-fibular-fracture-medial-injury-posterior-fracture/definition",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "44C2 – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/malleoli/suprasyndesmotic-multifragmentary-fibula-medial-injury-posterior-fracture/definition",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "44C3 – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/malleoli/suprasyndesmotic-proximal-fibular-fracture-medial-injury-posterior-fracture/definition",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – sindesmoz testi",
+    "sitede": "sindesmoz stabilitesi ameliyat içi (Cotton/hook, dış rotasyon stres) test edilmelidir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İki test de kullanılıyor; derleme hook/Cotton testini daha güvenilir buluyor.",
+    "alinti": "The Hook or Cotton test is more reliable than the exorotation stress test",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Diagnosing syndesmotic instability in ankle fractures (2011)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3302043",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – fibula redüksiyonu",
+    "sitede": "Fibula uzunluğu ve rotasyonu ile insizür içinde redüksiyon kontrol edilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Fibulanın uzunluk ve rotasyonunun anatomik redüksiyonu esastır.",
+    "alinti": "an anatomical reduction and fixation of the fibula regarding length and rotation is paramount",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Measuring External Rotation of the Fibula and Fibular Length (2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10942176",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "AO/OTA Compendium 2018 PDF’i açılmadı (404): 44C2’nin resmi adında “wedge” geçip geçmediği ve 44C3’te Maisonneuve adı görülmedi."
+  ]
+ },
+ {
+  "id": "ruedi-allgower-pilon-kiriklari",
+  "ad": "Rüedi–Allgöwer pilon kırıkları",
+  "sonuc": "fark var",
+  "ozet": "Tip I ve III uyumlu. Tip II, okunan iki hakemli derlemede “kominüsyonsuz” tanımlanıyor; sitedeki “minimal kominüsyon” desteklenmiyor.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Distal tibia eklem yüzü kırıklarının eklem deplasmanı ve kominüsyonuna göre klasik sınıflaması.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Üç tip, eklem deplasmanı ve kominüsyon derecesine göre ayrılır.",
+    "alinti": "categorized in three types based on articular displacement and the degree of comminution",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Rüedi-Allgöwer Classification (CORR 2017)",
+      "url": "https://link.springer.com/content/pdf/10.1007/s11999-016-5219-z.pdf",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Eklem yüzünde belirgin deplasman olmayan yarık kırık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Eklem yüzü deplase olmayan eklem içi kırık.",
+    "alinti": "Type I, intraarticular fracture with a nondisplaced articular surface",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Rüedi-Allgöwer Classification (CORR 2017)",
+      "url": "https://link.springer.com/content/pdf/10.1007/s11999-016-5219-z.pdf",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Pilon kırıkları derlemesi (PMC6765393)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6765393",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Eklem yüzünde belirgin deplasman, minimal kominüsyon.",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "CORR 2017 (özgün 1979 makalesine atıfla) ve PMC6765393 metni/tablosu: deplase, kominüsyon yok. İlk turun “minimal” dediği derleme gerçekte “without comminution” yazıyor.",
+    "alinti": "characterized by moderate fracture-dislocation of the articular surface without comminution",
+    "oneri": "Eklem yüzünde belirgin deplasman; kominüsyon yok.",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Rüedi-Allgöwer Classification (CORR 2017)",
+      "url": "https://link.springer.com/content/pdf/10.1007/s11999-016-5219-z.pdf",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Pilon kırıkları derlemesi (PMC6765393)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6765393",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Eklem yüzünde ve metafizde kominüsyon + impaksiyon.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Eklem yüzünde ileri kominüsyon ve metafiz impaksiyonu.",
+    "alinti": "high degree of comminution of the articular surface with impaction of the metaphysis",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Rüedi-Allgöwer Classification (CORR 2017)",
+      "url": "https://link.springer.com/content/pdf/10.1007/s11999-016-5219-z.pdf",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Pilon kırıkları derlemesi (PMC6765393)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6765393",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – aşamalı tedavi",
+    "sitede": "kesin ORIF, genellikle 7–21 gün",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "AO 5–21 gün, Jacob 2015 çoğunlukla 7–14 gün, Sirkin ortalama 12,7 gün verir; sitedeki aralık bunlarla çelişmiyor. Deri kırışıklığının dönmesi iyileşme işaretidir.",
+    "alinti": "Return of skin wrinkles is a good sign of soft-tissue recovery",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "ORIF, anterolateral approach – distal tibia",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-tibia/complete-multifragmentary-articular-and-metaphyseal-fracture/orif-plate-and-screws-through-anterolateral-approach",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Management of high-energy tibial pilon fractures (2015)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4666229",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "A staged protocol for soft tissue management (Sirkin 2004)",
+      "url": "https://europepmc.org/article/MED/15472563",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Klinik not – yara komplikasyonu",
+    "sitede": "yara komplikasyonlarını azaltır.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Sirkin 2004 aşamalı protokolde az yara sorunu bildiriyor. 2026’nın iki meta-analizi (21 çalışma/2600 kırık; 7 çalışma/543 hasta) erken ve gecikmiş tespit arasında anlamlı fark bulmuyor; erken tespit seçilmiş hastalar için geçerli.",
+    "alinti": "No significant difference was observed in major soft-tissue complications between early and delayed definitive fixation",
+    "oneri": "yara komplikasyonlarını azaltmak için uygulanır; yumuşak dokusu uygun, seçilmiş hastada erken ORIF ile komplikasyon oranı benzer bulunmuştur.",
+    "kaynaklar": [
+     {
+      "baslik": "Early versus delayed definitive fixation, meta-analiz (2026)",
+      "url": "https://europepmc.org/article/MED/42622215",
+      "tur": "meta-analiz özeti"
+     },
+     {
+      "baslik": "Early versus delayed (staged) plate fixation, meta-analiz (2026)",
+      "url": "https://europepmc.org/article/MED/42390660",
+      "tur": "meta-analiz özeti"
+     },
+     {
+      "baslik": "A staged protocol for soft tissue management (Sirkin 2004)",
+      "url": "https://europepmc.org/article/MED/15472563",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Rüedi ve Allgöwer 1979 özgün metni açık erişimde değil; tip tanımları ikincil kaynaktan teyit edildi."
+  ]
+ },
+ {
+  "id": "topliss-pilon-kirik-parcalari-bt",
+  "ad": "Topliss pilon kırık parçaları (BT)",
+  "sonuc": "fark var",
+  "ozet": "Ailelerin hasta profili ters yazılmış: üç bağımsız açık erişim derlemede sagittal = genç, yüksek enerji, varus; koronal = yaşlı, düşük enerji, valgus. Altı parça listesinde anterolateral ve posterolateral parçalar iki kez sayılmış.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "BT’de pilon kırıklarının iki ana ailesi ve tekrar eden altı ana parça; yaklaşım ve plak yerleşimi bu parçalara göre planlanır.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "126 ardışık kırıkta iki aileye ayrılan on kırık tipi; sitede on tip anılmıyor.",
+    "alinti": "ten types of pilon fracture which belong to two families, sagittal and coronal",
+    "oneri": "BT’de pilon kırıklarının iki ana ailesi (toplam on kırık tipi) ve tekrar eden altı ana parça; yaklaşım ve plak yerleşimi bu parçalara göre planlanır.",
+    "kaynaklar": [
+     {
+      "baslik": "Anatomy of pilon fractures of the distal tibia (Topliss 2005)",
+      "url": "https://europepmc.org/article/MED/15855374",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Pathoanatomy of the distal tibial pilon fracture (Topliss, bildiri 2003)",
+      "url": "https://online.boneandjoint.org.uk/Article/10.1302/0301-620X.85BSUPP_III.0850246d",
+      "tur": "bildiri özeti"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Koronal aile",
+    "sitede": "Ana kırık hattı koronal düzlemde (anterior–posterior parçalar); daha çok genç, yüksek enerjili, ekstansiyon tipi.",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Koronal aile: valgus, düşük enerji, yaşlı hasta. Jacob 2015, EFORT 2016 ve Front Surg 2021 aynı şeyi yazıyor. “Ekstansiyon tipi” hiçbirinde yok.",
+    "alinti": "The coronal plane fractures tended to present in valgus and were associated with lower-energy injuries in older patients",
+    "oneri": "Ana kırık hattı koronal düzlemde (anterior–posterior parçalar); daha çok yaşlı hastada, düşük enerjili, valgus açılanmasıyla.",
+    "kaynaklar": [
+     {
+      "baslik": "Management of high-energy tibial pilon fractures (2015)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4666229",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Pilon kırıkları derlemesi (EFORT Open Rev 2016)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5367607",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Management of Pilon Fractures—Current Concepts (Front Surg 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8732374",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Sagittal aile",
+    "sitede": "Ana kırık hattı sagittal düzlemde (medial–lateral parçalar); daha yaşlı, varus/valgus mekanizması.",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Sagittal aile: varus, yüksek enerji, genç hasta (üç derlemede aynı).",
+    "alinti": "sagittal patterns were more frequently related to high-energy injuries in young patients and tended to present with varus deformity",
+    "oneri": "Ana kırık hattı sagittal düzlemde (medial–lateral parçalar); daha çok genç hastada, yüksek enerjili, varus açılanmasıyla.",
+    "kaynaklar": [
+     {
+      "baslik": "Pilon kırıkları derlemesi (EFORT Open Rev 2016)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5367607",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Management of high-energy tibial pilon fractures (2015)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4666229",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Management of Pilon Fractures—Current Concepts (Front Surg 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8732374",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Ailelerin düzlemi",
+    "sitede": "Ana kırık hattı koronal düzlemde (anterior–posterior parçalar)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aileler, plafond düzeyindeki aksiyel kesitte ana kırık hattına göre ayrılır.",
+    "alinti": "based on the primary fracture line seen on axial cuts at the level of the plafond",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Management of high-energy tibial pilon fractures (2015)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4666229",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Pathoanatomy of the distal tibial pilon fracture (Topliss, bildiri 2003)",
+      "url": "https://online.boneandjoint.org.uk/Article/10.1302/0301-620X.85BSUPP_III.0850246d",
+      "tur": "bildiri özeti"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Altı parça – adlandırma",
+    "sitede": "Anterior (anterolateral – Chaput), posterior (posterolateral – Volkmann), medial (medial malleol), anterolateral, posterolateral ve santral die-punch (impakte) parçalar.",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Topliss’te anterior, posterior, medial, anterolateral, posterolateral ve die-punch altı ayrı parçadır. Chaput adı anterolateral, Volkmann adı posterolateral parçaya aittir; sitede anterior ve posterior parçalara verilmiş.",
+    "alinti": "an anterolateral, anterior, posterior, posterolateral, medial and central die-punch fragment",
+    "oneri": "Anterior, posterior, medial, anterolateral (Chaput), posterolateral (Volkmann) ve santral die-punch (impakte) parçalar.",
+    "kaynaklar": [
+     {
+      "baslik": "Management of Pilon Fractures—Current Concepts (Front Surg 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8732374",
+      "tur": "derleme"
+     },
+     {
+      "baslik": "Pathoanatomy of the distal tibial pilon fracture (Topliss, bildiri 2003)",
+      "url": "https://online.boneandjoint.org.uk/Article/10.1302/0301-620X.85BSUPP_III.0850246d",
+      "tur": "bildiri özeti"
+     },
+     {
+      "baslik": "Research on the morphology and injury mechanism of pilon fractures (2026)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13774232",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – posterolateral parça",
+    "sitede": "Posterolateral parça sıklıkla sağlam syndesmoz bağıyla (PITFL) fibulaya bağlı kalır ve redüksiyonda “sabit” parça olarak kullanılabilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "EFORT 2016: posterolateral (Volkmann) parça lateral malleolle bağlantılı kalır ve redüksiyonda şablon olarak kullanılır. Yalnız yazım düzeltilmeli: “syndesmoz” → “sindesmoz”.",
+    "alinti": "reduced from posterior to anterior, using the posterolateral articular fragment as a template",
+    "oneri": "Posterolateral parça sıklıkla sağlam sindesmoz bağıyla (PITFL) fibulaya bağlı kalır ve redüksiyonda “sabit” parça olarak kullanılabilir.",
+    "kaynaklar": [
+     {
+      "baslik": "Pilon kırıkları derlemesi (EFORT Open Rev 2016)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5367607",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – santral parça",
+    "sitede": "Santral impakte parça elevasyon + kemik grefti gerektirir.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "İmpakte parça doğrudan görülerek redükte edilir; AO grefti her olguda değil, gerekebilir diye yazıyor.",
+    "alinti": "This may require bone grafting and usually a buttress plate",
+    "oneri": "Santral impakte parça elevasyon, gerekirse kemik grefti ister.",
+    "kaynaklar": [
+     {
+      "baslik": "ORIF, buttress plate and lag screws – distal tibia",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-tibia/partial-articular-depression-fracture/orif-buttress-plate-and-lag-screws",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Management of high-energy tibial pilon fractures (2015)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4666229",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Topliss 2005 tam metni açık erişimde değil: ailelerin yaş/enerji/açılanma sayıları ve Chaput/Volkmann adlarının özgün metinde geçip geçmediği görülmedi."
+  ]
+ },
+ {
+  "id": "juvenil-tillaux-ve-triplan-kiriklari",
+  "ad": "Juvenil Tillaux ve triplan kırıkları",
+  "sonuc": "fark var",
+  "ozet": "Tillaux tanımı, düzlemler ve kapanma sırası uyumlu. Triplanda Salter–Harris III görünümü AP/mortis grafide, II lateral grafidedir; sitede ikisi de laterale yazılmış. Vidalar fizise paralel konur.",
+  "maddeler": [
+   {
+    "yer": "Giriş – fiz kapanması",
+    "sitede": "Distal tibia fizisinin asimetrik kapanmasına (santral → medial → lateral, ~18 ay) bağlı geçiş dönemi kırıkları",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kapanma santralden başlar, mediale ilerler, anterolateralde biter; dönem 18 ay.",
+    "alinti": "This physeal closure begins centrally, proceeds medially, and ultimately concludes anterolaterally",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Arthroscopic-Assisted Pediatric Transitional Ankle Fracture Reduction (2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12628297",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Recognition and management of Tillaux fractures in adolescents (1999)",
+      "url": "https://europepmc.org/article/MED/10069311",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş – yaş",
+    "sitede": "(genellikle 12–15 yaş)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tillaux 12–14 yaş; triplan 10–17 yaş, serilerde ortalama yaklaşık 13–14.",
+    "alinti": "typically occur in children aged 10 to 17 years",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Triplane Ankle Fractures in Pediatric Patients: A Systematic Review (2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11901130",
+      "tur": "sistematik derleme"
+     },
+     {
+      "baslik": "Recognition and management of Tillaux fractures in adolescents (1999)",
+      "url": "https://europepmc.org/article/MED/10069311",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Juvenil Tillaux",
+    "sitede": "Anterolateral epifiz parçasının ön tibiofibular bağ ile avülsiyonu; Salter–Harris III (eklem içi). Dış rotasyon mekanizması.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Distal tibia epifizinin anterolateral parçası; zorlu dış rotasyon, Salter–Harris III.",
+    "alinti": "forced external rotation of the foot, resulting in a Salter-Harris type III epiphyseal injury",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Adolescent Tillaux Fractures: A Systematic Review (2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7885736",
+      "tur": "sistematik derleme"
+     },
+     {
+      "baslik": "Recognition and management of Tillaux fractures in adolescents (1999)",
+      "url": "https://europepmc.org/article/MED/10069311",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Triplan – düzlemler",
+    "sitede": "Üç düzlemde kırık: sagittal (epifiz), aksiyel (fizis) ve koronal (metafiz).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İki parçalı triplanda kırık sagittal, aksiyel ve koronal düzlemleri tutar: epifiz, fiz ve posterolateral metafiz.",
+    "alinti": "The fracture line in a two-part fracture involves the sagittal, axial, and coronal planes",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Triplane fracture of the distal tibia – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-tibia-fibula/distal-tibia-epi-metaphyseal-triplane/definition",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Triplan – grafi görünümü",
+    "sitede": "Lateralde Salter–Harris III, lateral grafide Salter–Harris II görünümü (SH IV benzeri).",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Salter–Harris III AP ya da mortis grafide, II lateral grafide görülür.",
+    "alinti": "The fracture appears as a Salter-Harris II fracture on a lateral x-ray and a Salter-Harris III fracture on an AP or mortise x-ray",
+    "oneri": "AP/mortis grafide Salter–Harris III, lateral grafide Salter–Harris II görünümü (SH IV benzeri).",
+    "kaynaklar": [
+     {
+      "baslik": "Triplane fracture of the distal tibia – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-tibia-fibula/distal-tibia-epi-metaphyseal-triplane/definition",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Triplan – parça sayısı",
+    "sitede": "2, 3 veya 4 parçalı tipleri vardır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İki parçalı daha sık; üç ve dört parçalı biçimler var.",
+    "alinti": "additional fragmentation at the level of the epiphysis resulting in a three- or four-part fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Triplane fracture of the distal tibia – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-tibia-fibula/distal-tibia-epi-metaphyseal-triplane/definition",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – BT",
+    "sitede": "BT zorunludur.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "AO BT’yi öneriyor; Ertl 1988 düz grafinin kırık yapısını doğru göstermediğini bildiriyor. “Zorunlu” ifadesi görülmedi.",
+    "alinti": "A CT scan is recommended to measure articular displacement and identify the fracture pattern",
+    "oneri": "BT önerilir; düz grafi kırığın yapısını tek başına doğru göstermez.",
+    "kaynaklar": [
+     {
+      "baslik": "Triplane fracture of the distal tibia – definition",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-tibia-fibula/distal-tibia-epi-metaphyseal-triplane/definition",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Triplane fracture, long-term follow-up (Ertl 1988)",
+      "url": "https://europepmc.org/article/MED/3403587",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – deplasman eşiği",
+    "sitede": "Kapalı redüksiyon sonrası eklem basamağı/aralığı >2 mm kalıyorsa ORIF",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "düşük",
+    "kaynakta": ">2 mm yaygın cerrahi endikasyondur (Lurie, Talaski); sitedeki eşik yanlış değil. Ertl ve Koury sınırı ≥2 mm alıyor; Lurie’de cerrahinin yararı >2,5 mm’de belirgin. Ertl istisnası: kırık ana yük taşıma alanının dışındaysa.",
+    "alinti": "Residual displacement of two millimeters or more after reduction was associated with a less than optimum result",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Triplane fracture, long-term follow-up (Ertl 1988)",
+      "url": "https://europepmc.org/article/MED/3403587",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Tillaux and Triplane Fractures with 2 to 5 mm of Gap (Lurie 2020)",
+      "url": "https://europepmc.org/article/MED/32079882",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Recognition and management of Tillaux fractures in adolescents (1999)",
+      "url": "https://europepmc.org/article/MED/10069311",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Triplane Ankle Fractures in Pediatric Patients: A Systematic Review (2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11901130",
+      "tur": "sistematik derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     "Mevcut eşik (>2 mm) kalsın.",
+     "Kapalı redüksiyon sonrası eklem basamağı/aralığı ≥2 mm kalıyorsa ORIF"
+    ]
+   },
+   {
+    "yer": "Klinik not – vida yönü",
+    "sitede": "(epifize paralel vidalar)",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Epifiz vidası fizise paralel, kırık hattına dik konur.",
+    "alinti": "runs parallel to the physis, perpendicular to the fracture line",
+    "oneri": "(epifiz içinde, fizise paralel vidalar)",
+    "kaynaklar": [
+     {
+      "baslik": "Triplane – open reduction, screw fixation",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-tibia-fibula/distal-tibia-epi-metaphyseal-triplane/open-reduction-screw-fixation",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – büyüme kusuru",
+    "sitede": "Büyüme kusuru riski düşüktür (fizis zaten kapanmaktadır)",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "düşük",
+    "kaynakta": "Barmada 2003: erken fiz kapanması triplanda %21, Tillaux’da %0. 2022 serisi: triplanda 4/35, Tillaux’da 0/6. İlk turdaki “%7” yanlış okunmuş olabilir: Leary 2009’da %7, tüm erken kapanmaların triplan payıdır, triplandaki oran değildir.",
+    "alinti": "followed by triplane fractures (21%) and Tillaux fractures (0%)",
+    "oneri": "Büyüme kusuru riski düşüktür (fizis zaten kapanmaktadır; yine de triplanda %21’e varan erken fiz kapanması bildirilmiştir)",
+    "kaynaklar": [
+     {
+      "baslik": "Premature physeal closure following distal tibia physeal fractures (Barmada 2003)",
+      "url": "https://europepmc.org/article/MED/14581776",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Incidence of growth disturbance after distal tibia physeal fracture (2022)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9730681",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Physeal fractures of the distal tibia (Leary 2009)",
+      "url": "https://europepmc.org/article/MED/19461377",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – eklem uyumsuzluğu",
+    "sitede": "eklem uyumsuzluğu erken artrite yol açar.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Eklem yüzünde kalan bozukluk erken dejeneratif artrite yol açabilir.",
+    "alinti": "A residual deformity of the joint surface can lead to premature degenerative arthritis",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Recognition and management of Tillaux fractures in adolescents (1999)",
+      "url": "https://europepmc.org/article/MED/10069311",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Triplane Ankle Fractures in Pediatric Patients: A Systematic Review (2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11901130",
+      "tur": "sistematik derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": []
+ },
+ {
+  "id": "mason-molloy-posterior-malleol-kiriklari",
+  "ad": "Mason–Molloy posterior malleol kırıkları",
+  "sonuc": "fark var",
+  "ozet": "Dört tipin temel tanımı ve tip 1–2B algoritması uyumlu. “Medial kolikulus” diye bir yapı yok (doğrusu posterior kolikulus); tip 2B “minör” değil “majör rotasyonel pilon”dur; tip 3’te yaklaşım posteromedialdir.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "BT tabanlı, patoanatomi ve mekanizmaya dayalı sınıflama; tedavi algoritmasını yönlendirir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "BT ile sınıflanır ve tedavi algoritmasını belirler.",
+    "alinti": "This dictated the treatment algorithm",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Posterior Malleolar Ankle Fractures (Mason 2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6613847",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Pathoanatomy and Associated Injuries of Posterior Malleolus Fracture (Mason 2017)",
+      "url": "https://europepmc.org/article/MED/28758439",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 1",
+    "sitede": "Posterior malleolün küçük ekstraartiküler (posterior kortikal) avülsiyon parçası (PITFL avülsiyonu); sindesmoz yaralanması gibi davranır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Küçük eklem dışı parça; özgün özet sindesmozun tip 1’lerin %100’ünde bozulduğunu, bir bölümünde yalnız posterior sindesmozun tutulduğunu yazıyor.",
+    "alinti": "In type 1 fractures, the syndesmosis was disrupted in 100% of cases",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Pathoanatomy and Associated Injuries of Posterior Malleolus Fracture (Mason 2017)",
+      "url": "https://europepmc.org/article/MED/28758439",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Classifications of posterior malleolar fractures: a systematic literature review (2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10293398",
+      "tur": "sistematik derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 2A",
+    "sitede": "Posterolateral üçgen (Volkmann) parçası; rotasyonel ayak bileği mekanizması, eklem içi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tibianın posterolateral üçgeni (Volkmann alanı); yüklü ayakta rotasyon.",
+    "alinti": "a primary fragment of the posterolateral triangle of the tibia (Volkmann area)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Pathoanatomy and Associated Injuries of Posterior Malleolus Fracture (Mason 2017)",
+      "url": "https://europepmc.org/article/MED/28758439",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Classifications of posterior malleolar fractures: a systematic literature review (2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10293398",
+      "tur": "sistematik derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 2B – ad",
+    "sitede": "“minör pilon varyantı”.",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Mason’ın da yazarı olduğu 2025 makalesinde tip 2A “minor”, tip 2B “major rotational pilon”dur; sitede 2A’nın adı 2B’ye verilmiş. Tip tanımı doğru, ad yanlış.",
+    "alinti": "Only the 2B subtype (major rotational pilon) had a significant association with fracture displacement",
+    "oneri": "“majör rotasyonel pilon”.",
+    "kaynaklar": [
+     {
+      "baslik": "Occult posterior malleolus fractures associated with tibial shaft fractures (Bone Jt Open 2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12003030",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 2B – ikinci parça",
+    "sitede": "Tip 2A + posteromedial uzanımlı ikinci parça",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Birincil posterolateral parçaya, genellikle 45° açılı ikincil posteromedial parça eklenir.",
+    "alinti": "secondary posteromedial fragment, usually angled at 45° to the primary fragment, occurs when the talus continues to rotate in the mortise",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications of posterior malleolar fractures: a systematic literature review (2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10293398",
+      "tur": "sistematik derleme"
+     },
+     {
+      "baslik": "Reliability of Posterior Malleolus Fracture Classification Systems (2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12640374",
+      "tur": "geçerlilik çalışması"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 2B – kolikulus",
+    "sitede": "(medial kolikulus tabanına uzanan)",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Medial malleolün kolikulusları anterior ve posteriordur. Li 2025, Mason 2B’yi posterior kolikulus ya da interkoliküler oluğu tutan iki parçalı IIIB tipiyle eşliyor; Bartoníček tip 3 de posterior kolikulusu içerir. Mason’ın okunan metinlerinde 2B için kolikulus ölçütü yok.",
+    "alinti": "posterior malleolus fracture involves the posterior colliculus or intercollicular groove of the medial malleolus",
+    "oneri": "(medial malleolün posterior kolikulusuna uzanabilen)",
+    "kaynaklar": [
+     {
+      "baslik": "Classification and pathoanatomy of posterior malleolus fracture (2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547179",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Posterolateral approach, Bartoníček classification (PMC10293422)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10293422",
+      "tur": "özgün makale"
+     },
+     {
+      "baslik": "Deltoid bağ ve lateral malleol kırığı derlemesi (PMC8082171)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082171",
+      "tur": "derleme"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 3",
+    "sitede": "Posterior plafondun tamamını içeren koronal düzlem kırığı (aksiyel yükle; pilon eşdeğeri).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tüm posterior plafondu tutan koronal kırık hattı; aksiyel yüklenme.",
+    "alinti": "characterized by a coronal plane fracture line involving the whole posterior plafond",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Pathoanatomy and Associated Injuries of Posterior Malleolus Fracture (Mason 2017)",
+      "url": "https://europepmc.org/article/MED/28758439",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Classifications of posterior malleolar fractures: a systematic literature review (2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10293398",
+      "tur": "sistematik derleme"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Algoritma – tip 1, 2A, 2B",
+    "sitede": "Tip 1 → sindesmoz fiksasyonu; Tip 2A → posterolateral yaklaşımla ORIF; Tip 2B → posteromedial veya posterolateral + medial kombine yaklaşım",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip 1 sindesmoz tespiti; 2A posterolateral; 2B posteromedial ya da posterolateral + medial-posteromedial kesi.",
+    "alinti": "either a posteromedial incision or a combination of a posterolateral with a medial-posteromedial incision",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Posterior Malleolar Ankle Fractures (Mason 2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6613847",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Algoritma – tip 3",
+    "sitede": "Tip 3 → posterior buttress plak.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Yazarların algoritması tip 3 için posteromedial kesiyle ORIF’tir; tespit parçaya göre lag vidası ve/veya küçük anti-glide plaktır.",
+    "alinti": "type-3 fractures underwent open reduction and internal fixation through a posteromedial incision",
+    "oneri": "Tip 3 → posteromedial yaklaşımla ORIF (lag vidası ve/veya anti-glide plak).",
+    "kaynaklar": [
+     {
+      "baslik": "Posterior Malleolar Ankle Fractures (Mason 2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6613847",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – parça boyutu",
+    "sitede": "Parça boyutundan (“%25–33 kuralı”) bağımsız olarak, posterior malleol fiksasyonu sindesmotik stabiliteyi artırır.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Boyuttan bağımsız yarar, PITFL’nin sağlam ve parçaya bağlı olması koşuluyla bildiriliyor; sitede koşul yok. İlk turun karşı kanıt gösterdiği Liverpool yazısı okunamadı.",
+    "alinti": "direct reduction of posterior malleolar fractures, independent of fragment size, stabilizes the syndesmosis through the intact PITFL",
+    "oneri": "Parça boyutundan (“%25–33 kuralı”) bağımsız olarak, PITFL sağlam ve parçaya bağlıysa posterior malleol fiksasyonu sindesmotik stabiliteyi artırır.",
+    "kaynaklar": [
+     {
+      "baslik": "Posterior Malleolar Stabilization of Syndesmotic Injuries (CORR 2010)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2835618",
+      "tur": "özgün makale"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Mason 2017 tam metni açık erişimde değil: tip 2 (%49) ve tip 3 (%20) sindesmoz oranları görülmedi (tip 1 %100 özette var).",
+   "Mason 2017’de tip 2B için kolikulus ölçütü verilip verilmediği."
+  ]
+ }
+]

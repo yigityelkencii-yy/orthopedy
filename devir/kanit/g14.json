@@ -1,0 +1,1450 @@
+[
+ {
+  "id": "sneppen-talus-govde-kiriklari",
+  "ad": "Sneppen talus gövde kırıkları",
+  "sonuc": "fark var",
+  "ozet": "Tip B–F özgün makaleyle uyumlu, F harfi de makalede var. Boyun–gövde ayrımındaki “altında” ifadesi yanlış; tip A özgün makalede kompresyon kırığı; klinik notta osteonekroz yok.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Talus gövde ve çıkıntı kırıklarının yerleşim ve kırık düzlemine göre sınıflaması",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "51 gövde kırığı; kompresyon, koronal ve sagittal makaslama, posterior ve lateral tüberkül, ezilme.",
+    "alinti": "Figure 1 gives the morphology of the various",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Sneppen 1977, tam metin (Acta Orthop Scand)",
+      "url": "https://actaorthop.org/actao/article/download/29256/34135/82722"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş, boyun kırığından ayrım",
+    "sitede": "gövde kırıklarında kırık hattı lateral çıkıntının altında/arkasında, posterior faset tutulumu",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Ayrım talusun alt yüzündeki kırık hattına göre yapılır (Inokuchi, özet). Hat lateral çıkıntının içinden veya arkasından geçerse gövde, önünden geçerse boyun kırığıdır. Bir derleme “altında” kalan hattı boyun kırığı sayıyor.",
+    "alinti": "Talar body fractures are identified by the fracture line that extends within or posterior to the lateral process of the talus.",
+    "oneri": "gövde kırıklarında talusun alt yüzündeki kırık hattı lateral çıkıntının içinden veya arkasından geçer ve subtalar ekleme uzanır; önünden geçen hat boyun kırığıdır",
+    "kaynaklar": [
+     {
+      "ad": "Sundararajan 2018, talus gövde kırıkları (Indian J Orthop)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5961263/"
+     },
+     {
+      "ad": "Inokuchi 1996, özet (Foot Ankle Int)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8973897/"
+     },
+     {
+      "ad": "Biz 2019, talus boyun ve gövde kırıkları (BMC Musculoskelet Disord)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6686493/"
+     },
+     {
+      "ad": "Caracchini 2018, talus kırıkları sınıflama derlemesi (Acta Biomed)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6179081/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş, ayrım ölçütü",
+    "sitede": "posterior faset tutulumu",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Inokuchi’yi aktaran makaleye göre gövde kırığında alt yüzdeki hat subtalar ekleme uzanır; sitedeki ölçüt buna yakın.",
+    "alinti": "the fracture line on the inferior surface extends into the subtalar joint",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Sundararajan 2018, talus gövde kırıkları (Indian J Orthop)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5961263/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip A",
+    "sitede": "Transkondral (osteokondral) kırık.",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Özgün tip A kompresyon kırığıdır: trokleanın yalnız medial veya lateral kısmını ve yalnız talokrural eklemi tutar. Yazarlar osteokondrit benzeri troklea lezyonlarını seriye almamış. “Osteokondral” adı sonraki kaynaklardan.",
+    "alinti": "involved only the medial or",
+    "oneri": "Trokleanın medial veya lateral kısmının kompresyon kırığı; yalnız talokrural eklemi tutar (sonraki kaynaklarda osteokondral kubbe kırığı).",
+    "kaynaklar": [
+     {
+      "ad": "Sneppen 1977, tam metin (Acta Orthop Scand)",
+      "url": "https://actaorthop.org/actao/article/download/29256/34135/82722"
+     },
+     {
+      "ad": "Caracchini 2018, talus kırıkları sınıflama derlemesi (Acta Biomed)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6179081/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip B",
+    "sitede": "Koronal makaslama kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı. Boyun kırığıyla karışabilir ama daha arkadadır ve trokleayı tutar.",
+    "alinti": "type could be mistaken for fracture of the talar",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Sneppen 1977, tam metin (Acta Orthop Scand)",
+      "url": "https://actaorthop.org/actao/article/download/29256/34135/82722"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip C",
+    "sitede": "Sagittal makaslama kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı (“az çok sagittal”).",
+    "alinti": "C. Sagittal shearing",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Sneppen 1977, tam metin (Acta Orthop Scand)",
+      "url": "https://actaorthop.org/actao/article/download/29256/34135/82722"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip D",
+    "sitede": "Posterior çıkıntı (posterior tüberkül) kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Özgün adı posterior tüberkül kırığı.",
+    "alinti": "fractures of the posterior and lateral tubercles",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Sneppen 1977, tam metin (Acta Orthop Scand)",
+      "url": "https://actaorthop.org/actao/article/download/29256/34135/82722"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip E",
+    "sitede": "Lateral çıkıntı kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Özgün adı lateral tüberkül kırığı; sonraki kaynaklarda lateral çıkıntı.",
+    "alinti": "fractures of the posterior and lateral tubercles",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Sneppen 1977, tam metin (Acta Orthop Scand)",
+      "url": "https://actaorthop.org/actao/article/download/29256/34135/82722"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip F",
+    "sitede": "Ezilme (crush) kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Özgün metinde ezilme kırığı açıkça (F) harfiyle geçiyor; yalnız şekil 1 altyazısında harf okunmuyor. Altı tip doğru.",
+    "alinti": "entailed fragmentation of the entire trochlea",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Sneppen 1977, tam metin (Acta Orthop Scand)",
+      "url": "https://actaorthop.org/actao/article/download/29256/34135/82722"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Klinik not, eklem tutulumu",
+    "sitede": "Gövde kırıkları subtalar ve tibiotalar eklemi birlikte tuttuğundan",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Özgün makalede makaslama, tüberkül ve ezilme kırıkları iki eklemi de tutar; yalnız tip A talokrural eklemle sınırlıdır. İlk turun “makaslama ve ezilme” sınırlaması eksikti.",
+    "alinti": "types of shearing fracture involved the talo-",
+    "oneri": "Tip A dışındaki gövde kırıkları subtalar ve tibiotalar eklemi birlikte tuttuğundan",
+    "kaynaklar": [
+     {
+      "ad": "Sneppen 1977, tam metin (Acta Orthop Scand)",
+      "url": "https://actaorthop.org/actao/article/download/29256/34135/82722"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not, artrit",
+    "sitede": "posttravmatik artrit sıktır",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "26 hastanın 17’sinde tibiotalar, 9’unda subtalar artrit; Sneppen serisinde 51 hastanın 28’inde osteoartroz.",
+    "alinti": "Seventeen of twenty-six patients had posttraumatic arthritis of the tibiotalar joint",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Vallier 2003, özet (JBJS Am)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12954830/"
+     },
+     {
+      "ad": "Sneppen 1977, tam metin (Acta Orthop Scand)",
+      "url": "https://actaorthop.org/actao/article/download/29256/34135/82722"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, komplikasyon",
+    "sitede": "posttravmatik artrit sıktır",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Osteonekroz notta yok. Özgün seride deplase makaslama veya ezilme kırıklı 17 hastanın 8’inde, Vallier serisinde 26 hastanın 10’unda gelişmiş.",
+    "alinti": "Osteonecrosis had developed in 8 out of",
+    "oneri": "posttravmatik artrit sıktır; deplase makaslama ve ezilme kırıklarında osteonekroz riski de yüksektir (özgün seride 8/17)",
+    "kaynaklar": [
+     {
+      "ad": "Sneppen 1977, tam metin (Acta Orthop Scand)",
+      "url": "https://actaorthop.org/actao/article/download/29256/34135/82722"
+     },
+     {
+      "ad": "Vallier 2003, özet (JBJS Am)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12954830/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, medial yaklaşım",
+    "sitede": "medial malleol osteotomisi",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "AO, karmaşık talus gövde kırıklarında, özellikle medial kubbede görüşü artırmak için tanımlıyor.",
+    "alinti": "This approach may be used to improve visualization of complex talar body fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "AO Surgery Reference, medial malleol osteotomisi",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/talus/approach/medial-malleolar-osteotomy"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, posterior yaklaşım",
+    "sitede": "posterior yaklaşım gerekebilir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Posteromedial yaklaşım, posterior gövde kırıklarında posterior çıkıntıyı ve kubbenin arka bölümünü gösterir.",
+    "alinti": "provides visualization of the entire posterior talus",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Dhodapkar 2024, posteromedial yaklaşım (Trauma Case Rep)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458537/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Inokuchi 1996 tam metni (yalnız özet okundu)"
+  ]
+ },
+ {
+  "id": "hawkins-talus-lateral-cikinti-kiriklari-snowboarder-kirigi",
+  "ad": "Hawkins talus lateral çıkıntı kırıkları (“snowboarder kırığı”)",
+  "sonuc": "fark var",
+  "ozet": "Tip I ve II uyumlu. Eş ad alanındaki Boack ayrı bir sınıflama. Tip III’ün eklem dışı olup olmadığında kaynaklar çelişiyor; özgün 1965 metni okunamadı.",
+  "maddeler": [
+   {
+    "yer": "Eş ad alanı: “Boack (snowboarder’s fracture)”",
+    "sitede": "",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Boack, lateral ve posterior çıkıntı kırıklarını parça boyutuna ve instabiliteye göre dört tipe ayıran ayrı bir sınıflama. “Snowboarder kırığı” lateral çıkıntı kırığının genel adı. Boack’ın özgün makalesi okunmadı.",
+    "alinti": "can be applied to fractures of either the lateral or the posterior processes",
+    "oneri": "snowboarder kırığı (snowboarder’s fracture)",
+    "kaynaklar": [
+     {
+      "ad": "Majeed 2018, talus çıkıntı kırıkları derlemesi (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5890124/"
+     },
+     {
+      "ad": "Wang 2024, talus lateral çıkıntı kırıkları derlemesi (World J Clin Cases)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11135440/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş, mekanizma",
+    "sitede": "dorsifleksiyon + inversiyon/eversiyon ile oluşur",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Dorsifleksiyon ortak; 20 snowboard olgusunda aksiyel yük %100, dorsifleksiyon %95, dış rotasyon %80, eversiyon %45.",
+    "alinti": "axial impact (100%), dorsiflexion (95%), external rotation (80%), and eversion (45%)",
+    "oneri": "aksiyel yük altında dorsifleksiyon + inversiyon ya da eversiyon/dış rotasyon ile oluşur",
+    "kaynaklar": [
+     {
+      "ad": "Valderrabano 2005, özet (AJSM)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15827363/"
+     },
+     {
+      "ad": "Wang 2024, talus lateral çıkıntı kırıkları derlemesi (World J Clin Cases)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11135440/"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş, gözden kaçma",
+    "sitede": "ayak bileği burkulması sanılarak sıklıkla kaçırılır",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İlk başvuruda %33–41 kaçırılıyor.",
+    "alinti": "From 33 to 41 percent of these fractures are missed on initial presentation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "AFP 2002, burkulma sanılan ayak kırıkları",
+      "url": "https://www.aafp.org/pubs/afp/issues/2002/0901/p785.html"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş, görüntüleme",
+    "sitede": "mortis grafide görülebilir, BT ile kesinleşir",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Mortis ve BT bilgisi uyumlu. Çip kırıkları en iyi lateral grafide görülür (Wang: yalnız lateral grafide).",
+    "alinti": "the chip fractures are best seen on the lateral view",
+    "oneri": "mortis grafide, çip kırıkları (tip III) en iyi lateral grafide görülür; BT ile kesinleşir",
+    "kaynaklar": [
+     {
+      "ad": "Majeed 2018, talus çıkıntı kırıkları derlemesi (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5890124/"
+     },
+     {
+      "ad": "Wang 2024, talus lateral çıkıntı kırıkları derlemesi (World J Clin Cases)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11135440/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Basit kırık; talofibular ve posterior subtalar eklem yüzlerini içeren büyük parça.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Talofibular eklem yüzünden subtalar eklemin posterior talokalkaneal yüzüne uzanan basit kırık.",
+    "alinti": "extending from the talofibular articular surface to the posterior talocalcaneal articular surface of the subtalar joint",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Majeed 2018, talus çıkıntı kırıkları derlemesi (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5890124/"
+     },
+     {
+      "ad": "Wang 2024, talus lateral çıkıntı kırıkları derlemesi (World J Clin Cases)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11135440/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Parçalı kırık (her iki eklem yüzü).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İki eklem yüzünü ve tüm lateral çıkıntıyı tutan parçalı kırık.",
+    "alinti": "involving both the articular surfaces and the entire lateral process",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Majeed 2018, talus çıkıntı kırıkları derlemesi (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5890124/"
+     },
+     {
+      "ad": "Wang 2024, talus lateral çıkıntı kırıkları derlemesi (World J Clin Cases)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11135440/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Anterior–inferior bölümün küçük çip/avülsiyon kırığı",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Yerleşim ve çip niteliği uyumlu.",
+    "alinti": "Chip fracture of the anterior-inferior portion",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Wang 2024, talus lateral çıkıntı kırıkları derlemesi (World J Clin Cases)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11135440/"
+     },
+     {
+      "ad": "Majeed 2018, talus çıkıntı kırıkları derlemesi (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5890124/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III, eklem tutulumu",
+    "sitede": "eklem dışı",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "İki derleme metni posterior subtalar eklemin tutulduğunu, talofibular eklemin korunduğunu yazıyor; aynı derlemelerden birinin şekil altı ve Wheeless eklem dışı diyor. Özgün makale okunamadı.",
+    "alinti": "involves only a small portion of the posterior subtalar joint, without any damage to the talofibular articular surface",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Wang 2024, talus lateral çıkıntı kırıkları derlemesi (World J Clin Cases)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11135440/"
+     },
+     {
+      "ad": "Majeed 2018, talus çıkıntı kırıkları derlemesi (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5890124/"
+     },
+     {
+      "ad": "Wheeless, lateral talar çıkıntı kırıkları",
+      "url": "https://www.wheelessonline.com/bones/fractures-of-the-lateral-talar-process/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "yeni",
+    "secenekler": [
+     "Çip kırığı: anterior–inferior bölümde, talofibular eklemi tutmaz; posterior subtalar eklemin yalnız küçük bir bölümünü tutabilir (Wang 2024 metni, Majeed 2018).",
+     "Çip kırığı: anterior–inferior bölümde, eklem yüzü tutulmaz (Wang 2024 şekil altı, Wheeless)."
+    ]
+   },
+   {
+    "yer": "Tip III, bağ",
+    "sitede": "ATFL/lateral talokalkaneal bağ",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "ATFL avülsiyonu yorumu kaynakta var. Lateral talokalkaneal bağın çekmesi Hawkins’in varsayımı; kadavra ve klinik çalışmalar açıkça desteklemiyor.",
+    "alinti": "cadaveric and clinical studies do not clearly demonstrate this suggestion",
+    "oneri": "ATFL avülsiyonu olabilir; lateral talokalkaneal bağın rolü kanıtlanmamıştır",
+    "kaynaklar": [
+     {
+      "ad": "Majeed 2018, talus çıkıntı kırıkları derlemesi (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5890124/"
+     },
+     {
+      "ad": "Wang 2024, talus lateral çıkıntı kırıkları derlemesi (World J Clin Cases)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11135440/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, deplasman eşiği",
+    "sitede": "Deplase (>2 mm) büyük parçalar ORIF; küçük parçalı veya kominüte olanlar eksizyon.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "McCrory–Bladin önerisi: basit kırıkta ≥2 mm deplasmanda ORIF; parçalı kırıkta önce tespit, tespit edilemiyorsa eksizyon.",
+    "alinti": "For simple fractures with severe displacement (≥ 2 mm, McCrory-Bladin type 2), an ORIF should be used",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Wang 2024, talus lateral çıkıntı kırıkları derlemesi (World J Clin Cases)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11135440/"
+     },
+     {
+      "ad": "Wheeless, lateral talar çıkıntı kırıkları",
+      "url": "https://www.wheelessonline.com/bones/fractures-of-the-lateral-talar-process/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, deplase olmayan kırık",
+    "sitede": "küçük parçalı veya kominüte olanlar eksizyon.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Deplase olmayan ve çip kırıklarında cerrahi dışı tedavi notta yok: immobilizasyon ve altı hafta korumalı yüklenme.",
+    "alinti": "Non-operative treatment includes immobilization and protected weight-bearing for six weeks",
+    "oneri": "küçük parçalı veya kominüte olanlar eksizyon. Deplase olmayan kırıklar 6 hafta immobilizasyon ve kısıtlı yüklenmeyle izlenir.",
+    "kaynaklar": [
+     {
+      "ad": "Majeed 2018, talus çıkıntı kırıkları derlemesi (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5890124/"
+     },
+     {
+      "ad": "AO Surgery Reference, talus lateral çıkıntı",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/talus/lateral-process/definition"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not, geç sonuç",
+    "sitede": "Kaçırılan kırıklarda subtalar artrit gelişebilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tanı veya tedavi gecikirse kaynamama ve ağır subtalar osteoartrit gelişebilir.",
+    "alinti": "malunion, nonunion or severe subtalar joint osteoarthritis",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Majeed 2018, talus çıkıntı kırıkları derlemesi (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5890124/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Hawkins 1965 tam metni: tip III’te subtalar eklem tutulumu",
+   "Boack’ın özgün makalesi"
+  ]
+ },
+ {
+  "id": "berndt-harty-talus-osteokondral-lezyonlari",
+  "ad": "Berndt–Harty talus osteokondral lezyonları",
+  "sonuc": "fark var",
+  "ozet": "Evre 1–4 uyumlu. Derinlik eşiği uzlaşı bildirisinde <7 değil <5 mm; ideal çap ve alan da daha dar. Medial lezyonların çoğunda travma öyküsü var. Evre 5’in kime ait olduğu kaynaklarda farklı.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "grafiye dayalı klasik evrelemesi",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "1959 tarihli, düz grafiye dayalı evreleme.",
+    "alinti": "based on plain x-rays of the ankle, was published by Berndt and Harty in 1959",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Walther 2023, DGOU sınıflama önerileri (Cartilage)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10601568/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş, evre 5’in sahibi",
+    "sitede": "Scranton–McDermott evre 5’i (subkondral kist) ekledi",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "düşük",
+    "kaynakta": "Bir derleme evre 5’i Scranton–McDermott 2001’e, DGOU 2023 önerileri ise BT’ye dayanarak Loomer 1993’e bağlıyor. Özgün iki makalenin tam metni okunamadı.",
+    "alinti": "Classification by Berndt and Harty (stages I-IV), modified by Loomer (stage V).",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Walther 2023, DGOU sınıflama önerileri (Cartilage)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10601568/"
+     },
+     {
+      "ad": "Caracchini 2018, talus kırıkları sınıflama derlemesi (Acta Biomed)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6179081/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     "Loomer (1993) evre 5’i (subkondral kist) ekledi.",
+     "Evre 5 (subkondral kist) sonradan eklendi (Loomer 1993; bazı kaynaklarda Scranton–McDermott 2001).",
+     "Bugünkü metin kalsın (Caracchini 2018’e uygun)."
+    ]
+   },
+   {
+    "yer": "Evre 1",
+    "sitede": "Küçük subkondral kompresyon.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Subkondral kemik kompresyonu.",
+    "alinti": "Stage 1: subchondral bone compression.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Caracchini 2018, talus kırıkları sınıflama derlemesi (Acta Biomed)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6179081/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre 2",
+    "sitede": "Kısmen ayrılmış osteokondral parça.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Parçanın kısmi ayrılması.",
+    "alinti": "Stage 2: incomplete separation of the fragments.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Caracchini 2018, talus kırıkları sınıflama derlemesi (Acta Biomed)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6179081/"
+     },
+     {
+      "ad": "Steele 2018/2023, OLT güncel kavramlar (Foot Ankle Orthop)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10408332/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre 3",
+    "sitede": "Tamamen ayrılmış ancak yerinde (deplase olmayan) parça.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tam ayrılmış, deplase olmayan parça.",
+    "alinti": "Stage 3: complete separation of the fragments with no displacement.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Caracchini 2018, talus kırıkları sınıflama derlemesi (Acta Biomed)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6179081/"
+     },
+     {
+      "ad": "Steele 2018/2023, OLT güncel kavramlar (Foot Ankle Orthop)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10408332/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre 4",
+    "sitede": "Tamamen ayrılmış ve deplase parça (serbest cisim).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tam ayrılmış ve deplase parça.",
+    "alinti": "Stage 4: complete separation of the fragments with displacement.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Caracchini 2018, talus kırıkları sınıflama derlemesi (Acta Biomed)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6179081/"
+     },
+     {
+      "ad": "Steele 2018/2023, OLT güncel kavramlar (Foot Ankle Orthop)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10408332/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre 5",
+    "sitede": "Subkondral kist.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tanım uyumlu: eklem yüzü altında büyük kist. Ad konusu yukarıdaki maddede.",
+    "alinti": "Stage 5: large cyst below the articular surface.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Caracchini 2018, talus kırıkları sınıflama derlemesi (Acta Biomed)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6179081/"
+     },
+     {
+      "ad": "Walther 2023, DGOU sınıflama önerileri (Cartilage)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10601568/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not, yerleşim",
+    "sitede": "Anterolateral lezyonlar sığ",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "428 MR’lik seride lezyonların %80’i kubbenin orta üçte birinde; anterolateral/posteromedial ayrımı tarihsel.",
+    "alinti": "Historically lesion position was considered to be anterolateral or posteromedial.",
+    "oneri": "Lezyonların çoğu kubbenin orta üçte birindedir (sentromedial veya sentrolateral); klasik tanımda anterolateral lezyonlar sığ",
+    "kaynaklar": [
+     {
+      "ad": "Rungprai 2017, talus kubbesi lezyonları (Open Orthop J)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5620407/"
+     },
+     {
+      "ad": "Steele 2018/2023, OLT güncel kavramlar (Foot Ankle Orthop)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10408332/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "yeni"
+   },
+   {
+    "yer": "Klinik not, lateral lezyon",
+    "sitede": "“gofret” şekilli ve travmatiktir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Lateral lezyon sığ ve gofret biçimli; Flick ve Gould’da %98’i travmayla ilişkili.",
+    "alinti": "98% of lateral lesions and 70% of medial lesions are associated with trauma",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Elghawy 2018, OLT derlemesi (BMJ Open Sport Exerc Med)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5812391/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, medial lezyonun biçimi",
+    "sitede": "posteromedial lezyonlar derin, kupa şeklinde",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Medial lezyon derin ve kupa biçimli.",
+    "alinti": "medial lesions are ideally shown in the AP view demonstrating a deep, cup-shaped lesion",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Elghawy 2018, OLT derlemesi (BMJ Open Sport Exerc Med)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5812391/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, medial lezyonun nedeni",
+    "sitede": "posteromedial lezyonlar derin, kupa şeklinde ve sıklıkla atravmatiktir",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Medial lezyonların da çoğunda travma öyküsü var: %62, %64 ve %70 (lateralde %94, %100 ve %98).",
+    "alinti": "94% of lateral lesions and 62% of medial lesions being caused by trauma",
+    "oneri": "posteromedial lezyonlar derin ve kupa şeklindedir; çoğunda travma öyküsü vardır, ancak laterallerden daha azdır (yaklaşık %62–70)",
+    "kaynaklar": [
+     {
+      "ad": "Steele 2018/2023, OLT güncel kavramlar (Foot Ankle Orthop)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10408332/"
+     },
+     {
+      "ad": "Rungprai 2017, talus kubbesi lezyonları (Open Orthop J)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5620407/"
+     },
+     {
+      "ad": "Elghawy 2018, OLT derlemesi (BMJ Open Sport Exerc Med)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5812391/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, alan eşiği",
+    "sitede": "Lezyon alanı <~100–150 mm²",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aralığın iki ucu da kaynaklı: Ramponi 107,4 mm² ve/veya 10,2 mm çap; Choi 150 mm². 2017 uzlaşısının ideali <100 mm² (sonraki maddede).",
+    "alinti": "BMS may best be reserved for OLT sizes less than 107.4 mm",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Ramponi 2017, özet (AJSM)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27852595/"
+     },
+     {
+      "ad": "Choi 2009, özet (AJSM)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19654429/"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, kemik iliği stimülasyonu eşiği",
+    "sitede": "Lezyon alanı <~100–150 mm² ve derinlik <7 mm ise kemik iliği stimülasyonu",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "yüksek",
+    "kaynakta": "2017 uluslararası uzlaşısı: çap <10 mm, alan <100 mm², derinlik <5 mm (%94 kabul; derinliğin kanıtı B2); çap ≥15 mm’de tek başına başarı olasılığı düşük. DGOU 2017 de derinlikte <5 mm diyor (alan <1,5 cm²). 7 mm bazı makalelerde geçiyor, uzlaşıda yok. Uzlaşının özgün metni kapalı; madde aktaran makaleden okundu.",
+    "alinti": "lesions <10 mm in diameter, <100 mm2 in area, and <5 mm in depth",
+    "oneri": "Çap <10 mm, alan <100 mm² ve derinlik <5 mm ise kemik iliği stimülasyonu (2017 uluslararası uzlaşısı); çap ≥15 mm ise tek başına başarı olasılığı düşüktür",
+    "kaynaklar": [
+     {
+      "ad": "Yokoe 2025, 2017 uzlaşı maddelerini aktaran makale (Foot Ankle Orthop)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12351097/"
+     },
+     {
+      "ad": "Walther 2024, DGOU önerileri (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10958247/"
+     },
+     {
+      "ad": "Powers 2021, özet (Arthroscopy)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34863377/"
+     },
+     {
+      "ad": "Tsikopoulos 2024 (J Pers Med)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11278373/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not, büyük lezyon",
+    "sitede": "daha büyüklerde osteokondral otogreft/allogreft düşünülür",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "1,29 cm² üstü, kistik ya da başarısız tedavili lezyonda otogreft; daha büyük lezyonlarda allogreft.",
+    "alinti": "are potential candidates for osteochondral autograft transplantation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Powers 2021, özet (Arthroscopy)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34863377/"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Hannon 2018 uzlaşı metninin kendisi (madde Yokoe 2025’ten okundu)",
+   "Loomer 1993 ve Scranton–McDermott 2001 tam metinleri: evre 5’in sahibi"
+  ]
+ },
+ {
+  "id": "hepple-talus-osteokondral-lezyonlarinda-mr-evrelemesi",
+  "ad": "Hepple talus osteokondral lezyonlarında MR evrelemesi",
+  "sonuc": "uyumlu",
+  "ozet": "Altı basamak, DGOU 2023 tablosu ve 2008 derlemesiyle birebir uyumlu. Özgün 1999 makalesinin yalnız özeti okundu.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Berndt–Harty’nin MR’a uyarlanmış revize versiyonu.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Yazarlar MR ayrıntısına uygun revize bir sınıflama öneriyor; Berndt–Harty temeli DGOU derlemesinde yazılı.",
+    "alinti": "classification is based on the initial classification system of Berndt and Harty",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Walther 2023, DGOU sınıflama önerileri (Cartilage)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10601568/"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre 1",
+    "sitede": "Yalnız eklem kıkırdağı hasarı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "Articular cartilage damage only",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Walther 2023, DGOU sınıflama önerileri (Cartilage)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10601568/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre 2a",
+    "sitede": "Kıkırdak hasarı + altta kırık + çevresel kemik iliği ödemi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "Cartilage damage with underlying fracture and surrounding bony edema",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Walther 2023, DGOU sınıflama önerileri (Cartilage)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10601568/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre 2b",
+    "sitede": "2a, ancak kemik iliği ödemi yok.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "IIA without bony edema",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Walther 2023, DGOU sınıflama önerileri (Cartilage)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10601568/"
+     },
+     {
+      "ad": "Annals Academy of Medicine Singapore 2008",
+      "url": "https://annals.edu.sg/pdf/37VolNo1Jan2008/V37N1p63.pdf"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre 3",
+    "sitede": "Ayrılmış ancak deplase olmayan parça.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "Detached but undisplaced fragment",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Walther 2023, DGOU sınıflama önerileri (Cartilage)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10601568/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre 4",
+    "sitede": "Ayrılmış ve deplase parça.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "Detached and displaced fragment",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Walther 2023, DGOU sınıflama önerileri (Cartilage)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10601568/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre 5",
+    "sitede": "Subkondral kist oluşumu.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "Subchondral cyst formation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Walther 2023, DGOU sınıflama önerileri (Cartilage)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10601568/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, instabilite bulgusu",
+    "sitede": "MR’da parçanın altındaki T2 hiperintens sıvı halkası instabiliteyi düşündürür.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "En sık instabilite bulgusu lezyon altındaki yüksek sinyalli çizgi. 40 lezyonun 9’u talusta.",
+    "alinti": "the most frequent sign being an underlying high-signal-intensity line",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "De Smet 1996, özet (Skeletal Radiol)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8848747/"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, artroskopi uyumu",
+    "sitede": "Görüntüleme evresi her zaman artroskopik bulgu ile örtüşmez.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "52 lezyonda MR doğruluğu %81; MR ağırlığı düşük gösterme eğiliminde.",
+    "alinti": "MRI had an accuracy of 81% (42 of 52) for staging of OLTs",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Lee KB 2008, özet (KSSTA)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18779951/"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Hepple 1999 tam metni (yalnız özet okundu)"
+  ]
+ },
+ {
+  "id": "beavis-lee-kalkaneal-tuber-avulsiyon-kiriklari",
+  "ad": "Beavis–Lee kalkaneal tüber avülsiyon kırıkları",
+  "sonuc": "fark var",
+  "ozet": "Tip I–III, sıklık ve risk etkenleri uyumlu. Tip IV’te küçük üçgen parçayı yalnız Aşil’in derin lifleri ayırır; bu bilgi yok. Diyabetin tespit başarısızlığına etkisinde kaynaklar çelişiyor.",
+  "maddeler": [
+   {
+    "yer": "Giriş, sıklık",
+    "sitede": "tüm kalkaneus kırıklarının ~%1–3’ü",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "%1–3; Lee serisinde %2,6 (20/764).",
+    "alinti": "constituting 1–3% of all calcaneal fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "White 2025, kalkaneal tüber avülsiyonu derlemesi (Emerg Radiol)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12701032/"
+     },
+     {
+      "ad": "Lee 2012, tam metin (Clin Orthop Surg)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360186/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş, risk etkenleri",
+    "sitede": "diyabet ve osteoporozla ilişkili",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İleri yaş, diyabet ve osteoporoz.",
+    "alinti": "risk factors such as increasing age, diabetes mellitus, and osteoporosis",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "White 2025, kalkaneal tüber avülsiyonu derlemesi (Emerg Radiol)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12701032/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş, tip sayısı",
+    "sitede": "Beavis üç tip tanımladı, Lee tip IV’ü ekledi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Lee, Beavis’in tip I–III şemasına tip IV’ü eklemiş.",
+    "alinti": "We modified this specific study through the addition of another avulsion type IV fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Lee 2012, tam metin (Clin Orthop Surg)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360186/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Basit eklem dışı “kılıf” (sleeve) avülsiyon; ince kortikal parça; yaşlı kadınlarda sık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Basit eklem dışı avülsiyon; en sık tip (8/20), yaşlı kadınlarda. İnce kortikal kabuk Beavis’i aktaran kaynakta.",
+    "alinti": "The type I fracture (8/20 cases) was the most common and likely to occur in elderly women.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Lee 2012, tam metin (Clin Orthop Surg)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360186/"
+     },
+     {
+      "ad": "Diane 2025 (Cureus)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12365938/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Böhler açısının hemen arkasından posteriora uzanan oblik kırık hattı",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "there is an oblique fracture line running posterior from just behind Bohler's angle",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Lee 2012, tam metin (Clin Orthop Surg)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360186/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II, parça boyutu",
+    "sitede": "büyük parça",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Derlemede tip I ve II daha büyük parçalar olarak geçiyor; Lee, vida için yeterli boyutta olduğunu yazıyor.",
+    "alinti": "Types I and II are larger fracture fragments, and are generally treated with screw fixation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "White 2025, kalkaneal tüber avülsiyonu derlemesi (Emerg Radiol)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12701032/"
+     },
+     {
+      "ad": "Lee 2012, tam metin (Clin Orthop Surg)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360186/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Tüberin orta üçte birinden infrabursal avülsiyon (yalnız Aşil’in yüzeyel lifleri).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı.",
+    "alinti": "Type III is the infrabursal avulsed fracture by superficial fibers from the middle third of the posterior tuberosity",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Lee 2012, tam metin (Clin Orthop Surg)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360186/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IV",
+    "sitede": "Gaga kırığı + tüberin üst kenarından ayrılan küçük üçgen parça.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Gaga biçimi var, ancak küçük üçgen parçayı tüberin üst kenarından yalnız derin lifler ayırıyor (3/20). Tip III ve IV’ün doğru tanısı MR’a bağlı.",
+    "alinti": "a small triangular fragment is separated by deep fibers only from the upper border of the tuberosity",
+    "oneri": "Gaga biçimli kırık; Aşil’in yalnız derin lifleri tüberin üst kenarından küçük üçgen bir parça ayırır (tip III ve IV tanısı için MR gerekir).",
+    "kaynaklar": [
+     {
+      "ad": "Lee 2012, tam metin (Clin Orthop Surg)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360186/"
+     },
+     {
+      "ad": "Nair 2024 (Trauma Case Rep)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456868/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, cilt",
+    "sitede": "Cilde baskı yapan deplase gaga kırıkları acildir (posterior cilt nekrozu).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Cilt gerginse hemen redüksiyon ve tespit; tedavisizse topuk arkasında nekroz riski.",
+    "alinti": "These patients are at risk for skin necrosis of the posterior heel if they are not immediately treated",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Lee 2012, tam metin (Clin Orthop Surg)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360186/"
+     },
+     {
+      "ad": "White 2025, kalkaneal tüber avülsiyonu derlemesi (Emerg Radiol)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12701032/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, tip III–IV tedavisi",
+    "sitede": "Fiksasyon kanüle vidalar, sütür köprüsü veya gergi bandı ile yapılır",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Lee, tip I–II için vida; tip III–IV için Aşil işlevi korunduğundan cerrahi dışı tedavi olabileceğini yazıyor.",
+    "alinti": "Type III and type IV fractures can be treated conservatively due to the preserved function of the Achilles tendon",
+    "oneri": "Tip III–IV, Aşil işlevi korunduğundan konservatif izlenebilir. Fiksasyon kanüle vidalar, sütür köprüsü veya gergi bandı ile yapılır",
+    "kaynaklar": [
+     {
+      "ad": "Lee 2012, tam metin (Clin Orthop Surg)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360186/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "yeni"
+   },
+   {
+    "yer": "Klinik not, tespit",
+    "sitede": "kanüle vidalar, sütür köprüsü veya gergi bandı",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kanüle vida, sütür ankoru, gergi bandı ve plak sayılıyor; sütür köprüsü olgu sunumu düzeyinde.",
+    "alinti": "Various surgical methods exist, including methods using cannulated cancellous screws, suture anchors, tension-band wiring, and plates.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Takahashi 2024, çok merkezli seri (JBJS Open Access)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11233096/"
+     },
+     {
+      "ad": "Yoshimoto 2026, sütür köprüsü olgusu (J Surg Case Rep)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13561872/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not, başarısızlık riski",
+    "sitede": "diyabetik hastalarda başarısızlık riski yüksektir",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Diyabetli 7 hastalık seride ORIF yapılan 3 hastanın 3’ünde sıyrılma. 70 hastalık çok merkezli seride ise vida başarısızlığıyla ilişkili bulunanlar sigara, deplasman miktarı ve ek destek kullanılmaması; diyabet bunlar arasında değil.",
+    "alinti": "current smoking, the extent of displacement, and the absence of augmentation were potentially associated with the failure of CCS fixation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Takahashi 2024, çok merkezli seri (JBJS Open Access)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11233096/"
+     },
+     {
+      "ad": "Choi Y 2017, diyabette kalkaneal avülsiyon (J Orthop Surg Res)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5729400/"
+     },
+     {
+      "ad": "Doany 2021, özet (JAAOS Glob Res Rev)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34860733/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     "fiksasyon başarısızlığı sıktır; sigara, fazla deplasman ve ek destek kullanılmaması riski artırabilir (Takahashi 2024)",
+     "diyabetik yetmezlik kırıklarında vida ve gergi bandı sıyrılması bildirilmiştir (küçük seri, Choi 2017)",
+     "Bugünkü ifade kalsın."
+    ]
+   }
+  ],
+  "tam_metin_gerek": [
+   "Beavis 2008 tam metni"
+  ]
+ },
+ {
+  "id": "degan-kalkaneus-anterior-cikinti-kiriklari",
+  "ad": "Degan kalkaneus anterior çıkıntı kırıkları",
+  "sonuc": "fark var",
+  "ozet": "Üç tip, mekanizma ve tedavi uyumlu. Eklemi tutup deplase olmayan kırık özgün sınıflamada yok; 2022 modifikasyonu IIIA/IIIB ayrımını getiriyor. Degan 1982’nin yalnız özeti okundu.",
+  "maddeler": [
+   {
+    "yer": "Giriş, avülsiyon",
+    "sitede": "Bifurkat bağ avülsiyonu (inversiyon + plantar fleksiyon)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İnversiyon ve plantar fleksiyon avülsiyon kırığı yapabilir; çıkıntıya bifurkat bağ tutunur.",
+    "alinti": "Inversion plantar flexion can cause avulsion fractures of the anterior process.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "AFP 2002, burkulma sanılan ayak kırıkları",
+      "url": "https://www.aafp.org/pubs/afp/issues/2002/0901/p785.html"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş, kompresyon",
+    "sitede": "kalkaneokuboid eklem kompresyonu ile oluşan",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Zorlu dorsifleksiyonda anterior çıkıntı kuboide sıkışır; çoğu kez eklem içi.",
+    "alinti": "the anterior process is pressed against the cuboid",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "AFP 2002, burkulma sanılan ayak kırıkları",
+      "url": "https://www.aafp.org/pubs/afp/issues/2002/0901/p785.html"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş, gözden kaçma",
+    "sitede": "ayak bileği burkulması sanılıp kaçırılabilir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Sıklıkla burkulma sanılıyor; Cibura serisinde %29,3 kaçırılmış.",
+    "alinti": "are commonly misdiagnosed as ankle sprains",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "AFP 2002, burkulma sanılan ayak kırıkları",
+      "url": "https://www.aafp.org/pubs/afp/issues/2002/0901/p785.html"
+     },
+     {
+      "ad": "Cibura 2022, değiştirilmiş Degan sınıflaması (BMC Musculoskelet Disord)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9615330/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Deplase olmayan, anterior çıkıntının ucunu içeren kırık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Çıkıntı ucunun deplase olmayan kırığı.",
+    "alinti": "Type I - Nondisplaced fracture of the apex of the APC.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Cibura 2022, değiştirilmiş Degan sınıflaması (BMC Musculoskelet Disord)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9615330/"
+     },
+     {
+      "ad": "Hua 2023, Degan sınıflamasını aktaran çalışma (J Int Med Res)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9983114/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Deplase, kalkaneokuboid ekleme ulaşmayan kırık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kalkaneokuboid eklemi tutmayan deplase kırık.",
+    "alinti": "a displaced fracture without the involvement of the CC joint (type II)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Cibura 2022, değiştirilmiş Degan sınıflaması (BMC Musculoskelet Disord)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9615330/"
+     },
+     {
+      "ad": "Hua 2023, Degan sınıflamasını aktaran çalışma (J Int Med Res)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9983114/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Kalkaneokuboid eklemi içeren büyük, deplase parça.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kalkaneokuboid eklemi tutan deplase kırık.",
+    "alinti": "a displaced fracture with the involvement of the CC joint (type III)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Cibura 2022, değiştirilmiş Degan sınıflaması (BMC Musculoskelet Disord)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9615330/"
+     },
+     {
+      "ad": "Hua 2023, Degan sınıflamasını aktaran çalışma (J Int Med Res)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9983114/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III, modifikasyon",
+    "sitede": "Kalkaneokuboid eklemi içeren büyük, deplase parça.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Eklemi tutup deplase olmayan kırık özgün sınıflamada yok. 2022 modifikasyonu: IIIA basamaksız, IIIB ≥2 mm eklem basamağı; I–IIIA cerrahi dışı, IIIB ORIF.",
+    "alinti": "Type III fractures were further divided into subgroups A (not displaced) and B (displaced).",
+    "oneri": "Kalkaneokuboid eklemi içeren büyük, deplase parça. 2022 modifikasyonu: IIIA deplase değil (konservatif), IIIB ≥2 mm eklem basamağı (ORIF).",
+    "kaynaklar": [
+     {
+      "ad": "Cibura 2022, değiştirilmiş Degan sınıflaması (BMC Musculoskelet Disord)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9615330/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, tip I–II",
+    "sitede": "Tip I–II çoğunlukla konservatif",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Yazarların neredeyse tümü tip I ve II’de cerrahi gerekmediğinde birleşiyor.",
+    "alinti": "almost all authors agree that surgery is not necessary for Degan type I and",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Hua 2023, Degan sınıflamasını aktaran çalışma (J Int Med Res)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9983114/"
+     },
+     {
+      "ad": "Cibura 2022, değiştirilmiş Degan sınıflaması (BMC Musculoskelet Disord)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9615330/"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not, tip III",
+    "sitede": "tip III veya semptomatik kaynamamada ORIF ya da parça eksizyonu",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Büyük deplase tip III’te ORIF; geç tanılı ve yakınması süren olgularda eksizyon yapılmış. Degan erken eksizyonu genellikle gerekli görmüyor.",
+    "alinti": "surgical treatment of type IIIB fractures using ORIF showed good results",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "ad": "Cibura 2022, değiştirilmiş Degan sınıflaması (BMC Musculoskelet Disord)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9615330/"
+     },
+     {
+      "ad": "Degan 1982, özet (JBJS Am)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7068694/"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Degan 1982 tam metni (yalnız özet okundu)"
+  ]
+ }
+]

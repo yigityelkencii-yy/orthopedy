@@ -1,0 +1,1257 @@
+[
+ {
+  "id": "hauck-ulnar-stiloid-kaynamamasi",
+  "ad": "Hauck ulnar stiloid kaynamaması",
+  "sonuc": "uyumlu",
+  "ozet": "Tipler ve tedavi özgün özetle uyumlu. Özgün özet tipleri DRUJ stabilitesine göre tanımlıyor; uç/taban yerleşimi ve TFCC bilgisi Hauck’a atıfla 2023 makalesinde yazıyor.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Ulnar stiloid kaynamamalarını DRUJ stabilitesine göre ayırır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İki tip: stabil DRUJ ile birlikte olan (tip 1) ve DRUJ subluksasyonu ile birlikte olan (tip 2).",
+    "alinti": "Type 1 is defined as a nonunion associated with a stable distal radioulnar joint.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Hauck ve ark. 1996",
+      "url": "https://europepmc.org/article/MED/8724472",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 1",
+    "sitede": "Stiloid ucunun kaynamaması; DRUJ stabil (TFCC sağlam). Semptomatikse parça eksizyonu.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Özgün özet: stabil DRUJ ile birlikte kaynamama; 11 bileğin tümünde parça eksizyonuyla yeterli ağrı giderimi. Uç yerleşimi ve TFCC'nin sağlam olması 2023 serisinde yazıyor.",
+    "alinti": "located at the tip of the styloid; the TFCC remains intact; and the DRUJ is stable",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Yu ve ark. 2023 (tip II ulnar stiloid kaynamaması)",
+      "url": "https://bmcmusculoskeletdisord.biomedcentral.com/articles/10.1186/s12891-023-06718-x",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Hauck ve ark. 1996",
+      "url": "https://europepmc.org/article/MED/8724472",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 2",
+    "sitede": "Stiloid tabanı kaynamaması ve TFCC’nin parçayla birlikte avülsiyonu → DRUJ instabilitesi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Özgün özet tip 2'yi DRUJ subluksasyonu ile birlikte kaynamama olarak tanımlıyor; taban yerleşimi ve TFCC yapışmasının bozulması 2023 serisinde yazıyor.",
+    "alinti": "occurred at the base of the styloid; and the attachment to the TFCC is disrupted, resulting in an unstable DRUJ",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Yu ve ark. 2023 (tip II ulnar stiloid kaynamaması)",
+      "url": "https://bmcmusculoskeletdisord.biomedcentral.com/articles/10.1186/s12891-023-06718-x",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Hauck ve ark. 1996",
+      "url": "https://europepmc.org/article/MED/8724472",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 2 tedavi",
+    "sitede": "ORIF veya parça eksizyonu + TFCC refiksasyonu.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "9 tip 2 bileğin büyük parçalı 3'ünde ORIF, 6'sında parça eksizyonu + TFCC'nin distal ulnaya onarımı. Öneri isteğe bağlı netleştirme.",
+    "alinti": "Three of these had large fragments that were treated by open reduction and internal fixation.",
+    "oneri": "büyük parçada ORIF; diğerlerinde parça eksizyonu + TFCC refiksasyonu.",
+    "kaynaklar": [
+     {
+      "baslik": "Hauck ve ark. 1996",
+      "url": "https://europepmc.org/article/MED/8724472",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "Distal radius kırığında ulnar stiloid kırığının tespiti rutin olarak gerekmez; DRUJ fiksasyon sonrası instabilse değerlendirilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Sistematik derleme taban kırıklarının rutin tespitini önermiyor; radius tespitinden sonra süren DRUJ instabilitesinde cerrahiyi öneriyor.",
+    "alinti": "None of the findings indicate that routinely fixating USP base fractures is beneficial.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Ulnar stiloid taban kırığı: sistematik derleme ve meta-analiz",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11666621/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": []
+ },
+ {
+  "id": "herbert-herbert-fisher-skafoid-kiriklari",
+  "ad": "Herbert (Herbert–Fisher) skafoid kırıkları",
+  "sonuc": "uyumlu",
+  "ozet": "A1–D2 tüm alt tipler AO sayfası ve hakemli derlemeyle uyumlu. Alt tiplerin 1984 makalesindeki özgün hâli görülemedi.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "başsız kompresyon vidasıyla birlikte tanımlanmıştır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "1984 özetinde çift yivli vida tekniği anlatılıyor ve bir skafoid kırığı sınıflaması öneriliyor.",
+    "alinti": "A classification of scaphoid fractures is proposed.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Herbert ve Fisher 1984",
+      "url": "https://europepmc.org/article/MED/6693468",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "A1",
+    "sitede": "Akut stabil: tüberkül kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "A1: tüberkül kırığı, stabil.",
+    "alinti": "Stable fractures include fractures of the tubercle (A1) and an incomplete fracture of the waist (A2).",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Steinmann ve Adams 2006",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2780658/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "AO Surgery Reference: karpal kemik sınıflamaları",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/carpal-bones/further-reading/classifications-for-fractures-of-carpal-bones",
+      "tur": "başvuru sayfası"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "A2",
+    "sitede": "Akut stabil: belin deplase olmayan inkomplet kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "A2: belin inkomplet kırığı, stabil.",
+    "alinti": "an incomplete fracture of the waist (A2)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Steinmann ve Adams 2006",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2780658/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "AO Surgery Reference: karpal kemik sınıflamaları",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/carpal-bones/further-reading/classifications-for-fractures-of-carpal-bones",
+      "tur": "başvuru sayfası"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "B1",
+    "sitede": "Akut instabil: distal oblik kırık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "B1: distal üçte birin oblik kırığı.",
+    "alinti": "B1 (oblique fractures of the distal third)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Steinmann ve Adams 2006",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2780658/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "AO Surgery Reference: karpal kemik sınıflamaları",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/carpal-bones/further-reading/classifications-for-fractures-of-carpal-bones",
+      "tur": "başvuru sayfası"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "B2",
+    "sitede": "Akut instabil: belin komplet kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "AO: belin komplet kırığı. Derlemeler: belin deplase veya mobil kırığı. İki ifade de kullanılıyor.",
+    "alinti": "B2 – complete waist fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference: karpal kemik sınıflamaları",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/carpal-bones/further-reading/classifications-for-fractures-of-carpal-bones",
+      "tur": "başvuru sayfası"
+     },
+     {
+      "baslik": "Steinmann ve Adams 2006",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2780658/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Clementson ve ark. 2020 (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "B3",
+    "sitede": "Akut instabil: proksimal kutup kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "B3: proksimal kutup kırığı.",
+    "alinti": "type B3 (proximal pole fractures)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Steinmann ve Adams 2006",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2780658/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "AO Surgery Reference: karpal kemik sınıflamaları",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/carpal-bones/further-reading/classifications-for-fractures-of-carpal-bones",
+      "tur": "başvuru sayfası"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "B4",
+    "sitede": "Transskafoid perilunat kırıklı çıkık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "AO ve Radiopaedia: karpusun kırıklı çıkığı; başka bir kaynakta açıkça transskafoid perilunat kırıklı çıkık olarak geçiyor.",
+    "alinti": "Type B4: trans-scaphoid perilunate fracture-dislocation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Hand Surgery Resource: skafoid kırıkları",
+      "url": "https://www.handsurgeryresource.net/fcba-scaphoid",
+      "tur": "başvuru sayfası"
+     },
+     {
+      "baslik": "AO Surgery Reference: karpal kemik sınıflamaları",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/carpal-bones/further-reading/classifications-for-fractures-of-carpal-bones",
+      "tur": "başvuru sayfası"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "B5",
+    "sitede": "Parçalı kırık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "B5: parçalı kırık.",
+    "alinti": "B5 (comminuted fractures)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Steinmann ve Adams 2006",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2780658/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "AO Surgery Reference: karpal kemik sınıflamaları",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/carpal-bones/further-reading/classifications-for-fractures-of-carpal-bones",
+      "tur": "başvuru sayfası"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "C",
+    "sitede": "Gecikmiş kaynama.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "C: 6 haftadan uzun alçı tespitinden sonra gecikmiş kaynama; süre ölçütü sitede yok (isteğe bağlı ek).",
+    "alinti": "Type C fractures are those that demonstrate delayed union after >6 weeks of plaster immobilization",
+    "oneri": "Gecikmiş kaynama (>6 hafta alçı tespitine rağmen).",
+    "kaynaklar": [
+     {
+      "baslik": "Steinmann ve Adams 2006",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2780658/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "D1",
+    "sitede": "Fibröz kaynamama.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "D1: fibröz kaynamama.",
+    "alinti": "D1 – fibrous nonunion",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference: karpal kemik sınıflamaları",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/carpal-bones/further-reading/classifications-for-fractures-of-carpal-bones",
+      "tur": "başvuru sayfası"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "D2",
+    "sitede": "Psödoartroz (sklerotik kaynamama).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "D2: sklerotik kaynamama (psödoartroz).",
+    "alinti": "D2 – sclerotic nonunion (pseudoarthrosis)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Surgery Reference: karpal kemik sınıflamaları",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/carpal-bones/further-reading/classifications-for-fractures-of-carpal-bones",
+      "tur": "başvuru sayfası"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, 1. cümle",
+    "sitede": "Herbert tüm B tiplerini instabil kabul edip cerrahi tespit önermiştir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "AO, B tiplerini akut instabil ve cerrahi endikasyonu olan grup olarak veriyor. AO ayrıca deplase olmayan B2 bel kırığının konservatif tedavi edilebileceğini yazıyor; sitedeki cümle Herbert'in görüşü olarak yazıldığı için çelişmiyor.",
+    "alinti": "All bi-cortical fractures, except for fractures of the tubercle, are considered unstable and candidates for internal fixation.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Clementson ve ark. 2020 (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "AO Surgery Reference: karpal kemik sınıflamaları",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/carpal-bones/further-reading/classifications-for-fractures-of-carpal-bones",
+      "tur": "başvuru sayfası"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, 2. cümle",
+    "sitede": "deplasman >1 mm, humpback deformite (intraskafoid açı >35°), DISI ve proksimal kutup kırıkları cerrahi için güçlü göstergelerdir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İnstabilite ölçütleri: deplasman >1 mm, DISI, lateral intraskafoid açı >35°, parçalanma, perilunat yaralanma. Proksimal kutup kırığında internal tespit öneriliyor. Aynı derleme kendi pratiğinde bel kırığı için ≥1,5 mm eşiğini kullanıyor.",
+    "alinti": "fracture displacement > 1 mm, DISI (dorsal inter-calated segment instability) scaphoid-lunate angle > 60 degrees, lateral intra-scaphoid angle > 35 degrees",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Clementson ve ark. 2020 (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Hand Surgery Resource: skafoid kırıkları",
+      "url": "https://www.handsurgeryresource.net/fcba-scaphoid",
+      "tur": "başvuru sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Herbert ve Fisher 1984 tam metni okunamadı (yayıncı sayfasında yalnız özet var): B5, D1 ve D2 bu makalede mi, Herbert'in 1990 kitabında mı tanımlandı; B2 ifadesi “complete” mi, “displaced or mobile” mı?"
+  ]
+ },
+ {
+  "id": "russe-skafoid-kirik-hatti-yonu",
+  "ad": "Russe skafoid kırık hattı yönü",
+  "sonuc": "uyumlu",
+  "ozet": "Üç patern, kuvvet yönü, vertikal oblik oranı ve cerrahi önerisi uyumlu. %35 ve %60 oranları hiçbir okunabilir kaynakta teyit edilemedi.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Kırık hattının skafoidin uzun eksenine göre yönelimine dayanır",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kırık düzleminin yönelimine göre üç tip. “Uzun eksene göre” ifadesi okunan metinlerde ayrıca geçmiyor.",
+    "alinti": "Russe classified scaphoid fractures based on fracture plane orientation into transverse, horizontal oblique and vertical oblique fractures.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Clementson ve ark. 2020 (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Horizontal oblik",
+    "sitede": "Kırık hattı yatay-oblik; kompresyon kuvveti baskın → en stabil",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Horizontal oblik kırıkta kırık hattına kompresyon kuvveti biner; daha az deplase olur.",
+    "alinti": "Compressive forces are seen at the fracture site in horizontal oblique fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Hand Surgery Resource: skafoid kırıkları",
+      "url": "https://www.handsurgeryresource.net/fcba-scaphoid",
+      "tur": "başvuru sayfası"
+     },
+     {
+      "baslik": "Rhemrev ve ark. 2011",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3051891/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Horizontal oblik oranı",
+    "sitede": "(~%35)",
+    "bulgu": "doğrulanamadı",
+    "onem": "düşük",
+    "kaynakta": "Okunabilen kaynaklarda %35 oranı bulunamadı; Russe 1960’ın özeti yok, ilk turda anılan ders sayfası açılmadı.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [],
+    "teyit": "teyit edilemedi",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Transvers",
+    "sitede": "En sık (~%60); orta stabilite.",
+    "bulgu": "doğrulanamadı",
+    "onem": "düşük",
+    "kaynakta": "Orta stabilite destekleniyor (makaslama ve kompresyon birlikte). %60 oranı okunabilen hiçbir kaynakta görülmedi.",
+    "alinti": "transverse fractures have a combination of shear and compressive forces",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Hand Surgery Resource: skafoid kırıkları",
+      "url": "https://www.handsurgeryresource.net/fcba-scaphoid",
+      "tur": "başvuru sayfası"
+     }
+    ],
+    "teyit": "teyit edilemedi",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Vertikal oblik",
+    "sitede": "Kırık hattı dikeye yakın; makaslama kuvveti → en instabil (~%5)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Vertikal oblik kırıklar yaklaşık %5 (bir derlemede <%5); en yüksek makaslama kuvveti, en az stabil tip.",
+    "alinti": "Vertical oblique fractures, which account for < 5% of scaphoid fractures, are highly unstable",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Clementson ve ark. 2020 (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Rhemrev ve ark. 2011",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3051891/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Vertikal oblik, prognoz",
+    "sitede": "kaynamama riski yüksek",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Vertikal oblik kırık çok instabil; instabilite kaynamama riskini artırıyor. Tipe göre kaynamama oranı veren kaynak görülmedi.",
+    "alinti": "fracture displacement and/or instability is correlated with prolonged time to union and increased risk of non-union",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Clementson ve ark. 2020 (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "Vertikal oblik kırıklarda konservatif tedavi yerine kompresyon vidası tercih edilebilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Vertikal oblik kırıkta çok instabil olduğu için genellikle internal tespit öneriliyor.",
+    "alinti": "are highly unstable, which is why internal fixation is generally recommended",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Clementson ve ark. 2020 (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Russe 1960 tam metni: %35 ve %60 oranları (özet yok; Ten Berg 2016, PMC4838473, otomatik okumaya kapalı)."
+  ]
+ },
+ {
+  "id": "mayo-skafoid-kirik-lokalizasyonu",
+  "ad": "Mayo skafoid kırık lokalizasyonu",
+  "sonuc": "fark var",
+  "ozet": "Kanlanma cümlesi hatalı: dorsal dal distal kutuptan değil, bel düzeyindeki dorsal sırttan girer ve proksimal kutbu besler. Bölgeler ve kaynama süreleri uyumlu; proksimal kutup oranı kaynağa göre değişiyor.",
+  "maddeler": [
+   {
+    "yer": "Giriş, kanlanma",
+    "sitede": "dorsal karpal dal → distal kutuptan girer",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Radial arterin dorsal dalları skafoide dorsal sırttan girer; kemik içi kanlanmanın %70–80’ini ve proksimal kutbun tamamını sağlar. Distal tüberkül bölgesini (%20–30) volar dallar besler. Steinmann 2006 giriş yerini bel düzeyindeki dorsal sırt olarak veriyor; Garg 2011: belde %79, belin distalinde %14, proksimalinde %7. Kanlanmanın retrograd olması doğru.",
+    "alinti": "Seventy to eight percent of the intraosseous vascularity and the entire proximal pole is from branches of the radial artery entering through the dorsal ridge.",
+    "oneri": "radial arterin dorsal karpal dalı bel düzeyindeki dorsal sırttan girip proksimal kutbu besler; distal kutbu tüberkül bölgesinden giren volar dallar besler",
+    "kaynaklar": [
+     {
+      "baslik": "Gelberman ve Menon 1980",
+      "url": "https://europepmc.org/article/MED/7430591",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Steinmann ve Adams 2006",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2780658/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Clementson ve ark. 2020 (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Garg ve ark. 2011",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3051129/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Bölge listesi",
+    "sitede": "Anatomik bölgeye göre ayırım",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Beş bölge: tüberkül, distal eklem yüzü, distal üçte bir, bel, proksimal kutup.",
+    "alinti": "1: Distal articular surface | 2: Tuberosity | 3: Distal third | 4: Waist (middle third) | 5: Proximal pole",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Inci ve ark. 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13816475/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Rhemrev ve ark. 2011",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3051891/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tüberkül",
+    "sitede": "Distal kutbun volar çıkıntısı; ekstraartiküler, iyi kaynar.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tüberkülün radiovolar ucunun avülsiyonu; eklem tutulumu yok ya da çok az, konservatif tedaviyle sorunsuz iyileşir.",
+    "alinti": "An avulsion of the radio-volar tip of the tuberosity with non or minimal articular involvement is the most common among this fracture type",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Clementson ve ark. 2020 (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Distal eklem yüzü",
+    "sitede": "Skafotrapeziotrapezoidal eklem yüzü.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Skafoid distalde trapezium ve trapezoid ile eklemleşir; Mayo sınıflamasında “distal articular surface” ayrı bölgedir.",
+    "alinti": "It articulates distally with the trapezium and trapezoid",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Hand Surgery Resource: skafoid kırıkları",
+      "url": "https://www.handsurgeryresource.net/fcba-scaphoid",
+      "tur": "başvuru sayfası"
+     },
+     {
+      "baslik": "Inci ve ark. 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13816475/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Distal üçte bir",
+    "sitede": "Kaynama süresi ~6–8 hafta.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Distal kutupta 6–8 hafta. Clementson 2020 distal kırıkta 4–6 hafta tespit yeterli diyor.",
+    "alinti": "distal pole fractures heal fastest (usually within 6-8 weeks of cast immobilization)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Hand Surgery Resource: skafoid kırıkları",
+      "url": "https://www.handsurgeryresource.net/fcba-scaphoid",
+      "tur": "başvuru sayfası"
+     },
+     {
+      "baslik": "Clementson ve ark. 2020 (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Bel",
+    "sitede": "En sık (~%65–70); kaynama ~8–12 hafta.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Bel: üçte iki (Clementson), %70 (Rhemrev), yaklaşık %65 (Hand Surgery Resource). Kaynama 8–12 hafta (Hand Surgery Resource).",
+    "alinti": "Fractures in the waist area account for two-thirds of all scaphoid fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Clementson ve ark. 2020 (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Rhemrev ve ark. 2011",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3051891/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Hand Surgery Resource: skafoid kırıkları",
+      "url": "https://www.handsurgeryresource.net/fcba-scaphoid",
+      "tur": "başvuru sayfası"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Proksimal kutup, oran",
+    "sitede": "~%10–20",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "düşük",
+    "kaynakta": "%5–10 (Clementson 2020), %10 (Rhemrev 2011), %15 (Hand Surgery Resource), %20 (Okoro 2023).",
+    "alinti": "while 5–10% occur in the proximal third",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Clementson ve ark. 2020 (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Rhemrev ve ark. 2011",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3051891/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Okoro ve ark. 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10381215/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Hand Surgery Resource: skafoid kırıkları",
+      "url": "https://www.handsurgeryresource.net/fcba-scaphoid",
+      "tur": "başvuru sayfası"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru",
+    "secenekler": [
+     "~%10–20 (sitedeki hâli kalsın)",
+     "~%5–20 (okunan kaynakların tümünü kapsar)"
+    ]
+   },
+   {
+    "yer": "Proksimal kutup, prognoz",
+    "sitede": "kaynama süresi uzun, AVN riski en yüksek → genellikle cerrahi (dorsal yaklaşım).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kaynama 12–24 hafta (Hand Surgery Resource), ortalama 3–6 ay (Steinmann 2006). Proksimal kutupta genellikle dorsal yaklaşım öneriliyor (Clementson 2020). Öneri isteğe bağlı ek.",
+    "alinti": "proximal pole fractures are the slowest, usually requiring 12-24 weeks",
+    "oneri": "kaynama süresi uzun (~12–24 hafta), AVN riski en yüksek → genellikle cerrahi (dorsal yaklaşım).",
+    "kaynaklar": [
+     {
+      "baslik": "Hand Surgery Resource: skafoid kırıkları",
+      "url": "https://www.handsurgeryresource.net/fcba-scaphoid",
+      "tur": "başvuru sayfası"
+     },
+     {
+      "baslik": "Clementson ve ark. 2020 (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Steinmann ve Adams 2006",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2780658/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "Skafoid kaynamama ilerleyici artrite (SNAC) gider",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Skafoid kaynamamasında dejeneratif değişiklikler öngörülebilir bir sırayla gelişiyor.",
+    "alinti": "The results showed a high frequency of degenerative changes occurring in a predictable sequence.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Vender ve ark. 1987",
+      "url": "https://europepmc.org/article/MED/3611645",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Clementson ve ark. 2020 (EFORT Open Rev)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": []
+ },
+ {
+  "id": "watson-slac-ve-snac-el-bilegi",
+  "ad": "Watson SLAC ve SNAC el bileği",
+  "sonuc": "fark var",
+  "ozet": "SLAC evreleri uyumlu. Evre III’te proksimal sıra karpektomi önerisi düzeltilmeli. SNAC evre II tanımında kaynaklar çelişiyor; SNAC kaynağı (Vender 1987) sitede yok.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Radiolunat eklem tipik olarak korunur.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Radiolunat eklemin korunduğu doğru. Vender 1987, skafoid kaynamamasında radius ile proksimal skafoid parçası arasındaki eklemin de korunduğunu yazıyor.",
+    "alinti": "The radius-proximal scaphoid fragment joint and the radiolunate joint were consistently spared from degenerative changes, even with severe arthritis.",
+    "oneri": "Radiolunat eklem tipik olarak korunur; SNAC’ta radius ile proksimal skafoid parçası arasındaki eklem de korunur.",
+    "kaynaklar": [
+     {
+      "baslik": "Vender ve ark. 1987",
+      "url": "https://europepmc.org/article/MED/3611645",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "PMC3658680 (SLAC/SNAC, skafoidi koruyan girişim)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3658680/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Tischler ve ark. 2014",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4141341/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "SLAC I",
+    "sitede": "Radial stiloid–skafoid artriti.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Radial stiloid ile skafoid arasındaki eklem.",
+    "alinti": "In stage I, degenerative arthritic changes are limited to the tip of the radial styloid and the distal pole of the scaphoid.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Maris ve ark. 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11127752/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Bouredoucen 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13653879/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "SLAC II",
+    "sitede": "Tüm radioskafoid eklem artriti.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Radioskafoid eklemin tamamı.",
+    "alinti": "Stage II involves the entire radioscaphoid joint, and in stage III, degeneration progresses to the capitolunate joint.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Maris ve ark. 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11127752/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Tischler ve ark. 2014",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4141341/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "SLAC III",
+    "sitede": "Kapitolunat (midkarpal) artrit; kapitatum proksimale migre olur.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Radioskafoid ve kapitolunat artrit; kapitatum skafolunat ayrışmanın bıraktığı boşluğa proksimale göç eder.",
+    "alinti": "This allows the capitate to migrate proximally, displacing the lunate ulnarward",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Tischler ve ark. 2014",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4141341/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Maris ve ark. 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11127752/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "SLAC IV",
+    "sitede": "Pankarpal artrit, radiolunat eklem dahil.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Watson ve Ballet’in özgün sınıflaması üç evreli. Evre IV’ü Peterson–Szabo ile Weiss–Rodner ekledi; sitedeki “(Weiss)” doğru ama eksik atıf.",
+    "alinti": "Weiss KE and Rodner CM [2] added stage IV to include pancarpal arthritis",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Maris ve ark. 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11127752/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "SNAC kaynağı",
+    "sitede": "skafoid kaynamamasına bağlı ilerlemiş kollaps (SNAC) artritinin evreleri.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "SNAC evreleri Vender ve ark. 1987’ye ait; sitede yalnız Watson ve Ballet 1984 var. Künye: Vender MI, Watson HK, Wiener BD, Black DM. Degenerative change in symptomatic scaphoid nonunion. J Hand Surg Am. 1987;12(4):514–519.",
+    "alinti": "originally described scaphoid nonunion advanced collapse (SNAC) in 1987",
+    "oneri": "skafoid kaynamamasına bağlı ilerlemiş kollaps (SNAC; Vender ve ark. 1987) artritinin evreleri.",
+    "kaynaklar": [
+     {
+      "baslik": "Maris ve ark. 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11127752/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Vender ve ark. 1987",
+      "url": "https://europepmc.org/article/MED/3611645",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "SNAC I",
+    "sitede": "Radial stiloid–distal skafoid parçası artriti.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Radial stiloid ile distal skafoid parçası.",
+    "alinti": "Stage I involves the radial styloid and the distal scaphoid fragment.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Maris ve ark. 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11127752/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "SNAC II",
+    "sitede": "I + skafokapitat artrit.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Skafokapitat: Maris 2024 ve Okoro 2023 (siteyle aynı). Proksimal/tüm radioskafoid: PMC3658680 (Vender’e atıfla), Bouredoucen 2026, Aita 2016. Vender 1987 özeti radius–proksimal parça ekleminin korunduğunu yazıyor; bu, skafokapitat tanımını destekler. Vender’in evre tanımı özette yok.",
+    "alinti": "Stage II involves the proximal scaphoid and the capitate",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Maris ve ark. 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11127752/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Okoro ve ark. 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10381215/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "PMC3658680 (SLAC/SNAC, skafoidi koruyan girişim)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3658680/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Bouredoucen 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13653879/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Aita ve ark. 2016 (randomize çalışma)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5091091/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Vender ve ark. 1987",
+      "url": "https://europepmc.org/article/MED/3611645",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru",
+    "secenekler": [
+     "I + skafokapitat artrit. (sitedeki hâli kalsın; Vender özetindeki bulguyla tutarlı)",
+     "I + skafokapitat artrit (bazı kaynaklarda evre II, tüm radioskafoid eklem artriti olarak tanımlanır)."
+    ]
+   },
+   {
+    "yer": "SNAC III",
+    "sitede": "Periskafoid artrit + kapitolunat artrit.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "2024 derlemesi: radioskafoid, skafokapitat ve kapitolunat eklemler. Orthobullets periskafoid artroz yazıyor, proksimal lunat ve kapitatumun korunabileceğini ekliyor.",
+    "alinti": "in stage III, the radioscaphoid, scaphocapitate, and capitolunate joints are affected",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Maris ve ark. 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11127752/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, evre I",
+    "sitede": "Evre I’de radial stiloidektomi ± rekonstrüksiyon",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Evre I'de radial stiloidektomi ve mümkünse skafoid stabilizasyonu.",
+    "alinti": "Patients in stage I should undergo reconstructive surgery, such as the correction of the scaphoid non-union",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Aita ve ark. 2016 (randomize çalışma)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5091091/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Bouredoucen 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13653879/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, evre II–III",
+    "sitede": "evre II–III’te proksimal sıra karpektomi (kapitatum başı sağlamsa) veya skafoid eksizyonu + dört köşe artrodez",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Evre III tanımı gereği kapitolunat artrit içerir ve kapitolunat tutulum PRC’ye kontrendikasyondur (Aita 2016, Bouredoucen 2026); evre II üstünde önerilmez (Gvozdenovic 2023). PRC’nin asıl yeri, lunat fossa ve kapitatum başı korunmuş evre II (Maris 2024). Evre III’te yalnız kapitatum yüzeyini yenileyen ya da interpozisyonlu PRC varyantları anılıyor. Karşı görüş: Bouredoucen 2026, seçilmiş hastalarda PRC sonuçlarının iyi olabildiğini de aktarıyor.",
+    "alinti": "Those who have radiographic changes of lunocapitate joint (stage III) cannot undergo carpectomy, only partial wrist arthrodesis.",
+    "oneri": "evre II’de proksimal sıra karpektomi (kapitatum başı ve lunat fossa sağlamsa) veya skafoid eksizyonu + dört köşe artrodez; evre III’te kapitolunat artrit nedeniyle standart proksimal sıra karpektomi önerilmez, skafoid eksizyonu + dört köşe artrodez tercih edilir",
+    "kaynaklar": [
+     {
+      "baslik": "Aita ve ark. 2016 (randomize çalışma)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5091091/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Bouredoucen 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13653879/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "Gvozdenovic ve ark. 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10498579/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Maris ve ark. 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11127752/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not, evre IV",
+    "sitede": "evre IV’te total el bileği artrodezi veya artroplastisi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Radiolunat eklem tutulduysa dört köşe artrodez uygun değil; total el bileği artrodezi veya artroplasti.",
+    "alinti": "Patients in stage IV have the best treatment option in salvage surgeries, such as total fusion",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Aita ve ark. 2016 (randomize çalışma)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5091091/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Vender 1987 tam metni: evre II’nin özgün tanımı (özet evreleri vermiyor)."
+  ]
+ },
+ {
+  "id": "herzberg-perilunat-cikiklari-radyolojik",
+  "ad": "Herzberg perilunat çıkıkları (radyolojik)",
+  "sonuc": "fark var",
+  "ozet": "Evreler, 90° eşiği, enükleasyon terimi ve oranlar uyumlu. Evre IIA’da lunatın radiusun lunat fossasından volare çıktığı yazılmamış.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Lunatın radiusla ilişkisine göre perilunat çıkık ve kırıklı çıkıkların radyolojik sınıflaması.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Lunat radiusla eklemleşmeyi sürdürüyorsa evre I, radiustan çıkmışsa evre II.",
+    "alinti": "stage I (lunate in the lunate fossa of the radius) and stage II (subluxated or fully dislocated)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Lima ve ark. 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12032312/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Herzberg ve ark. 1993",
+      "url": "https://europepmc.org/article/MED/8228045",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre I",
+    "sitede": "Lunat radius distal ucunda normal yerinde; kapitatum dorsale çıkmış (perilunat çıkık).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Lunat radius altında yerinde; kapitatum lunattan dorsale çıkmış (Mayfield I–III). Özgün seride 166 olgunun 161'i dorsal, 5'i palmar.",
+    "alinti": "Herzberg stage I refers to dorsal dislocation of the capitate from the lunate (Mayfield I-III).",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Jagiella-Lodise ve ark. 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11826821/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Çolak ve ark. 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6136336/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Lee ve Elfar 2015 (Herzberg 2000 şekli izinle)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4514919/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre IIA",
+    "sitede": "Lunat volarde döner ancak 90°’den az (<90°).",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Evre II’nin ölçütü lunatın radiusun lunat fossasından çıkması/sublukse olması; IIA’da volar rotasyon <90°, IIB’de >90°. Sitede yalnız rotasyon yazdığı için evre I ile IIA’yı ayıran ölçüt eksik. Kaynaklar “subluxated” ve “dislocated” sözcüklerini birlikte kullanıyor.",
+    "alinti": "lunate is displaced to the palmar side with rotation of lunate of less than 90°",
+    "oneri": "Lunat radiusun lunat fossasından volare yer değiştirmiş (sublukse/çıkık); volar rotasyonu <90°.",
+    "kaynaklar": [
+     {
+      "baslik": "Çolak ve ark. 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6136336/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Jagiella-Lodise ve ark. 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11826821/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "AOJ: volar lunat çıkığı olgusu",
+      "url": "https://aoj.amegroups.org/article/view/6121/html",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Lima ve ark. 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12032312/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre IIB",
+    "sitede": "Lunat >90° dönmüş ve volarde çıkmış (lunat çıkığı, enükleasyon).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Lunat rotasyonu >90° ya da enükleasyon: terim Herzberg’in 2000 tarihli makalesinden izinle alınan şeklin alt yazısında geçiyor.",
+    "alinti": "stage IIB with >90°fof lunate rotation, or enucleation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Lee ve Elfar 2015 (Herzberg 2000 şekli izinle)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4514919/",
+      "tur": "hakemli derleme (tam metin)"
+     },
+     {
+      "baslik": "AOJ: volar lunat çıkığı olgusu",
+      "url": "https://aoj.amegroups.org/article/view/6121/html",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, tanı",
+    "sitede": "perilunat yaralanmaların yaklaşık dörtte biri ilk başvuruda kaçırılmıştır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "7 merkezden 166 olgu; 41'inde (%25) tanı başta kaçırılmış.",
+    "alinti": "The diagnosis was missed initially in 41 cases (25%).",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Herzberg ve ark. 1993",
+      "url": "https://europepmc.org/article/MED/8228045",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not, patern",
+    "sitede": "Transskafoid perilunat kırıklı çıkık en sık greater arc paternidir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Dorsal transskafoid perilunat kırıklı çıkık, dorsal perilunat kırıklı çıkıkların %96'sı ve tüm serinin %61'i.",
+    "alinti": "represented 96% of the dorsal perilunate fracture-dislocations and 61% of the whole series",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Herzberg ve ark. 1993",
+      "url": "https://europepmc.org/article/MED/8228045",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Okoro ve ark. 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10381215/",
+      "tur": "hakemli derleme (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Herzberg 1993 tam metni okunamadı; IIA’da “subluksasyon” mu “çıkık” mı yazdığı yalnız ikincil kaynaklardan biliniyor."
+  ]
+ }
+]

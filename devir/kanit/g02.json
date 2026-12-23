@@ -1,0 +1,1530 @@
+[
+ {
+  "id": "holstein-lewis-kirigi",
+  "ad": "Holstein–Lewis kırığı",
+  "sonuc": "fark var",
+  "ozet": "Kırık tanımı, deplasman yönü ve düzelme oranı uyumlu. Radial felç oranı (%22) ve sinir kesilme olasılığı eklenmeli.",
+  "maddeler": [
+   {
+    "yer": "Tanım",
+    "sitede": "Humerus distal 1/3 spiral-oblik kırığı",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Distal humerus/distal üçte bir şaftın basit spiral kırığı. Kaynaklar 'spiral' diyor; 'oblik' sözcüğü görülmedi.",
+    "alinti": "a spiral fracture that occurs in the shaft of the humerus at its distal third",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Holstein-Lewis Fracture With Radial Palsy: A Case Report (Cureus 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11055539/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Deplasman yönü",
+    "sitede": "laterale ve proksimale deplase olur",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Radiopaedia: distal parça radiale deplase. LITFL: distal parça (proksimale) deplase, proksimal ucu radial tarafa sapmış. Yön aynı; LITFL sapan ucun distal parçanın proksimal ucu olduğunu belirtiyor.",
+    "alinti": "The distal fragment of bone consistently exhibits proximal displacement, with its proximal end displaying radial deviation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Holstein-Lewis Fracture With Radial Palsy: A Case Report (Cureus 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11055539/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Sinirin tespit yeri",
+    "sitede": "lateral intermusküler septumun radial siniri tespit ettiği bölgede",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Radial sinir distal humerusta lateral intermusküler septumu delerken kemiğe komşu ve hareketi kısıtlıdır.",
+    "alinti": "describing a typical distal-third spiral fracture that caused nerve entrapment at the lateral intermuscular septum",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "When the Nerve Lies Between the Fragments (J Orthop Case Rep 2026)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13348480/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "İlişki – sinir hasarı",
+    "sitede": "Radial sinir hasarı (nöropraksi > aksonotmezis); sinir kırık hattına sıkışabilir.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Ekholm 2008 (27 Holstein–Lewis kırığı): akut radial felç %22, diğer şaft kırıklarında %8. Kapalı kırıkların çoğu nöropraksi, laserasyon %12 (PMC13476691). Aksonotmezis sıralaması okunan kaynaklarda yok. Çocuklarda bu risk artışı gösterilmemiş (PMID 34028376).",
+    "alinti": "associated with an increased risk of acute radial nerve palsy compared with other types of humeral shaft fractures, 22% versus 8%",
+    "oneri": "Akut radial sinir felci (%22; diğer humerus şaft kırıklarında %8). Kapalı kırıkta hasar çoğunlukla nöropraksidir; sinir kırık hattına sıkışabilir veya kesilebilir.",
+    "kaynaklar": [
+     {
+      "baslik": "Ekholm 2008 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18978544/",
+      "tur": "PubMed"
+     },
+     {
+      "baslik": "Outcome of Radial Nerve Palsy in Closed Humeral Shaft Fractures (2026)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13476691/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Primary Radial Nerve Lesions in Humerus Shaft Fractures (J Clin Med 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11012818/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – düzelme oranı",
+    "sitede": "spontan düzelme ~%70–90",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Shao 2005: konservatif izlemde spontan düzelme %70,7, genel düzelme %88,1. Güncel eğitim derlemesi primer felçte >%90 veriyor.",
+    "alinti": "with spontaneous recovery reaching 70.7% (411 of 581) in patients treated conservatively",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Shao 2005 – sistematik derleme özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16326879/",
+      "tur": "PubMed"
+     },
+     {
+      "baslik": "Treatment of adult patients with a humeral shaft fracture (Acta Orthop 2026)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12994134/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – eksplorasyon",
+    "sitede": "Kapalı redüksiyon sonrası gelişen parezi, açık kırık",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "2013 serisi açık kırık, redükte edilemeyen kırık, eşlik eden damar yaralanması ve manipülasyon sonrası gelişen felçte erken eksplorasyon öneriyor; başka kaynaklar sekonder felçte de gözlemi savunuyor. Sitedeki 'tartışılır' ifadesi bu durumla bağdaşıyor.",
+    "alinti": "in case of open fractures of the humeral shaft, irreducible fractures or unacceptable reduction, associated vascular injuries, radial nerve palsy after",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Korompilias 2013 – özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23352153/",
+      "tur": "PubMed"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – penetran yaralanma",
+    "sitede": "penetran yaralanmada sinir eksplorasyonu tartışılır",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Penetran yaralanma cerrahi tespit endikasyonları arasında; aynı kaynak primer felçte tespit yapılırken sinirin de açılmasını aktarıyor. Eksplorasyon için dolaylı destek.",
+    "alinti": "penetrating injuries and gunshot wounds",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Primary Radial Nerve Lesions in Humerus Shaft Fractures (J Clin Med 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11012818/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Künye E14",
+    "sitede": "",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Künye doğru. Crossref ikinci yazarı 'Lewis Gwilym B.' veriyor; PubMed'deki 'GM' kayıt farkı.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Holstein & Lewis 1963 – PubMed kaydı",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14069777/",
+      "tur": "PubMed"
+     },
+     {
+      "baslik": "Crossref künyesi",
+      "url": "https://api.crossref.org/works/10.2106/00004623-196345070-00004",
+      "tur": "künye"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Holstein & Lewis 1963 tam metni açılamadı; tanım ikincil kaynaklardan okundu."
+  ]
+ },
+ {
+  "id": "jupiter-mehne-distal-humerus-kiriklari",
+  "ad": "Jupiter–Mehne distal humerus kırıkları",
+  "sonuc": "fark var",
+  "ozet": "İki kolonlu altı desen doğru; multiplan T eklenmemeli. Tek kolon, kapitellum, troklea ve eklem dışı gruplar hakemli kaynakta teyit edilemedi.",
+  "maddeler": [
+   {
+    "yer": "Tanım",
+    "sitede": "Distal humerusu medial ve lateral kolon + troklear bağlantı “üçgeni” olarak ele alan, kolon temelli sınıflama.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Özgün özet iki kolon ve onları bağlayan trokleayı esas alıyor; PMC5721336 bunu frontal düzlemde üçgen yapı olarak tanımlıyor.",
+    "alinti": "divided into two skeletal columns held together by the trochlea",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Jupiter & Mehne 1992 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1630966/",
+      "tur": "PubMed"
+     },
+     {
+      "baslik": "Challenges and Solutions in Management of Distal Humerus Fractures (Open Orthop J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721336/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "İntraartiküler tek kolon",
+    "sitede": "Medial veya lateral kolon kırığı (yüksek/alçak).",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Hakemli iki kaynak şemayı yalnız iki kolonlu altı desenle aktarıyor. Tek kolon (yüksek/alçak, medial/lateral) grubu yalnız wikidoc'ta görüldü; özgün tam metin açılamadı.",
+    "alinti": "Jupiter and Mehne classification of two column injuries",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Challenges and Solutions in Management of Distal Humerus Fractures (Open Orthop J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721336/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Surgical interventions for treating distal humeral fractures in adults (Cochrane 2013)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12229738/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Jupiter and Mehne Classification (wikidoc)",
+      "url": "https://wikidoc.org/index.php/Jupiter_and_Mehne_Classification",
+      "tur": "wiki (tek başına dayanak değil)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru",
+    "secenekler": [
+     "Satır aynen kalsın (özgün şemanın tamamı; tam metinle teyit gerekir).",
+     "Tabloya yalnız iki kolonlu altı desen alınsın; tek kolon kırıkları için Milch kaydına yönlendirilsin."
+    ]
+   },
+   {
+    "yer": "İntraartiküler iki kolon – desenler",
+    "sitede": "T (yüksek/alçak), Y, H, lambda (medial/lateral) desenleri",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Hakemli iki kaynak sitedeki altı deseni aynen sayıyor. 'Multiplan T' yalnız Orthobullets'ta var; sistemin altı ana deseni arasında geçmiyor.",
+    "alinti": "In all, there are 6 main patterns in this system, comprising high and low “T”, “Y”, “H” and medial and lateral Lambda",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Challenges and Solutions in Management of Distal Humerus Fractures (Open Orthop J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721336/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Surgical interventions for treating distal humeral fractures in adults (Cochrane 2013)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12229738/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Distal Humerus Fractures",
+      "url": "https://www.orthobullets.com/trauma/1017/distal-humerus-fractures",
+      "tur": "Orthobullets"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "İki kolon – alçak desenler",
+    "sitede": "“alçak” desenlerde troklea parçası küçüktür, fiksasyon zordur",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Alçak desenlerde parçalar küçük, tespit zor; avasküler nekroz riski de artıyor.",
+    "alinti": "often consist of many smaller fragments which are not only more difficult to reduce and hold",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Challenges and Solutions in Management of Distal Humerus Fractures (Open Orthop J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721336/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Neglected Bicondylar Fracture of the Distal Humerus… (Cureus 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11227293/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Distal Humerus Fractures",
+      "url": "https://www.orthobullets.com/trauma/1017/distal-humerus-fractures",
+      "tur": "Orthobullets"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Kapitellum",
+    "sitede": "Koronal düzlem kapitellum/troklea kırıkları.",
+    "bulgu": "doğrulanamadı",
+    "onem": "orta",
+    "kaynakta": "Kapitellum yalnız wikidoc listesinde görüldü (sitedekiyle aynı). Özgün özet yalnız eklem içi kırıklardan söz ediyor; hakemli kaynaklar şemayı altı iki kolonlu desenle veriyor.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Jupiter & Mehne 1992 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1630966/",
+      "tur": "PubMed"
+     },
+     {
+      "baslik": "Jupiter and Mehne Classification (wikidoc)",
+      "url": "https://wikidoc.org/index.php/Jupiter_and_Mehne_Classification",
+      "tur": "wiki (tek başına dayanak değil)"
+     }
+    ],
+    "teyit": "teyit edilemedi",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Troklea",
+    "sitede": "İzole troklea kırıkları (nadir).",
+    "bulgu": "doğrulanamadı",
+    "onem": "orta",
+    "kaynakta": "Troklea yalnız wikidoc listesinde görüldü (sitedekiyle aynı). Özgün özet yalnız eklem içi kırıklardan söz ediyor; hakemli kaynaklar şemayı altı iki kolonlu desenle veriyor.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Jupiter & Mehne 1992 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1630966/",
+      "tur": "PubMed"
+     },
+     {
+      "baslik": "Jupiter and Mehne Classification (wikidoc)",
+      "url": "https://wikidoc.org/index.php/Jupiter_and_Mehne_Classification",
+      "tur": "wiki (tek başına dayanak değil)"
+     }
+    ],
+    "teyit": "teyit edilemedi",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Eklem dışı – intrakapsüler",
+    "sitede": "Transkolumnar kırıklar (yüksek/alçak, ekstansiyon/fleksiyon, abdüksiyon/addüksiyon).",
+    "bulgu": "doğrulanamadı",
+    "onem": "orta",
+    "kaynakta": "Transkolumnar (eklem dışı–intrakapsüler) grup yalnız wikidoc listesinde görüldü (sitedekiyle aynı). Özgün özet yalnız eklem içi kırıklardan söz ediyor; hakemli kaynaklar şemayı altı iki kolonlu desenle veriyor.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Jupiter & Mehne 1992 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1630966/",
+      "tur": "PubMed"
+     },
+     {
+      "baslik": "Jupiter and Mehne Classification (wikidoc)",
+      "url": "https://wikidoc.org/index.php/Jupiter_and_Mehne_Classification",
+      "tur": "wiki (tek başına dayanak değil)"
+     }
+    ],
+    "teyit": "teyit edilemedi",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Eklem dışı – ekstrakapsüler",
+    "sitede": "Medial veya lateral epikondil kırıkları.",
+    "bulgu": "doğrulanamadı",
+    "onem": "düşük",
+    "kaynakta": "Epikondil (ekstrakapsüler) grubu yalnız wikidoc listesinde görüldü (sitedekiyle aynı). Özgün özet yalnız eklem içi kırıklardan söz ediyor; hakemli kaynaklar şemayı altı iki kolonlu desenle veriyor.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Jupiter & Mehne 1992 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1630966/",
+      "tur": "PubMed"
+     },
+     {
+      "baslik": "Jupiter and Mehne Classification (wikidoc)",
+      "url": "https://wikidoc.org/index.php/Jupiter_and_Mehne_Classification",
+      "tur": "wiki (tek başına dayanak değil)"
+     }
+    ],
+    "teyit": "teyit edilemedi",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "H deseni",
+    "sitede": "“H” ve alçak “T” desenleri (özellikle yaşlı ve osteoporotik) primer total dirsek artroplastisi tartışmasına yol açar.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "H ve alçak desenlerde küçük parça, zor tespit ve avasküler nekroz riski. McKee 2009: >65 yaşta stabil tespite uygun olmayan karmaşık kırıkta TDA tercih edilen seçenek. TDA'yı doğrudan bu iki desene bağlayan kaynak görülmedi.",
+    "alinti": "Low fractures and fractures of an “H” configuration often consist of many smaller fragments",
+    "oneri": "“H” ve alçak “T” desenlerinde parçalar küçüktür, tespit zordur ve avasküler nekroz riski artar; yaşlıda stabil tespit yapılamayan parçalı kırıklarda primer total dirsek artroplastisi seçenektir.",
+    "kaynaklar": [
+     {
+      "baslik": "Challenges and Solutions in Management of Distal Humerus Fractures (Open Orthop J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721336/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "McKee 2009 – randomize çalışma özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18823799/",
+      "tur": "PubMed"
+     },
+     {
+      "baslik": "Distal Humerus Fractures",
+      "url": "https://www.orthobullets.com/trauma/1017/distal-humerus-fractures",
+      "tur": "Orthobullets"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – plaklama",
+    "sitede": "İki kolon kırıklarında paralel veya ortogonal çift plak; troklear parçanın uzun vidalarla kilitlenmesi (O’Driscoll prensipleri) önerilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "O'Driscoll: distal parçadaki tespiti en üste çıkarmak; medial ve lateral plaklardan geçen vidaların distal parçalarda birbirine kenetlenmesi. Paralel ve ortogonal plaklamada klinik sonuçlar benzer bulunmuş.",
+    "alinti": "The screws in the distal fragments should lock together by interdigitation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Challenges and Solutions in Management of Distal Humerus Fractures (Open Orthop J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721336/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Künye E15",
+    "sitede": "",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Jupiter JB, Mehne DK. Orthopedics 1992 Jul;15(7):825–833 künyesi AO kaynakçasıyla aynı.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Jupiter & Mehne 1992 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1630966/",
+      "tur": "PubMed"
+     },
+     {
+      "baslik": "Crossref künyesi",
+      "url": "https://api.crossref.org/works/10.3928/0147-7447-19920701-07",
+      "tur": "künye"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Jupiter & Mehne 1992 (Orthopedics 15:825–833) sınıflama tablosu: tek kolon, kapitellum, troklea ve eklem dışı gruplar var mı?"
+  ]
+ },
+ {
+  "id": "milch-kondil-kiriklari-eriskin-ve-pediatrik",
+  "ad": "Milch kondil kırıkları (erişkin ve pediatrik)",
+  "sonuc": "fark var",
+  "ozet": "Tip I/II hatları doğru. Tanım cümlesi troklear oluk ile lateral troklear sırtı eş yazıyor (hata). Tip II için Salter–Harris II derlemelerin çoğuyla uyumlu; medial kondilde hatlar ayna görüntüsü.",
+  "maddeler": [
+   {
+    "yer": "Tanım – anatomik işaret",
+    "sitede": "Humerus kondil kırıkları, kırık hattının troklear oluğun (lateral troklear sırt) lateralinden mi medialinden mi geçtiğine göre ayrılır.",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Troklear oluk ile lateral troklear sırt (trokleanın lateral duvarı) ayrı yapılardır; site ikisini eş yazıyor. Milch'te ayırt edici olan lateral duvarın parçada mı humerusta mı kaldığıdır. Lateral kondilde tip I oluğun lateralinden geçer, tip II oluğa girer.",
+    "alinti": "The lateral 2/3 of the trochlea containing trochlear groove, lateral trochlear ridge along with capitellum formed the lateral articular fragment",
+    "oneri": "Humerus kondil kırıkları, lateral troklear sırtın humerusta mı kaldığına yoksa kırık parçada mı olduğuna göre ayrılır.",
+    "kaynaklar": [
+     {
+      "baslik": "Isolated Fracture Dislocation of Medial Humeral Condyle (Indian J Orthop 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8275706/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Diagnosis, management and complications of distal humerus lateral condyle fractures in children (Shoulder Elbow 2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5851120/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Distal Humerus Fractures",
+      "url": "https://www.orthobullets.com/trauma/1017/distal-humerus-fractures",
+      "tur": "Orthobullets"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Milch I – hat ve stabilite",
+    "sitede": "Kırık hattı troklear oluğun lateralinden (kapitello-troklear oluktan) geçer; lateral troklear sırt sağlam → dirsek stabil.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Hat troklear oluğun lateralinden kapitulotroklear oluğa geçer, stabil; sırt sağlam. Çocukta hat kapitellum ossifikasyon merkezinden geçer.",
+    "alinti": "the fracture line courses lateral to the trochlea and passes through the capitello-trochlear groove",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Complex pediatric elbow injury (BMC Musculoskelet Disord 2005)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1079861/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Diagnosis, management and complications of distal humerus lateral condyle fractures in children (Shoulder Elbow 2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5851120/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Distal Humerus Fractures",
+      "url": "https://www.orthobullets.com/trauma/1017/distal-humerus-fractures",
+      "tur": "Orthobullets"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Milch I – Salter–Harris",
+    "sitede": "Lateral kondilde Salter–Harris IV’e karşılık gelir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Radiopaedia ve RCH: Salter–Harris IV eşdeğeri.",
+    "alinti": "the fracture line courses lateral to the trochlear groove representing a Salter–Harris type IV fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Diagnosis, management and complications of distal humerus lateral condyle fractures in children (Shoulder Elbow 2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5851120/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Common Paediatric Elbow Injuries (Open Orthop J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721346/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Management of Acute Lateral Humeral Condyle Fractures in Children (Children 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11674084/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Lateral condyle fracture of the humerus (RCH Melbourne)",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Lateral_condyle_fracture_of_the_humerus_Emergency_Department_setting/",
+      "tur": "kurumsal klinik kılavuz"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Milch II – hat ve stabilite",
+    "sitede": "Kırık hattı troklear oluğa/trokleaya uzanır",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Hat troklear oluğa girer, apeksine ulaşır; dirsek instabil kabul edilir. StatPearls, Milch tipinin tek başına instabiliteyi güvenilir öngörmediğini belirtiyor.",
+    "alinti": "the fracture line extends into the apex of the trochlea",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Complex pediatric elbow injury (BMC Musculoskelet Disord 2005)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1079861/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Diagnosis, management and complications of distal humerus lateral condyle fractures in children (Shoulder Elbow 2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5851120/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Milch II – ulna deplasmanı",
+    "sitede": "ulna parçayla birlikte deplase olabilir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Milch tip II'yi kırıklı çıkık olarak tanımlamış; lateral duvar parçada kaldığında önkol kemikleri parçayla birlikte gider. Site doğru.",
+    "alinti": "It is easy to understand why forearm bones will go with fracture fragment",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Isolated Fracture Dislocation of Medial Humeral Condyle (Indian J Orthop 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8275706/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Complex pediatric elbow injury (BMC Musculoskelet Disord 2005)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1079861/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Management of Pediatric Elbow Fractures and Dislocations (Children 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11352739/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Milch II – Salter–Harris",
+    "sitede": "Salter–Harris II’ye karşılık gelir",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Üç hakemli derleme ve RCH tip II'yi Salter–Harris II sayıyor; site çoğunlukla uyumlu. Sharma 2005 lateral kondil kırığını genel olarak Salter–Harris IV sayıyor. İlk turda anılan Radiopaedia sayfası bu turda okunamadı.",
+    "alinti": "the fracture line propagates into the trochlear groove, representing a Salter–Harris type II fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Diagnosis, management and complications of distal humerus lateral condyle fractures in children (Shoulder Elbow 2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5851120/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Management of Acute Lateral Humeral Condyle Fractures in Children (Children 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11674084/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Common Paediatric Elbow Injuries (Open Orthop J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721346/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Lateral condyle fracture of the humerus (RCH Melbourne)",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Lateral_condyle_fracture_of_the_humerus_Emergency_Department_setting/",
+      "tur": "kurumsal klinik kılavuz"
+     },
+     {
+      "baslik": "Complex pediatric elbow injury (BMC Musculoskelet Disord 2005)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1079861/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     "Salter–Harris II’ye karşılık gelir (pediatride daha sık). [mevcut metin; derlemelerin çoğu]",
+     "Çoğu kaynakta Salter–Harris II’ye karşılık gelir; IV sayan kaynaklar da vardır (pediatride daha sık)."
+    ]
+   },
+   {
+    "yer": "Milch II – sıklık",
+    "sitede": "(pediatride daha sık)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "RCH: tip II en sık, tip I nadir. StatPearls ve Orthobullets da tip II'nin daha sık olduğunu yazıyor.",
+    "alinti": "In type II fractures, the most prevalent type, the fracture line passes through the trochlea",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Management of Acute Lateral Humeral Condyle Fractures in Children (Children 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11674084/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – medial kondil",
+    "sitede": "Medial kondil kırıklarında da aynı mantık uygulanır.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Milch medial kondilde de aynı ölçütü kullanmış, ama hatlar ayna görüntüsüdür: basit kırık (tip I) troklear oluktan, kırıklı çıkık (tip II) lateral troklear duvarın lateralinden geçer. Tip I/II adları bu makalede 'simple' ve 'fracture dislocation' olarak geçiyor.",
+    "alinti": "(1) from Trochlear Groove in Simple Fractures (2) Lateral to lateral wall of Trochlea in fracture dislocations",
+    "oneri": "Medial kondil kırıklarında da ölçüt aynıdır: tip I’de hat troklear oluktan geçer ve lateral troklear sırt humerusta kalır; tip II’de hat bu sırtın lateralinden geçer ve sırt kırık parçada kalır.",
+    "kaynaklar": [
+     {
+      "baslik": "Isolated Fracture Dislocation of Medial Humeral Condyle (Indian J Orthop 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8275706/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – güncel sistemler",
+    "sitede": "bugün deplasman/stabiliteye dayalı Jakob, Weiss ve Song sistemleri karar vermede daha yararlıdır",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "StatPearls tedavi planında Weiss (Jakob) ve Song sınıflamalarını öneriyor, Milch'in rolü sınırlı. Radiopaedia: Milch anatomik bir tanımdır, tedaviyi yönlendirmez.",
+    "alinti": "However clinically the Jakob classification [44] is much more relevant in guiding treatment",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Common Paediatric Elbow Injuries (Open Orthop J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721346/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Weiss 2009 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19700990/",
+      "tur": "PubMed"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Künye E16",
+    "sitede": "",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Crossref: Milch H, J Trauma 1964;4(5):592–607. Künye doğru.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Crossref künyesi",
+      "url": "https://api.crossref.org/works/10.1097/00005373-196409000-00004",
+      "tur": "künye"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Milch 1964 tam metni açılamadı; medial kondil hatları PMC8275706'nın aktarımından okundu."
+  ]
+ },
+ {
+  "id": "riseborough-radin-interkondiler-t-y-kiriklari",
+  "ad": "Riseborough–Radin interkondiler (T/Y) kırıkları",
+  "sonuc": "uyumlu",
+  "ozet": "Dört tip, kullanım notu ve künye uyumlu.",
+  "maddeler": [
+   {
+    "yer": "Tanım",
+    "sitede": "Erişkin interkondiler distal humerus kırıklarında klasik deplasman temelli sınıflama.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "1969'da erişkin interkondiler T kırıkları için tanımlanmış; deplasman, rotasyon ve parçalanmaya göre dört tip. Özet, tedavinin rotasyon ve parçalanma derecesine dayanması gerektiğini vurguluyor.",
+    "alinti": "which is based on displacement and rotation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Anatomical Plating in Distal Humerus Fractures in Adults (Cureus 2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10062419/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Troklea ile kapitellum arasında deplase olmayan kırık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kaynak 'minimal deplase' yazıyor; site 'deplase olmayan'. Fark önemsiz.",
+    "alinti": "Type I: minimally displaced intra-articular fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Anatomical Plating in Distal Humerus Fractures in Adults (Cureus 2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10062419/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Kapitellum ve troklea ayrılmış ama frontal düzlemde belirgin rotasyon yok.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "T biçimli kırık; troklea ve kapitellum ayrılmış, frontal düzlemde belirgin rotasyon yok.",
+    "alinti": "Type II: displaced intra-articular fracture, not rotated",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Anatomical Plating in Distal Humerus Fractures in Adults (Cureus 2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10062419/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Parçalar ayrılmış ve rotasyonel deformite var.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Parçalar ayrılmış, belirgin rotasyon deformitesi var.",
+    "alinti": "Type III: fractures fragments are displaced and rotated",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Anatomical Plating in Distal Humerus Fractures in Adults (Cureus 2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10062419/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IV",
+    "sitede": "Eklem yüzünün ağır parçalanması, kondillerin belirgin ayrışması.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Eklem yüzünde ağır parçalanma ve humerus kondillerinde geniş ayrışma.",
+    "alinti": "Type IV: comminuted fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Anatomical Plating in Distal Humerus Fractures in Adults (Cureus 2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10062419/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – AO/OTA",
+    "sitede": "güncel cerrahi planlamada AO/OTA 13C",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Radiopaedia: distal humerus kırıklarında bugün en çok kullanılan sistem AO/OTA.",
+    "alinti": "Two classification systems are used widely for distal humeral fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Double Plating in Type C Distal Humerus Fractures (2022)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9166263/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – Jupiter–Mehne",
+    "sitede": "Jupiter–Mehne daha çok kullanılır",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Yaygın kullanılan iki sistem AO/OTA ve Jupiter–Mehne olarak veriliyor.",
+    "alinti": "The AO or OTA classification describes the location and comminution better, while the Jupiter and Mehne classification focuses on the morphology of the fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Double Plating in Type C Distal Humerus Fractures (2022)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9166263/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Künye E20",
+    "sitede": "",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "J Bone Joint Surg Am 1969;51(1):130–141 künyesi ve 29 olguluk karşılaştırma başlığı aynı.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Riseborough & Radin 1969 – PubMed kaydı",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/5762707/",
+      "tur": "PubMed"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": []
+ },
+ {
+  "id": "pediatrik-lateral-kondil-jakob-weiss-ve-song",
+  "ad": "Pediatrik lateral kondil: Jakob, Weiss ve Song",
+  "sonuc": "fark var",
+  "ozet": "Jakob II ve Weiss tanımları doğru. Açık redüksiyon ve komplikasyon cümleleri tamamlanmalı; Song dört yön grafiye dayanıyor.",
+  "maddeler": [
+   {
+    "yer": "Tanım – Weiss ölçümü",
+    "sitede": "Weiss grafide en büyük deplasmanı (AP, lateral, internal oblik) esas alır",
+    "bulgu": "doğrulanamadı",
+    "onem": "düşük",
+    "kaynakta": "Weiss 2009 özeti yalnız 'pre-operative radiographs' diyor; hangi grafi yönleri olduğu görülemedi.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Weiss 2009 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19700990/",
+      "tur": "PubMed"
+     }
+    ],
+    "teyit": "teyit edilemedi",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tanım – Song ve internal oblik",
+    "sitede": "Song internal oblik grafiyi vurgular.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Özgün çalışmada evreleme dört grafi yönüne dayanıyor; site yalnız internal obliği anıyor.",
+    "alinti": "the fracture pattern as determined on four radiographic views",
+    "oneri": "Song dört yönlü grafiyi esas alır, internal oblik grafiyi vurgular.",
+    "kaynaklar": [
+     {
+      "baslik": "Song 2008 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19047713/",
+      "tur": "PubMed"
+     },
+     {
+      "baslik": "CRPP vs ORIF… displaced by >4 mm (BMC Musculoskelet Disord 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8620550/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Jakob I",
+    "sitede": "<2 mm deplasman, eklem yüzü sağlam (menteşe).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Deplasman yok ya da çok az, kırık eklem yüzünü geçmez; ikincil kaynaklar <2 mm eşiğini veriyor. PMC7556363 tablosu mm eşiği vermeden 'little or no displacement' yazıyor; eşiğin 1975 makalesinde olup olmadığı görülmedi.",
+    "alinti": "there is less than 2 mm of displacement indicating an intact cartilage hinge",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Diagnosis, management and complications of distal humerus lateral condyle fractures in children (Shoulder Elbow 2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5851120/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Jakob 1975 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1104630/",
+      "tur": "PubMed"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Jakob II",
+    "sitede": "Kırık eklem yüzünü geçer, orta derecede deplasman; parça rotasyonsuz.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Dört derleme sitedeki tanımı doğruluyor: hat eklem yüzüne ulaşır, parça rotasyonsuz. PMC7556363 ve PMC6047193 eğilme/açılanma olabileceğini yazıyor; bu tip III'teki rotasyondan ayrıdır. 1975 özeti evre ve mm eşiği vermiyor.",
+    "alinti": "In stage 2, the displacement is between 2 mm and 4 mm but without rotation of the fragment",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Diagnosis, management and complications of distal humerus lateral condyle fractures in children (Shoulder Elbow 2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5851120/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Common Paediatric Elbow Injuries (Open Orthop J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721346/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Management of Acute Lateral Humeral Condyle Fractures in Children (Children 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11674084/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Management of Pediatric Elbow Fractures and Dislocations (Children 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11352739/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Anterolateral Versus Posterolateral Approach for Lateral Condylar Fractures (Tablo I)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7556363/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Early Versus Late Removal of K-wires for Displaced Lateral Condyle Fracture (2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6047193/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Jakob III",
+    "sitede": "Tam deplasman ve rotasyon",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tam deplase; kırık eklem yüzünü geçer, parçada belirgin eğilme ya da rotasyon. 'Dirsek instabil' ifadesi Jakob III için ayrıca görülmedi.",
+    "alinti": "Major fragment tilt or rotation on the axis of the humerus",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Anterolateral Versus Posterolateral Approach for Lateral Condylar Fractures (Tablo I)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7556363/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Management of Acute Lateral Humeral Condyle Fractures in Children (Children 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11674084/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Weiss I",
+    "sitede": "<2 mm deplasman.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "<2 mm deplasman, eklem yüzü sağlam.",
+    "alinti": "A Type I fracture is displaced less than 2 mm",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Weiss 2009 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19700990/",
+      "tur": "PubMed"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Weiss II",
+    "sitede": "≥2 mm deplasman, eklem kıkırdağı sağlam (artrogram/MR/US).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Site özgün tanımla aynı. 2–4 mm yazan kaynakların dayanağı da aynı özet: seride tip II kırıkların tümü <4 mm.",
+    "alinti": "> or = 2 mm of displacement with intact articular cartilage, as demonstrated by arthrogram (65 patients)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Weiss 2009 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19700990/",
+      "tur": "PubMed"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Weiss III – tanım",
+    "sitede": "≥2 mm deplasman ve eklem kıkırdağı bütünlüğü bozulmuş; komplikasyon oranı en yüksek.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Tanım siteyle aynı; çelişki çözüldü: 4 mm tanım ölçütü değil, seride tip III'lerin tümünün ≥4 mm deplase olduğu bulgusudur. Komplikasyon tip III'te %34, tip II'de %11.",
+    "alinti": "11% (7 of 65) for type 2 and 34% (32 of 93) for type 3 fractures",
+    "oneri": "≥2 mm deplasman ve eklem kıkırdağı bütünlüğü bozulmuş (özgün seride tümü ≥4 mm); komplikasyon oranı en yüksek (%34; tip II’de %11).",
+    "kaynaklar": [
+     {
+      "baslik": "Weiss 2009 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19700990/",
+      "tur": "PubMed"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Weiss III – komplikasyon",
+    "sitede": "komplikasyon oranı en yüksek",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "PMC'deki bir derleme, Weiss'e göre eklem yüzü bozulmuş kırıklarda komplikasyonun sağlam olanlara göre yaklaşık üç kat olduğunu yazıyor (makale arama özetinden ayrılamadı). Ayrı bir çalışmada tip III avasküler nekrozla anlamlı ilişkili. Özetteki toplam oran %25 (39/158).",
+    "alinti": "more than 3 times as likely to occur in type 3 fractures as type 2 fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Weiss 2009 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19700990/",
+      "tur": "PubMed"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Song 1–2",
+    "sitede": "≤2 mm; 1: lateral metafizde sınırlı, 2: kırık hattı lateralde açık (stabilite belirsiz).",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Song tablosu: evre 1 metafizde sınırlı, stabil; evre 2 eklem kıkırdağına uzanır, lateral aralık, stabilite 'indefinable'.",
+    "alinti": "Fracture line extends to the epiphyseal articular cartilage with a Lateral gap",
+    "oneri": "≤2 mm; 1: hat metafizde sınırlı, stabil; 2: hat eklem kıkırdağına uzanır, lateralde aralık var, stabilite belirsiz.",
+    "kaynaklar": [
+     {
+      "baslik": "Treatment of pediatric lateral condylar humerus fractures with CRPP (BMC Musculoskelet Disord 2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7592374/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "CRPP vs ORIF… displaced by >4 mm (BMC Musculoskelet Disord 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8620550/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Song 3",
+    "sitede": "≤2 mm, lateral ve medial aralık → instabil.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Evre 3: lateral ve medialde aynı genişlikte aralık, ≤2 mm, instabil.",
+    "alinti": "Gap as wide laterally as medially",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Treatment of pediatric lateral condylar humerus fractures with CRPP (BMC Musculoskelet Disord 2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7592374/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Song 4–5",
+    "sitede": ">2 mm; 4: rotasyonsuz deplasman, 5: rotasyonlu deplasman.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Evre 4: >2 mm, rotasyonsuz; evre 5: >2 mm, rotasyonlu; ikisi de instabil.",
+    "alinti": "Without rotation of fragment",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Treatment of pediatric lateral condylar humerus fractures with CRPP (BMC Musculoskelet Disord 2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7592374/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – <2 mm",
+    "sitede": "<2 mm stabil kırıklar alçı + yakın grafi takibi",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Az deplase kırıkta alçı; başta deplase görünmeyenlerin %10 kadarı sonradan kayabilir. ≥2 mm ya da kıkırdak menteşe kaybında tespit önerilir.",
+    "alinti": "8.5% displacement and conversion rate from cast treatment to closed pinning for initially non-displaced Jakob Type 1 lateral condyle fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Rate of displacement for Jakob Type 1 lateral condyle fractures treated with a cast (2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5902744/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – 2–4 mm",
+    "sitede": "2–4 mm ve kıkırdağı sağlam olanlar kapalı redüksiyon + perkütan K-teli",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": ">2 mm deplase, artrogramda eklem yüzü sağlam olgularda kapalı redüksiyon + telleme ile iyi sonuç bildirilmiş; Weiss artrogramı 2–4 mm kırıklarda kullanmış.",
+    "alinti": "The indication for CRPP is fractures with a displacement of 2 to 4 mm (type II according to the Weiss classification)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Management of Pediatric Elbow Fractures and Dislocations (Children 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11352739/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – açık redüksiyon",
+    "sitede": "rotasyonlu/eklem uyumu bozuk olanlar açık redüksiyon",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Açık redüksiyon rotasyonlu/eklem yüzü bozuk kırıkta yaygın tercih. Song 2008'de evre 5'in 3/6'sı, Xie 2020'de 14/18'i kapalı yöntemle tedavi edilmiş; kalan deplasman >2 mm ise açığa geçilmiş.",
+    "alinti": "If fracture displacement after closed reduction exceeds 2 mm, open reduction and internal fixation is recommended",
+    "oneri": "rotasyonlu/eklem uyumu bozuk olanlarda açık redüksiyon yaygın tercihtir; önce kapalı redüksiyon da denenebilir, kalan deplasman >2 mm ise açığa geçilir",
+    "kaynaklar": [
+     {
+      "baslik": "Song 2008 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19047713/",
+      "tur": "PubMed"
+     },
+     {
+      "baslik": "Treatment of pediatric lateral condylar humerus fractures with CRPP (BMC Musculoskelet Disord 2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7592374/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Management of Acute Lateral Humeral Condyle Fractures in Children (Children 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11674084/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not – komplikasyonlar",
+    "sitede": "Gecikmiş deplasman, kaynamama, kubitus valgus ve tardif ulnar sinir paralizisi riskleri vardır.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "En sık: lateral kondil aşırı büyümesi/spur (%73'e kadar); ikinci: kubitus varus (%40'a kadar); kubitus valgus daha seyrek, tardif ulnar felç nadir; avasküler nekroz da sayılıyor.",
+    "alinti": "lateral condylar overgrowth or spur formation occurring in up to 73% of cases",
+    "oneri": "Gecikmiş deplasman, kaynamama, lateral kondil aşırı büyümesi (en sık), kubitus varus, daha seyrek kubitus valgus, avasküler nekroz ve nadiren tardif ulnar sinir paralizisi riskleri vardır.",
+    "kaynaklar": [
+     {
+      "baslik": "Diagnosis, management and complications of distal humerus lateral condyle fractures in children (Shoulder Elbow 2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5851120/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Künyeler E21–E23",
+    "sitede": "",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Üç künye de PubMed kaydıyla aynı (Song 2008: 90(12):2673–2681).",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Jakob 1975 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1104630/",
+      "tur": "PubMed"
+     },
+     {
+      "baslik": "Weiss 2009 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19700990/",
+      "tur": "PubMed"
+     },
+     {
+      "baslik": "Song 2008 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19047713/",
+      "tur": "PubMed"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Weiss 2009: deplasmanın hangi grafi yönlerinde ölçüldüğü.",
+   "Jakob 1975 tam metni: evre II'nin özgün sözcükleri."
+  ]
+ },
+ {
+  "id": "mason-johnston-morrey-ve-hotchkiss-modifikasyonlari-radius-basi-kirikl",
+  "ad": "Mason (Johnston, Morrey ve Hotchkiss modifikasyonları) radius başı kırıkları",
+  "sonuc": "fark var",
+  "ozet": "Ring 2002 eşiği yanlış: 'üçten fazla' olmalı. Broberg–Morrey ölçütü eklenmeli; Hotchkiss tip III için eksizyon yazmış, protez güncel yaklaşım.",
+  "maddeler": [
+   {
+    "yer": "Klinik not – Ring 2002",
+    "sitede": "≥3 parça kırıkta ORIF sonuçları kötüleşir (Ring 2002).",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Eşik 'üçten fazla' (≥4). 14 olgunun 13'ünde sonuç yetersiz; 2–3 parçalı 12 tip 3 kırıkta erken başarısızlık yok, bir kaynamama. Yazarlar ORIF'i üç ya da daha az eklem parçalı, az parçalanmış kırıklara ayırıyor.",
+    "alinti": "Thirteen of the fourteen patients with a Mason Type-3 comminuted fracture with more than three articular fragments had an unsatisfactory result",
+    "oneri": "Üçten fazla eklem parçası olan kırıkta ORIF sonuçları kötüleşir; ORIF en çok üç parçalı kırıklar için uygundur (Ring 2002).",
+    "kaynaklar": [
+     {
+      "baslik": "Ring 2002 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12377912/",
+      "tur": "PubMed"
+     },
+     {
+      "baslik": "Radial Head Fractures (Open Orthop J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721345/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tarihçe",
+    "sitede": "Mason (1954) üç tip; Johnston (1962) tip IV’ü (dirsek çıkığı ile birlikte) ekledi; Hotchkiss (1997) tedaviye yönelik yeniden tanımladı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Üçü de doğrulandı; tip IV'ün Johnston'a ait olduğu ayrıca vurgulanıyor.",
+    "alinti": "the true credit lies with Johnston, who wrote about four types of radial head fractures in 1962",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "In Brief: The Mason Classification of Radial Head Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3348319/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Morrey modifikasyonu (metinde yok)",
+    "sitede": "Johnston (1962) tip IV’ü (dirsek çıkığı ile birlikte) ekledi; Hotchkiss (1997) tedaviye yönelik yeniden tanımladı.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Broberg–Morrey 1987: parsiyel kırığın tip II sayılması için eklem yüzünün ≥%30'u VE ≥2 mm deplasman. Özgün makale görülemedi. Mason'ın özgün tanımında mm eşiği aktarılmıyor.",
+    "alinti": "must be of sufficient size (at least 30% of the articular surface) and displacement (at least 2 mm)",
+    "oneri": "Johnston (1962) tip IV’ü (dirsek çıkığı ile birlikte) ekledi; Broberg ve Morrey (1987) tip II için eklem yüzünün en az %30’u ve en az 2 mm deplasman ölçütünü getirdi; Hotchkiss (1997) tedaviye yönelik yeniden tanımladı.",
+    "kaynaklar": [
+     {
+      "baslik": "Which radial head fractures are best treated surgically? (EFORT Open Rev 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11099579/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Radial Head Fractures (Open Orthop J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721345/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "In Brief: The Mason Classification of Radial Head Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3348319/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Deplase olmayan veya minimal deplase (<2 mm) kırık; mekanik blok yok. Tedavi: erken hareket.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Deplase olmayan/<2 mm; önkol rotasyonunda mekanik blok yok; ameliyatsız izlem. (2 mm eşiği sonraki modifikasyonlardan.)",
+    "alinti": "forearm rotation limited only by acute pain and swelling, intra-articular fracture usually < 2mm or marginal lip fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "In Brief: The Mason Classification of Radial Head Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3348319/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Radial Head Fractures (Open Orthop J 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721345/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Deplase (>2 mm) marjinal/parsiyel baş kırığı; Hotchkiss: hareket bloku olabilir, ORIF ile onarılabilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Mason: deplase marjinal sektör kırığı. Hotchkiss: rekonstrükte edilebilir, mekanik blok var; bir derleme ≥2 mm ya da rotasyon bloğu + ORIF olarak özetliyor. Kaynaklar '>2' ve '≥2' mm'yi karışık kullanıyor.",
+    "alinti": "motion may be mechanically blocked or incongruous, without severe comminution (technically possible to repair by ORIF)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "In Brief: The Mason Classification of Radial Head Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3348319/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Baş ve/veya boynun parçalı kırığı; Hotchkiss: rekonstrüksiyona uygun değil",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Mason: tüm başı tutan parçalı kırık. Hotchkiss: baş ve boynun ağır parçalı, onarılamaz kırığı. Hotchkiss, onarılabilir parçalı kırıkları tip II'ye almış.",
+    "alinti": "Severely comminuted fracture of the radial head and neck, judged not reconstructible on basis of radiologic or intraoperative appearance",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "In Brief: The Mason Classification of Radial Head Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3348319/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III – tedavi",
+    "sitede": "Hotchkiss: rekonstrüksiyona uygun değil → radius başı protezi (eksizyon yalnız stabil dirsekte).",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Hotchkiss tablosu tip III için protez değil eksizyon yazıyor; protez güncel yaklaşımdır. Instabil dirsekte veya interosseöz membran/DRUJ yaralanmasında eksizyon kontrendike (AO).",
+    "alinti": "judged not reconstructible on basis of radiologic or intraoperative appearance, usually requires excision for movement",
+    "oneri": "Hotchkiss: rekonstrüksiyona uygun değil, genellikle eksizyon gerektirir; güncel yaklaşımda radius başı protezi (eksizyon yalnız dirsek ve önkol stabilse).",
+    "kaynaklar": [
+     {
+      "baslik": "In Brief: The Mason Classification of Radial Head Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3348319/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Hotchkiss 1997 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10797202/",
+      "tur": "PubMed"
+     },
+     {
+      "baslik": "Radial Head Fractures in Adults: A Narrative Review (2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12766341/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Radial head excision (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-forearm/radius-partial-articular/radial-head-excision",
+      "tur": "AO"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip IV (Johnston)",
+    "sitede": "Radius başı kırığı + dirsek çıkığı (terrible triad ile ilişkili).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Johnston tip IV: dirsek çıkığıyla birlikte radius başı kırığı. Terrible triad bunlara koronoid kırığının eklenmesidir.",
+    "alinti": "used the fourth type to denote a fracture of the radial head with associated dislocation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "In Brief: The Mason Classification of Radial Head Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3348319/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Radial Head Fractures in Adults: A Narrative Review (2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12766341/",
+      "tur": "hakemli tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – blok muayenesi",
+    "sitede": "gergin muayene (hemartroz aspirasyonu + lokal anestezi sonrası rotasyon bloğu)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aspirasyon + lokal anestezi sonrası blok muayenesi doğru. 'Gergin muayene' teriminin karşılığı kaynakta görülmedi.",
+    "alinti": "remove blood from the joint to help differentiate mechanical blockage of passive joint motion from restriction due to pain and muscle spasm",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Radial Head Fractures (Merck Manual)",
+      "url": "https://www.merckmanuals.com/professional/injuries-poisoning/fractures/radial-head-fractures",
+      "tur": "başvuru kitabı"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – Essex–Lopresti",
+    "sitede": "Önkol interosseöz membran ve DRUJ’nin muayenesi (Essex–Lopresti) atlanmamalıdır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İnterosseöz membran/DRUJ yaralanması eksizyonu kontrendike kılar; gözden kaçarsa radius proksimale göç eder.",
+    "alinti": "This injury pattern is frequently missed in the acute setting",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Radial Head Fractures in Adults: A Narrative Review (2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12766341/",
+      "tur": "hakemli tam metin"
+     },
+     {
+      "baslik": "Radial head excision (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-forearm/radius-partial-articular/radial-head-excision",
+      "tur": "AO"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Künyeler E24–E26",
+    "sitede": "",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Üç künye de Crossref/PubMed kaydıyla aynı (Hotchkiss 1997;5(1):1–10).",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Crossref künyesi",
+      "url": "https://api.crossref.org/works/10.1002/bjs.18004217203",
+      "tur": "künye"
+     },
+     {
+      "baslik": "Johnston 1962 – PubMed kaydı",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14452145/",
+      "tur": "PubMed"
+     },
+     {
+      "baslik": "Hotchkiss 1997 – özgün makale özeti",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10797202/",
+      "tur": "PubMed"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Broberg & Morrey 1987 özgün metni (%30 ve 2 mm ölçütü ikincil kaynaktan)."
+  ]
+ }
+]

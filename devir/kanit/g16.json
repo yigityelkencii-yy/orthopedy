@@ -1,0 +1,1606 @@
+[
+ {
+  "id": "turf-toe-halluks-mtf-plantar-plak-yaralanmalari",
+  "ad": "Turf toe (halluks MTF plantar plak) yaralanmaları",
+  "sonuc": "fark var",
+  "ozet": "Üç derece ve cerrahi endikasyonlar tam metinle uyumlu. Yalnız küçük eklemeler: Grade II oyun kaybı süresi, Grade III fleksiyon güçsüzlüğü, kapsüler avülsiyon endikasyonu.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Clanton/Anderson derecelendirmesi",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "StatPearls üç dereceli sistemi Anderson adıyla veriyor; Clanton ve Ford 1994 makalesi (13(4):731–741) kayıtlarda doğrulandı.",
+    "alinti": "Although first described by Clanton and Ford in 1994",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Turf toe derlemesi 2023 (PMC10587038)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587038/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş",
+    "sitede": "ekleminin hiperekstansiyonla plantar plak–kapsül–sesamoid kompleksi yaralanması",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Hiperekstansiyonla plantar kapsül-bağ kompleksi yaralanması; mekanizma uyumlu.",
+    "alinti": "hyperextension injury to the hallux metatarsophalangeal (MTP) joint",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "McCormick & Anderson 2010, Sports Health",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3438874/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Grade I",
+    "sitede": "Plantar kapsül-bağ kompleksinin gerilmesi; lokal hassasiyet, minimal ödem, hareket korunmuş.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Akut burkulma, instabilite yok; hareket açıklığı normal, yük verebilir.",
+    "alinti": "Grade I injury is a sprain or attenuation of the plantar capsular ligamentous complex of the hallux MTP joint",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "McCormick & Anderson 2010, Sports Health",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3438874/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Grade I tedavi",
+    "sitede": "Bant, sert taban, oyuna dönüş tolere edildiğince.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tolere edildikçe spora dönüş ve bantlama. Ayrı bir derleme süreyi yaklaşık 3–5 gün veriyor.",
+    "alinti": "This grade of injury usually allows return to athletic competition as tolerated, with little or no loss of playing time",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "McCormick & Anderson 2010, Sports Health",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3438874/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Grade II",
+    "sitede": "Kısmi yırtık; yaygın hassasiyet, ekimoz, hareket kısıtlı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kısmi yırtık, hareket kısıtlılığı, belirgin ödem ve yaygın hassasiyet; \"yaygın hassasiyet\" ifadesi de doğrulandı.",
+    "alinti": "Grade II injuries are partial tears with reduced range of motion, prominent swelling, and diffuse tenderness at the first MTPJ",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Hallinan 2020, Radiographics",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7337226/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Kurum sayfası",
+      "url": "https://orthoinfo.aaos.org/en/diseases--conditions/turf-toe",
+      "tur": "kurum sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Grade II tedavi",
+    "sitede": "1–2 hafta istirahat/bot.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "1–2 haftalık istirahat/bot AAOS (3–14 gün istirahat, bir haftaya kadar bot) ve PMC10587038 (Grade II için 2 haftaya kadar immobilizasyon) ile uyumlu. Eksik olan: oyundan uzak kalma genellikle en az 2 hafta.",
+    "alinti": "This grade of injury will typically result in loss of playing time of at least 2 weeks",
+    "oneri": "1–2 hafta istirahat/bot; oyundan uzak kalma genellikle en az 2 hafta.",
+    "kaynaklar": [
+     {
+      "baslik": "McCormick & Anderson 2010, Sports Health",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3438874/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Kurum sayfası",
+      "url": "https://orthoinfo.aaos.org/en/diseases--conditions/turf-toe",
+      "tur": "kurum sayfası"
+     },
+     {
+      "baslik": "Turf toe derlemesi 2023 (PMC10587038)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587038/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Grade III",
+    "sitede": "Plantar kompleksin tam yırtığı; ± sesamoid kırığı/ayrışması, dorsal MTF instabilitesi, belirgin hareket kaybı.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Tam yırtık, instabilite ve halluks fleksiyon güçsüzlüğü; son bulgu sitede yok.",
+    "alinti": "Injuries are of complete disruption to the plantar structures with hallux flexion weakness and instability",
+    "oneri": "Plantar kompleksin tam yırtığı; ± sesamoid kırığı/ayrışması, dorsal MTF instabilitesi, halluks fleksiyon güçsüzlüğü, belirgin hareket kaybı.",
+    "kaynaklar": [
+     {
+      "baslik": "Najefi 2018, EFORT Open Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6174855/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "McCormick & Anderson 2010, Sports Health",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3438874/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Grade III tedavi",
+    "sitede": "Uzun immobilizasyon veya cerrahi onarım.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Uzun süreli bot/alçı ya da cerrahi onarım. Süreler değişken: 4–6 hafta ve üzeri (PMC10587038), 10–16 hafta (PMC3438874).",
+    "alinti": "Long-term immobilization in boot or cast",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "McCormick & Anderson 2010, Sports Health",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3438874/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "sesamoidlerin proksimale retraksiyonu (karşılaştırmalı grafide), sesamoid diastazı, MTF instabilitesi (pozitif vertikal Lachman), travmatik bunyon/halluks valgus, kondral serbest cisim, konservatif tedaviye rağmen yetersiz iyileşme",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Liste kaynaktaki tabloyla aynı; yalnız \"instabil eklemle birlikte büyük kapsül avülsiyonu\" eksik.",
+    "alinti": "Large capsular avulsion with unstable MTP joint",
+    "oneri": "instabil MTF ekleminde büyük kapsüler avülsiyon, sesamoidlerin proksimale retraksiyonu (karşılaştırmalı grafide), sesamoid diastazı, MTF instabilitesi (pozitif vertikal Lachman), travmatik bunyon/halluks valgus, kondral serbest cisim, konservatif tedaviye rağmen yetersiz iyileşme",
+    "kaynaklar": [
+     {
+      "baslik": "McCormick & Anderson 2010, Sports Health",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3438874/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Künye E112",
+    "sitede": "",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Crossref künyesi: Anderson RB, Tech Foot Ankle Surg 2002;1(2):102–111. Yazar da doğrulandı.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Kurum sayfası",
+      "url": "https://api.crossref.org/works/10.1097/00132587-200212000-00004",
+      "tur": "kurum sayfası"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Anderson 2002 ve Clanton & Ford 1994 özgün metinleri okunamadı."
+  ]
+ },
+ {
+  "id": "jahss-halluks-mtf-cikiklari",
+  "ad": "Jahss halluks MTF çıkıkları",
+  "sonuc": "fark var",
+  "ozet": "Tip I, IIA, IIB ve IIC tanımları uyumlu. Tip I sıkışma mekanizması yanlış: plantar plak–sesamoid kompleksi metatars başının dorsalinde kilitlenir. Kapalı redüksiyon öngörüsü tartışmalı.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "kapalı redüksiyon başarısını öngörür",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "PMC5393120 sınıflamanın kapalı redüksiyon başarısını öngördüğünü, Bassil 2023 ise yeterince öngörmediğini yazıyor. Brunet 1996 serisinde (11 kompleks çıkık) 5 olgu kapalı yöntemle tedavi edilmiş.",
+    "alinti": "does not adequately predict the feasibility of closed reduction for these injuries",
+    "oneri": "kapalı redüksiyon başarısını öngörmek için kullanılır, ancak öngörü değeri sınırlıdır.",
+    "kaynaklar": [
+     {
+      "baslik": "Bassil 2023, Cureus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579970/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "PubMed özeti 8913154",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8913154/",
+      "tur": "özet"
+     },
+     {
+      "baslik": "1.–2. MTF açık çıkık olgu sunumu (PMC5393120)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5393120/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Proksimal falanks ve sesamoid kompleksi metatars başının dorsaline çıkar; intersesamoid bağ sağlam.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Sesamoid kitlesi bozulmadan dorsal çıkık; intersesamoid bağ ve sesamoidler sağlam.",
+    "alinti": "the two sesamoids were found dislocated on the dorsum of the first metatarsal with intact intersesamoid ligament",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Younis 2017, Trauma Case Rep",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5887096/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I mekanizma",
+    "sitede": "Metatars başı plantar plak ile FHB arasında sıkışır",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Plantar plak falanks tabanını izleyerek metatars başının dorsaline geçer ve orada kilitlenir; kapsülün plantar bölümü metatars baş–boyun bileşkesinden kopar. Sesamoidler plantar plağın ve FHB tendonlarının içindedir, birlikte yer değiştirirler; başın plak ile FHB arasında sıkıştığını yazan kaynak bulunmadı. Özgün Jahss metni okunamadı.",
+    "alinti": "they maintain the locked fibrocartilaginous plate over the dorsum of the head of the metatarsal, making closed reduction impossible",
+    "oneri": "Sağlam plantar plak–sesamoid kompleksi metatars başının dorsalinde kilitlenir",
+    "kaynaklar": [
+     {
+      "baslik": "1.–2. MTF açık çıkık olgu sunumu (PMC5393120)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5393120/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Al-Mohrej 2017, Int J Surg Case Rep",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5369860/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "York 2017, Curr Rev Musculoskelet Med",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344861/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip I redüksiyon",
+    "sitede": "çoğunlukla kapalı redüksiyon başarısız, açık redüksiyon gerekir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Genellikle kapalı yöntemle redükte edilemez; kapalı redüksiyon başarısızsa cerrahi gerekir.",
+    "alinti": "Dorsal dislocation with no disruption of the sesamoid mass, usually irreducible on closed reduction attempts",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Tip I MTF çıkığı olgu sunumu (PMC2971641)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2971641/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Younis 2017, Trauma Case Rep",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5887096/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IIA",
+    "sitede": "İntersesamoid bağın yırtığı (sesamoidler ayrışır) → kapalı redüksiyon genellikle mümkün.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İntersesamoid bağ yırtığı, sesamoidler geniş ayrışır, redüksiyon kolaylaşır. Tip II çıkıklar kapalı redüksiyona iyi yanıt verir.",
+    "alinti": "rupture of the intersesamoidal ligament resulting in a wide separation of the sesamoids on the metatarsal head allowing an easier reduction to occur",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Tip I MTF çıkığı olgu sunumu (PMC2971641)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2971641/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Younis 2017, Trauma Case Rep",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5887096/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IIB",
+    "sitede": "Sesamoidlerden birinin transvers kırığı → kapalı redüksiyon genellikle mümkün.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Sesamoidlerden birinin transvers kırığı; kaynaklar çoğunlukla medial (tibial) sesamoidin kırıldığını belirtiyor.",
+    "alinti": "a transverse fracture of one of the sesamoids, usually the medial one (Type IIB)",
+    "oneri": "Sesamoidlerden birinin (genellikle medial) transvers kırığı → kapalı redüksiyon genellikle mümkün.",
+    "kaynaklar": [
+     {
+      "baslik": "Bassil 2023, Cureus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579970/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Tip I MTF çıkığı olgu sunumu (PMC2971641)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2971641/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IIC",
+    "sitede": "Tip IIA + IIB kombinasyonu (intersesamoid bağ yırtığı ve sesamoid kırığı).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Üç ayrı yayın (Younis 2017, Bassil 2023, Al-Mohrej 2017) IIC'yi sitedeki gibi IIA + IIB birleşimi olarak veriyor. PMC2971641 tablosundaki farklı satır IIB tanımının yinelenmesi gibi duruyor. Özgün Copeland–Kanat metni okunamadı.",
+    "alinti": "Dislocation with both sesamoid fracture and ligament tear",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Younis 2017, Trauma Case Rep",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5887096/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Bassil 2023, Cureus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579970/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Al-Mohrej 2017, Int J Surg Case Rep",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5369860/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Tip IIC adı",
+    "sitede": "Tip IIC (Copeland–Kanat)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Copeland CL, Kanat IO. J Foot Surg 1991;30:234–237. Sitede bu künye yok.",
+    "alinti": "A new classification for traumatic dislocations of the first metatarsophalangeal joint: type IIC",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "PubMed özeti 1874996",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1874996/",
+      "tur": "özet"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Eksik tip",
+    "sitede": "Redüksiyon sonrası sesamoid pozisyonu ve eklem uyumu grafide kontrol edilir.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Jahss'ın ilk şemasında iki tip var; Tip III sonradan tanımlanmış (IIIA sesamoid kırıksız, IIIB sesamoid kırıklı).",
+    "alinti": "the sesamoids and plantar plate stay in their anatomic location while at the same time the conjoined tendons and the phalangeosesamoid ligaments were found",
+    "oneri": "Redüksiyon sonrası sesamoid pozisyonu ve eklem uyumu grafide kontrol edilir. Sonradan tanımlanan Tip III’te sesamoidler ve plantar plak yerinde kalır; birleşik tendonlar ve falangeosesamoid bağlar yırtılır.",
+    "kaynaklar": [
+     {
+      "baslik": "Al-Mohrej 2017, Int J Surg Case Rep",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5369860/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "1.–2. MTF açık çıkık olgu sunumu (PMC5393120)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5393120/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "Redüksiyon sonrası sesamoid pozisyonu ve eklem uyumu grafide kontrol edilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Olguda redüksiyon sonrası grafide hem MTF eklem hem sesamoidler değerlendirilmiş.",
+    "alinti": "postoperative radiographs showed reduced both the metatarsophalangeal joint and the sesamoids",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Younis 2017, Trauma Case Rep",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5887096/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Künye E114",
+    "sitede": "",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Foot Ankle 1980;1(1):15–21 doğrulandı.",
+    "alinti": "Traumatic dislocations of the first metatarsophalangeal joint",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "PubMed özeti 7274888",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7274888/",
+      "tur": "özet"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Jahss 1980 ve Copeland & Kanat 1991 özgün metinleri okunamadı: Tip I sıkışma mekanizması ve Tip IIC tanımı ikincil kaynaklardan."
+  ]
+ },
+ {
+  "id": "ota-acik-kirik-siniflamasi-ota-ofc-2010",
+  "ad": "OTA açık kırık sınıflaması (OTA-OFC, 2010)",
+  "sonuc": "fark var",
+  "ozet": "Beş alan ve zamanlama uyumlu. Cilt 3 tanımındaki \"geniş kayıp\" kaynakta yok; Kas 2–3 ve Kemik kaybı 2 eksik. Gustilo ile birlikte raporlama önerisi doğrulanamadı.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Gustilo’nun düşük güvenilirliğine yanıt olarak geliştirilen, beş alanı ayrı ayrı derecelendiren sistem",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "2010'da yayımlandı; cilt, kas, arter, kontaminasyon ve kemik kaybı olmak üzere beş alan. Gustilo sistemi zayıf güvenilirliği nedeniyle eleştirilmişti (245 cerrahlık çalışmada uyum %60).",
+    "alinti": "five essential categories of open fracture severity assessment: skin injury, muscle injury, arterial injury, contamination, and bone loss",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "PubMed özeti 20657245",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20657245/",
+      "tur": "özet"
+     },
+     {
+      "baslik": "Adejuyigbe 2025, OTA Int",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11984759/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş – zamanlama",
+    "sitede": "(debridman sonrası)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "OTA-OFC'nin zamanlama ölçütü ilk debridmanın sonu; sitedeki ifade doğru. OUTLET çalışmasında kontaminasyon ilk değerlendirmede, diğer dört alan yumuşak doku kapanışında kaydedilmiş; bu o çalışmanın protokolü.",
+    "alinti": "classification consistently performed at the end of the initial debridement",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Adejuyigbe 2025, OTA Int",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11984759/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Agel 2026, OTA Int",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12956240/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Cilt 1 ve 2",
+    "sitede": "1: yara kapatılabilir; 2: kapatılamaz;",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "1: yara kenarları yaklaştırılabilir; 2: yaklaştırılamaz.",
+    "alinti": "Laceration with edges that do not approximate",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Adejuyigbe 2025, OTA Int",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11984759/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Cilt 3",
+    "sitede": "3: geniş kayıp/degloving.",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Derece 3 yalnız belirgin/yaygın degloving. \"Geniş kayıp\" kaynakta yok; kapatılamayan yara derece 2 olduğundan karışıklık yaratır.",
+    "alinti": "Laceration associated with significant degloving",
+    "oneri": "3: yaygın degloving.",
+    "kaynaklar": [
+     {
+      "baslik": "Adejuyigbe 2025, OTA Int",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11984759/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Kas 1",
+    "sitede": "1: kas kaybı yok veya minimal, fonksiyon korunmuş;",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Bölgede kas yok, belirgin nekroz yok ya da fonksiyonu korunmuş bir miktar kas yaralanması.",
+    "alinti": "No appreciable muscle necrosis, some muscle injury with intact muscle function",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Adejuyigbe 2025, OTA Int",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11984759/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Kas 2",
+    "sitede": "2: kas kaybı var ama fonksiyon devam ediyor;",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Kas kaybı var ama fonksiyon sürüyor; ayrıca yaralanma bölgesinde eksizyon gerektiren lokal nekroz ve sağlam kas-tendon birimi de bu derecede. Bu iki ölçüt sitede yok.",
+    "alinti": "Loss of muscle, but the muscle remains functional; some localized necrosis in the zone of injury that requires excision; intact muscle tendon unit",
+    "oneri": "2: kas kaybı var ama fonksiyon devam ediyor; eksizyon gerektiren lokal nekroz, kas-tendon birimi sağlam;",
+    "kaynaklar": [
+     {
+      "baslik": "Adejuyigbe 2025, OTA Int",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11984759/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Kas 3",
+    "sitede": "3: ölü kas, fonksiyon kaybı, kompartman/tendon bütünlüğü kaybı.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Ölü kas ve fonksiyon kaybı uyumlu. Kaynakta 'kompartman bütünlüğü kaybı' değil, kısmi ya da tam kompartman eksizyonu, kas-tendon biriminin tam kopması ve kas defektinin yaklaştırılamaması var.",
+    "alinti": "Dead muscle; loss of muscle function; partial or complete compartment excision; complete disruption of a muscle–tendon unit; muscle defect does not reapproximate",
+    "oneri": "3: ölü kas, fonksiyon kaybı, kısmi/tam kompartman eksizyonu, kas-tendon biriminin tam kopması, yaklaştırılamayan kas defekti.",
+    "kaynaklar": [
+     {
+      "baslik": "Adejuyigbe 2025, OTA Int",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11984759/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Arter",
+    "sitede": "1: yok; 2: iskemi olmadan arter hasarı; 3: distal iskemi ile arter hasarı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı tanım.",
+    "alinti": "Vessel injury without distal ischemia",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Adejuyigbe 2025, OTA Int",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11984759/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Kontaminasyon 1–2",
+    "sitede": "1: yok/minimal; 2: yüzeyel (kemiğe/derin dokulara gömülü değil);",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "2. derecede kaynak ayrıca 'kolayca uzaklaştırılabilir' diyor.",
+    "alinti": "Surface contamination (not ground in)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Adejuyigbe 2025, OTA Int",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11984759/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Kontaminasyon 3",
+    "sitede": "3: kemiğe veya derin yumuşak dokuya gömülü ya da yüksek riskli ortam (çiftlik, fekal, kirli su).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı tanım; \"kirli su\" örneği de doğrulandı.",
+    "alinti": "Contamination embedded in bone or deep soft tissues or high-risk environmental conditions (eg, barnyard, fecal matter, and dirty water)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Adejuyigbe 2025, OTA Int",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11984759/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Kemik kaybı 1 ve 3",
+    "sitede": "3: segmental kemik kaybı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "1: yok; 3: segmental kemik kaybı.",
+    "alinti": "Segmental bone loss",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Adejuyigbe 2025, OTA Int",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11984759/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Kemik kaybı 2",
+    "sitede": "2: kemik kaybı var ama ana parçalar arasında temas sürüyor;",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Kemik kaybının yanında devaskülarize kemik de bu dereceye giriyor; sitede yok.",
+    "alinti": "Bone missing or devascularized bone fragments, but some contact between proximal and distal fragments",
+    "oneri": "2: kemik kaybı ya da devaskülarize kemik parçaları var, ama proksimal ve distal parçalar arasında temas sürüyor;",
+    "kaynaklar": [
+     {
+      "baslik": "Adejuyigbe 2025, OTA Int",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11984759/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – kayıt",
+    "sitede": "Kayıt formatı beş alan puanının dizisidir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Beş alanın her biri 1–3 arasında puanlanıyor.",
+    "alinti": "each rated on a scale of 1 (mild) to 3 (severe)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Agel 2026, OTA Int",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12956240/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – Gustilo",
+    "sitede": "Gustilo ile birlikte raporlanması önerilir.",
+    "bulgu": "doğrulanamadı",
+    "onem": "orta",
+    "kaynakta": "Birlikte raporlama önerisi bulunmadı. Adejuyigbe 2025 OTA-OFC'nin mevcut sistemlerle nasıl kullanılacağının net olmadığını, Gustilo'nun hâlâ baskın olduğunu yazıyor.",
+    "alinti": "have allowed the GAC to remain the dominant classification in both research and clinical practice despite its limitations",
+    "oneri": "Gustilo–Anderson araştırmada ve klinikte hâlâ daha yaygın kullanılmaktadır.",
+    "kaynaklar": [
+     {
+      "baslik": "Adejuyigbe 2025, OTA Int",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11984759/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Özgün 2010 makalesinin yalnız özeti okundu; alt dereceler Adejuyigbe 2025 tablosundan."
+  ]
+ },
+ {
+  "id": "mess-mangled-extremity-severity-score",
+  "ad": "MESS – Mangled Extremity Severity Score",
+  "sonuc": "fark var",
+  "ozet": "Puanlar, eşikler ve iki katına çıkarma kuralı uyumlu. Yüksek enerji örneğindeki \"ateşli silah\" ifadesi av tüfeği/yüksek hızlı silah olarak daraltılmalı; tabanca yaralanması 1 puan.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Ezilmiş ekstremitede amputasyon ihtimalini öngörmek için geliştirilmiş skor (dört bileşen).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Johansen ve ark. 1990; iskelet/yumuşak doku, iskemi, şok ve yaş.",
+    "alinti": "based on skeletal/soft-tissue damage, limb ischemia, shock, and age",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "PubMed özeti 2342140",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2342140/",
+      "tur": "özet"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "İskelet/yumuşak doku 1",
+    "sitede": "Düşük enerji 1;",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Kaynak örnek veriyor: bıçaklanma, basit kırık, tabanca yaralanması.",
+    "alinti": "Low energy (stab; simple fracture; pistol gunshot wound)",
+    "oneri": "Düşük enerji (bıçaklanma, basit kırık, tabanca yaralanması) 1;",
+    "kaynaklar": [
+     {
+      "baslik": "MESS ve HBOT 2023 (PMC10367166)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10367166/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Kiran Kumar, MESS serisi (PMC2989115)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2989115/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "İskelet/yumuşak doku 2",
+    "sitede": "orta enerji (açık/çok seviyeli kırık, çıkık) 2;",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Açık ya da çok seviyeli kırık, çıkık, orta derecede ezilme.",
+    "alinti": "Open or multiple-level fractures, dislocations, moderate crush injuries",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Kiran Kumar, MESS serisi (PMC2989115)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2989115/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "İskelet/yumuşak doku 3",
+    "sitede": "yüksek enerji (yakın mesafe ateşli silah, ezilme) 3;",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Yakın mesafe av tüfeği, yüksek hızlı ateşli silah ve ezilme 3 puan; tabanca/küçük kalibre yaralanma 1 puan. Genel \"ateşli silah\" ifadesi fazla puan verdirebilir. Tablo ikincil kaynaktan; özgün tablo okunamadı.",
+    "alinti": "Shotgun blast (close range) high-velocity gunshot wounds, crush injury",
+    "oneri": "yüksek enerji (yakın mesafe av tüfeği veya yüksek hızlı ateşli silah, ezilme) 3;",
+    "kaynaklar": [
+     {
+      "baslik": "Kiran Kumar, MESS serisi (PMC2989115)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2989115/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "MESS ve HBOT 2023 (PMC10367166)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10367166/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "İskelet/yumuşak doku 4",
+    "sitede": "çok yüksek enerji + ağır kontaminasyon 4.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Üçüncü düzeye ağır kontaminasyon ve yumuşak doku avülsiyonu eklenir.",
+    "alinti": "Above + gross contamination, soft tissue avulsion",
+    "oneri": "çok yüksek enerji + ağır kontaminasyon, yumuşak doku avülsiyonu 4.",
+    "kaynaklar": [
+     {
+      "baslik": "Kiran Kumar, MESS serisi (PMC2989115)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2989115/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "İskemi",
+    "sitede": "Nabız azalmış/yok ama perfüzyon normal 1; nabızsız, parestezi, kapiller dolum azalmış 2; soğuk, paralitik, his yok 3.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı üç düzey, 1–3 puan.",
+    "alinti": "Pulse reduced or absent but perfusion normal",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "MESS ve HBOT 2023 (PMC10367166)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10367166/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Kiran Kumar, MESS serisi (PMC2989115)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2989115/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "İskemi süresi",
+    "sitede": "İskemi süresi >6 saat ise puan iki katına çıkar.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İki katına çıkan yalnızca iskemi puanıdır, toplam skor değil. Cümle iskemi satırında olduğu için doğru; yine de açık yazılabilir.",
+    "alinti": "Score doubled for ischemia >6 hours",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "MESS ve HBOT 2023 (PMC10367166)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10367166/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "MESS 25 yıl sonra (PMC5321791)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5321791/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Şok",
+    "sitede": "Sistolik KB sürekli >90 mmHg 0; geçici hipotansiyon 1; persistan hipotansiyon 2.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı puanlama.",
+    "alinti": "Systolic blood pressure always >90 mmHg",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "MESS ve HBOT 2023 (PMC10367166)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10367166/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Yaş",
+    "sitede": "<30 yaş 0; 30–50 yaş 1; >50 yaş 2.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı eşikler.",
+    "alinti": "30-50",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "MESS ve HBOT 2023 (PMC10367166)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10367166/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Kiran Kumar, MESS serisi (PMC2989115)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2989115/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – eşik",
+    "sitede": "Toplam ≥7 orijinal seride amputasyonla ilişkiliydi;",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Özgün çalışmalarda ≥7 amputasyonu %100 öngörmüş; sonraki bir kohortta MESS 8 olanlarda hastane içi amputasyon yalnız %43,2.",
+    "alinti": "a MESS value greater than or equal to 7 predicted amputation with 100% accuracy",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "PubMed özeti 2342140",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2342140/",
+      "tur": "özet"
+     },
+     {
+      "baslik": "MESS 25 yıl sonra (PMC5321791)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5321791/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – LEAP",
+    "sitede": "sonraki çalışmalarda (LEAP) skorların duyarlılığı düşük bulunmuş",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "LEAP: duyarlılık düşük, skorların klinik yararı doğrulanmadı (MESS duyarlılık 0,45, özgüllük 0,93; ikincil tablo).",
+    "alinti": "The low sensitivity of the indices failed to support the validity of the scores as predictors of amputation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "PubMed özeti 11205855",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11205855/",
+      "tur": "özet"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – plantar duyu",
+    "sitede": "Plantar duyu kaybı da tek başına amputasyon endikasyonu değildir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Bosse 2005 (55 duyusuz ayak): başlangıçtaki plantar duyu uzun dönem duyu ya da işlevi öngörmüyor; kurtarılan ekstremitelerin yaklaşık %55'inde 2 yılda duyu normal.",
+    "alinti": "Initial plantar sensation is not prognostic of long-term plantar sensory status or functional outcomes",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "PubMed özeti 16322607",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16322607/",
+      "tur": "özet"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Johansen 1990 yalnız özet olarak okundu; puan tablosu ikincil kaynaklardan."
+  ]
+ },
+ {
+  "id": "seddon-ve-sunderland-periferik-sinir-yaralanmalari",
+  "ad": "Seddon ve Sunderland periferik sinir yaralanmaları",
+  "sonuc": "fark var",
+  "ozet": "Derecelerin anatomisi ve 3–4 aylık izlem eşiği uyumlu. Motor uç plağının \"geri dönüşsüz\" kaybı ifadesi insan biyopsi verisine göre fazla kesin.",
+  "maddeler": [
+   {
+    "yer": "Giriş – kapsam",
+    "sitede": "Kırık ve çıkıklara eşlik eden sinir yaralanmalarının patolojik sınıflaması;",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Sınıflamalar yalnız kırık-çıkığa eşlik edenler için değil, genel olarak periferik sinir yaralanmaları için.",
+    "alinti": "A classification scheme provides a common language for physicians and scientists to effectively discuss nerve pathophysiology",
+    "oneri": "Periferik sinir yaralanmalarının patolojik sınıflaması;",
+    "kaynaklar": [
+     {
+      "baslik": "Periferik sinir yaralanması derlemesi (PMC4408553)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408553/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş – eşleşme",
+    "sitede": "Sunderland, Seddon’un aksonotmezisini alt gruplara ayırır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Sunderland 2, 3 ve 4 Seddon'un aksonotmezisine; 1 nöropraksiye; 5 nörotmezise karşılık geliyor.",
+    "alinti": "Grade II-IV are all forms of axonotmesis with increasing amounts of connective tissue damage",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periferik sinir yaralanması derlemesi (PMC4408553)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408553/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Periferik sinir görüntüleme derlemesi (PMC8333344)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8333344/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Sunderland 1",
+    "sitede": "İletim bloğu, aksonal devamlılık korunmuş; Wallerian dejenerasyon yok",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Fokal demiyelinizasyon ve iletim bloğu, Wallerian dejenerasyon yok, tam iyileşme.",
+    "alinti": "focal demyelination without damage to the axons or the connective tissues",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periferik sinir yaralanması derlemesi (PMC4408553)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408553/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Üst ekstremite sinir yaralanmaları derlemesi (PMC4317271)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4317271/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Sunderland 1 – Tinel",
+    "sitede": "Tinel ilerlemez.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tabloda birinci derecede Tinel \"None\"; ilerleyen Tinel beklenmez.",
+    "alinti": "First (Neurapraxia)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Üst ekstremite sinir yaralanmaları derlemesi (PMC4317271)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4317271/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Sunderland 1 – süre",
+    "sitede": "Günler–haftalar (≤12 hafta) içinde tam iyileşme.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Süre kaynaklara göre günler–haftalar, 6–8 hafta ya da en çok 3 ay; 12 hafta üst sınırıyla bağdaşıyor.",
+    "alinti": "There is a temporary focal conduction block that resolves completely within 12 weeks once myelination is restored",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Grinsell & Keating 2014, Biomed Res Int",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4167952/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Sunderland 2 – ad",
+    "sitede": "Aksonotmezis (Sunderland 2)",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Sunderland 2–4 aksonotmezistir. PMC8333344, 3 ve 4. derecelerin ağır aksonotmezis mi nörotmezis mi sayılacağının literatürde belirsiz olduğunu yazıyor.",
+    "alinti": "Grade II-IV are all forms of axonotmesis with increasing amounts of connective tissue damage",
+    "oneri": "Aksonotmezis, bağ dokusu sağlam (Sunderland 2)",
+    "kaynaklar": [
+     {
+      "baslik": "Periferik sinir yaralanması derlemesi (PMC4408553)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408553/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Periferik sinir görüntüleme derlemesi (PMC8333344)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8333344/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Sunderland 2",
+    "sitede": "Akson hasarı, endonöryum sağlam; Wallerian dejenerasyon; ~1 mm/gün rejenerasyon, tam iyileşme beklenir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Akson kopuk, endonöryum ve bağ dokusu sağlam, Wallerian dejenerasyon, iyileşme tam. Hız çoğunlukla 1 mm/gün; bazı kaynaklar 1–3 mm/gün veriyor.",
+    "alinti": "Axon damaged with intact endoneurium",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periferik sinir yaralanması derlemesi (PMC4408553)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408553/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Üst ekstremite sinir yaralanmaları derlemesi (PMC4317271)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4317271/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Sunderland 3",
+    "sitede": "Akson + endonöryum hasarı, perinöryum sağlam; kısmi ve yanlış yönlenmiş rejenerasyon.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Endonöryum hasarlı, perinöryum ve epinöryum sağlam; iyileşme yavaş ve eksik. 'Yanlış yönlenmiş' ifadesi görülen özetlerde açıkça geçmedi.",
+    "alinti": "Axon and endoneurium damaged with intact perineurium",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periferik sinir yaralanması derlemesi (PMC4408553)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408553/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Periferik sinir görüntüleme derlemesi (PMC8333344)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8333344/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Periferik sinir onarımı derlemesi (PMC8432994)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8432994/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Sunderland 4",
+    "sitede": "Perinöryum da hasarlı, yalnız epinöryum sağlam (nöroma-in-kontinuite); kendiliğinden iyileşme beklenmez → cerrahi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Akson, endonöryum ve perinöryum hasarlı, epinöryum sağlam; cerrahi. Nöroma-in-kontinuiteyi PMC8333344 bu dereceye, PMC4317271 altıncı dereceye bağlıyor.",
+    "alinti": "Fascicular discontinuity (Neuroma-in-continuity)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periferik sinir görüntüleme derlemesi (PMC8333344)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8333344/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Periferik sinir yaralanması derlemesi (PMC4408553)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408553/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Üst ekstremite sinir yaralanmaları derlemesi (PMC4317271)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4317271/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Sunderland 5",
+    "sitede": "Sinirin tam kesisi → cerrahi onarım/greft.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Epinöryum dahil tüm katmanlar kesik; onarım gerekir, sonuç cerrahiyle de eksik kalabilir.",
+    "alinti": "Complete nerve transection",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periferik sinir yaralanması derlemesi (PMC4408553)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408553/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Üst ekstremite sinir yaralanmaları derlemesi (PMC4317271)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4317271/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Mackinnon 6",
+    "sitede": "Aynı sinirde farklı derecelerin karışık olduğu yaralanma.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Mackinnon ve Dellon'un eklediği karışık derece; iyileşme değişken. Sitede bu derecenin künyesi yok.",
+    "alinti": "Mixed levels of injury along the nerve",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periferik sinir yaralanması derlemesi (PMC4408553)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408553/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Periferik sinir görüntüleme derlemesi (PMC8333344)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8333344/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – kapalı yaralanma",
+    "sitede": "Kapalı yaralanmalarda 3–4 ay klinik + EMG/NCS izlemi;",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "12–16 hafta (3–4 ay) eşiği birebir doğrulandı.",
+    "alinti": "the complete absence of reinnervation or recovery by 12 to 16 weeks after a closed injury warrants operative intervention",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Üst ekstremite sinir yaralanmaları derlemesi (PMC4317271)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4317271/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – açık yaralanma",
+    "sitede": "açık yaralanma veya ilerlemeyen Tinel’de eksplorasyon.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Açık kesilerde erken eksplorasyon; gözlem altında iyileşme olmazsa cerrahi.",
+    "alinti": "is assumed to be a type V injury until proven otherwise by direct inspection during surgical exploration",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Üst ekstremite sinir yaralanmaları derlemesi (PMC4317271)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4317271/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – motor uç plağı",
+    "sitede": "Motor uç plağı yaklaşık 12–18 ayda geri dönüşsüz kaybolur;",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "12–18 ay yaygın uzlaşı (PMC8432994, PMC4317271). Gupta 2021 biyopsilerinde ise yapısı korunmuş uç plaklar bazı hastalarda 3 yıldan sonra da görülmüş; \"geri dönüşsüz kaybolur\" ifadesi fazla kesin.",
+    "alinti": "human MEPs not only persisted, but also retained their structures beyond the assumed 6-month window",
+    "oneri": "Kas reinnervasyonunun 12–18 ay içinde sağlanması hedeflenir; motor uç plağı denervasyonla ilerleyici olarak dejenere olur, ancak süre hastaya göre değişir;",
+    "kaynaklar": [
+     {
+      "baslik": "PubMed özeti 32947259",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32947259/",
+      "tur": "özet"
+     },
+     {
+      "baslik": "Periferik sinir onarımı derlemesi (PMC8432994)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8432994/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Üst ekstremite sinir yaralanmaları derlemesi (PMC4317271)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4317271/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Künye E115–E116",
+    "sitede": "",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Her iki künye Crossref kaydıyla doğrulandı.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Kurum sayfası",
+      "url": "https://api.crossref.org/works/10.1093/brain/66.4.237",
+      "tur": "kurum sayfası"
+     },
+     {
+      "baslik": "Kurum sayfası",
+      "url": "https://api.crossref.org/works/10.1093/brain/74.4.491",
+      "tur": "kurum sayfası"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Seddon 1943, Sunderland 1951 ve Mackinnon & Dellon 1988 özgün metinleri okunamadı."
+  ]
+ },
+ {
+  "id": "enneking-msts-kas-iskelet-tumorleri-cerrahi-evrelemesi",
+  "ad": "Enneking (MSTS) kas-iskelet tümörleri cerrahi evrelemesi",
+  "sonuc": "fark var",
+  "ozet": "Malign evreler ve cerrahi sınırlar uyumlu; AJCC 8. baskı kemik için hâlâ geçerli. Benign evrelemenin dayanağı (radyolojik sınır) eksik; anevrizmal kemik kisti evre 2 ya da 3 olabilir.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "histolojik derece (G), anatomik yerleşim (T: kompartman) ve metastaz (M) esaslıdır.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "G/T/M yalnız malign evrelemenin esası. Benign evreleme (latent, aktif, agresif) lezyon–konak kemik sınırının radyolojik özelliklerine göre yapılıyor.",
+    "alinti": "The classification is based on radiographic characteristics of the tumor host margin",
+    "oneri": "malign tümörlerde histolojik derece (G), anatomik yerleşim (T: kompartman) ve metastaz (M), benign tümörlerde tümör–konak sınırının radyolojik özellikleri esas alınır.",
+    "kaynaklar": [
+     {
+      "baslik": "Jawad & Scully 2010, CORR",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2882012/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Kaynak E117",
+    "sitede": "Benign ve malign kemik/yumuşak doku tümörlerinin cerrahi evrelemesi;",
+    "bulgu": "doğrulanamadı",
+    "onem": "düşük",
+    "kaynakta": "E117 yalnız sarkom evrelemesini konu alıyor (başlık ve özet; tam metin okunamadı). PMC4182380 benign evreleme için Enneking 1986'yı (CORR 204:9–24) kaynak gösteriyor; bu künye kaynaklara eklenebilir.",
+    "alinti": "A system for the surgical staging of musculoskeletal sarcoma",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "PubMed özeti 14612624",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14612624/",
+      "tur": "özet"
+     },
+     {
+      "baslik": "Anevrizmal kemik kisti serisi (PMC4182380)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4182380/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Benign 1",
+    "sitede": "İnaktif, iyi sınırlı, büyümez/yavaş (örn. nonossifiye fibrom). Gözlem.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "İyi sınırlı latent lezyon, örnek nonossifiye fibrom; aktif tedavi gerekmez.",
+    "alinti": "Well-demarcated borders are indicative of latent lesions",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Jawad & Scully 2010, CORR",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2882012/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Nogueira Drumond 2010, Rev Bras Ortop",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4799048/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Benign 2 – örnek",
+    "sitede": "Büyüyen, sınırlı kapsül (örn. anevrizmal kemik kisti).",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Anevrizmal kemik kisti lezyona göre evre 2 ya da 3: pelvis serisinde 6 aktif, 11 agresif; Nogueira Drumond serisinde 9 agresif lezyonun 4'ü anevrizmal kemik kisti.",
+    "alinti": "six lesions were rated as active and 11 as aggressive",
+    "oneri": "Büyüyen, sınırlı kapsül (örn. basit kemik kisti; anevrizmal kemik kisti evre 2 veya 3 olabilir).",
+    "kaynaklar": [
+     {
+      "baslik": "Deventer 2022, BMC Musculoskelet Disord",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9055713/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Anevrizmal kemik kisti serisi (PMC4182380)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4182380/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Nogueira Drumond 2010, Rev Bras Ortop",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4799048/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Benign 2 – tedavi",
+    "sitede": "İntralezyonel küretaj ± adjuvan.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Gözlem ya da küretaj ve adjuvan (sement/greft, fenol).",
+    "alinti": "This study showed that bone cement (PMMA) was an effective adjuvant when associated with marginal surgery",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Nogueira Drumond 2010, Rev Bras Ortop",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4799048/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Deventer 2022, BMC Musculoskelet Disord",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9055713/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Benign 3",
+    "sitede": "Lokal agresif, kapsülü aşar (örn. dev hücreli tümör). Genişletilmiş küretaj veya geniş rezeksiyon.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Evre 3: belirsiz sınır, eksik reaktif kemik, korteks yıkımı; dev hücreli tümör tipik örnek. Genişletilmiş küretaj ve geniş rezeksiyon ikisi de kullanılıyor; rezeksiyonda nüks daha az.",
+    "alinti": "many are functionally consistent with Enneking Stage 3 and Campanacci Grade III at diagnosis",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Alaseem 2026, Healthcare",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13206083/",
+      "tur": "açık erişim tam metin"
+     },
+     {
+      "baslik": "Nogueira Drumond 2010, Rev Bras Ortop",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4799048/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Malign I ve II",
+    "sitede": "IA intrakompartmantal (T1), IB ekstrakompartmantal (T2).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "IA düşük derece intrakompartmantal, IB düşük derece ekstrakompartmantal, IIA yüksek derece intrakompartmantal, IIB yüksek derece ekstrakompartmantal.",
+    "alinti": "Each stage is further divided into two subcategories (A, B) based on the local extent of tumor",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Jawad & Scully 2010, CORR",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2882012/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Malign IIB",
+    "sitede": "(çoğu osteosarkom IIB)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Metastazsız 100 osteosarkomluk seride %90 IIB.",
+    "alinti": "At presentation, most patients (90%) were classified as Enneking stage IIB",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Osteosarkom kohortu 2026, iScience",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13638794/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Malign III",
+    "sitede": "Herhangi bir derece + bölgesel veya uzak metastaz (M1).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Enneking 1980'den uyarlanan tabloda evre III: herhangi G, herhangi T, bölgesel veya uzak metastaz (M1).",
+    "alinti": "Regional or distant metastasis (M1)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Jawad & Scully 2010, CORR",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2882012/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – sınırlar",
+    "sitede": "intralezyonel, marjinal (reaktif zondan), geniş (normal doku manşonu ile) ve radikal (tüm kompartman)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Marjinal: reaktif bölgeden geçer; geniş: reaktif bölge dışından, sağlam doku manşonuyla; radikal: ilgili kompartman(lar) bütünüyle çıkarılır.",
+    "alinti": "the radical resections encompassed whole compartments, including the surrounding fascia sheaths",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Harati & Lehnhardt 2017, Innov Surg Sci",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6754025/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not – AJCC",
+    "sitede": "Güncel evrelemede AJCC 8. baskı (kemik sarkomları) birlikte kullanılır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "AJCC'nin sayfasındaki Version 9 listesinde (2021–2027) kemik ya da yumuşak doku sarkomu yok; kemik için 8. baskı geçerli.",
+    "alinti": "All disease sites in the 8th Edition Cancer Staging Manual remain current until replaced with Version 9",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Kurum sayfası",
+      "url": "https://www.facs.org/quality-programs/cancer-programs/american-joint-committee-on-cancer/version-9/",
+      "tur": "kurum sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Kapsam",
+    "sitede": "Güncel evrelemede AJCC 8. baskı (kemik sarkomları) birlikte kullanılır.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Sistem mezenkimal tümörler içindir; kemik iliği ya da retiküloendotelyal kökenli tümörlere (lenfoma, plazmasitom/miyelom, Ewing sarkomu) uygulanmaz.",
+    "alinti": "is not applicable to tumors originating in either the marrow or reticuloendothelial system",
+    "oneri": "Güncel evrelemede AJCC 8. baskı (kemik sarkomları) birlikte kullanılır. Enneking sistemi kemik iliği veya retiküloendotelyal kökenli tümörlerde (lenfoma, miyelom, Ewing sarkomu) kullanılmaz.",
+    "kaynaklar": [
+     {
+      "baslik": "Jawad & Scully 2010, CORR",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2882012/",
+      "tur": "açık erişim tam metin"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Enneking 1980 (CORR) yalnız özet; evre tablosu Jawad & Scully 2010 uyarlamasından.",
+   "Enneking 1986 (benign evreleme) özgün metni okunamadı."
+  ]
+ }
+]

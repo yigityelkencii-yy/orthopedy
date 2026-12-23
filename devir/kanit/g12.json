@@ -1,0 +1,1447 @@
+[
+ {
+  "id": "dejour-troklear-displazi",
+  "ad": "Dejour troklear displazi",
+  "sonuc": "fark var",
+  "ozet": "Dört tip tanımı tam metinlerle uyumlu. Dört tipli sürümün kaynağı 1998 yayını; TT–TG eşiği E79’da ≥20 mm.",
+  "maddeler": [
+   {
+    "yer": "Giriş / kaynak",
+    "sitede": "sınıflaması (1998 dört tip modifikasyonu). [E79]",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "E79 (1994) dört tipi değil instabilite etkenlerini tanımlıyor; dört tip David Dejour’un 1998 yayınında. Künye iki makalenin kaynakçasında aynı.",
+    "alinti": "In 1998, David H. Dejour then expanded the original classification into 4 types",
+    "oneri": "sınıflaması (David Dejour’un 1998 dört tip modifikasyonu). [E79; Dejour D, Reynaud P, Lecoultre B. Med Hyg (Genève) 1998;56(2217):1466–1471]",
+    "kaynaklar": [
+     {
+      "baslik": "Dan, Dejour ve ark. 2026, Dejour sürüm 2 sınıflamasının güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12835497/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Dejour DH ve ark. 2025, Dejour sınıflamasının nicel MR ölçütlerine uyarlanması",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12310096/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş",
+    "sitede": "Patellofemoral instabilitenin ana risk faktörü olan troklear displazinin",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "1994 serisinde semptomatik instabilitesi olan dizlerin %85'inde troklear displazi, bunların %96'sında kesişme işareti.",
+    "alinti": "Trochlear dysplasia (85%), as defined by the crossing sign (96%)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Dejour H ve ark. 1994, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7584171/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip A",
+    "sitede": "Kesişme (crossing) işareti; troklea sığ ama simetrik/konkav.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Morfoloji korunmuş, oldukça sığ troklea, >145°. “Simetrik/konkav” ifadesi okunan metinlerde yok.",
+    "alinti": "In type A dysplasia, trochlear morphology is preserved with a fairly shallow trochlea.",
+    "oneri": "Kesişme (crossing) işareti; troklea morfolojisi korunmuş ancak sığ (sulkus açısı >145°).",
+    "kaynaklar": [
+     {
+      "baslik": "Onor ve ark. 2021, troklea morfolojisi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8020235/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Patellofemoral instabilite derlemesi, J Exp Orthop 2021 (Tablo 2)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8626553/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip B",
+    "sitede": "Crossing işareti + supratroklear çıkıntı (spur); düz veya konveks troklea.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı tanım.",
+    "alinti": "Type B: Crossing sign, supratrochlear spur, flat or convex trochlea.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Onor ve ark. 2021, troklea morfolojisi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8020235/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Patellofemoral instabilite derlemesi, J Exp Orthop 2021 (Tablo 2)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8626553/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip C",
+    "sitede": "Crossing işareti + çift kontur (medial faset hipoplazisi); lateral faset konveks, medial faset hipoplastik; spur yok.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kesişme işareti ve çift kontur; konveks lateral faset, hipoplastik medial faset; çıkıntı yok.",
+    "alinti": "type C does not have a supratrochlear spur",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Dan, Dejour ve ark. 2026, Dejour sürüm 2 sınıflamasının güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12835497/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Patellofemoral instabilite derlemesi, J Exp Orthop 2021 (Tablo 2)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8626553/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Onor ve ark. 2021, troklea morfolojisi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8020235/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip D",
+    "sitede": "Crossing + supratroklear spur + çift kontur; fasetler arasında dikey basamak (“uçurum” / cliff).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı tanım.",
+    "alinti": "Crossing sign, supratrochlear spur, double contour, asymmetry of trochlear facets, vertical link between medial and lateral facet (cliff pattern).",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Onor ve ark. 2021, troklea morfolojisi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8020235/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Patellofemoral instabilite derlemesi, J Exp Orthop 2021 (Tablo 2)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8626553/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: trokleoplasti",
+    "sitede": "B ve D tipleri (belirgin çıkıntı) trokleoplasti için aday olabilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Derinleştirici trokleoplasti B ve D için; A ve C’de endike değil.",
+    "alinti": "This surgical treatment is not indicated in patients without an increased prominence/supratrochlear spur (type A or C).",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Dan, Dejour ve ark. 2026, Dejour sürüm 2 sınıflamasının güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12835497/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Patellofemoral instabilite derlemesi, J Exp Orthop 2021 (Tablo 2)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8626553/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: TT–TG eşiği",
+    "sitede": "TT–TG mesafesi (>20 mm)",
+    "bulgu": "hata",
+    "onem": "düşük",
+    "kaynakta": "Sitenin kaynağı E79’da eşik ≥20 mm; Lyon grubu da BT’de 20 mm eşiğini veriyor (MR için 13 mm).",
+    "alinti": "pathological when greater than or equal to 20 mm (56%)",
+    "oneri": "TT–TG mesafesi (≥20 mm)",
+    "kaynaklar": [
+     {
+      "baslik": "Dejour H ve ark. 1994, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7584171/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Patellofemoral instabilite derlemesi, J Exp Orthop 2021 (Tablo 2)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8626553/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not: birlikte değerlendirme",
+    "sitede": "patella alta ve MPFL yetmezliği birlikte değerlendirilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Patella alta ve TT–TG E79’da; MPFL değerlendirmesi J Exp Orthop 2021 derlemesinde.",
+    "alinti": "Patella alta (Caton-Deschamps) index greater than or equal to 1.2 (24%).",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Dejour H ve ark. 1994, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7584171/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Patellofemoral instabilite derlemesi, J Exp Orthop 2021 (Tablo 2)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8626553/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Dejour D ve ark. 1998’in özgün metni görülmedi; tanımlar aktaran makalelerden okundu."
+  ]
+ },
+ {
+  "id": "ortiguera-berry-periprostetik-patella-kiriklari",
+  "ad": "Ortiguera–Berry periprostetik patella kırıkları",
+  "sonuc": "fark var",
+  "ozet": "Tip tanımları ve <10 mm eşiği doğrulandı. Tip III’te yakınmasız hastada izlem seçeneği eksik; “patellaplasti” yazımı düzeltilmeli.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Total diz artroplastisi sonrası patella kırıkları: ekstansör mekanizma ve patellar komponent tespiti.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Üç ölçüt aynı; 12.464 TDA’da 85 kırık.",
+    "alinti": "integrity of the extensor mechanism, fixation status of the patellar implant, and quality of the remaining bone stock",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Ortiguera ve Berry. JBJS Am 2002;84:532–540, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11940611/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Ekstansör mekanizma sağlam, patellar komponent stabil → konservatif.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "38 tip I kırığın biri dışında hepsi ameliyatsız.",
+    "alinti": "All but one were treated nonoperatively, and there was only one late failure of nonoperative treatment",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Ortiguera ve Berry. JBJS Am 2002;84:532–540, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11940611/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Periprostetik patella kırıkları derlemesi 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10504128/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Ekstansör mekanizma bozulmuş (komponent durumundan bağımsız) → cerrahi onarım (yüksek komplikasyon).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Komponent gevşek olsa da ekstansör mekanizma bozuksa tip II. Ameliyat edilen 11 dizin 6’sında komplikasyon, 5’inde yeniden ameliyat.",
+    "alinti": "If disruption of the extensor mechanism and a loosened component are concomitant, it is classified as type II",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periprostetik patella kırıkları derlemesi 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10504128/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Ortiguera ve Berry. JBJS Am 2002;84:532–540, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11940611/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IIIa tanımı",
+    "sitede": "Ekstansör mekanizma sağlam, patellar komponent gevşek; kemik stoku makul",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Gevşek komponent, sağlam ekstansör mekanizma; IIIa’da yeterli kemik stoku.",
+    "alinti": "type III has a mobilized implant but an intact extensor apparatus",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Periprostetik patella kırıkları derlemesi 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10504128/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "AO Recon: TDA sonrası patella kırıkları",
+      "url": "https://www.aofoundation.org/recon/clinical-library-and-tools/scientific-articles/10_2_patellar-fractures-after-total-knee-arthroplasty-tka",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III tedavisi",
+    "sitede": "komponent revizyonu/çıkarma.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Tip III’te kural cerrahi; yakınmasız, işlevsel beklentisi düşük hastada konservatif tedavi de bildiriliyor. Özgün seride 28 tip III’ün 20’si ameliyat edilmiş.",
+    "alinti": "in low functional demands and non-symptomatic patients, even PPPF type II and III may be treated conservatively",
+    "oneri": "komponent revizyonu/çıkarma; yakınmasız ve işlevsel beklentisi düşük hastada ameliyatsız izlem seçenek olabilir.",
+    "kaynaklar": [
+     {
+      "baslik": "Periprostetik patella kırıkları derlemesi 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10504128/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Ortiguera ve Berry. JBJS Am 2002;84:532–540, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11940611/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "AO Recon: TDA sonrası patella kırıkları",
+      "url": "https://www.aofoundation.org/recon/clinical-library-and-tools/scientific-articles/10_2_patellar-fractures-after-total-knee-arthroplasty-tka",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip IIIb",
+    "sitede": "patellektomi/patellaplasti, komponent çıkarma.",
+    "bulgu": "hata",
+    "onem": "düşük",
+    "kaynakta": "Tanım ve eşik aynı; yalnız terim yazımı yanlış (patelloplasti).",
+    "alinti": "poor bone reserve, defined as a bone thickness of < 10 mm or marked comminution",
+    "oneri": "patellektomi/patelloplasti, komponent çıkarma.",
+    "kaynaklar": [
+     {
+      "baslik": "Periprostetik patella kırıkları derlemesi 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10504128/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "TDA sonrası patella kırığı derlemesi 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905318/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not: risk faktörleri",
+    "sitede": "aşırı rezeksiyon, lateral release ile devaskülarizasyon, malpozisyon, büyük santral peg.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Büyük santral peg, aşırı rezeksiyon, devaskülarizasyon ve kötü yerleşim risk etkeni olarak açıkça geçiyor.",
+    "alinti": "implants with a large central peg, increase anterior strain predisposing to a higher risk of PPF",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "TDA sonrası patella kırığı derlemesi 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905318/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "AO Recon: TDA sonrası patella kırıkları",
+      "url": "https://www.aofoundation.org/recon/clinical-library-and-tools/scientific-articles/10_2_patellar-fractures-after-total-knee-arthroplasty-tka",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Ritter ve ark. 1999, lateral gevşetme ve patella komplikasyonları, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10546609/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not: tip II sonuçları",
+    "sitede": "Tip II’de cerrahi sonuçları sıklıkla kötüdür",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tespit yapılan 6 kırığın yalnız biri kaynamış; 12 olgunun 7’sinde ağrı, instabilite ya da güçsüzlük.",
+    "alinti": "Eleven were treated operatively; six knees had complications and five had a reoperation.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Ortiguera ve Berry. JBJS Am 2002;84:532–540, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11940611/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "AO Recon: TDA sonrası patella kırıkları",
+      "url": "https://www.aofoundation.org/recon/clinical-library-and-tools/scientific-articles/10_2_patellar-fractures-after-total-knee-arthroplasty-tka",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: erken tanı",
+    "sitede": "erken tanı önemlidir.",
+    "bulgu": "doğrulanamadı",
+    "onem": "düşük",
+    "kaynakta": "Okunan metinlerde bu cümleyi açıkça destekleyen ifade yok.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [],
+    "teyit": "teyit edilemedi",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Ortiguera ve Berry 2002’nin yalnız özeti okundu; “erken tanı önemlidir” ifadesi teyit edilemedi."
+  ]
+ },
+ {
+  "id": "ahlback-diz-osteoartriti",
+  "ad": "Ahlbäck diz osteoartriti",
+  "sonuc": "fark var",
+  "ozet": "Evre IV ve V eşikleri yanlış: 1980 tanımında 5–15 mm ve >15 mm. Beş evreli sınıflamanın kaynağı 1980 yayını eklenmeli.",
+  "maddeler": [
+   {
+    "yer": "Giriş / kaynak",
+    "sitede": "eklem aralığı ve kemik aşınmasına göre derecelendirme. [E81]",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Beş evreli sınıflama 1980 yayınında; 1968 monografisi yalnız <5, 5–10 ve >10 mm aşınma kategorilerini veriyor.",
+    "alinti": "Ahlbäck S, Rydberg J. X-ray classification and examination technics in gonarthrosis. Lakartidningen. 1980;77(22):2091-3, 2096.",
+    "oneri": "eklem aralığı ve kemik aşınmasına göre derecelendirme. [E81; Ahlbäck S, Rydberg J. Läkartidningen 1980;77(22):2091–3, 2096]",
+    "kaynaklar": [
+     {
+      "baslik": "Gali ve ark. 2025, Ahlbäck sınıflamasının doğru aktarımı (sistematik derleme)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12599822/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre I",
+    "sitede": "Eklem aralığı daralması (<3 mm).",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "<3 mm ya da diğer kompartmanın (veya karşı dizde aynı kompartmanın) yarısından az.",
+    "alinti": "space inferior to 3 mm or inferior to half of the space in the other compartment",
+    "oneri": "Eklem aralığı daralması (<3 mm veya diğer kompartmandaki aralığın yarısından az).",
+    "kaynaklar": [
+     {
+      "baslik": "BMC Musculoskelet Disord 2012;13:194, Tablo 2",
+      "url": "https://bmcmusculoskeletdisord.biomedcentral.com/articles/10.1186/1471-2474-13-194/tables/2",
+      "tur": "hakemli makale (tablo)"
+     },
+     {
+      "baslik": "Gali ve ark. 2025, Ahlbäck sınıflamasının doğru aktarımı (sistematik derleme)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12599822/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre II",
+    "sitede": "Eklem aralığının tamamen kapanması.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Kapanma ya da neredeyse tam kapanma.",
+    "alinti": "Complete cartilage destruction (joint space obliterated or nearly obliterated)",
+    "oneri": "Eklem aralığının tamamen veya tamama yakın kapanması.",
+    "kaynaklar": [
+     {
+      "baslik": "Gali ve ark. 2025, Ahlbäck sınıflamasının doğru aktarımı (sistematik derleme)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12599822/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre III",
+    "sitede": "Minör kemik aşınması (0–5 mm).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "5 mm’den az kemik aşınması.",
+    "alinti": "Minor bone attrition (<0.5 cm)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Gali ve ark. 2025, Ahlbäck sınıflamasının doğru aktarımı (sistematik derleme)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12599822/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Evre IV",
+    "sitede": "Orta derecede kemik aşınması (5–10 mm).",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "1980 tanımı 5–15 mm. Derleme 5–10 mm yazımını hatalı aktarım sayıyor; bu yazım 64 makalenin 20’sinde var. Kaynağı 1968’in farklı amaçlı kategorileri.",
+    "alinti": "grade 4 to moderate attrition (between 0.5 and 1.5 cm)",
+    "oneri": "Orta derecede kemik aşınması (5–15 mm).",
+    "kaynaklar": [
+     {
+      "baslik": "Gali ve ark. 2025, Ahlbäck sınıflamasının doğru aktarımı (sistematik derleme)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12599822/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Evre V",
+    "sitede": "Ağır kemik aşınması (>10 mm), genellikle subluksasyonla.",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "1980 tanımı >15 mm. Aynı derleme: 12 mm aşınma evre IV’tür, V değil. Subluksasyon eki BMC 2012 tablosunda geçiyor.",
+    "alinti": "grade 5 to severe attrition (>1.5 cm)",
+    "oneri": "Ağır kemik aşınması (>15 mm), genellikle subluksasyonla.",
+    "kaynaklar": [
+     {
+      "baslik": "Gali ve ark. 2025, Ahlbäck sınıflamasının doğru aktarımı (sistematik derleme)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12599822/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "BMC Musculoskelet Disord 2012;13:194, Tablo 2",
+      "url": "https://bmcmusculoskeletdisord.biomedcentral.com/articles/10.1186/1471-2474-13-194/tables/2",
+      "tur": "hakemli makale (tablo)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not: Kellgren–Lawrence",
+    "sitede": "Kellgren–Lawrence’a göre daha ayırt edicidir (kemik kaybını gösterir).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "KL evre 4, Ahlbäck 2–5’e ayrılıyor; cerrah değerlendirmesini öngörmede Ahlbäck KL’den iyi (AUC 0,88’e karşı 0,80).",
+    "alinti": "K-L grade 4 can be further subdivided into Ahlbäck grades 2–5",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Nakayama ve ark. 2023, Ahlbäck evresi ve çift düzeyli osteotomi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9877267/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Pedersen ve ark. BMJ Open 2021, Kellgren–Lawrence ve Ahlbäck karşılaştırması",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7942253/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: UKA/HTO seçimi",
+    "sitede": "Unikompartmantal artroplasti ve HTO hasta seçiminde",
+    "bulgu": "doğrulanamadı",
+    "onem": "düşük",
+    "kaynakta": "Osteotomi için dolaylı destek var; UKA hasta seçiminde Ahlbäck’ın KL’ye üstünlüğünü gösteren metin görülmedi.",
+    "alinti": "",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Nakayama ve ark. 2023, Ahlbäck evresi ve çift düzeyli osteotomi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9877267/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Gali ve ark. 2025, Ahlbäck sınıflamasının doğru aktarımı (sistematik derleme)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12599822/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "teyit edilemedi",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: Rosenberg",
+    "sitede": "Rosenberg (45° PA fleksiyonda yük) grafi daralmayı daha iyi gösterir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Rosenberg grafisi AP’ye göre daha çok ileri evre saptıyor (%41,9’a karşı %27,6).",
+    "alinti": "indicating its superior sensitivity in detecting early disease progression",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Ayakta AP ile Rosenberg grafisinin karşılaştırması 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12515347/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Ahlbäck ve Rydberg 1980 özgün metni (İsveççe) görülmedi; tanım 2025 derlemesinden.",
+   "UKA hasta seçiminde Ahlbäck’ın Kellgren–Lawrence’a üstünlüğü teyit edilemedi."
+  ]
+ },
+ {
+  "id": "kfuri-schatzker-revize-tibia-plato-siniflamasi-2018",
+  "ad": "Kfuri–Schatzker revize tibia plato sınıflaması (2018)",
+  "sonuc": "fark var",
+  "ozet": "Sanal ekvatorun dayanakları ve tip III alt tipleri yanlış; tip I–IV yalnız A/P alır, posteromedial tip IV’ün adı IV P.",
+  "maddeler": [
+   {
+    "yer": "Giriş: sanal ekvator",
+    "sitede": "“Sanal ekvator” (fibula başı ve tibia platonun posterior kenarlarına göre çizilen hat)",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Dayanaklar bağ yapışmaları: lateralde fibula başındaki lateral kollateral bağ, medialde yüzeyel medial kollateral bağın posterior yapışma hattı. Platonun posterior kenarı değil.",
+    "alinti": "laterally, the insertion of the lateral collateral ligament in the head of the fibula and, medially, the posterior insertion line",
+    "oneri": "“Sanal ekvator” (lateralde fibula başındaki lateral kollateral bağ yapışması ile medialde yüzeyel medial kollateral bağın posterior yapışma hattından geçen çizgi)",
+    "kaynaklar": [
+     {
+      "baslik": "Mansur ve ark. 2022, Kfuri ile gözden geçirilmiş Schatzker sınıflamasının tekrarlanabilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246522/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Leal ve ark. 2025, tibia plato kırığında metafizer çıkışın belirlenmesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11931244/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş: yarılar",
+    "sitede": "platoyu anterior (a) ve posterior (p) yarıya böler",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Kadran niteleyicisi büyük harf A/P; küçük a/p kırık çizgisinin eklem kenarındaki çıkış noktaları için kullanılıyor.",
+    "alinti": "The equator divides each column into two quadrants, the anterior (A) and the posterior (P).",
+    "oneri": "platoyu anterior (A) ve posterior (P) yarıya böler",
+    "kaynaklar": [
+     {
+      "baslik": "Kfuri M, Schatzker J. Injury 2018;49:2252–2263, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30526924/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Leal ve ark. 2025, tibia plato kırığında metafizer çıkışın belirlenmesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11931244/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Giriş: etiketleme",
+    "sitede": "ana kama düzlemi bu ekvatoru kestiği noktalara göre etiketlenir.",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Düzlemi ekvatorla kesişme değil, parçanın eklem kenarı ve metafiz korteksinden çıkış noktaları belirler (a: anterior, p: posterior, x: metafizer çıkış).",
+    "alinti": "‘main fracture plane’ based on the exit points of the wedge fragment from the articular and metaphyseal cortex",
+    "oneri": "ana kırık düzlemi, kama parçasının eklem kenarındaki anterior (a) ve posterior (p) ile metafizdeki (x) çıkış noktalarıyla belirlenir; tip, düzlemin yerine göre A/P ile nitelenir.",
+    "kaynaklar": [
+     {
+      "baslik": "Vosoughi ve ark. 2025, tibia plato sınıflamaları sistematik derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12061015/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Leal ve ark. 2025, tibia plato kırığında metafizer çıkışın belirlenmesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11931244/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Kfuri M, Schatzker J. Injury 2018;49:2252–2263, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30526924/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Lateral split (a/p ile anterolateral veya posterolateral).",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Tip I–IV A/P alır; değerlendirme tablosunda 1 A, 1 P ve 1 AP kullanılmış.",
+    "alinti": "Unicondylar fracture types (I to IV) have now additional modifiers A (anterior) and P (posterior)",
+    "oneri": "Lateral split; I A (anterior), I P (posterior) veya I A+P.",
+    "kaynaklar": [
+     {
+      "baslik": "Kfuri M, Schatzker J. Injury 2018;49:2252–2263, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30526924/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Mansur ve ark. 2022, Kfuri ile gözden geçirilmiş Schatzker sınıflamasının tekrarlanabilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246522/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Lateral split-depresyon (anterolateral, posterolateral veya her ikisi).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "II A, II P ve A+P.",
+    "alinti": "Unicondylar fracture types (I to IV) have now additional modifiers A (anterior) and P (posterior)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Kfuri M, Schatzker J. Injury 2018;49:2252–2263, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30526924/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Mansur ve ark. 2022, Kfuri ile gözden geçirilmiş Schatzker sınıflamasının tekrarlanabilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246522/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Saf lateral depresyon; IIIA lateral, IIIB santral.",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "IIIa lateral / IIIb santral ayrımı klasik Schatzker’e ait. Kfuri–Schatzker’de tip I–IV yalnız A (anterior) ve P (posterior) alır; uygulama tablosunda 3 A, 3 P ve 3 AP var.",
+    "alinti": "Schatzker IIIa: with lateral depression; Schatzker IIIb: with central depression.",
+    "oneri": "Saf lateral depresyon; III A (çökme ekvatorun önünde), III P (arkasında) veya III A+P (her ikisi).",
+    "kaynaklar": [
+     {
+      "baslik": "Gahr ve ark. 2023, proksimal tibia kırıkları derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10076678/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Kfuri M, Schatzker J. Injury 2018;49:2252–2263, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30526924/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Mansur ve ark. 2022, Kfuri ile gözden geçirilmiş Schatzker sınıflamasının tekrarlanabilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246522/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip IV alt tipleri",
+    "sitede": "Medial plato kırığı: posteromedial, anteromedial, tüm medial;",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Alt tipler IV A, IV P ve IV A+P; “tüm medial” adı okunan metinlerde yok.",
+    "alinti": "Unicondylar fracture types (I to IV) have now additional modifiers A (anterior) and P (posterior)",
+    "oneri": "Medial plato kırığı: IV A (anteromedial), IV P (posteromedial) veya IV A+P;",
+    "kaynaklar": [
+     {
+      "baslik": "Kfuri M, Schatzker J. Injury 2018;49:2252–2263, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30526924/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Pires, Kfuri ve ark. 2026, Moore sınıflamasına yeniden bakış",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13805466/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Mansur ve ark. 2022, Kfuri ile gözden geçirilmiş Schatzker sınıflamasının tekrarlanabilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246522/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Tip IV: kırıklı çıkık",
+    "sitede": "medial kırıkların çoğu kırıklı çıkık eşdeğeridir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kfuri’nin de yazarı olduğu derleme, medial kondili içeren tipleri kırıklı çıkık olarak ayırıyor.",
+    "alinti": "fracture–dislocations involving the medial tibial condyle (Types IV, V, and VI)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Pires, Kfuri ve ark. 2026, Moore sınıflamasına yeniden bakış",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13805466/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip V",
+    "sitede": "Bikondiler; her kondilin kadranı ayrıca belirtilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Her kolon için A/P ve kolonu gösteren L/M: AL, PL, AM, PM.",
+    "alinti": "Bicondylar fracture types (V and VI) have the modifiers (A and P) of the main fracture plane for each column",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Kfuri M, Schatzker J. Injury 2018;49:2252–2263, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30526924/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Mansur ve ark. 2022, Kfuri ile gözden geçirilmiş Schatzker sınıflamasının tekrarlanabilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246522/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip VI",
+    "sitede": "Bikondiler + metafizo-diyafizer ayrışma.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Diyafizden ayrışmış bikondiler kırık.",
+    "alinti": "Type VI, decoupled bicondilar fracture of the diasphysis",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Mansur ve ark. 2022, Kfuri ile gözden geçirilmiş Schatzker sınıflamasının tekrarlanabilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246522/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Kfuri M, Schatzker J. Injury 2018;49:2252–2263, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30526924/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Kadran etiketi",
+    "sitede": "Örn. “Schatzker IV, PM (posteromedial)”",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Posteromedial tip IV’ün adı IV P. AL/AM/PL/PM birleşimleri bikondiler V–VI için.",
+    "alinti": "Moore type I corresponds to Schatzker type IV, later termed type IV P (posterior) by Kfuri and Schatzker",
+    "oneri": "Örn. “Schatzker IV P” (posteromedial) veya “Schatzker V, AL + PM” (anterolateral + posteromedial)",
+    "kaynaklar": [
+     {
+      "baslik": "Pires, Kfuri ve ark. 2026, Moore sınıflamasına yeniden bakış",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13805466/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Kfuri M, Schatzker J. Injury 2018;49:2252–2263, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30526924/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Mansur ve ark. 2022, Kfuri ile gözden geçirilmiş Schatzker sınıflamasının tekrarlanabilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246522/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "revize sistem cerrahi yaklaşım seçimini doğrudan yönlendirir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Yaklaşım ve implant yerleşimini yönlendiriyor; gözlemciler arası uyum sınırlı (κ = 0,30; klasik Schatzker 0,46).",
+    "alinti": "Recognition of the exact location of the principal fracture plane is essential for preoperative planning of patient positioning, surgical approach",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Kfuri M, Schatzker J. Injury 2018;49:2252–2263, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30526924/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Mansur ve ark. 2022, Kfuri ile gözden geçirilmiş Schatzker sınıflamasının tekrarlanabilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246522/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Kfuri ve Schatzker 2018’in yalnız özeti okundu; A+P biçiminin özgün tanımı ve tip IV’ün “çoğu” ifadesi tam metinden bakılmalı."
+  ]
+ },
+ {
+  "id": "luo-uc-kolon-bt-tibia-plato-siniflamasi",
+  "ad": "Luo üç kolon (BT) tibia plato sınıflaması",
+  "sonuc": "fark var",
+  "ozet": "D noktası posteromedial kenar, posterior sulkus B. Güncellenmiş kavram 2016. Klasik tip IV iki kolon örneği olarak veriliyor.",
+  "maddeler": [
+   {
+    "yer": "Giriş: D noktası",
+    "sitede": "fibula başının ön kenarına (C) ve posterior sulkusa (D) çizgilerle",
+    "bulgu": "hata",
+    "onem": "yüksek",
+    "kaynakta": "Kolon sınırları OA, OC ve OD; D posteromedial kenar, posterior sulkus ise B. Üç makalede aynı. Yalnız Zhu 2013 B ve D harflerini ters kullanıyor; sınır noktası orada da posteromedial kenar.",
+    "alinti": "Point D is the posteromedial ridge of proximal tibia; and Point C is the most anterior point of the fibular head.",
+    "oneri": "fibula başının en ön noktasına (C) ve proksimal tibianın posteromedial kenarına (D) çizgilerle (posterior sulkus [B], posterior kolonu medial ve lateral bölümlere ayırır)",
+    "kaynaklar": [
+     {
+      "baslik": "Tran ve ark. 2025, 3B baskı ve üç kolon kavramı",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12783181/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "de Lima Lopes ve ark. 2014, tibia platoda BT ve üç kolon sınıflaması",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4487494/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Zhang ve ark. 2021, hiperekstansiyon tibia plato kırıkları",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8702292/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Zhu ve ark. 2013, üç kolon sınıflamasının güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3848575/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş: O ve A noktaları",
+    "sitede": "eminentia merkezinden (O), anterior tibia tüberkülüne (A)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "O: iki tibial spinanın orta noktası; A: tuberositas tibia.",
+    "alinti": "Point O is the center of the knee (midpoint of two tibial spines); Point A represents the anterior tibial tuberosity",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Tran ve ark. 2025, 3B baskı ve üç kolon kavramı",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12783181/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "de Lima Lopes ve ark. 2014, tibia platoda BT ve üç kolon sınıflaması",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4487494/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Zhu ve ark. 2013, üç kolon sınıflamasının güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3848575/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş: kolon tutulumu",
+    "sitede": "Kortikal kırılma ile kolon tutulumu tanımlanır.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kolon duvarının kırılmasıyla birlikte eklem çökmesi o kolonun kırığı sayılır.",
+    "alinti": "Articular depression with a break of the column is defined as a fracture of the relevant column.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Zhu ve ark. 2013, üç kolon sınıflamasının güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3848575/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Tran ve ark. 2025, 3B baskı ve üç kolon kavramı",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12783181/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Sıfır kolon",
+    "sitede": "Saf santral depresyon; kortikal kırılma yok (Schatzker III).",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "“Santral” koşulu tanımda yok.",
+    "alinti": "Pure articular depression (Schatzker Type III) is defined as a zero-column fracture.",
+    "oneri": "Saf eklem yüzü depresyonu; kortikal kırılma yok (Schatzker III).",
+    "kaynaklar": [
+     {
+      "baslik": "Zhu ve ark. 2013, üç kolon sınıflamasının güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3848575/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "de Lima Lopes ve ark. 2014, tibia platoda BT ve üç kolon sınıflaması",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4487494/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tek kolon: lateral ve posterior",
+    "sitede": "Lateral kolon (Schatzker I–II)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip I–II’nin çoğu tek (lateral) kolon.",
+    "alinti": "Most of the simple lateral split and split depression fractures (Schatzker Type I and II) belong to a one-column (lateral column) fracture.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Zhu ve ark. 2013, üç kolon sınıflamasının güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3848575/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "de Lima Lopes ve ark. 2014, tibia platoda BT ve üç kolon sınıflaması",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4487494/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tek kolon: medial = Schatzker IV",
+    "sitede": "medial kolon (IV) veya izole posterior kolon (posteromedial/posterolateral).",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Tip IV kaynakta tek medial kolon örneği olarak değil, ayrı posteromedial parçayla iki kolon (medial + posterior) örneği olarak veriliyor. İzole posterior kolonun Schatzker karşılığı yok.",
+    "alinti": "this type of fracture is not included in any type of the Schatzker classification",
+    "oneri": "medial kolon veya izole posterior kolon (posteromedial/posterolateral; Schatzker’de karşılığı yok).",
+    "kaynaklar": [
+     {
+      "baslik": "Zhu ve ark. 2013, üç kolon sınıflamasının güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3848575/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "de Lima Lopes ve ark. 2014, tibia platoda BT ve üç kolon sınıflaması",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4487494/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "İki kolon",
+    "sitede": "Lateral + posterior (posterolateral parça ile lateral split-depresyon) veya medial + posterior.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Belirleyici olan ayrı posterior parça ve arka duvar kırığı; medial + posterior biçim klasik tip IV’e karşılık geliyor.",
+    "alinti": "the anteromedial fracture with a separate posteromedial fragment (medial and posterior column fracture), which traditionally belongs to Schatzker Type IV",
+    "oneri": "Lateral + posterior (anterolateral kırık + arka duvarı kırık, ayrı posterolateral eklem çökmesi) veya medial + posterior (anteromedial kırık + ayrı posteromedial parça; klasik Schatzker IV).",
+    "kaynaklar": [
+     {
+      "baslik": "Zhu ve ark. 2013, üç kolon sınıflamasının güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3848575/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "de Lima Lopes ve ark. 2014, tibia platoda BT ve üç kolon sınıflaması",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4487494/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Üç kolon",
+    "sitede": "Lateral + medial + posterior; çoğu Schatzker V–VI.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Her kolonda en az bir bağımsız eklem parçası olması koşulu sitede yok. Schatzker V–VI ilişkisi özgün özetle uyumlu.",
+    "alinti": "The three-column fracture is defined as at least one independent articular fragment in each column.",
+    "oneri": "Her üç kolonda da en az bir bağımsız eklem parçası; çoğu Schatzker V–VI.",
+    "kaynaklar": [
+     {
+      "baslik": "Zhu ve ark. 2013, üç kolon sınıflamasının güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3848575/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Luo ve ark. J Orthop Trauma 2010;24:683–692, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20881634/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: tespit",
+    "sitede": "lateral plak + posteromedial plak, “floating position”",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "“Floating position”da ters L posterior yaklaşım + anterolateral yaklaşım.",
+    "alinti": "an inverted L-shaped posterior approach combined with an anterior-lateral approach",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Luo ve ark. J Orthop Trauma 2010;24:683–692, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20881634/",
+      "tur": "özgün makale özeti"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: güncellenmiş kavram",
+    "sitede": "2019 “güncellenmiş üç kolon kavramı” yaralanma mekanizmasını (fleksiyon/ekstansiyon, valgus/varus) da ekler.",
+    "bulgu": "hata",
+    "onem": "orta",
+    "kaynakta": "Kavramı tanıtan yayın 2016 (Injury). 2019 yayını (Bone Joint Res) mekanizmanın güvenilirlik çalışması.",
+    "alinti": "This study introduces an updated Three-Column Concept for the classification and treatment of complex tibial plateau fractures.",
+    "oneri": "2016 “güncellenmiş üç kolon kavramı” yaralanma mekanizmasını (fleksiyon/ekstansiyon, valgus/varus) da ekler.",
+    "kaynaklar": [
+     {
+      "baslik": "Wang ve ark. Injury 2016;47:1488–1496, güncellenmiş üç kolon kavramı, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27211226/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Zhang ve ark. Bone Joint Res 2019;8:357–366",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6719528/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Luo 2010’un yalnız özeti okundu; nokta tanımları onu aktaran üç açık erişim makaleden."
+  ]
+ },
+ {
+  "id": "meyers-mckeever-tibial-eminentia-spina-kiriklari",
+  "ad": "Meyers–McKeever tibial eminentia (spina) kırıkları",
+  "sonuc": "fark var",
+  "ozet": "Tip I, II ve IV uyumlu. IIIA/IIIB kaynaklarda iki farklı anlamda; tip I alçı pozisyonu ve tip II tedavisi tek tip değil.",
+  "maddeler": [
+   {
+    "yer": "Giriş: yaş",
+    "sitede": "çoğunlukla 8–14 yaş.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "8–14 yaş; yıllık sıklık yaklaşık 100.000'de 3.",
+    "alinti": "TSFs typically affect children and adolescents aged 8-14 years.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Salvato ve ark. 2023, tibial spina kırıkları, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37321295/",
+      "tur": "derleme özeti"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş: tip IV ekleyen",
+    "sitede": "Zaricznyj tip IV’ü eklemiştir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip IV’ü 1977’de Zaricznyj eklemiş.",
+    "alinti": "This classification was modified by Zaricznyj [13] to include comminuted avulsion fractures (type IV)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Coyle ve ark. 2014, pediatrik tibial eminentia kırıkları sistematik derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3965767/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Transvers ligaman interpozisyonu olgusu ve sınıflama tablosu (Tablo 2)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5960482/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip I",
+    "sitede": "Minimal deplasman; anterior kenar hafif kalkık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Deplase olmayan ya da minimal deplase, anterior kenarı ilgilendiren kırık.",
+    "alinti": "Type I lesions are undisplaced or minimally displaced fractures involving the anterior margin of the spine",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Li ve ark. 2024, pediatrik tibial eminentia kırıklarında artroskopik tespit derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11002092/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Transvers ligaman interpozisyonu olgusu ve sınıflama tablosu (Tablo 2)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5960482/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip II",
+    "sitede": "Anterior 1/3–1/2 kalkık, posterior menteşe sağlam (“kuş gagası”).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı tanım; posterior bölüm tibiaya bağlı.",
+    "alinti": "Elevation of the anterior third to half of the avulsed fragment producing a beaklike appearance on the lateral roentgenogram",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Transvers ligaman interpozisyonu olgusu ve sınıflama tablosu (Tablo 2)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5960482/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Li ve ark. 2024, pediatrik tibial eminentia kırıklarında artroskopik tespit derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11002092/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip III",
+    "sitede": "Tam ayrışma (IIIA), parça rotasyonlu/ters dönmüş (IIIB).",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Karşılaştırma tablosunda sitedeki anlam: III/IIIA tam ayrışma, III+ (Meyers–McKeever 1970)/IIIB rotasyonlu. Li 2024 ise IIIA’yı yalnız ÖÇB yapışma yeri, IIIB’yi tüm eminentia tutulumu olarak tanımlıyor.",
+    "alinti": "Type IIIA, in which only the ACL insertion is involved, and Type IIIB, in which the whole tibial eminence is involved",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Li ve ark. 2024, pediatrik tibial eminentia kırıklarında artroskopik tespit derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11002092/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Transvers ligaman interpozisyonu olgusu ve sınıflama tablosu (Tablo 2)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5960482/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Coyle ve ark. 2014, pediatrik tibial eminentia kırıkları sistematik derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3965767/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     "Tam ayrışma (III; IIIA), parça rotasyonlu/ters dönmüş (III+; IIIB).",
+     "Tam ayrışma; IIIA yalnız ÖÇB yapışma yeri, IIIB tüm eminentia tutulumu."
+    ]
+   },
+   {
+    "yer": "Tip IV",
+    "sitede": "Parça kominüte.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Zaricznyj'in eklediği parçalı kırık.",
+    "alinti": "In 1977, Zaricznyj added type IV, including comminuted fractures",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Transvers ligaman interpozisyonu olgusu ve sınıflama tablosu (Tablo 2)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5960482/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Cannamela ve ark. 2019, ekstansiyonun tip II kırığı redükte etmesi (MR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6640064/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: tip I",
+    "sitede": "Tip I ekstansiyonda alçı;",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Tip I’de alçı öneriliyor; ameliyatsız izlemde bildirilen diz pozisyonu hiperekstansiyondan 45° fleksiyona değişiyor.",
+    "alinti": "in a position of a range of hyperextension up to 45° of flexion",
+    "oneri": "Tip I uzun bacak alçısı (bildirilen pozisyon hiperekstansiyon ile 45° fleksiyon arasında değişir);",
+    "kaynaklar": [
+     {
+      "baslik": "Coyle ve ark. 2014, pediatrik tibial eminentia kırıkları sistematik derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3965767/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not: tip II redüksiyon",
+    "sitede": "tip II’de kapalı redüksiyon denenir",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Klasik yaklaşım ekstansiyonda kapalı redüksiyon; MR çalışmasında 10 kırığın hiçbiri 4 mm’nin altına inmemiş. 2026 derlemesinde cerrahi grupta instabilite daha az, hareket kısıtlılığı daha çok.",
+    "alinti": "knee extension is not reliable in obtaining adequate closed reduction for type II TSA fractures",
+    "oneri": "tip II’de tedavi tartışmalıdır: kapalı redüksiyon denenebilir, yetersiz kalırsa cerrahi uygulanır",
+    "kaynaklar": [
+     {
+      "baslik": "Cannamela ve ark. 2019, ekstansiyonun tip II kırığı redükte etmesi (MR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6640064/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Sapienza ve ark. 2026, tip II tibial spina kırıkları sistematik derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13112782/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Coyle ve ark. 2014, pediatrik tibial eminentia kırıkları sistematik derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3965767/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not: interpozisyon",
+    "sitede": "menisküs (genellikle medial ön boynuz) veya intermeniskal bağ interpozisyonu redüksiyonu engelleyebilir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kocher 2003: sıkışma tip II'de %26 (6/23), tip III'te %65 (37/57); medial menisküs ön boynuzu 36, intermeniskal bağ 6, lateral menisküs ön boynuzu 1 olgu.",
+    "alinti": "Entrapment of the anterior horn of the medial meniscus (36), intermeniscal ligament (6), or anterior horn of the lateral meniscus (1)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Kocher ve ark. 2003, menisküs sıkışması, özet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12750134/",
+      "tur": "özgün makale özeti"
+     },
+     {
+      "baslik": "Coyle ve ark. 2014, pediatrik tibial eminentia kırıkları sistematik derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3965767/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: tip III–IV",
+    "sitede": "tip III–IV artroskopik/açık redüksiyon + sütür veya vida fiksasyonu",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip III ve IV cerrahi redüksiyon ve tespitle tedavi ediliyor; sütür ve vida birlikte kullanılan iki yöntem, üstünlükte uzlaşı yok.",
+    "alinti": "types III and IV are treated with surgical reduction and fixation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Pediatrik eminentia kırığında emilebilir vida serisi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7394817/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Sapienza ve ark. 2026, tip II tibial spina kırıkları sistematik derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13112782/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not: fizis",
+    "sitede": "(fizis korunarak)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Proksimal tibia fizisini koruyan teknikler, büyüme plağı hasarından kaçınmak için öneriliyor.",
+    "alinti": "physeal-sparing techniques have been developed to avoid transphyseal drilling while achieving secure fixation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Al-Qudah ve ark. 2025, fizis koruyucu tespit tekniği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12834320/",
+      "tur": "hakemli makale (tam metin)"
+     },
+     {
+      "baslik": "Li ve ark. 2024, pediatrik tibial eminentia kırıklarında artroskopik tespit derlemesi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11002092/",
+      "tur": "hakemli makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Meyers–McKeever 1959/1970 ve Zaricznyj 1977 özgün metinleri görülmedi; IIIA/IIIB’nin ilk tanımı için gerekli."
+  ]
+ }
+]

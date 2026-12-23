@@ -1,0 +1,1564 @@
+[
+ {
+  "id": "aospine-sakral-yaralanma-siniflamasi",
+  "ad": "AOSpine sakral yaralanma sınıflaması",
+  "sonuc": "fark var",
+  "ozet": "Tip, N ve M tanımları AO metniyle uyumlu. B1’in düşük nörolojik riski yazılmamış, C tiplerinin tümü için “dissosiyasyon” geniş, raporlama örneğinin yazımı AO biçiminden farklı.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "morfoloji (A < B < C instabilite), nörolojik durum (N) ve modifikatörler (M)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Sistem hiyerarşik; morfoloji (A alt sakrokoksigeal, B posterior pelvik, C spinopelvik), nörolojik durum ve olguya özgü modifikatörlerden oluşur.",
+    "alinti": "the sacral classification consists of a hierarchical system divided into 3 main types based on morphological criteria",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Vaccaro 2020, AOSpine sakral sınıflamasının tanımı ve güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7508295/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "AO Spine sacral injury classification system (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/sacrum/further-reading/aospine-classification",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş",
+    "sitede": "Denis zonları B alt tiplerine karşılık gelir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "B1 = Denis zon III, B2 = zon I, B3 = zon II. AO sayfasında B3 paragrafındaki eşleme cümlesi yanlışlıkla “B2” diye başlıyor; zon II karşılığı doğru.",
+    "alinti": "These injuries have also been classified as Denis Zone I through III.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Spine sacral injury classification system (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/sacrum/further-reading/aospine-classification",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "A1",
+    "sitede": "Koksiks/sakrum kompresyon kırıkları veya bağ avülsiyon kırıkları.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "AO tanımı siteyle aynı; “sakrum kompresyon” ifadesi AO metninde geçiyor.",
+    "alinti": "These are either coccygeal/sacral compression fractures or ligamentous avulsion fractures.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Spine sacral injury classification system (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/sacrum/further-reading/aospine-classification",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Vaccaro 2020, AOSpine sakral sınıflamasının tanımı ve güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7508295/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "A2",
+    "sitede": "SI eklem altında deplase olmayan transvers kırık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "SI eklemin altında deplase olmayan transvers kırık; kauda ekina hasarı olasılığı düşük.",
+    "alinti": "This is a nondisplaced transverse fracture below the SI-Joint with a low likelihood of cauda equina injury.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Spine sacral injury classification system (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/sacrum/further-reading/aospine-classification",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Vaccaro 2020, AOSpine sakral sınıflamasının tanımı ve güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7508295/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "A3",
+    "sitede": "SI eklem altında deplase transvers kırık; nörolojik risk daha yüksek.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "SI eklemin altında deplase transvers kırık; nörolojik hasar olasılığı A1 ve A2'den yüksek.",
+    "alinti": "This is a displaced transverse fracture below the SI-Joint which has a higher likelihood of neurological injury than A1 and A2.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Spine sacral injury classification system (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/sacrum/further-reading/aospine-classification",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Vaccaro 2020, AOSpine sakral sınıflamasının tanımı ve güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7508295/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "B1",
+    "sitede": "Spinal kanalı içeren santral longitudinal kırık (Denis zon III).",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Tanım uyumlu. AO ve CT derlemesi B1’de nörolojik hasarı düşük veriyor. Classifications in Brief ise Denis’in zon III oranını (%57) B1’e aktarıyor; Denis zon III transvers kırıkları da kapsadığından bu oran B1’e doğrudan uymaz. Sitede yalnız B2 ve B3 için oran var.",
+    "alinti": "involving the spinal canal, but with a very low likelihood of neurological injury",
+    "oneri": "Spinal kanalı içeren santral longitudinal kırık (Denis zon III); nörolojik hasar olasılığı çok düşüktür.",
+    "kaynaklar": [
+     {
+      "baslik": "AO Spine sacral injury classification system (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/sacrum/further-reading/aospine-classification",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "CT of Sacral Fractures: Classification Systems and Management",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10333055/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Classifications in Brief: AOSpine Sacral Classification System",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9556097/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "B2",
+    "sitede": "Foramen ve kanalı tutmayan transalar kırık (Denis zon I); ~%5 L5 kökü hasarı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Transalar kırık; foramen ve spinal kanalı tutmaz. AO: yaklaşık %5 nörolojik hasar, başlıca L5. Başka bir derlemede zon 1 için L5 kök defisiti %6.",
+    "alinti": "This is a transalar fracture which does not involve the foramina or the spinal canal.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Spine sacral injury classification system (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/sacrum/further-reading/aospine-classification",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Vaccaro 2020, AOSpine sakral sınıflamasının tanımı ve güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7508295/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "B3",
+    "sitede": "Kanalı tutmayan transforaminal kırık (Denis zon II); ~%25 nörolojik hasar.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Transforaminal kırık; spinal kanalı tutmaz, yaklaşık %25 nörolojik hasar.",
+    "alinti": "This is a transforaminal fracture which does not involve the spinal canal. There is approximally 25% chance of neuro injury.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Spine sacral injury classification system (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/sacrum/further-reading/aospine-classification",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Vaccaro 2020, AOSpine sakral sınıflamasının tanımı ve güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7508295/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "C0",
+    "sitede": "Deplase olmayan U tipi sakrum kırığı (çoğunlukla insufisiyans).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Deplase olmayan sakral U tipi kırık; genellikle düşük enerjili, çoğunlukla metabolik kemik hastalığında insufisiyans kırığı.",
+    "alinti": "This is a nondisplaced sacral U-type fracture, typically resulting from low-energy injuries.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Spine sacral injury classification system (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/sacrum/further-reading/aospine-classification",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Vaccaro 2020, AOSpine sakral sınıflamasının tanımı ve güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7508295/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "CT of Sacral Fractures: Classification Systems and Management",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10333055/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "C1",
+    "sitede": "AO Surgery Reference tanımında tek taraflı B tipi + ipsilateral L5–S1 faset kırığı (cep kartında “posterior pelvik instabilitesiz U tipi varyant”)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "AO tanımı aynen var. Vaccaro 2020: ipsilateral S1 fasetinin medialindeki dikey kırık hattı spinopelvik instabiliteyi gösterir ve C1’dir. Cep kartı açılamadığından parantez içindeki cep kartı ifadesi bu turda yeniden okunamadı.",
+    "alinti": "This is any unilateral B-type fracture involving a fracture of the ipsilateral L5-S1 joint.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Spine sacral injury classification system (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/sacrum/further-reading/aospine-classification",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Vaccaro 2020, AOSpine sakral sınıflamasının tanımı ve güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7508295/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "C2",
+    "sitede": "Transvers bileşeni olmayan iki taraflı tam B tipi yaralanma.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Transvers bileşeni olmayan iki taraflı tam B tipi; C1'den daha instabil ve nörolojik hasar olasılığı daha yüksek.",
+    "alinti": "C2 fractures indicate bilateral vertical fractures without a transverse component.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Vaccaro 2020, AOSpine sakral sınıflamasının tanımı ve güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7508295/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "AO Spine sacral injury classification system (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/sacrum/further-reading/aospine-classification",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "C3",
+    "sitede": "Deplase U tipi sakrum kırığı.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Deplase U tipi kırık; instabilitesi C2'ye benzer, transvers deplasman nedeniyle nörolojik hasar olasılığı daha yüksek.",
+    "alinti": "due to the transverse fracture displacement it has a higher likelihood of neurological injury",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Spine sacral injury classification system (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/sacrum/further-reading/aospine-classification",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Vaccaro 2020, AOSpine sakral sınıflamasının tanımı ve güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7508295/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "N",
+    "sitede": "N3 kauda ekina/inkomplet; N4 komplet (sakrumda anatomik olarak beklenmez)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "AO listesi aynı: NX, N0, N1 geçici, N2 kök, N3 kauda ekina/inkomplet, N4 komplet; N4 sakrumda teorik ve anatomik olarak olanaksız. Bir derlemeye göre komplet hasar N3 olarak kodlanır.",
+    "alinti": "For the sacrum, N4 is theoretically and anatomically",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Spine sacral injury classification system (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/sacrum/further-reading/aospine-classification",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "M",
+    "sitede": "M1 ağır yumuşak doku hasarı; M2 metabolik kemik hastalığı; M3 anterior pelvik halka yaralanması; M4 SI eklem yaralanması.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Dört modifikatör aynı.",
+    "alinti": "M3: Anterior pelvic ring injury",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "AO Spine sacral injury classification system (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/sacrum/further-reading/aospine-classification",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Vaccaro 2020, AOSpine sakral sınıflamasının tanımı ve güvenilirliği",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7508295/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "C tipleri spinopelvik dissosiyasyonu temsil eder",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "AO, C tipleri için “spinopelvik instabilite” diyor. Lindtner 2024, dissosiyasyonu iki taraflı vertikal + transvers kırık birlikteliği olarak tanımlayıp tek taraflı (C1) ve transvers bileşensiz iki taraflı (C2) kırıkları ayrı tutuyor. Classifications in Brief ise tüm C tipleri için “bir ölçüde dissosiyasyon” ifadesini kullanıyor.",
+    "alinti": "resulting in spino-pelvic instability",
+    "oneri": "C tipleri spinopelvik instabiliteyi gösterir (dissosiyasyon terimi esas olarak U/H tipi kırıklar içindir)",
+    "kaynaklar": [
+     {
+      "baslik": "AO Spine sacral injury classification system (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/sacrum/further-reading/aospine-classification",
+      "tur": "AO/OTA"
+     },
+     {
+      "baslik": "Lindtner 2024, Traumatic lumbosacral instability: part 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11638309/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "CT of Sacral Fractures: Classification Systems and Management",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10333055/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Classifications in Brief: AOSpine Sacral Classification System",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9556097/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "lumbopelvik fiksasyon veya transiliak-transsakral vida gerekebilir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "CT derlemesi C1–C3 için lumbopelvik fiksasyonu, Kweh 2026 yüksek enerjili C0’da transiliak-transsakral fiksasyonu sayıyor.",
+    "alinti": "trans-iliac trans-sacral fixation in the setting of high energy trauma",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Kweh 2026, Sacral and Pelvic Fractures: Historical Systems and the AO Spine Classification",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12433434/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "CT of Sacral Fractures: Classification Systems and Management",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10333055/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "Raporlama örneği: “B3; N1, M3”.",
+    "bulgu": "hata",
+    "onem": "düşük",
+    "kaynakta": "AO: önce morfolojik tip yazılır; faset yaralanması, nörolojik durum ve modifikatörler parantez içinde verilir.",
+    "alinti": "The secondary injuries and modifiers are placed in parentheses",
+    "oneri": "Raporlama örneği: “B3 (N1, M3)”.",
+    "kaynaklar": [
+     {
+      "baslik": "AO Spine sacral injury classification system (AO Surgery Reference)",
+      "url": "https://surgeryreference.aofoundation.org/spine/trauma/sacrum/further-reading/aospine-classification",
+      "tur": "AO/OTA"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   }
+  ],
+  "tam_metin_gerek": [
+   "AO Spine sakral cep kartı (403): C1 için “posterior pelvik instabilitesiz U tipi varyant” ifadesi."
+  ]
+ },
+ {
+  "id": "roy-camille-transvers-ust-sakrum-kiriklari-strange-vognsen-modifikasyo",
+  "ad": "Roy-Camille transvers üst sakrum kırıkları (Strange-Vognsen modifikasyonu)",
+  "sonuc": "fark var",
+  "ozet": "Dört tipin tanımı ve tip 2–3 deplasman yönü hakemli kaynaklarla uyumlu. Kırığın gözden kaçtığı grafi AP pelvis; metindeki inlet/outlet notu düzeltilmeli.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "genellikle S1–S2 düzeyinde transvers kırık + iki taraflı longitudinal kırıklar (U/H paterni)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Bir derlemede genellikle S1–S2 bölgesinde görüldüğü yazıyor; U ve H tipi kırıklar 'suicidal jumper' kırığı ya da spinopelvik dissosiyasyon olarak da anılıyor. Arama özeti S1–S2 cümlesini tek bir makaleye bağlamıyor.",
+    "alinti": "which is a transverse fracture of the sacrum (between S1 and S2) with a longitudinal transforaminal bilateral sacral fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Court 2023, Surgical management of lumbosacral and sacral fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10233809/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş",
+    "sitede": "Lateral sakral grafi veya sagittal BT ile değerlendirilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Yi derlemesi AP, inlet, outlet, lateral sakral grafi ve rekonstrüksiyonlu BT'yi gerekli sayıyor. U/H kırığın transvers bileşeni aksiyel kesitte kolay atlanır.",
+    "alinti": "lateral sacral radiograph, CT scan and reconstruction are essential",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Yi ve Hak 2012, Traumatic spinopelvic dissociation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21236426/",
+      "tur": "derleme (özet)"
+     },
+     {
+      "baslik": "CT of Sacral Fractures: Classification Systems and Management",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10333055/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Tip 1",
+    "sitede": "Proksimal parçanın fleksiyon açılanması; translasyon yok.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Yalnız kifotik açılanma, translasyon yok. “Öne” ifadesi üst parçanın öne eğilmesini (anterior bending) anlatıyor, deplasmanı değil.",
+    "alinti": "Type 1 SPDI are characterized by kyphotic angulation of the upper central sacrum without translational displacement",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Lindtner 2024, Traumatic lumbosacral instability: part 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11638309/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Sacral fractures: issues, challenges, solutions",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7265089/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Treatment for sacral insufficiency fractures: A systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9433979/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Tip 2",
+    "sitede": "Fleksiyon + proksimal parçanın posteriora translasyonu (kifoz).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Beş hakemli makale aynı yönde: fleksiyon, kifoz ve üst parçanın posteriora translasyonu. Ters yön (anterior) yalnız hakemsiz bir eğitim sayfasında var. Roy-Camille 1985’in yalnız özeti okunabildi; özet yön vermiyor.",
+    "alinti": "Type 2 SPDI by kyphotic angulation with posterior translational displacement of the upper central sacrum",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Lindtner 2024, Traumatic lumbosacral instability: part 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11638309/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "CT of Sacral Fractures: Classification Systems and Management",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10333055/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Treatment for sacral insufficiency fractures: A systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9433979/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Beucler 2023, Unstable U-Shaped Sacral Fractures and Tile C Disruptions",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764139/",
+      "tur": "özgün makale + derleme (tam metin)"
+     },
+     {
+      "baslik": "Sacral fractures: issues, challenges, solutions",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7265089/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "University of Washington eğitim sayfası (Roy-Camille yönleri ters)",
+      "url": "https://faculty.washington.edu/jeff8rob/trauma-radiology-reference-resource/10-pelvis-hip/classification-of-sacral-fractures",
+      "tur": "eğitim sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Tip 3",
+    "sitede": "Ekstansiyon; proksimal parça distal parçanın önüne tam olarak deplase (anterior translasyon).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Beş hakemli makale aynı yönde: ekstansiyon ve üst parçanın anteriora deplasmanı. Posterior yön yalnız hakemsiz bir eğitim sayfasında var. Roy-Camille 1985’in yalnız özeti okunabildi.",
+    "alinti": "and Type 3 SPDI by anterior translational displacement of the upper central sacrum",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Lindtner 2024, Traumatic lumbosacral instability: part 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11638309/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "CT of Sacral Fractures: Classification Systems and Management",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10333055/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Treatment for sacral insufficiency fractures: A systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9433979/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Beucler 2023, Unstable U-Shaped Sacral Fractures and Tile C Disruptions",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764139/",
+      "tur": "özgün makale + derleme (tam metin)"
+     },
+     {
+      "baslik": "Sacral fractures: issues, challenges, solutions",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7265089/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "University of Washington eğitim sayfası (Roy-Camille yönleri ters)",
+      "url": "https://faculty.washington.edu/jeff8rob/trauma-radiology-reference-resource/10-pelvis-hip/classification-of-sacral-fractures",
+      "tur": "eğitim sayfası"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Tip 4 (Strange-Vognsen & Lebech)",
+    "sitede": "S1 gövdesinin parçalanması (segmental kominüsyon), translasyon minimal.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Üst sakrumun (S1 gövdesi) parçalanması; belirgin açılanma ya da translasyon yok. Lomber omurga nötralken aksiyel yüklenmeyle oluşan patlama kırığı; Lindtner’e göre ayrı bir transvers kırık bileşeni bulunmaz.",
+    "alinti": "characterized by comminution of the upper central sacrum without significant angulation or translational displacement in the sagittal plane",
+    "oneri": "S1 gövdesinin parçalanması (segmental kominüsyon), belirgin açılanma veya translasyon yok; lomber omurga nötralken aksiyel yüklenmeyle oluşur.",
+    "kaynaklar": [
+     {
+      "baslik": "Lindtner 2024, Traumatic lumbosacral instability: part 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11638309/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "CT of Sacral Fractures: Classification Systems and Management",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10333055/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Court 2023, Surgical management of lumbosacral and sacral fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10233809/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Treatment for sacral insufficiency fractures: A systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9433979/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "Kauda ekina sendromu sıktır; dekompresyon + lumbopelvik/triangüler osteosentez gerekebilir.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Transvers sakrum kırığında sakral kök defisiti literatürde %96–100 (Tiew). Tip 2 ve 3 için spinopelvik triangüler fiksasyon öneriliyor (Beucler).",
+    "alinti": "Neurological deficit involving sacral roots are",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Tiew 2012, Transverse Sacral Fracture-Dislocation with Anterior Displacement",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4093608/",
+      "tur": "olgu sunumu (tam metin)"
+     },
+     {
+      "baslik": "Beucler 2023, Unstable U-Shaped Sacral Fractures and Tile C Disruptions",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764139/",
+      "tur": "özgün makale + derleme (tam metin)"
+     },
+     {
+      "baslik": "CT of Sacral Fractures: Classification Systems and Management",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10333055/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "Pelvik inlet/outlet grafide gözden kaçabilir.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Kırık AP pelvis grafisinde zor görülür. Inlet, outlet ve lateral sakral grafi görünürlüğü artırmak için öneriliyor; koronal ve sagittal BT reformatları zorunlu sayılıyor.",
+    "alinti": "it is difficult to detect on the anteroposterior view of the pelvic radiograph",
+    "oneri": "AP pelvis grafisinde kolayca gözden kaçar; lateral sakral grafi ve sagittal reformatlı BT ile aranmalıdır.",
+    "kaynaklar": [
+     {
+      "baslik": "Hussin 2009, U-shaped sacral fracture: an easily missed fracture",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19700594/",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Yi ve Hak 2012, Traumatic spinopelvic dissociation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21236426/",
+      "tur": "derleme (özet)"
+     },
+     {
+      "baslik": "CT of Sacral Fractures: Classification Systems and Management",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10333055/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Tiew 2012, Transverse Sacral Fracture-Dislocation with Anterior Displacement",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4093608/",
+      "tur": "olgu sunumu (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Kaynak",
+    "sitede": "[E59, E60]",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Roy-Camille künyesi ve Strange-Vognsen & Lebech künyesi (J Orthop Trauma 1991;5(2):200–203; PMID 1861197) dizin kaydıyla aynı.",
+    "alinti": "determines which of three types of morbid anatomy will result",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Roy-Camille 1985, Transverse fracture of the upper sacrum",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/4089659/",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Roy-Camille 1985 ve Strange-Vognsen & Lebech 1991 tam metinleri: tiplerin özgün tanım cümleleri."
+  ]
+ },
+ {
+  "id": "thompson-epstein-posterior-kalca-cikigi",
+  "ad": "Thompson–Epstein posterior kalça çıkığı",
+  "sonuc": "fark var",
+  "ozet": "Tip I, II, III ve V ile 6 saat sınırı uyumlu. Tip IV’ü bir kaynak yalnız taban, bir başkası kenar ve taban kırığı olarak veriyor; özgün 1951 metni okunamadı.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "femur başı kırıklarında Pipkin, tip V’in alt sınıflamasıdır",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tip V çıkıklar Pipkin'e göre alt gruplara ayrılır.",
+    "alinti": "Pipkin classification, which is a subset of the Thompson and Epstein classification",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Singh 2025, Hip dislocation with ipsilateral shaft of femur fracture",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12302821/",
+      "tur": "olgu sunumu (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "I",
+    "sitede": "Minör kırıkla veya kırıksız çıkık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Minör kırıkla birlikte ya da kırıksız.",
+    "alinti": "type 1: dislocation with or without a minor fracture",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Söylemez 2022, Arthroscopy-Assisted Fixation of Femoral Head and Acetabulum Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9002077/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "II",
+    "sitede": "Posterior asetabulum kenarında tek büyük parça ile çıkık.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Posterior asetabulum kenarında tek ve büyük kırık.",
+    "alinti": "type 2: dislocation with a large single fracture of the posterior acetabular rim",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Söylemez 2022, Arthroscopy-Assisted Fixation of Femoral Head and Acetabulum Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9002077/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "III",
+    "sitede": "Asetabulum kenarının parçalı kırığı ile çıkık (büyük parça ile veya parçasız).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Asetabulum kenarının parçalı kırığı; büyük parçanın da bulunduğu olgu tip III sayılıyor. Özgün 1951 metni açık erişimde yok, “büyük parça ile veya parçasız” ifadesi oradan okunamadı.",
+    "alinti": "with comminution of the rim and one major fragment (Thompson and Epstein Type III)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Mencia 2021, Osteoporotic Posterior Fracture-Dislocation of the Hip",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8430438/",
+      "tur": "olgu sunumu (tam metin)"
+     },
+     {
+      "baslik": "Söylemez 2022, Arthroscopy-Assisted Fixation of Femoral Head and Acetabulum Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9002077/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "IV",
+    "sitede": "Asetabulum tabanı kırığı ile çıkık.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "düşük",
+    "kaynakta": "Söylemez 2022: asetabulum tabanı kırığı. Lengkong 2025: kenar ve taban kırığı. Özgün 1951 metni okunamadı.",
+    "alinti": "Type IV (acetabular rim and floor fractures)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Lengkong 2025, Neglected posterior hip dislocation",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11753908/",
+      "tur": "olgu sunumu (tam metin)"
+     },
+     {
+      "baslik": "Söylemez 2022, Arthroscopy-Assisted Fixation of Femoral Head and Acetabulum Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9002077/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     "Asetabulum tabanı kırığı ile çıkık.",
+     "Asetabulum kenarı ve tabanı kırığı ile çıkık."
+    ]
+   },
+   {
+    "yer": "V",
+    "sitede": "Femur başı kırığı ile çıkık (→ Pipkin I–IV).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Femur başı kırığı ile birlikte; Pipkin I–IV olarak ayrılır.",
+    "alinti": "type 5: dislocation with a fracture of the femoral head",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Söylemez 2022, Arthroscopy-Assisted Fixation of Femoral Head and Acetabulum Fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9002077/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Singh 2025, Hip dislocation with ipsilateral shaft of femur fracture",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12302821/",
+      "tur": "olgu sunumu (tam metin)"
+     }
+    ],
+    "teyit": "ikincil kaynak",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "Redüksiyon 6 saat içinde yapılmalıdır (AVN riski).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Ahmed 2017 meta-analizi (5 çalışma, 236 çıkık): 6 saatten geç redüksiyonda osteonekroz olasılığı daha yüksek (OR 5,00; %95 GA 1,30–19,29). Özette AVN yüzdesi verilmiyor. 6 saat sınırı destekleniyor.",
+    "alinti": "all traumatic hip dislocations should be reduced as soon as possible to decrease the rate of osteonecrosis of the femoral head",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Ahmed 2017, Late versus early reduction in traumatic hip dislocations: a meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28578459/",
+      "tur": "meta-analiz (özet)"
+     },
+     {
+      "baslik": "Ma 2020, Traumatic hip fracture-dislocation: prognostic factors",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12999124/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "Redüksiyon sonrası BT ile eklem içi serbest parça ve eklem uyumu kontrol edilir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "StatPearls başarılı kapalı redüksiyondan sonra eşlik eden kemik yaralanması için BT öneriyor; Radiopaedia BT'de eklem uyumunu bozan parçaların görülebildiğini yazıyor.",
+    "alinti": "A follow-up CT scan next morning showed concentric reduction but revealed retained intraarticular fragments.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Bagaria 2008, Arthroscopic removal of intraarticular fragments",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2759619/",
+      "tur": "olgu sunumu (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "siyatik sinir (peroneal dal) muayenesi kaydedilmelidir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Asetabulum arka duvar + femur başı kırıklı 8 olguluk seride ameliyat öncesi siyatik ve ortak peroneal sinir yaralanmaları bildirilmiş; muayene kaydı önerisiyle uyumlu.",
+    "alinti": "One patient had a common peroneal nerve injury before the operation",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Lian 2022, Acetabular posterior wall fractures with femoral head fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9092786/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Thompson & Epstein 1951: tip III’te “büyük parça ile veya parçasız”, tip IV’te “kenar ve taban” ifadesi."
+  ]
+ },
+ {
+  "id": "crowe-ve-hartofilakidis-eriskin-kalca-displazisi",
+  "ad": "Crowe ve Hartofilakidis erişkin kalça displazisi",
+  "sonuc": "fark var",
+  "ozet": "Yüzde eşikleri doğru; Crowe II ve III’te pelvis yüksekliği eşikleri (%10–15, %15–20) eksik. Hartofilakidis C2 alt tipi ve ölçüm noktasının medial olduğu yazılmamış.",
+  "maddeler": [
+   {
+    "yer": "Crowe I",
+    "sitede": "Subluksasyon <%50 (femur başı yüksekliğinin) veya pelvis yüksekliğinin <%10’u.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Grup I: subluksasyon <%50 veya proksimal deplasman pelvis yüksekliğinin <%10'u.",
+    "alinti": "Group I should read “Subluxation < 50% or proximal dislocation < 10% of the pelvic height”.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Wu ve Lin 2010, Letter: In Brief: Crowe's Classification",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2974878/",
+      "tur": "düzeltme mektubu (tam metin)"
+     },
+     {
+      "baslik": "Current concepts in DDH and total hip arthroplasty",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8787940/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Dantas 2026, THA for DDH: replacement principles",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13326721/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Crowe II",
+    "sitede": "Subluksasyon %50–75.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Grup II: subluksasyon %50–75 veya proksimal deplasman pelvis yüksekliğinin %10–15'i. Sitede pelvis eşiği yalnızca I ve IV için var; bu yöntemle II ve III ayrılamıyor.",
+    "alinti": "Group II should read “Subluxation 50%–75% or proximal dislocation of 10% to 15% of pelvic height”.",
+    "oneri": "Subluksasyon %50–75 veya pelvis yüksekliğinin %10–15’i.",
+    "kaynaklar": [
+     {
+      "baslik": "Wu ve Lin 2010, Letter: In Brief: Crowe's Classification",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2974878/",
+      "tur": "düzeltme mektubu (tam metin)"
+     },
+     {
+      "baslik": "Current concepts in DDH and total hip arthroplasty",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8787940/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Dantas 2026, THA for DDH: replacement principles",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13326721/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Crowe III",
+    "sitede": "Subluksasyon %75–100.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Grup III: subluksasyon %75–100 veya proksimal deplasman pelvis yüksekliğinin %15–20'si.",
+    "alinti": "Group III should read “Subluxation 75%–100% or proximal dislocation of 15% to 20% of pelvic height”.",
+    "oneri": "Subluksasyon %75–100 veya pelvis yüksekliğinin %15–20’si.",
+    "kaynaklar": [
+     {
+      "baslik": "Wu ve Lin 2010, Letter: In Brief: Crowe's Classification",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2974878/",
+      "tur": "düzeltme mektubu (tam metin)"
+     },
+     {
+      "baslik": "Current concepts in DDH and total hip arthroplasty",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8787940/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Dantas 2026, THA for DDH: replacement principles",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13326721/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Crowe IV",
+    "sitede": "Subluksasyon >%100 (tam çıkık); pelvis yüksekliğinin >%20’si.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Grup IV: subluksasyon >%100 veya proksimal deplasman >%20.",
+    "alinti": "Group IV should read “Subluxation > 100% or proximal dislocation of > 20% of pelvic height”.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Wu ve Lin 2010, Letter: In Brief: Crowe's Classification",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2974878/",
+      "tur": "düzeltme mektubu (tam metin)"
+     },
+     {
+      "baslik": "Current concepts in DDH and total hip arthroplasty",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8787940/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Dantas 2026, THA for DDH: replacement principles",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13326721/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Hartofilakidis A – Displazi",
+    "sitede": "Femur başı orijinal asetabulum içinde (subluksasyona rağmen).",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Femur başı, subluksasyon derecesine karşın orijinal asetabulum içindedir.",
+    "alinti": "the femoral head is contained within the original true acetabulum",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Hartofilakidis 1996, Congenital hip disease in adults",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8642024/",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Classifications in Brief: Hartofilakidis Classification",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7000062/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Hartofilakidis B – Alçak çıkık",
+    "sitede": "Femur başı yalancı asetabulumla eklemleşir; yalancı asetabulum gerçek asetabulumla kısmen örtüşür.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Yalancı asetabulum gerçek asetabulumla kısmen örtüşür. Alt tipler: B1 örtüşme >%50, B2 <%50 (isteğe bağlı eklenebilir).",
+    "alinti": "the femoral head articulates with a false acetabulum, the inferior lip of which contacts or overlaps the superior lip of the true acetabulum",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Hartofilakidis 1996, Congenital hip disease in adults",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8642024/",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Classifications in Brief: Hartofilakidis Classification",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7000062/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Hartofilakidis C – Yüksek çıkık",
+    "sitede": "Femur başı gerçek asetabulumdan tamamen ayrılmış, posterosuperiorda iliumla ilişkili.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Baş belirgin superior ve posteriora göçmüştür. C1'de iliak kanattaki yalancı asetabulumla eklemleşir; C2'de yalancı asetabulum yoktur, baş abduktor kaslar içinde serbesttir. 'İliumla ilişkili' yalnızca C1'e uyuyor.",
+    "alinti": "in Subtype C2, there is no false acetabulum, and the femoral head is free floating within the abductor musculature",
+    "oneri": "Femur başı gerçek asetabulumdan tamamen ayrılmış, superior ve posteriora göçmüştür; iliak kanatta yalancı asetabulumla eklemleşir (C1) ya da abduktor kaslar içinde serbesttir (C2).",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Hartofilakidis Classification",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7000062/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Hartofilakidis 1996, Congenital hip disease in adults",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8642024/",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "Crowe ölçümü gözyaşı çizgileri ve baş–boyun bileşkesi arasındaki dikey mesafe ile yapılır.",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Ölçüm noktası inferomedial baş–boyun bileşkesidir. Oran esas olarak femur başı çapına göredir; baş deforme ise yerine pelvis yüksekliği kullanılır (çap pelvis yüksekliğinin yaklaşık %20’si).",
+    "alinti": "the distance between the inferomedial femoral head–neck junction and the inter-teardrop line, as a ratio of the femoral head diameter",
+    "oneri": "Crowe ölçümünde gözyaşı çizgisi ile medial baş–boyun bileşkesi arasındaki dikey mesafe, femur başı çapına (ölçülemiyorsa pelvis yüksekliğine) oranlanır.",
+    "kaynaklar": [
+     {
+      "baslik": "Dantas 2026, THA for DDH: replacement principles",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13326721/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Muffly 2024, THA With Subtrochanteric Osteotomy for Crowe IV Dysplasia",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11282430/",
+      "tur": "cerrahi teknik (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "gerçek asetabuluma kap yerleşimi ve subtrokanterik kısaltma osteotomisi (siyatik sinir gerilmesini önlemek için) sıklıkla gerekir",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Crowe III/IV ve IV serilerinde kap gerçek asetabuluma yerleştiriliyor, siyatik sinir hasarını önlemek için femoral kısaltma osteotomisi yapılıyor. Bir seri >40 mm uzatma gereken olgularda ek femoral kesi öneriyor.",
+    "alinti": "it is desirable to place the cup at the anatomical position or at the true acetabulum",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "THA for Crowe III/IV With Oblique Subtrochanteric Shortening Osteotomy",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12497549/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "Current concepts in DDH and total hip arthroplasty",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8787940/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Classifications in Brief: Hartofilakidis Classification",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7000062/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Kaynak",
+    "sitede": "[E62, E63]",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Sınıflama ilk kez 1988’de yayımlandı (künye PubMed ve Crossref’te doğrulandı). B1/B2 ve C1/C2 alt tipleri sonradan eklendi: Hartofilakidis, Yiannakopoulos, Babis, Clin Orthop Relat Res 2008;466(4):820–824.",
+    "alinti": "We report the replacement of 42 hips in 34 adults with untreated congenital dislocation.",
+    "oneri": "[E62, E63; Hartofilakidis G, Stamos K, Ioannidis TT. J Bone Joint Surg Br 1988;70(2):182–186]",
+    "kaynaklar": [
+     {
+      "baslik": "Hartofilakidis 1988, Low friction arthroplasty for old untreated congenital dislocation of the hip",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3346284/",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Classifications in Brief: Hartofilakidis Classification",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7000062/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Crowe 1979 tam metni: dört grubun özgün eşikleri (yalnız özet okunabildi; özet eşik vermiyor)."
+  ]
+ },
+ {
+  "id": "tonnis-kalca-osteoartriti-derecelendirmesi",
+  "ad": "Tönnis kalça osteoartriti derecelendirmesi",
+  "sonuc": "fark var",
+  "ozet": "Derece 0, 2 ve 3 uyumlu. Derece 1’deki “baş küresel” ifadesi, kaynaklardaki “kayıp yok veya hafif” ölçütünden dar. Derece 0’ın kaynağı 1999 yayını.",
+  "maddeler": [
+   {
+    "yer": "0",
+    "sitede": "Artrit bulgusu yok.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Osteoartrit bulgusu yok.",
+    "alinti": "with the addition of a Grade 0, or hip absent of arthrosis",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Tönnis Classification of Hip Osteoarthritis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259761/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Ida 2014, Cam-type deformity in symptomatic acetabular dysplasia",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4201736/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Kaynak",
+    "sitede": "hasta seçiminde sık kullanılır. [E64]",
+    "bulgu": "eksik",
+    "onem": "düşük",
+    "kaynakta": "Üç dereceli ilk biçim 1972’de Busse ve ark. tarafından yayımlandı; derece 0, Tönnis ve Heinecke 1999’da eklendi. Künye PubMed’de doğrulandı.",
+    "alinti": "it was later republished by Tönnis and Heinecke in 1999 [25] with the addition of a Grade 0",
+    "oneri": "hasta seçiminde sık kullanılır. [E64; Tönnis D, Heinecke A. J Bone Joint Surg Am 1999;81(12):1747–1770]",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Tönnis Classification of Hip Osteoarthritis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259761/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Tönnis ve Heinecke 1999, Acetabular and femoral anteversion",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10608388/",
+      "tur": "özgün makale (künye)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "1",
+    "sitede": "Artan skleroz, minimal eklem aralığı daralması, minimal osteofit; baş küresel.",
+    "bulgu": "eksik",
+    "onem": "orta",
+    "kaynakta": "Okunan üç özgün makalenin ölçütlerinde derece 1 için “küresellik kaybı yok veya hafif” yazıyor. Classifications in Brief derece 1’de küresellikten söz etmiyor; hafif daralma, hafif osteofit ve hafif sklerozu sayıyor.",
+    "alinti": "Increased sclerosis, slight narrowing of the joint space, no or slight loss of head sphericity",
+    "oneri": "Artan skleroz, hafif eklem aralığı daralması, minimal osteofit; baş küreselliğinde kayıp yok veya hafif.",
+    "kaynaklar": [
+     {
+      "baslik": "Byrd 2018, Influence of Tönnis grade on outcomes of arthroscopy",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5961223/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "Ida 2014, Cam-type deformity in symptomatic acetabular dysplasia",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4201736/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "Daivajna 2015, Arthroscopy in advanced osteoarthritis of the hip",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4312088/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "Classifications in Brief: Tönnis Classification of Hip Osteoarthritis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259761/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "2",
+    "sitede": "Küçük subkondral kistler, orta derecede eklem aralığı daralması, femur başı küreselliğinde orta derecede kayıp.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Aynı üç ölçüt.",
+    "alinti": "Small cysts, moderate narrowing of the joint space, moderate loss of head sphericity",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Byrd 2018, Influence of Tönnis grade on outcomes of arthroscopy",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5961223/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "Classifications in Brief: Tönnis Classification of Hip Osteoarthritis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259761/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "3",
+    "sitede": "Büyük kistler, ağır eklem aralığı daralması/ortadan kalkması, ağır femur başı deformitesi veya AVN.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Büyük kistler, ağır daralma ya da eklem aralığının kapanması, ağır femur başı deformitesi, avasküler nekroz.",
+    "alinti": "indicates large cysts, severe narrowing of the joint space, severe femoral head deformity, and avascular necrosis",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Tönnis Classification of Hip Osteoarthritis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259761/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "Tönnis ≥2 olgularda periasetabüler osteotomi ve FAI artroskopisinin sonuçları belirgin olarak kötüleşir; artroplasti öne çıkar.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "FAI artroskopisi: 5 yılda proteze dönüşüm derece 0/1/2 için %1,0/%7,7/%36,2. PAO: ameliyat öncesi derece 2’de 10 yıl içinde proteze ilerleme belirgin artıyor. 2 yıllık eşleştirilmiş çalışmada hasta bildirimli sonuçlar derece 2’de farklı değil; proteze dönüşüm yüksek.",
+    "alinti": "Conversion rates increased with Tönnis grade: 1.0% (grade 0), 7.7% (grade 1), and 36.2% (grade 2)",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Seijas 2026, Risk factors for conversion to THA after hip arthroscopy",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42246965/",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Wyles 2019, Natural History of the Dysplastic Hip Following PAO",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31094985/",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Chandrasekaran 2016, Hip Arthroscopy in Tönnis Grade-2 Osteoarthritis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27307357/",
+      "tur": "özgün makale (özet)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Giriş",
+    "sitede": "AP pelvis grafisinde",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Derecelendirme standart AP pelvis grafisinde yapılır.",
+    "alinti": "As a qualitative analysis based off of a plain AP radiograph of the pelvis",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Tönnis Classification of Hip Osteoarthritis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259761/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "kalça koruyucu cerrahide (PAO, kalça artroskopisi) hasta seçiminde sık kullanılır",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Literatür genel olarak derece 0–1'de kalça koruyucu cerrahiyi, 2–3'te protezi destekliyor. Gözlemciler arası güvenilirlik sınırlı (bu çalışmada κ = 0,474, başka serilerde daha düşük); bu uyarı eklenebilir.",
+    "alinti": "to help guide the decision of whether a patient may be a good candidate for hip preservation surgery",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Tönnis Classification of Hip Osteoarthritis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259761/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   }
+  ],
+  "tam_metin_gerek": [
+   "Tönnis 1987 kitabı ve Tönnis & Heinecke 1999 tam metni: derece 1’in özgün küresellik ölçütü."
+  ]
+ },
+ {
+  "id": "brooker-heterotopik-ossifikasyon",
+  "ad": "Brooker heterotopik ossifikasyon",
+  "sonuc": "fark var",
+  "ozet": "Dört sınıf, indometazin şeması ve radyoterapi dozu/zamanı uyumlu. Hipertrofik OA’nın risk etkeni olması ve eksizyon zamanı için kaynaklar çelişiyor.",
+  "maddeler": [
+   {
+    "yer": "Giriş",
+    "sitede": "Total kalça artroplastisi sonrası periartiküler heterotopik ossifikasyonun AP grafide derecelendirmesi.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tek AP pelvis grafisinde değerlendirilir. Sınıf 0'ı (HO yok) Brooker tanımlamamış, sonraki çalışmalar eklemiş.",
+    "alinti": "the Brooker classification uses only AP projections",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Brooker Classification",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4419015/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "I",
+    "sitede": "Kalça çevresi yumuşak dokuda kemik adacıkları.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kalça çevresi yumuşak dokuda kemik adacıkları.",
+    "alinti": "islands of bone within the soft tissues about the hip",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Brooker Classification",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4419015/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "II",
+    "sitede": "Pelvis veya proksimal femurdan uzanan kemik çıkıntıları; karşı yüzeyler arası ≥1 cm mesafe.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Pelvis veya femur proksimal ucundan kaynaklanan çıkıntılar; karşılıklı kemik yüzeyler arasında en az 1 cm.",
+    "alinti": "bone spurs originating from the pelvis or proximal end of the femur, leaving at least 1 cm between opposing bone surfaces",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Brooker Classification",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4419015/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "III",
+    "sitede": "Kemik çıkıntıları arası mesafe <1 cm.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Karşılıklı kemik yüzeyler arasındaki mesafe 1 cm'nin altına iner.",
+    "alinti": "reducing the space between opposing bone surfaces to less than 1 cm",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Brooker Classification",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4419015/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "IV",
+    "sitede": "Görünür kemik ankilozu.",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Kalçada görünür kemik ankilozu.",
+    "alinti": "Class 4 shows apparent bone ankylosis of the hip.",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Classifications in Brief: Brooker Classification",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4419015/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "yüksek risk: önceki HO, hipertrofik OA, DISH, ankilozan spondilit, erkek",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Zhu 2015 meta-analizi (6468 olgu) hipertrofik OA’yı risk etkeni bulmadı; Barbato 2012 ve Buchanan 2026’nın aktardığı eski seriler sayıyor. Aynı meta-analizde en güçlü etken, sitede bulunmayan kalça ankilozu (OR 9,85); erkek cinsiyet OR 2,11, ankilozan spondilit OR 1,90.",
+    "alinti": "hypertrophic osteoarthritis and osteophytes were identified not as the risk factors for development of HO",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Zhu 2015, HO after THA risk factors: a meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26155968/",
+      "tur": "meta-analiz (özet)"
+     },
+     {
+      "baslik": "Buchanan 2026, Heterotopic Ossification Following THA",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13486362/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Barbato 2012, Prophylaxis of heterotopic ossification after THA",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3349017/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "Łęgosz 2019, Heterotopic Ossification: A Challenging Complication of THA",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6500709/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     "yüksek risk: önceki HO, kalça ankilozu, DISH, ankilozan spondilit, erkek",
+     "yüksek risk: önceki HO, kalça ankilozu, hipertrofik OA (kanıt çelişkili), DISH, ankilozan spondilit, erkek"
+    ]
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "indometazin 75 mg/gün ~6 hafta",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Şema birincil çalışmada var: 201 hastalık çift kör RKÇ’de günde 3 × 25 mg (75 mg/gün), 6 hafta. İndometazin grubunda derece I’den ileri HO yok. 2 haftalık 3 × 25 mg şeması da ayrı bir RKÇ’de etkili.",
+    "alinti": "102 patients received twenty-five milligrams of indomethacin three times daily for the first six postoperative weeks",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Schmidt 1988, Indomethacin to prevent heterotopic bone after total hip replacement (RKÇ)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3134359/",
+      "tur": "özgün makale (özet)"
+     },
+     {
+      "baslik": "Łęgosz 2019, Heterotopic Ossification: A Challenging Complication of THA",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6500709/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Freije 2021, 287 Patients Undergoing Prophylactic Radiation Therapy",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8233464/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "özet",
+    "ilk_tur": "çürütüldü"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "tek doz radyoterapi (7–8 Gy; ameliyat öncesi 24 saat ya da sonrası 72 saat içinde)",
+    "bulgu": "uyumlu",
+    "onem": "düşük",
+    "kaynakta": "Tek doz, genellikle 7–8 Gy; ameliyat öncesi 24 saat ya da sonrası 72 saat içinde. 8 Gy değeri de kaynaklarda geçiyor.",
+    "alinti": "Radiation therapy is typically administered either preoperatively within 24 h of surgery or postoperatively within 72 h of surgery",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Buchanan 2026, Heterotopic Ossification Following THA",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13486362/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "Freije 2021, 287 Patients Undergoing Prophylactic Radiation Therapy",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8233464/",
+      "tur": "özgün makale (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "doğru"
+   },
+   {
+    "yer": "Klinik not",
+    "sitede": "Eksizyon kemik matürasyonu (genellikle 6–12 ay) sonrası düşünülür.",
+    "bulgu": "kaynaklar çelişiyor",
+    "onem": "orta",
+    "kaynakta": "Protez sonrası HO için Buchanan 2026 olgunlaşmayı 12–18 ay veriyor. Travmatik ampütasyon serisinde 180 günden erken eksizyon nüksü artırıyor, 270 günden fazla beklemek ek yarar sağlamıyor. İlk turdaki StatPearls süreleri okunamadı.",
+    "alinti": "HO maturation is typically complete 12 to 18 months postoperatively",
+    "oneri": "",
+    "kaynaklar": [
+     {
+      "baslik": "Buchanan 2026, Heterotopic Ossification Following THA",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13486362/",
+      "tur": "derleme (tam metin)"
+     },
+     {
+      "baslik": "HO excision in combat-related amputations",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4523520/",
+      "tur": "özgün makale (tam metin)"
+     },
+     {
+      "baslik": "Łęgosz 2019, Heterotopic Ossification: A Challenging Complication of THA",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6500709/",
+      "tur": "derleme (tam metin)"
+     }
+    ],
+    "teyit": "tam metin",
+    "ilk_tur": "düzeltildi",
+    "secenekler": [
+     "Eksizyon, kemik matürasyonu (protez sonrası genellikle 12–18 ay) tamamlandıktan sonra düşünülür.",
+     "Eksizyon kemik matürasyonu (genellikle 6–12 ay) sonrası düşünülür."
+    ]
+   }
+  ],
+  "tam_metin_gerek": []
+ }
+]
