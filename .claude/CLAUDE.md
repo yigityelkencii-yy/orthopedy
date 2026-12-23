@@ -42,11 +42,14 @@ Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğru
 ## Bekleyenler
 - Uzmanın metin notları: kullanıcı getirecek. Önceki 302 maddelik karşılaştırmanın ayrıntısı `claude/blissful-goodall-tnw5em` dalında, `devir/` içinde (`DEVAM.md`den başla). 12'si uygulandı: 01-13, 02-17, 07-5, 08-7, 08-15, 09-3, 10-15, 10-17, 11-6, 12-25, 13-4, 13-14. Kalanları kendiliğinden uygulama. `devir/` klasörünü `main`e alma.
 - Gerçek telefonda, özellikle iPhone'da deneme ve yeni seslerin düzeyi: kullanıcıdan geri bildirim gelmedi.
-- Küçük eksik: arama "lauge per 1" yazınca sonuç vermiyor ("lauge per" çalışıyor). Kullanıcıya söylendi, karar vermedi.
+- Kısaltılmış aramalar ("lauge per 1", "apc2") ve bağlantı önizlemesi: hazır, yayın izni bekliyor (`claude/project-thread-9uoqdt` dalı, PR 3).
 - Sınavdaki 117 sınıflamanın en az 58'i "taslak" kayıt (soruda "Taslak" yazar). Taslakları dışarıda bırakan seçenek önerildi, kullanıcı "Şimdilik kalsın" dedi; kendiliğinden ekleme.
-- Önerildi, karar verilmedi: bağlantı paylaşım önizlemesi (og etiketleri yok), yavaş telefonda ilk açılış (benzetimde yaklaşık 9 sn).
+- Önerildi, karar verilmedi: yavaş telefonda ilk açılış (benzetimde yaklaşık 9 sn).
 
 ## Yapılan işler (yeni olan üstte, her iş tek satır)
+- 2026-12-23: Fare dışarıda bırakılınca kaba kalan kemikler ve kısa yavaşlamadan sonra yükselmeyen çözünürlük düzeltildi. Yayında değil: PR #4 (`claude/project-thread-i0mwl4`) onay bekliyor.
+- 2026-12-23: Kısaltılmış ve bitişik aramalar, Lauge–Hansen evre adresleri, bağlantı önizlemesi. Yayında değil, PR 3 onay bekliyor.
+- 2026-12-23: Telefonda başlığa basılıyken takılan alt panel düzeltildi (`js/arayuz.js`, yeni deneme `panel-birak.js`). Yayında değil: 2 numaralı istekte, `claude/project-thread-unxacx` dalında onay bekliyor.
 - 2026-12-23: Site incelendi, site dosyası değişmedi; canlı sürüm depoyla aynı, denemelerde hata yok (kırma aletleri, resim indirme, Lauge–Hansen denenmedi).
 - 2026-12-23: Proje hafızası kuruldu (`.claude/`). Yayında.
 - 2026-12-23: Gizli alet çantası: yıldırım ve patlama (`js/alet.js`). Yayında.
