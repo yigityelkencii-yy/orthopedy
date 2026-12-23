@@ -39,15 +39,22 @@ Derlemesiz HTML, CSS ve JS; three.js r128 depoda (`lib/`). `main`e gönderilen h
 ## Var olan özellikler
 Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğrudan adresleri (`#/kayit/<kayıt>/tip/<tip>`); sınav (`#/sinav`); yan yana karşılaştırma (`#/karsilastir/…`); resim indirme; not alma ve yedekleme; Lauge–Hansen modeli (`#/lauge-hansen/SER`); internetsiz kullanım. Menünün en altındaki soluk kemik simgesi gizli alet çantasını açar (çekiç, yıldırım, patlama); bilerek gizlidir, başka yerde duyurma.
 
-## Son durum (23 Aralık 2026)
-Canlıda: 12 kesin metin düzeltmesi; hız, akıcılık ve ekran uyumu; yıldırım ve patlama.
-
-Bekleyenler:
+## Bekleyenler
 - Uzmanın metin notları: kullanıcı getirecek. Önceki 302 maddelik karşılaştırmanın ayrıntısı `claude/blissful-goodall-tnw5em` dalında, `devir/` içinde (`DEVAM.md`den başla). 12'si uygulandı: 01-13, 02-17, 07-5, 08-7, 08-15, 09-3, 10-15, 10-17, 11-6, 12-25, 13-4, 13-14. Kalanları kendiliğinden uygulama. `devir/` klasörünü `main`e alma.
 - Gerçek telefonda, özellikle iPhone'da deneme ve yeni seslerin düzeyi: kullanıcıdan geri bildirim gelmedi.
 - Küçük eksik: arama "lauge per 1" yazınca sonuç vermiyor ("lauge per" çalışıyor). Kullanıcıya söylendi, karar vermedi.
 
-## Her işin sonunda
+## Yapılan işler (yeni olan üstte, her iş tek satır)
+- 2026-12-23: Proje hafızası kuruldu (`.claude/`). Yayında.
+- 2026-12-23: Gizli alet çantası: yıldırım ve patlama (`js/alet.js`). Yayında.
+- 2026-12-23: Hız, akıcılık ve ekran uyumu: kırık hesabı önceden yapılır, uyarlanır kalite, kaydırılan telefon paneli, dar ekran ve dokunmatik düzeltmeleri. Yayında.
+- 2026-12-23: 302 maddenin değerlendirmesi, 12 kesin metin düzeltmesi. Yayında.
+- Daha önce: baştan tasarım, yeni kafatası, tipe özgü 3B kırıklar (117 sınıflama, 487 tip), sınav, karşılaştırma, resim indirme, internetsiz kullanım.
+
+## Hafıza: her işin sonunda, kullanıcı söylemeden
+Kullanıcı "hafızaya yaz" demek istemiyor; bunu sen yaparsın. Hafıza yalnız `main`deyse yeni sohbet onu görür.
 1. Başlarken `git fetch origin main` yap ve en yeni `main` üzerinden çalış; başka bir sohbet arada değişiklik yayımlamış olabilir.
-2. İlgili denemeleri çalıştır, `git diff --stat` ile `veri/` klasörünün istemeden değişmediğini doğrula.
-3. "Son durum" ve gerekirse özellik ya da dosya listesini güncelle, aynı işle birlikte yayına gönder. Biten maddeyi sil, geçmiş günlüğü tutma; dosya kısa kalsın. Kullanıcının koyduğu yeni kalıcı kuralı "Değişmez kurallar"a ekle.
+2. İş bitince denemeleri çalıştır, `git diff --stat` ile `veri/` klasörünün istemeden değişmediğini doğrula.
+3. "Yapılan işler"in başına bir satır ekle: tarih, ne yapıldı, yayında mı yoksa hangi dalda bekliyor mu. "Bekleyenler", özellik ve dosya listesi değiştiyse onları da düzelt. Yeni kalıcı istek ya da kural "Değişmez kurallar"a girer.
+4. Kullanıcı yayına izin verdiyse hafıza işle birlikte gider. İzin beklenirken yalnız `.claude/` değişikliğini `main`e ayrıca gönder; bunun için sorma, kullanıcı baştan istedi. Site dosyaları için izin yine her defasında sorulur.
+5. Liste 25 satırı geçince eskileri `.claude/gecmis.md`ye taşı (yalnız gerekince okunur).
