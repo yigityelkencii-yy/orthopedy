@@ -133,7 +133,7 @@ function tkKapat(){ if(fx&&fx.tk) healNow(); }
 function tkBitti(){ TK.acik=null; TK.etiket=[]; TK.soluk=new Set(); TK.gizle=new Set(); TK.yalniz=null; applyLayers(); if(window.tipDurum) tipDurum(); }
 /* tanımı kur ve göster. T: {kur(o), yon, odak:[x,y,z], cap, soluk, gizle, yalniz}; yalniz verilirse kırılan kemik ve listedekiler dışında kemik görünmez */
 function tkGoster(T,taraf){
-  healNow(); if(strike){ strike=null; hammer.g.visible=false; } clearEffects(); taraf=taraf==='L'?'L':'R';
+  healNow(); vurusBirak(); clearEffects(); taraf=taraf==='L'?'L':'R';
   /* parçalar kapalı hacimdir, tek yüz yeter; çift yüz kemik kenarlarında noktalı koyu çizgi bırakır */
   const mat=kemikMat(), cam=kemikMat(), kok=new THREE.Group(), frags=[], ms=[], et=[], kemikler={}, tasinan=[], baglar=[], ekler=[], M=v=>new THREE.Vector3(v[0]/1000,v[1]/1000,v[2]/1000);
   cam.transparent=true; cam.opacity=.2; cam.depthWrite=false;

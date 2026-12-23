@@ -352,6 +352,10 @@ const katKapat=()=>acKapa($('katBtn'),kat,false), menuKapat=()=>acKapa($('menuBt
 $('katBtn').onclick=()=>acKapa($('katBtn'),kat,kat.hidden); $('menuBtn').onclick=()=>acKapa($('menuBtn'),$('menu'),$('menu').hidden);
 addEventListener('pointerdown',e=>{ if(!e.target.closest('#ustNav')) menuKapat(); });
 $('kirikAc').onchange=e=>{ kirikAcik=e.target.checked; if(!kirikAcik) heal(); }; $('sesAc').onchange=e=>sound=e.target.checked;
+/* gizli alet çantası (js/alet.js). Seçim saklanmaz: sayfa yeniden açılınca çekiçle başlar */
+$('gizli').onclick=()=>{ acKapa($('gizli'),$('aletler'),$('aletler').hidden); if(!$('aletler').hidden) $('menu').scrollTop=1e4; };
+document.querySelectorAll('[data-alet]').forEach(b=>b.onclick=()=>{ vurusBirak(); alet=b.dataset.alet; document.querySelectorAll('[data-alet]').forEach(x=>x.setAttribute('aria-pressed',x===b)); if(!kirikAcik) $('kirikAc').click(); const A=ALET[alet]; if(A.hazirla&&webgl&&!reduce) A.hazirla();
+  menuKapat(); $('menuBtn').focus({preventScroll:true}); note(ALET_AD[alet]+' seçildi. '+(reduce?'Cihazınızda hareket azaltma açık olduğu için canlandırma oynamaz.':'Bir kemik seçin.')); });
 /* telefonda alt panel: yarım (%58) ↔ tam boy, tutamağa dokunarak ya da kaydırarak. Panel yalnız taşınır: metin her karede yeniden yerleşmez, model hesabı sürerken takılmaz */
 const panelUst=()=>{ const d=document.body.dataset.sayfa; return d==='genis'||d==='acik'&&sayfa.dataset.boy==='tam'?0:d==='acik'?.42:null; };   // üst kenarın yeri, alanın payı; null: kapalı
 let panelSon=panelUst(), panelAn=null, cek=null, cekSon=-1e9;
