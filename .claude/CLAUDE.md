@@ -48,6 +48,7 @@ Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğru
 
 ## Yapılan işler (yeni olan üstte, her iş tek satır)
 - 2026-12-23: Kısaltılmış ve bitişik aramalar, Lauge–Hansen evre adresleri, bağlantı önizlemesi. Yayında değil, PR 3 onay bekliyor.
+- 2026-12-23: Telefonda başlığa basılıyken takılan alt panel düzeltildi (`js/arayuz.js`, yeni deneme `panel-birak.js`). Yayında değil: 2 numaralı istekte, `claude/project-thread-unxacx` dalında onay bekliyor.
 - 2026-12-23: Site incelendi, site dosyası değişmedi; canlı sürüm depoyla aynı, denemelerde hata yok (kırma aletleri, resim indirme, Lauge–Hansen denenmedi).
 - 2026-12-23: Proje hafızası kuruldu (`.claude/`). Yayında.
 - 2026-12-23: Gizli alet çantası: yıldırım ve patlama (`js/alet.js`). Yayında.
