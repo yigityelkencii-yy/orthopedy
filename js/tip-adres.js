@@ -2,6 +2,7 @@
    “garden 3”, “garden iii”, “weber c”, “44b2” gibi sorgular doğrudan tipi bulur.
    EK: sonradan eklenen sayfaların ve tip seçici düğmelerinin bağlandığı yer.
      EK.sayfa.ad={ baslik, duzen:'acik'|'genis', ciz(), ac(), kapat() }: adresi #/ad; ek parçalar D.ek dizisinde
+     isteğe bağlı: kilit (kemiğe dokunma ve ad ipucu kapalı), etiketli() (parça etiketleri sahnede); ac() “Sıfırla”dan sonra da çağrılır
      EK.serit.push(b=>düğme|null): b={ kayit, K, kod, alt, tip }; tip seçiliyken seçicinin altına eklenir */
 'use strict';
 const EK={sayfa:{},serit:[]};
@@ -19,6 +20,14 @@ function kayitTipleri(o){
   else if(o.rec) o.rec.types.forEach(t=>l.push({kod:t.code,uc3b:!!(t.scene&&t.scene.effect)}));
   else if(o.cls&&o.cls.html&&!/kaynaklar \([KE] num/i.test(o.cls.t)){ const d=new DOMParser().parseFromString(o.cls.html,'text/html'), g=new Set(); d.querySelectorAll('tbody tr').forEach(r=>{ const kod=r.cells[0]?r.cells[0].textContent.trim().replace(/\s+/g,' '):''; if(kod&&kod.length<=40&&r.cells.length>1&&!g.has(kod)){ g.add(kod); l.push({kod}); } }); }
   return o.tipler_=l;
+}
+/* tablodaki tip satırları: [{kod, tr, h}]; h tip adının yazdığı hücre. K.hucre: tip adları satırın herhangi bir hücresinde.
+   K.bolum: aynı kayıtta birden çok sistem varsa başlık satırlarının adları; tip adı 'başlık tip' biçimindedir */
+function tipSatirlari(K,z){
+  const L=Object.keys(K.tip), g=new Set(), y=[]; let bol='';
+  z.querySelectorAll(K.bolum?'tr':'tbody tr').forEach(tr=>[...tr.cells].slice(0,K.hucre?9:1).forEach(h=>{ const x0=h.textContent.trim().replace(/\s+/g,' '); if(K.bolum&&K.bolum.includes(x0)){ bol=x0; return; }
+    const x=bol?bol+' '+x0.replace(/^Tip /,''):x0, kod=L.filter(k=>x===k||x===k.replace(/^(Tip|Zon|Evre) /,'')||x.startsWith(k+' ')).sort((a,b)=>b.length-a.length)[0]; if(kod&&!g.has(kod)){ g.add(kod); y.push({kod,tr,h}); } }));
+  return y;
 }
 /* aranabilir sözcükler; “44B” içinde “B2” → “44b2”, “II” içinde “B” → “2b” bileşik kodu da eklenir */
 function tipSozcuk(kod,alt){
