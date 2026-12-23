@@ -1,0 +1,43 @@
+# Teknik notlar (gerektiğinde oku)
+
+## Çizim ve canlandırma
+- Sahne yalnız gerektiğinde çizilir: değişiklikten sonra `ciz()`, gölge de değişecekse `ciz(true)`.
+- Canlandırmalarda `performance.now()` değil `saat` kullan (uzun iş araya girince hareket sıçramaz). Kare başına yaklaşma için `yum(k)` (her ekran hızında aynı süre).
+- `reduce`: hareket azaltma açık. `kaba`: dokunmatik. `dar()`: telefon düzeni.
+- Uyarlanır kalite (`SEVIYE`, `sev`, `kal`): yavaş cihazda yalnız hareket sürerken çözünürlük düşer, durunca tam kalite. Görüntü alınacaksa önce `kaliteKoy(0)`.
+- Sahneye yeni ışık ekleme: bütün gölgelendiriciler yeniden derlenir ve takılır. Kısa aydınlanma için var olan `dolgu` ışığı güçlendirilir (`efkIsik`).
+- Saydam tuvalde ışık saçan efektte renk önceden alfa ile çarpılır ve hiçbir kanal alfayı aşmaz; aşarsa kemiğin dışında görünmez.
+- Açılış işi `await nefes()` ile parçalara bölünür; kemik ağları açılıştan sonra kare kare inceltilir (`incelTik`).
+
+## Kemik kırma
+- `startStrike` kırığı önceden hesaplar (`kirikKur`), `strikeTick` vuruş anında `fracture` ile gösterir. Yarıda kesmek için hep `vurusBirak()`.
+- Yeni alet: `ALET` tablosuna `{vur,son,sars,sarsSure,kur,ciz,gizle}`; isteğe bağlı `patlat`, `ses`, `hazirla`, `tur`, `sav`, `kirinti`. Adı `ALET_AD`a, düğmesi `index.html` içindeki `#aletler`e. `gizle` her şeyi (ışık, ses, kemik parıltısı) eski hâline döndürmeli.
+- Parlama tek seferlik olmalı (ışığa duyarlılık); `reduce` açıkken hiç oynamaz.
+
+## Ekran düzeni
+- Telefon: `(max-width:559px),(max-width:859px) and (min-height:521px)`; `dar()` ile aynı kalmalı.
+- Yatay telefon: `(min-width:560px) and (max-width:959px) and (max-height:520px)`.
+- Telefonda alt panelin boyu yükseklikle değil kaydırmayla değişir (`panelGec`, `js/arayuz.js`). Dokunmatikte düğmeler en az 40 px.
+
+## İnternetsiz kullanım
+`sw.js`, `index.html`den ulaşılan dosyaları kendisi bulur. Sonradan yüklenen dosya js içinde tam yolla yazılmalı. `js/cevrimdisi.js`, `arayuz.js`ten sonra kalmalı. Yayından sonra ilk açılışta eski sürüm görünebilir; kullanıcıya bir iki kez yenilemesini söyle.
+
+## Denemeler (`.claude/denemeler/`)
+Playwright ve Chromium hazır kurulu. Önce depo kökünde: `python3 -I -m http.server 8766 --bind 127.0.0.1`. Birbirinden bağımsız olanları aynı anda çalıştır. `K` ekran görüntüsü klasörüdür, içinde `alet/` olmalı.
+
+| Ne zaman | Komut |
+|---|---|
+| Her js değişikliğinde | `sh ad-cakismasi.sh` |
+| Genel etkileşim | `node etk.js gezinme`, ayrıca `sahne`, `notlar`, `lh`, `webglsiz`, `hareketsiz` |
+| Bütün tipler açılıyor mu | `node ac.js`, `node tkson.js`, `node tkek.js` |
+| Arama, sınav, karşılaştırma, resim, internetsiz | `node tipara.js`, `sinavbak.js`, `krsbak.js`, `gorbak.js`, `cev.js` |
+| Kemik kırma, yarıda kesme | `node kotu.js 8766 masa K`, `tel`, `azalt`; gerçek tıklama ve ses: `node tik.js 8766` |
+| Kırma karelerini görmek | `node kare.js 8766 patlama femur-saft 390 844 K 500 860 1000` (son sayılar ms) |
+| Ekran boyutları (28 boyut, dört parça) | `node yer.js 8766 0 K` … `3` |
+| Telefon alt paneli | `node panel.js 8766` |
+| Hız (yavaş telefon benzetimi) | `node hiz.js 8766 yeni` |
+| 3B şekiller aynı kaldı mı | değişiklikten önce ve sonra `node iz.js 8766 0 4 K/iz-once-0.json` … (dört parça; sonrakiler `iz-sonra-0.json`), sonra `python3 -I kiyas.py K` |
+
+Beklenen durumlar, hata değildir: `etk.js sahne` içinde "önceki konum" zaman aşımı (düğme dar ekranda bilerek gizli); `ac.js` içinde "Terrible triad 0/1"; `yer.js` içinde `#arac × #sayfa` çakışması ve 28 px `#tut` (dokunma alanı daha geniş).
+
+Buradaki tarayıcı grafik kartı olmadan çizer: ölçülen süreler yalnız önce/sonra karşılaştırması içindir. Canlı site bu ortamın ağından açılmayabilir; yayını `gh api repos/yigityelkencii-yy/orthopedy/actions/runs` ile doğrula.

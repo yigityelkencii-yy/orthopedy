@@ -1,0 +1,53 @@
+# Kırık Sınıflandırma İskeleti: proje hafızası
+
+Canlı site: https://yigityelkencii-yy.github.io/orthopedy/
+Ortopedi kırık sınıflamalarının Türkçe, 3B iskelet üzerinden gezilen atlası. Kullanıcı her yeni iş için ayrı sohbet açar; süreklilik bu dosyayla sağlanır. Eski sohbetleri göremezsin, burada yazmayan bir şeyi hatırlıyormuş gibi yapma.
+
+## Kullanıcıyla çalışma
+- Yazılımcı değil. Kısa, sade Türkçe yaz; dal, commit, dosya adı gibi terimleri gerekmedikçe kullanma.
+- Tasarım, animasyon, hız ve ekran uyumunda karar sende: danışmadan yap, dene, sonucu göster.
+- Tıbbi içerikte karar sende değil (aşağıya bak).
+- Yayına almak (`main`e göndermek) her defasında ayrıca sorulur. Bir işe verilen izin sonrakini kapsamaz.
+- Token tasarrufu önemli: yalnız işle ilgili dosyayı aç, bütün depoyu baştan okuma. Satırlar çok uzun; `grep -n … | cut -c1-300` ile bak.
+
+## Değişmez kurallar
+1. **Tıbbi metne dokunma.** "Emin olmadığın hiçbir şeye dokunma." Bilgileri bir uzman kitaplardan derledi; internette bulunmaması yanlış olduğunu göstermez. Uzman metinleri tek tek inceliyor, notlarını kullanıcı getirecek. Metin ancak kullanıcı o maddeyi onaylarsa değişir.
+2. Kaynak, sayı, yazar ya da alıntı uydurma. Son karar ortopedi uzmanınındır.
+3. Doğru anatomi çok önemli. Başarım ya da görünüm işi, 3B kırık şekillerini değiştirmemeli.
+4. Telefonda ana sayfadaki bölge etiketleri için kullanıcı "Böyle kalsın" dedi; değiştirme.
+5. `sw.js` dosyasını silme (internetsiz kullanım). Bozulursa `KAPALI=true` yapılıp yayımlanır.
+6. Depo herkese açık: gizli bilgi, e-posta, anahtar yazma.
+
+## Site nasıl kurulu
+Derlemesiz HTML, CSS ve JS; three.js r128 depoda (`lib/`). `main`e gönderilen her şey kendiliğinden yayımlanır; yalnız nokta ile başlayan klasörler (bu klasör gibi) siteye çıkmaz. Yeni js dosyası `index.html`e eklenir ve bütün js dosyaları tek ortak kapsamı paylaşır: yeni ad çakışmamalı.
+
+| İş | Dosya |
+|---|---|
+| Sınıflama metinleri (dokunma) | `veri/siniflamalar.js`, eşi `ek-siniflamalar.js`; ikisi birlikte değişir. Birkaçı `veri/atlas.js` ve `js/tip-*.js` içinde |
+| Sayfalar, menü, tıklama, alt panel | `js/arayuz.js` |
+| 3B sahne, kamera, kalite ayarı, döngü | `js/sahne.js` |
+| Tıklanan kemiğin kırılması, çekiç, ses | `js/kirik.js` |
+| Yıldırım, patlama, gizli alet çantası | `js/alet.js` |
+| Tipe özgü 3B kırıklar | `js/tip-kirik.js` (motor), `js/tip-<bölge>.js` (tanımlar) |
+| Bağ, kas, eklem dokusu | `js/anatomi.js`, `js/doku.js`, `js/efekt.js`, `js/kikirdak.js` |
+| Kafatası; Lauge–Hansen modeli | `js/kafa.js`; `js/lauge-hansen.js` |
+| Sınav; karşılaştırma; resim indirme | `js/sinav.js` ve `js/sinav-havuz.js`; `js/karsilastir.js`; `js/gorsel.js` |
+| Görünüm ve ekran boyutları | `css/atlas.css` |
+
+3B, canlandırma, ekran düzeni ya da deneme işine başlamadan `.claude/teknik.md` dosyasını oku.
+
+## Var olan özellikler
+Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğrudan adresleri (`#/kayit/<kayıt>/tip/<tip>`); sınav (`#/sinav`); yan yana karşılaştırma (`#/karsilastir/…`); resim indirme; not alma ve yedekleme; Lauge–Hansen modeli (`#/lauge-hansen/SER`); internetsiz kullanım. Menünün en altındaki soluk kemik simgesi gizli alet çantasını açar (çekiç, yıldırım, patlama); bilerek gizlidir, başka yerde duyurma.
+
+## Son durum (23 Aralık 2026)
+Canlıda: 12 kesin metin düzeltmesi; hız, akıcılık ve ekran uyumu; yıldırım ve patlama.
+
+Bekleyenler:
+- Uzmanın metin notları: kullanıcı getirecek. Önceki 302 maddelik karşılaştırmanın ayrıntısı `claude/blissful-goodall-tnw5em` dalında, `devir/` içinde (`DEVAM.md`den başla). 12'si uygulandı: 01-13, 02-17, 07-5, 08-7, 08-15, 09-3, 10-15, 10-17, 11-6, 12-25, 13-4, 13-14. Kalanları kendiliğinden uygulama. `devir/` klasörünü `main`e alma.
+- Gerçek telefonda, özellikle iPhone'da deneme ve yeni seslerin düzeyi: kullanıcıdan geri bildirim gelmedi.
+- Küçük eksik: arama "lauge per 1" yazınca sonuç vermiyor ("lauge per" çalışıyor). Kullanıcıya söylendi, karar vermedi.
+
+## Her işin sonunda
+1. Başlarken `git fetch origin main` yap ve en yeni `main` üzerinden çalış; başka bir sohbet arada değişiklik yayımlamış olabilir.
+2. İlgili denemeleri çalıştır, `git diff --stat` ile `veri/` klasörünün istemeden değişmediğini doğrula.
+3. "Son durum" ve gerekirse özellik ya da dosya listesini güncelle, aynı işle birlikte yayına gönder. Biten maddeyi sil, geçmiş günlüğü tutma; dosya kısa kalsın. Kullanıcının koyduğu yeni kalıcı kuralı "Değişmez kurallar"a ekle.
