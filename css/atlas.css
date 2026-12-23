@@ -265,3 +265,8 @@ dialog h2{font-size:22px;font-weight:700;margin-bottom:8px}dialog textarea{heigh
   .tk-is .dg,.krs-bk .sec button,.krs-t~.satir .dg{min-height:44px}
 }
 @media (min-width:560px) and (max-width:959px) and (max-height:520px){.krs-not{top:3px;font-size:12px;line-height:16px}.krs-ad{top:26px;padding:2px 9px}.krs-ad b{font-size:15px}.krs-ad span{font-size:12px}.krs-sy{bottom:62px;left:8px;right:8px}.krs-s{height:44px}.krs-t~.satir .dg{min-height:44px}}
+/* resmi indir (js/gorsel.js) */
+#gorsel{width:min(460px,94vw)}#gorsel .gr{display:grid;justify-items:start;gap:5px;margin-top:16px}#gorsel .gr>span{font-size:14px;font-weight:600}#gorsel .anah{margin-top:14px;width:max-content;max-width:100%}
+#gorsel>p{color:var(--soluk);font-size:14.5px}#gorsel .satir{margin-top:18px}#gorsel [role=status]{margin-top:12px;min-height:1.55em;overflow-wrap:anywhere}#gorsel[aria-busy] .dg{opacity:.6}
+@media (max-width:559px),(max-width:859px) and (min-height:521px),(max-width:959px) and (max-height:520px){#gorsel .sec button,#gorsel .dg,#gorsel .anah,.tk-is .dg[data-is=gorsel]{min-height:44px}#gorsel .sec{display:flex}#gorsel .sec button{flex:1 1 auto}}
+@media (min-width:560px) and (max-width:959px) and (max-height:520px){#gorsel{width:min(620px,94vw);padding:16px 22px}#gorsel .gr{display:inline-grid;margin:10px 18px 0 0}#gorsel .anah{margin-top:4px}#gorsel .satir{margin-top:6px}#gorsel [role=status]{margin-top:8px}}
