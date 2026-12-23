@@ -292,5 +292,5 @@ function loop(now){
   if(sonKonum.distanceToSquared(camera.position)>1e-9){ sonKonum.copy(camera.position); golgeKirli=true; if(LAY.kesit!=='yok') kesitUygula(); }
   if(golgeKirli&&(!kaba||kirli===0||++golgeSira%3===0)){ isikTik(); renderer.shadowMap.needsUpdate=true; golgeKirli=false; }
   if(zemin) zemin.material.opacity=Math.max(0,Math.min(1,(camera.position.y+1.2)*1.2));
-  renderer.render(scene,camera); if(window.etiketCiz) etiketCiz();
+  if(window.ikiliCizim) ikiliCizim(); else renderer.render(scene,camera); if(window.etiketCiz) etiketCiz();   // ikiliCizim: js/karsilastir.js
 }
