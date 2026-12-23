@@ -31,7 +31,7 @@ Playwright ve Chromium hazır kurulu. Önce depo kökünde: `python3 -I -m http.
 | Yüzey inceltme ve uyarlanır kalite | `node kalite.js 8766` |
 | Genel etkileşim | `node etk.js gezinme`, ayrıca `sahne`, `notlar`, `lh`, `webglsiz`, `hareketsiz` |
 | Bütün tipler açılıyor mu | `node ac.js`, `node tkson.js`, `node tkek.js` |
-| Arama, sınav, karşılaştırma, resim, internetsiz | `node tipara.js`, `sinavbak.js`, `krsbak.js`, `gorbak.js`, `cev.js` |
+| Arama, sınav, karşılaştırma, resim, internetsiz | `node tipara.js`, `aramabak.js` (kısaltmalar, evre adresleri, önizleme etiketleri), `sinavbak.js`, `krsbak.js`, `gorbak.js`, `cev.js` |
 | Kemik kırma, yarıda kesme | `node kotu.js 8766 masa K`, `tel`, `azalt`; gerçek tıklama ve ses: `node tik.js 8766` |
 | Kırma karelerini görmek | `node kare.js 8766 patlama femur-saft 390 844 K 500 860 1000` (son sayılar ms) |
 | Ekran boyutları (28 boyut, dört parça) | `node yer.js 8766 0 K` … `3` |
