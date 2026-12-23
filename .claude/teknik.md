@@ -4,7 +4,7 @@
 - Sahne yalnız gerektiğinde çizilir: değişiklikten sonra `ciz()`, gölge de değişecekse `ciz(true)`.
 - Canlandırmalarda `performance.now()` değil `saat` kullan (uzun iş araya girince hareket sıçramaz). Kare başına yaklaşma için `yum(k)` (her ekran hızında aynı süre).
 - `reduce`: hareket azaltma açık. `kaba`: dokunmatik. `dar()`: telefon düzeni.
-- Uyarlanır kalite (`SEVIYE`, `sev`, `kal`): yavaş cihazda yalnız hareket sürerken çözünürlük düşer, durunca tam kalite. Görüntü alınacaksa önce `kaliteKoy(0)`.
+- Uyarlanır kalite (`SEVIYE`, `sev`, `kal`): yavaş cihazda yalnız hareket sürerken çözünürlük düşer, durunca tam kalite. Görüntü alınacaksa önce `kaliteKoy(0)`. Kareler yeniden yetişince bir üst seviye denenir (`sevDene`); bekleme (`sevBekle`) her denemede ikiye katlanır, kalite gidip gelmesin diye.
 - Sahneye yeni ışık ekleme: bütün gölgelendiriciler yeniden derlenir ve takılır. Kısa aydınlanma için var olan `dolgu` ışığı güçlendirilir (`efkIsik`).
 - Saydam tuvalde ışık saçan efektte renk önceden alfa ile çarpılır ve hiçbir kanal alfayı aşmaz; aşarsa kemiğin dışında görünmez.
 - Açılış işi `await nefes()` ile parçalara bölünür; kemik ağları açılıştan sonra kare kare inceltilir (`incelTik`).
@@ -28,6 +28,7 @@ Playwright ve Chromium hazır kurulu. Önce depo kökünde: `python3 -I -m http.
 | Ne zaman | Komut |
 |---|---|
 | Her js değişikliğinde | `sh ad-cakismasi.sh` |
+| Yüzey inceltme ve uyarlanır kalite | `node kalite.js 8766` |
 | Genel etkileşim | `node etk.js gezinme`, ayrıca `sahne`, `notlar`, `lh`, `webglsiz`, `hareketsiz` |
 | Bütün tipler açılıyor mu | `node ac.js`, `node tkson.js`, `node tkek.js` |
 | Arama, sınav, karşılaştırma, resim, internetsiz | `node tipara.js`, `aramabak.js` (kısaltmalar, evre adresleri, önizleme etiketleri), `sinavbak.js`, `krsbak.js`, `gorbak.js`, `cev.js` |
