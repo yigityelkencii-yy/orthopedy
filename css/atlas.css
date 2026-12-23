@@ -220,3 +220,17 @@ dialog h2{font-size:22px;font-weight:700;margin-bottom:8px}dialog textarea{heigh
   .lhtip,.yl,.dizin .kl{grid-template-columns:1fr}.lhtip{grid-template-columns:1fr 1fr}.tip{display:block}.tip>.dg{margin-top:10px}.yarac .sec{flex:0 1 auto}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+/* çevrimdışı kullanım ve yeni sürüm satırı (js/cevrimdisi.js) */
+.cev{padding:8px 12px;font-size:14px;line-height:1.4;color:var(--soluk)}
+#yeniSurum{position:fixed;left:20px;bottom:76px;z-index:5;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);background:var(--ortu-derin);color:var(--ortu-yazi);border-radius:9px;padding:6px 6px 6px 14px;font-size:14px;line-height:1.35;box-shadow:0 6px 24px rgb(4 30 30/.4)}
+#yeniSurum span{flex:1;min-width:0}#yeniSurum .dg{flex:none;padding:0 12px}#yeniSurum .dg:not(.ana){background:none;border-color:transparent;color:inherit}#yeniSurum .dg:not(.ana):hover{border-color:currentColor}
+[data-sayfa=genis] #yeniSurum{bottom:20px;z-index:9}body:has(#yeniSurum:not([hidden])) #fxnote{bottom:140px}
+@media (max-width:559px),(max-width:859px) and (min-height:521px){
+  #yeniSurum{left:12px;right:12px;bottom:calc(var(--alt) + 116px)}#yeniSurum .dg{min-height:44px}
+  [data-sayfa=acik] #yeniSurum,[data-sayfa=genis] #yeniSurum{bottom:var(--alt);z-index:8}
+  body:has(#yeniSurum:not([hidden])) #fxnote{bottom:auto}[data-sayfa=acik]:has(#yeniSurum:not([hidden])) #fxnote{bottom:calc(58% + 8px)}
+}
+@media (min-width:560px) and (max-width:959px) and (max-height:520px){
+  #yeniSurum{left:var(--sol);bottom:64px}#yeniSurum .dg,#menu>button{min-height:44px}[data-sayfa=genis] #yeniSurum{bottom:12px}body:has(#yeniSurum:not([hidden])) #fxnote{bottom:128px}
+}
