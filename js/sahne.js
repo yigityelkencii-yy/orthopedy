@@ -108,7 +108,7 @@ function kaliteKoy(s){ if(s!==kal){ kal=s; tuvalAyar(W,H); } }
 function sevOlc(g){ // g: hareketli iki kare arasındaki süre
   if(sevKilit||g>250||incelen&&incelen.length) return; sureler.push(g); if(sureler.length<16) return;
   const o=sureler.sort((a,b)=>a-b)[8]; sureler.length=0;
-  if(sevOnce&&o>sevOnce*.9){ sev--; sevKilit=true; return; }   // düşürmek işe yaramadı: ekran ya da güç tasarrufu sınırı, tam kaliteye dön
+  if(sevOnce&&o>sevOnce*.9){ sev--; sevOnce=0; sevKilit=true; return; }   // düşürmek işe yaramadı: ekran ya da güç tasarrufu sınırı, tam kaliteye dön
   sevOnce=0; if(o>22&&sev<SEVIYE.length-1&&ekranOran()*SEVIYE[sev+1].k>=.7){ sevOnce=o; sev++; }
 }
 canvas.addEventListener('webglcontextrestored',()=>{ sonKonum.setScalar(1e9); ciz(true); }); addEventListener('visibilitychange',()=>{ if(!document.hidden) ciz(true); });
