@@ -18,7 +18,7 @@ function uygula(){
   if(t==='bolge'&&BOLGE[a]){ if(a==='genel') Object.assign(D,{sayfa:'yapi',bolge:'genel',yapi:'genel',kayit:null}); else Object.assign(D,{sayfa:'bolge',bolge:a,yapi:null,kayit:null}); }
   else if(t==='yapi'&&RINFO[a]) Object.assign(D,{sayfa:'yapi',bolge:BOLGE_OF[a],yapi:a,kayit:null});
   else if(t==='kayit'&&KAYIT_ID[a]){ const o=KAYIT_ID[a]; const y=b&&RINFO[b]?b:(o.yapilar.includes(D.yapi)?D.yapi:o.sonYapi||o.yapilar[0]); o.sonYapi=y; Object.assign(D,{sayfa:'kayit',kayit:o,yapi:y,bolge:BOLGE_OF[y]}); if(b==='tip'&&c) D.tip={slug:c,i:Math.max(0,(parseInt(no,10)||1)-1)}; sonEkle(o.id); }
-  else if(t==='lauge-hansen') Object.assign(D,{sayfa:'lh',bolge:'ayak',yapi:'malleol',kayit:null,lh:A.lh[a]?a:'SER'});
+  else if(t==='lauge-hansen') Object.assign(D,{sayfa:'lh',bolge:'ayak',yapi:'malleol',kayit:null,lh:Object.hasOwn(A.lh,a||'')?a:'SER',lhEvre:Math.max(0,parseInt(b,10)||0)});
   else if(t==='dizin') Object.assign(D,{sayfa:'dizin',bolge:null,yapi:null,kayit:null});
   else if(Object.hasOwn(EK.sayfa,t)) Object.assign(D,{sayfa:t,bolge:null,yapi:null,kayit:null,ek:h.slice(1)});
   else Object.assign(D,{sayfa:'ev',bolge:null,yapi:null,kayit:null});
@@ -41,7 +41,7 @@ function sahneEsle(tik){
   if(k&&(byRegion[k]||[]).every(m=>m.userData.side!==D.taraf)) sel.side=null;
   const yeni=sahneSon!==anahtar;
   if(yeni||!k){ if(!tik) heal(); SELX.k=k&&SID[k]?k:null; SELX.side=D.taraf==='L'?'L':'R'; SELX.ek=null; SELX.mode=SELX.k&&IC.has(k)?'saydam':'yok'; }
-  if(D.sayfa==='lh'){ if(yeni||!LH.active){ LH.open(D.lh); LH.odak(); } }
+  if(D.sayfa==='lh'){ if(yeni||!LH.active){ LH.open(D.lh); LH.odak(); } if(LH.active&&LH.stage!==D.lhEvre){ LH.play=false; LH.normal=false; lhGo(D.lhEvre); } }
   else applyLayers();
   if(yeni&&!tik){ if(D.sayfa==='ev') setView('on'); else if(D.sayfa==='bolge') focusBolge(D.bolge,D.taraf); else if(k&&k!=='genel') focusRegion(k,D.taraf); else if(k==='genel') setView('on'); }
   sahneSon=anahtar;
@@ -218,8 +218,11 @@ function lhCiz(){
   const r=KAYIT_REC[(REC.find(x=>x.types.some(t=>t.scene&&t.scene.effect==='lh'))||{}).id]; if(r){ const p=el('p'); p.append(bag('#/kayit/'+r.id,'dg','Sınıflama kaydını oku')); m.append(p); } govde.append(m);
   LH.ciz=lhDurum; if(LH.active&&LH.type===T) lhDurum();
 }
+const lhAdres=(kod,evre)=>'#/lauge-hansen/'+kod+(evre?'/'+evre:'');
 function lhDurum(){
-  if(D.sayfa!=='lh') return; const L=A.lh[LH.type], n=LH.stage, o=$('lhOynat'), s=$('lhEvre'); if(!o) return; const od=document.activeElement&&document.activeElement.dataset.o; o.textContent='';
+  if(D.sayfa!=='lh') return; const L=A.lh[LH.type], n=LH.stage, o=$('lhOynat'), s=$('lhEvre'); if(!o) return;
+  if(LH.type===D.lh&&!LH.kur){ const h=lhAdres(LH.type,n); if(location.hash!==h) history.replaceState(null,'',h); } // gösterilen evre adreste kalır, geri tuşu etkilenmez
+  const od=document.activeElement&&document.activeElement.dataset.o; o.textContent='';
   const b=(x,f,t,c,dis)=>{ const q=dg(x,f,c); q.dataset.o=t; q.disabled=!!dis; o.append(q); };
   b('Geri',()=>{ LH.play=false; LH.normal=false; lhGo(n-1); },'g','',n<=0);
   b(LH.play?'Durdur':n>=L.evreler.length?'Baştan oynat':'Evreleri oynat',()=>{ LH.play=!LH.play; if(LH.play){ LH.normal=false; lhGo(LH.stage>=L.evreler.length?0:LH.stage+1); } else lhDurum(); },'o','ana');
@@ -259,7 +262,7 @@ function aramaCiz(){
   const v=q.value.trim(), t=sade(v).split(' ').filter(Boolean); sonuc.textContent=''; ogeler=[]; secili=-1;
   const oge=(href,ad,alt,im)=>{ const a=bag(href,'so'); a.id='so'+ogeler.length; a.setAttribute('role','option'); a.tabIndex=-1; const s=el('span'); const b=el('b'); b.append(isaretle(ad,t)); s.append(b); if(alt) s.append(el('small','',alt)); a.append(s); if(im) a.append(el('span','im sari',im)); a.onmousedown=e=>e.preventDefault(); a.onclick=()=>{ q.value=''; q.blur(); }; ogeler.push(a); sonuc.append(a); };
   if(!t.length){ const l=sonOku().map(i=>KAYIT_ID[i]).filter(Boolean); if(!l.length){ aramaKapat(); return; } sonuc.append(el('h3','','Son baktıklarınız')); l.forEach(o=>oge('#/kayit/'+o.id,o.ad,o.bolgeler.map(b=>BOLGE[b].ad).join(', '))); }
-  else { const r=ara(v,30), tl=tipAra(v); if(tl.length){ sonuc.append(el('h3','','Tipler')); tl.forEach(e=>oge(A.lh[e.t.kod]&&/^Lauge/.test(e.o.ad)?'#/lauge-hansen/'+e.t.kod:tipAdres(e.o,e.t.kod,e.i),e.o.ad+': '+tipAdi(e.t.kod)+(e.i&&e.x?', '+e.x:''),[e.o.bolgeler.map(b=>BOLGE[b].ad).join(', '),e.t.uc3b||A.lh[e.t.kod]&&/^Lauge/.test(e.o.ad)?'3B açılır':'tablodaki satırı açar'].filter(Boolean).join('. '))); }
+  else { const r=ara(v,30), tl=tipAra(v); if(tl.length){ sonuc.append(el('h3','','Tipler')); tl.forEach(e=>oge(A.lh[e.t.kod]&&/^Lauge/.test(e.o.ad)?lhAdres(e.t.kod,e.i):tipAdres(e.o,e.t.kod,e.i),e.o.ad+': '+tipAdi(e.t.kod)+(e.i&&e.x?', '+e.x:''),[e.o.bolgeler.map(b=>BOLGE[b].ad).join(', '),e.t.uc3b||A.lh[e.t.kod]&&/^Lauge/.test(e.o.ad)?'3B açılır':'tablodaki satırı açar'].filter(Boolean).join('. '))); }
     if(r.yapi.length){ sonuc.append(el('h3','','Yapılar')); r.yapi.forEach(k=>oge(YAPI(k),RINFO[k].name,BOLGE[BOLGE_OF[k]].ad)); }
     if(r.kayit.length){ sonuc.append(el('h3','','Sınıflamalar')); r.kayit.forEach(o=>{ const es=o.esad.find(x=>t.some(w=>(' '+sade(x)).includes(' '+w)))&&!t.every(w=>(' '+o.a1).includes(' '+w)); oge('#/kayit/'+o.id,o.ad,[o.bolgeler.map(b=>BOLGE[b].ad).join(', '),es?'eş ad: '+o.esad.find(x=>t.some(w=>(' '+sade(x)).includes(' '+w))):o.kod.length?kodOzet(o.kod):''].filter(Boolean).join('. '),uyari(o)); }); }
     if(r.notlar.length){ sonuc.append(el('h3','','Notlarınız')); r.notlar.forEach(e=>oge(YAPI(e.region),e.title,RINFO[e.region].name)); }
