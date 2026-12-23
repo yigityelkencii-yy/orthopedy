@@ -28,6 +28,7 @@ Playwright ve Chromium hazır kurulu. Önce depo kökünde: `python3 -I -m http.
 | Ne zaman | Komut |
 |---|---|
 | Her js değişikliğinde | `sh ad-cakismasi.sh` |
+| Yüzey inceltme ve uyarlanır kalite | `node kalite.js 8766` |
 | Genel etkileşim | `node etk.js gezinme`, ayrıca `sahne`, `notlar`, `lh`, `webglsiz`, `hareketsiz` |
 | Bütün tipler açılıyor mu | `node ac.js`, `node tkson.js`, `node tkek.js` |
 | Arama, sınav, karşılaştırma, resim, internetsiz | `node tipara.js`, `sinavbak.js`, `krsbak.js`, `gorbak.js`, `cev.js` |
@@ -35,7 +36,6 @@ Playwright ve Chromium hazır kurulu. Önce depo kökünde: `python3 -I -m http.
 | Kırma karelerini görmek | `node kare.js 8766 patlama femur-saft 390 844 K 500 860 1000` (son sayılar ms) |
 | Ekran boyutları (28 boyut, dört parça) | `node yer.js 8766 0 K` … `3` |
 | Telefon alt paneli | `node panel.js 8766` |
-| Yüzey inceltme ve uyarlanır kalite | `node kalite.js 8766` |
 | Hız (yavaş telefon benzetimi) | `node hiz.js 8766 yeni` |
 | 3B şekiller aynı kaldı mı | değişiklikten önce ve sonra `node iz.js 8766 0 4 K/iz-once-0.json` … (dört parça; sonrakiler `iz-sonra-0.json`), sonra `python3 -I kiyas.py K` |
 
