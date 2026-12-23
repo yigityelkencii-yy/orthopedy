@@ -40,14 +40,22 @@ let TIP_DIZIN=null;
 function tipDizini(){
   if(TIP_DIZIN) return TIP_DIZIN; TIP_DIZIN=[];
   KAYIT.forEach(o=>{ const ad=[o.a1,...o.a2].join(' ').split(' '); kayitTipleri(o).forEach((t,no)=>(t.alt||[null]).forEach((x,i)=>TIP_DIZIN.push({o,no,i,t,x,ad,s:tipSozcuk(t.kod,x),kok:tipSozcuk(t.kod)}))); });
+  /* Lauge–Hansen modelinin tipleri ve evreleri (“lauge per 1”): tabloda evre satırı yoktur, adres modelin evresini açar */
+  const lo=KAYIT.find(o=>o.a1==='lauge hansen'); if(lo) Object.entries(A.lh).forEach(([kod,v])=>{ const lh=sade(kod), ad=lo.a1.split(' '), kok=new Set([lh]);
+    [0,...v.evreler.map(e=>e.no)].forEach(i=>TIP_DIZIN.push({o:lo,no:0,i,t:{kod},x:i?'Evre '+i:null,ad,s:new Set(i?[lh,String(i)]:[lh]),kok,lh})); });
   return TIP_DIZIN;
 }
-function tipAra(v,n=6){
-  const w=sade(v).split(' ').filter(x=>x&&!TIP_BOS.has(x)); if(!w.length) return [];
+/* bitişik yazım: “per1” → “per 1”, “tip2a” → “tip 2a”, “kd3m” → “kd 3 m” */
+const bitisikAyir=s=>s.replace(/\b([a-z]{2,})(\d{1,2})([a-z]?)\b/g,(_,a,b,c)=>a+' '+b+(c>'e'?' ':'')+c);
+/* önce yazıldığı gibi aranır; sonuç yoksa bitişik yazım ayrılır ve iki harfli kısaltma + numara (“lc 2”, “kd 3”) da kabul edilir */
+function tipAra(v,n=6){ const s=sade(v), l=tipAra_(s,n,false); return l.length?l:tipAra_(bitisikAyir(s),n,true); }
+/* sözcük hem sınıflamanın hem tipin adındaysa (“snac 1”) o tip öne geçer; “of 3” İngilizce adlardaki “of” ile eşleşmez */
+function tipAra_(s,n,gevsek){
+  const w=s.split(' ').filter(x=>x&&!TIP_BOS.has(x)); if(!w.length) return [];
   const en=new Map();
-  tipDizini().forEach(e=>{ let p=0, adli=0, kodlu=0, guclu=false;
+  tipDizini().forEach(e=>{ if(e.lh&&!w.includes(e.lh)) return; let p=0, adli=0, kodlu=0, guclu=false;
     for(const x of w){ const k=kodSade(x), a=e.ad.some(q=>q===x||x.length>2&&q.startsWith(x)), tam=e.s.has(k), sozcuk=!tam&&x.length>3&&[...e.s].some(q=>q.startsWith(x)), kismi=!tam&&/^\d$/.test(k)&&[...e.kok].some(q=>/^\d[a-e]$/.test(q)&&q[0]===k);
-      if(a&&!KODLU.test(k)){ adli++; p+=e.ad[0].startsWith(x)?14:10; } else if(tam){ kodlu++; p+=e.kok.has(k)?20:16; if(k.length>2) guclu=true; } else if(sozcuk){ kodlu++; p+=8; if(x.length>4) guclu=true; } else if(kismi){ kodlu++; p+=5; } else return; }
+      if(a&&!KODLU.test(k)&&(x!=='of'||w.length>2||e.kok.has(k))){ adli++; p+=(e.ad[0].startsWith(x)?14:10)+(e.kok.has(k)?4:0); } else if(tam){ kodlu++; p+=e.kok.has(k)?20:16; if(k.length>2||gevsek&&w.length>1&&/^[a-z]{2}$/.test(k)&&e.kok.has(k)) guclu=true; } else if(sozcuk){ kodlu++; p+=8; if(x.length>4) guclu=true; } else if(kismi){ kodlu++; p+=5; } else return; }
     if(!kodlu||!adli&&!guclu) return; p=p/w.length+(e.t.uc3b?3:0)-e.i*.01-e.no*.001; const o=en.get(e.o); if(!o||p>o.p) en.set(e.o,{p,...e}); });
   return [...en.values()].sort((a,b)=>b.p-a.p||a.o.ad.localeCompare(b.o.ad,'tr')).slice(0,n);
 }
