@@ -63,10 +63,17 @@ function izgaraGeom(G,o){
 }
 /* kemik yüzeyinde en yakın nokta ve normali (köşe, kenar ortası ve üçgen merkezlerinden, 3 mm'lik hücrelerle) */
 function yuzeyArama(ms){
-  const P=[],N=[],H=new Map(), h=.003, no=(x,y,z)=>(x+4096)*67108864+(y+4096)*8192+(z+4096), ek=(x,y,z,a,b,c)=>{ const l=Math.hypot(a,b,c)||1, i=P.length/3, k=no(Math.floor(x/h),Math.floor(y/h),Math.floor(z/h)); P.push(x,y,z); N.push(a/l,b/l,c/l); const q=H.get(k); q?q.push(i):H.set(k,[i]); };
-  ms.filter(Boolean).forEach(m=>{ const g=m.userData.kabaG||m.geometry, p=g.attributes.position, n=g.attributes.normal, I=g.index.array, v=i=>{ const x=n.getX(i),y=n.getY(i),z=n.getZ(i),l=Math.hypot(x,y,z)||1; return [p.getX(i),p.getY(i),p.getZ(i),x/l,y/l,z/l]; }, K=[]; for(let i=0;i<p.count;i++){ K.push(v(i)); ek(...K[i]); }
-    const ort=(...a)=>ek(...[0,1,2,3,4,5].map(e=>a.reduce((s,x)=>s+x[e],0)/a.length)); for(let i=0;i<I.length;i+=3){ const a=K[I[i]],b=K[I[i+1]],c=K[I[i+2]]; ort(a,b,c); if(I[i]<I[i+1]) ort(a,b); if(I[i+1]<I[i+2]) ort(b,c); if(I[i+2]<I[i]) ort(c,a); } });
-  return (x,y,z)=>{ const a=Math.floor(x/h),b=Math.floor(y/h),c=Math.floor(z/h); let en=-1,d=1e9; for(let r=0;r<7;r++){ for(let i=-r;i<=r;i++) for(let j=-r;j<=r;j++) for(let k=-r;k<=r;k++){ if(Math.max(Math.abs(i),Math.abs(j),Math.abs(k))!==r) continue; const l=H.get(no(a+i,b+j,c+k)); if(l) for(const e of l){ const u=P[e*3]-x,v=P[e*3+1]-y,w=P[e*3+2]-z,q=u*u+v*v+w*w; if(q<d){ d=q; en=e; } } } if(en>=0&&Math.sqrt(d)<=r*h) break; }
+  const P=[],N=[],Q=[], h=.003, kt=[1e9,1e9,1e9,-1e9,-1e9,-1e9], ek=(x,y,z,a,b,c)=>{ const l=Math.hypot(a,b,c)||1, q=[Math.floor(x/h),Math.floor(y/h),Math.floor(z/h)]; P.push(x,y,z); N.push(a/l,b/l,c/l); Q.push(q[0],q[1],q[2]); for(let e=0;e<3;e++){ if(q[e]<kt[e]) kt[e]=q[e]; if(q[e]>kt[e+3]) kt[e+3]=q[e]; } };
+  ms.filter(Boolean).forEach(m=>{ const g=m.userData.kabaG||m.geometry, p=g.attributes.position, n=g.attributes.normal, I=g.index.array, v=i=>{ const x=n.getX(i),y=n.getY(i),z=n.getZ(i),l=Math.hypot(x,y,z)||1; return [p.getX(i),p.getY(i),p.getZ(i),x/l,y/l,z/l]; }, K=[]; for(let i=0;i<p.count;i++){ const k=v(i); K.push(k); ek(k[0],k[1],k[2],k[3],k[4],k[5]); }
+    const ort=(a,b,c)=>c?ek((a[0]+b[0]+c[0])/3,(a[1]+b[1]+c[1])/3,(a[2]+b[2]+c[2])/3,(a[3]+b[3]+c[3])/3,(a[4]+b[4]+c[4])/3,(a[5]+b[5]+c[5])/3):ek((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,(a[3]+b[3])/2,(a[4]+b[4])/2,(a[5]+b[5])/2); for(let i=0;i<I.length;i+=3){ const a=K[I[i]],b=K[I[i+1]],c=K[I[i+2]]; ort(a,b,c); if(I[i]<I[i+1]) ort(a,b); if(I[i+1]<I[i+2]) ort(b,c); if(I[i+2]<I[i]) ort(c,a); } });
+  /* hücre h'nin noktaları L[bas[h]] … L[bas[h+1]-1], ekleniş sırasıyla */
+  const [X0,Y0,Z0]=kt, nx=Math.max(0,kt[3]-X0+1), ny=Math.max(0,kt[4]-Y0+1), nz=Math.max(0,kt[5]-Z0+1), n=P.length/3, bas=new Int32Array(nx*ny*nz+2), L=new Int32Array(n), hc=i=>((Q[i*3]-X0)*ny+Q[i*3+1]-Y0)*nz+Q[i*3+2]-Z0, p=Float64Array.from(P);
+  for(let i=0;i<n;i++) bas[hc(i)+2]++; for(let i=2;i<bas.length;i++) bas[i]+=bas[i-1]; for(let i=0;i<n;i++) L[bas[hc(i)+1]++]=i;
+  return (x,y,z)=>{ const a=Math.floor(x/h)-X0,b=Math.floor(y/h)-Y0,c=Math.floor(z/h)-Z0; let en=-1,d=1e9;
+    for(let r=0;r<7;r++){
+      for(let i=-r;i<=r;i++){ const hx=a+i; if(hx<0||hx>=nx) continue; for(let j=-r;j<=r;j++){ const hy=b+j; if(hy<0||hy>=ny) continue; const t=(hx*ny+hy)*nz;
+        for(let k=-r, ad=i===r||i===-r||j===r||j===-r?1:2*r;k<=r;k+=ad){ const hz=c+k; if(hz<0||hz>=nz) continue; for(let q=bas[t+hz],s=bas[t+hz+1];q<s;q++){ const e=L[q], u=p[e*3]-x,v=p[e*3+1]-y,w=p[e*3+2]-z, m=u*u+v*v+w*w; if(m<d){ d=m; en=e; } } } } }
+      if(en>=0&&Math.sqrt(d)<=r*h) break; }
     if(en<0) return null; const e=en*3; return {p:[P[e],P[e+1],P[e+2]],n:[N[e],N[e+1],N[e+2]],d:(x-P[e])*N[e]+(y-P[e+1])*N[e+1]+(z-P[e+2])*N[e+2],u:Math.sqrt(d)}; };
 }
 /* bandı yatağına oturt: tutunma yerinde (uc payı) kemiğe yapışır, arada kemiğin dışında gergin kalır */
@@ -77,9 +84,9 @@ function yatagaOtur(G,ara,uc,tur){
       for(let j=0;j<ns;j++){ const k=(i*ns+j)*3, q=ara(M[k],M[k+1],M[k+2]); if(!q) continue; const dis=Math.max(0,hO+.0002-q.d), it=Math.max(-.004,Math.min(.004,dis*(1-w)+(hO*.6-q.d)*w*(q.u<.009?1:0))); for(let c=0;c<3;c++) M[k+c]+=q.n[c]*it; } }
     const S=M.slice(); for(let i=0;i<nt;i++) for(let j=0;j<ns;j++){ const k=(i*ns+j)*3, a=i&&i<nt-1, b=j&&j<ns-1; for(let c=0;c<3;c++){ let v=S[k+c]*2,g=2; if(a){ v+=S[k-ns*3+c]+S[k+ns*3+c]; g+=2; } if(b){ v+=S[k-3+c]+S[k+3+c]; g+=2; } M[k+c]=v/g; } }
   }
-  const p=(i,j)=>{ const k=(Math.max(0,Math.min(nt-1,i))*ns+Math.max(0,Math.min(ns-1,j)))*3; return [M[k],M[k+1],M[k+2]]; }, f=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
-  for(let i=0;i<nt;i++) for(let j=0;j<ns;j++){ const k=i*ns+j, a=f(p(i+1,j),p(i-1,j)), b=f(p(i,j+1),p(i,j-1)), u=[U[k*3]-A[k*3],U[k*3+1]-A[k*3+1],U[k*3+2]-A[k*3+2]]; let n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]; const l=Math.hypot(...n)||1, y=n[0]*u[0]+n[1]*u[1]+n[2]*u[2]<0?-1:1;
-    for(let c=0;c<3;c++){ const h=n[c]/l*y*Y[k]; U[k*3+c]=M[k*3+c]+h; A[k*3+c]=M[k*3+c]-h; } }
+  for(let i=0;i<nt;i++) for(let j=0;j<ns;j++){ const k=i*ns+j, a1=(Math.min(nt-1,i+1)*ns+j)*3, a0=(Math.max(0,i-1)*ns+j)*3, b1=(i*ns+Math.min(ns-1,j+1))*3, b0=(i*ns+Math.max(0,j-1))*3, ax=M[a1]-M[a0],ay=M[a1+1]-M[a0+1],az=M[a1+2]-M[a0+2], bx=M[b1]-M[b0],by=M[b1+1]-M[b0+1],bz=M[b1+2]-M[b0+2], nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;
+    const l=Math.hypot(nx,ny,nz)||1, y=nx*(U[k*3]-A[k*3])+ny*(U[k*3+1]-A[k*3+1])+nz*(U[k*3+2]-A[k*3+2])<0?-1:1;
+    for(let c=0;c<3;c++){ const h=(c===0?nx:c===1?ny:nz)/l*y*Y[k]; U[k*3+c]=M[k*3+c]+h; A[k*3+c]=M[k*3+c]-h; } }
   return G;
 }
 /* iki kemik kenarı arasında levha (interosseöz bağ gibi): lifler O[j] → I[j] */

@@ -129,7 +129,7 @@ function lhGo(n,instant){
   const D=A.lh[LH.type]; LH.stage=Math.max(0,Math.min(D.evreler.length,n));
   const tgt=lhState(LH.stage,LH.normal), from={};
   Object.keys(tgt).forEach(k=>{ from[k]=decomp(LH.cur[k]||new THREE.Matrix4()); });
-  LH.tw={t0:performance.now(),ms:instant||reduce?0:900,from,to:Object.fromEntries(Object.entries(tgt).map(([k,v])=>[k,decomp(v)]))};
+  LH.tw={t0:saat,ms:instant||reduce?0:900,from,to:Object.fromEntries(Object.entries(tgt).map(([k,v])=>[k,decomp(v)]))};
   lhVisibility(); if(LH.ciz) LH.ciz(); if(!LH.kur) LH.odak();
 }
 function lhVisibility(){
@@ -160,7 +160,7 @@ function lhApply(S,nabiz){
 const LH_BIR=new THREE.Matrix4();
 /* sahne yalnız hareket ya da vurgu sürerken yeniden çizilir */
 function lhTik(){ if(!LH.active||!LH.tw) return false;
-  const w=LH.tw, gec=performance.now()-w.t0, x=w.ms?Math.min(1,gec/w.ms):1, e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2, S={}, son=w.ms+2400, nabiz=reduce||gec>=son?0:.5-.5*Math.cos(gec/190);
+  const w=LH.tw, gec=saat-w.t0, x=w.ms?Math.min(1,gec/w.ms):1, e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2, S={}, son=w.ms+2400, nabiz=reduce||gec>=son?0:.5-.5*Math.cos(gec/190);
   if(w.bitti) return false; if(gec>=son||reduce&&x>=1) w.bitti=true;
   Object.keys(w.to).forEach(k=>{ const a=w.from[k]||decomp(new THREE.Matrix4()), b=w.to[k]; S[k]={t:a.t.clone().lerp(b.t,e),q:a.q.clone().slerp(b.q,e)}; });
   lhApply(S,nabiz);

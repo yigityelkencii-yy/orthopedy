@@ -30,8 +30,10 @@ const kose=(x,y,z,n,k)=>[x,y,z,n[0],n[1],n[2],1,1,1,k];
 
 /* f=0 yüzeyinden kes. Parça: {t: üçgenler, s: kesik kenarlar {a,b,d}} ; d parçadan dışa bakan yön */
 function kes(par,f,n){
-  const A_=[],B_=[],sA=[],sB=[], F=v=>f(v[0],v[1],v[2]), s=par.t;
-  for(let i=0;i<s.length;i+=3){ const v=[s[i],s[i+1],s[i+2]], d=v.map(F), p=d.map(x=>x>=0);
+  const A_=[],B_=[],sA=[],sB=[], F=v=>f(v[0],v[1],v[2]), s=par.t, D=f.duz, pay=f.pay;
+  for(let i=0;i<s.length;i+=3){
+    if(D){ const a=s[i],b=s[i+1],c=s[i+2], x=D(a[0],a[1],a[2]); if(x>pay){ if(D(b[0],b[1],b[2])>pay&&D(c[0],c[1],c[2])>pay){ A_.push(a,b,c); continue; } } else if(x<-pay&&D(b[0],b[1],b[2])<-pay&&D(c[0],c[1],c[2])<-pay){ B_.push(a,b,c); continue; } } // f.duz: dalgasız düzlem, f.pay: dalganın en büyüğü; uzaktaki üçgende dalga hesaplanmaz
+    const v=[s[i],s[i+1],s[i+2]], d=v.map(F), p=d.map(x=>x>=0);
     if(p[0]&&p[1]&&p[2]){ A_.push(...v); continue; } if(!p[0]&&!p[1]&&!p[2]){ B_.push(...v); continue; }
     const k=p[0]!==p[1]&&p[0]!==p[2]?0:p[1]!==p[0]&&p[1]!==p[2]?1:2, a=v[k],b=v[(k+1)%3],c=v[(k+2)%3], da=d[k],db=d[(k+1)%3],dc=d[(k+2)%3];
     const x=orta(a,b,da/(da-db)), y=orta(a,c,da/(da-dc)), tek=p[k]?A_:B_, cift=p[k]?B_:A_; tek.push(a,x,y); cift.push(x,b,c,x,c,y);
@@ -83,8 +85,9 @@ function yassiDuzlem(mesh,point){
     const o=us/(N/2), p=ke*(o<.1||o>.9?6:1); if(p<ip){ ip=p; iyi=n; } }
   return {n:iyi,nn,h};
 }
-function fracture(mesh,point){
-  healNow(); const yassi=YASSI.has(mesh.userData.k)?yassiDuzlem(mesh,point):null;
+/* hesap çekiç kalkarken yapılır (kirikKur), vuruş anında yalnız gösterilir (fracture) */
+function kirikKur(mesh,point){
+  const yassi=YASSI.has(mesh.userData.k)?yassiDuzlem(mesh,point):null;
   const g=mesh.geometry, pos=g.attributes.position, ax=mesh.userData.axis, rnd=()=>Math.random()*2-1, V=()=>new THREE.Vector3(), tmp=V(), R=g.boundingSphere.radius, N=pos.count;
   let o=point.clone(), ust=0; for(let i=0;i<N;i++) if(tmp.fromBufferAttribute(pos,i).sub(o).dot(ax)>0) ust++;
   if(ust/N<.15||ust/N>.85) o=g.boundingSphere.center.clone();
@@ -118,7 +121,7 @@ function fracture(mesh,point){
       ara.forEach(a=>{ const k=ayir(a,(x,yy,z)=>(x-oc.x)*yo.x+(yy-oc.y)*yo.y+(z-oc.z)*yo.z-d0,yo); [k.A,k.B].forEach(t=>t.t.length&&y.push(t)); }); ara=y; }
   } else { const k=ayir(s0,vr==='spiral'?F.spiral:F.duz,n); prox=k.A; dist=k.B; }
   const mat=kemikMat({cift:true}), frags=[], zero=V(), kal=Math.min(.34*rT,.0062), yak=v=>Math.abs(ic(v[0],v[1],v[2])[0])<uy+rT*3.2;
-  const mk=(par,base,axis,ang,trans,uc)=>{ if(!par.t.length) return; const fg=geo(dolu?par.t:kabuk(par,kal,yak)), piv=new THREE.Group(), me=new THREE.Mesh(fg,mat); me.castShadow=me.receiveShadow=true; piv.position.copy(base); me.position.copy(base).negate(); piv.add(me); root.add(piv); const fr={piv,fg,base:base.clone(),axis,ang,trans:trans||zero}; frags.push(fr); if(uc) bukum(fr,uc); };
+  const mk=(par,base,axis,ang,trans,uc)=>{ if(!par.t.length) return; const fg=geo(dolu?par.t:kabuk(par,kal,yak)), piv=new THREE.Group(), me=new THREE.Mesh(fg,mat); me.castShadow=me.receiveShadow=true; piv.position.copy(base); me.position.copy(base).negate(); piv.add(me); const fr={piv,fg,base:base.clone(),axis,ang,trans:trans||zero}; frags.push(fr); if(uc) bukum(fr,uc); };
   /* ana parça komşu kemikle birleştiği uçta sabit kalır, açılanma kırık hattına doğru artar */
   const bukum=(fr,sg)=>{ const P=fr.fg.attributes.position.array, ext=Math.abs(sg>0?dmax:dmin), W=new Float32Array(P.length/3); for(let i=0;i<W.length;i++){ const s=ic(P[i*3],P[i*3+1],P[i*3+2])[0]*sg, t=Math.max(0,Math.min(1,(ext-s)/(ext*.4))); W[i]=t*t*(3-2*t); } fr.W=W; fr.P0=P.slice(); };
   const big=Math.random()<.5?1:-1;
@@ -133,24 +136,27 @@ function fracture(mesh,point){
   if(yassi){ ara.forEach(a=>mk(a,oc.clone().addScaledVector(n,dmin),yassi.nn,0,n.clone().multiplyScalar(-gap*.42).addScaledVector(yassi.nn,-gap*.1).addScaledVector(u,-gap*.4),-1)); ara=[]; }
   ara.forEach(a=>{ if(!a.t.length) return; const c=V(); a.t.forEach(v=>{c.x+=v[0];c.y+=v[1];c.z+=v[2]}); c.multiplyScalar(1/a.t.length); const d=c.clone().sub(oc); d.addScaledVector(n,-.6*d.dot(n)); if(d.lengthSq()<1e-10) d.copy(w); d.normalize();
     mk(a,c,rax(),rnd()*.3,d.multiplyScalar(gap*(vr==='wedge'?1.5:.55+Math.random()*.6))); });
-  fx={mesh,mat,frags,t0:performance.now(),dir:1,p:0,name:FX_NAMES[vr]}; mesh.visible=false;
-  if(!reduce) kirintiSac(o,oc,R,rT); poseFx(reduce?1:0); ciz(true);
+  return {fx:{mesh,mat,frags,t0:0,dir:1,p:0,name:FX_NAMES[vr]},sac:[o,oc,R,rT]};
+}
+function fracture(mesh,point,hazir){
+  const h=hazir||kirikKur(mesh,point); healNow(); fx=h.fx; fx.t0=saat; fx.frags.forEach(f=>root.add(f.piv)); mesh.visible=false;
+  if(!reduce) kirintiSac(...h.sac); poseFx(reduce?1:0); ciz(true);
 }
 /* vuruş anında saçılan küçük kemik kırıntıları */
 const kirintiGeo=(()=>{ const g=new THREE.TetrahedronGeometry(1,0); g.scale(1,.55,.8); return g; })(), kirintiMat=new THREE.MeshStandardMaterial({color:hx(0xefe2c6),roughness:.7,metalness:0,flatShading:true});
 function kirintiSac(o,oc,R,rT){
-  const M=34, im=new THREE.InstancedMesh(kirintiGeo,kirintiMat,M), rnd=()=>Math.random()*2-1, dis=o.clone().sub(oc).normalize(), l=[]; im.frustumCulled=false; im.castShadow=true;
+  const M=34, im=new THREE.InstancedMesh(kirintiGeo,kirintiMat,M), rnd=()=>Math.random()*2-1, dis=o.clone().sub(oc).normalize(), l=[]; im.frustumCulled=false;
   for(let i=0;i<M;i++) l.push({p:o.clone(),v:new THREE.Vector3(rnd(),rnd()+.5,rnd()).addScaledVector(dis,.9).multiplyScalar((.06+Math.random()*.2)*Math.min(1.3,R*14)),e:new THREE.Euler(rnd()*3,rnd()*3,rnd()*3),w:rnd()*14,b:Math.min(.0017,rT*.12)*(.35+Math.random()*Math.random()*1.1)});
-  root.add(im); debris.push({im,l,t0:performance.now(),son:performance.now()});
+  root.add(im); debris.push({im,l,t0:saat,son:saat});
 }
 const _d=new THREE.Vector3(), _q=new THREE.Quaternion(), _b=new THREE.Vector3();
 function poseFx(p){ if(!fx) return; const e=1-Math.pow(1-p,4)+Math.sin(p*Math.PI)*.18; fx.frags.forEach(f=>{
   if(!f.W){ f.piv.position.copy(f.base).addScaledVector(f.trans,e); f.piv.quaternion.setFromAxisAngle(f.axis,f.ang*e); return; }
-  const at=f.fg.attributes.position, P=at.array, P0=f.P0; _b.copy(f.base); for(let i=0;i<f.W.length;i++){ const w=f.W[i], j=i*3; _d.set(P0[j],P0[j+1],P0[j+2]); if(w){ _d.sub(_b).applyQuaternion(_q.setFromAxisAngle(f.axis,f.ang*e*w)).add(_b).addScaledVector(f.trans,e*w); } P[j]=_d.x; P[j+1]=_d.y; P[j+2]=_d.z; } at.needsUpdate=true; });
+  const at=f.fg.attributes.position, P=at.array, P0=f.P0; _b.copy(f.base); for(let i=0;i<f.W.length;i++){ const w=f.W[i]; if(!w) continue; const j=i*3; { _d.set(P0[j],P0[j+1],P0[j+2]).sub(_b).applyQuaternion(_q.setFromAxisAngle(f.axis,f.ang*e*w)).add(_b).addScaledVector(f.trans,e*w); } P[j]=_d.x; P[j+1]=_d.y; P[j+2]=_d.z; } at.needsUpdate=true; });
   if(fx.tm) fx.tm.forEach(x=>{ if(!x.ang) return x.m.position.copy(x.t).multiplyScalar(e); x.m.quaternion.setFromAxisAngle(x.ek,x.ang*e); x.m.position.copy(x.mer).negate().applyQuaternion(x.m.quaternion).add(x.mer).addScaledVector(x.t,e); });
   if(fx.bag) fx.bag.forEach(b=>b.koy(e)); }
 function healNow(){ if(!fx) return; const {kok,tm,meshes,mesh,tk}=fx; fx.frags.forEach(f=>{ if(!kok) root.remove(f.piv); f.fg.dispose(); }); if(kok) root.remove(kok); if(tm) tm.forEach(x=>{ x.m.position.set(0,0,0); x.m.quaternion.set(0,0,0,1); }); fx.mat.dispose(); if(fx.cam) fx.cam.dispose(); if(fx.bag) fx.bag.forEach(b=>{ b.m.dispose(); b.ag.forEach(a=>a.geometry.dispose()); }); fx=null; (meshes||[mesh]).forEach(m=>m.visible=m.material.opacity>.01&&!m.userData.lhHide); if(tk) tkBitti(); ciz(true); }
-function heal(){ if(strike&&!strike.fired){ strike=null; hammer.g.visible=false; } if(!fx) return; note(''); if(reduce) return healNow(); if(fx.dir<0) return; fx.dir=-1; fx.t0=performance.now(); }
+function heal(){ if(strike&&!strike.fired){ strike=null; hammer.g.visible=false; } if(!fx) return; note(''); if(reduce) return healNow(); if(fx.dir<0) return; fx.dir=-1; fx.t0=saat; }
 function fxTick(now){
   if(fx){ if(fx.dir>0){ if(fx.p<1){ fx.p=Math.min(1,(now-fx.t0)/(fx.tk?900:520)); poseFx(fx.p); ciz(true); } } else { const p=1-Math.min(1,(now-fx.t0)/420); poseFx(p*p*fx.p); ciz(true); if(p<=0) healNow(); } }
   for(let i=debris.length-1;i>=0;i--){ const d=debris[i], t=(now-d.t0)/1000, dt=Math.min(.05,Math.max(0,now-d.son)/1000); d.son=now; ciz();
@@ -178,7 +184,7 @@ function startStrike(mesh,point,viewDir,dist){
   const side=Math.random()<.5?1:-1, X=Rv.multiplyScalar(side), Z=F.multiplyScalar(side), L=dist*.17, th=.35+Math.random()*.8;
   hammer.g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X,U,Z)); hammer.g.scale.setScalar(L);
   hammer.g.position.copy(point).addScaledVector(X,(.2*Math.cos(th)+Math.sin(th))*L).addScaledVector(U,(.2*Math.sin(th)-Math.cos(th))*L);
-  strike={t0:performance.now()+(camTween?camTween.ms*.72:0),mesh,point,th,fired:false,dist}; ciz(true);   // kamera yaklaşınca vurur
+  strike={t0:saat+(camTween?camTween.ms*.72:0),mesh,point,th,fired:false,dist,hazir:kirikKur(mesh,point)}; ciz(true);   // kamera yaklaşınca vurur
 }
 function strikeTick(now){
   const sdt=now-shakeT; if(sdt<150){ const k=shakeAmp*(1-sdt/150); root.position.set(rootBase.x+(Math.random()-.5)*k,rootBase.y+(Math.random()-.5)*k,rootBase.z); ciz(); } else if(shakeT>0){ root.position.copy(rootBase); shakeT=-1e9; ciz(); }
@@ -187,7 +193,7 @@ function strikeTick(now){
   else if(t<T_HIT){ const p=(t-T_WIND)/(T_HIT-T_WIND); a=th-1.15*(1-Math.pow(p,2.6)); }
   else { const p=Math.min(1,(t-T_HIT)/160); a=th-.35*(1-Math.pow(1-p,2)); op=1-Math.max(0,(t-T_HIT-120)/(T_END-T_HIT-120)); }
   hammer.arm.rotation.z=a; hammer.mats.forEach(m=>m.opacity=Math.max(0,op));
-  if(t>=T_HIT&&!strike.fired){ strike.fired=true; fracture(strike.mesh,strike.point); crack(); shakeT=now; shakeAmp=strike.dist*.008; if(window.kirikBildir) kirikBildir(fx.name); }
+  if(t>=T_HIT&&!strike.fired){ strike.fired=true; fracture(strike.mesh,strike.point,strike.hazir); strike.hazir=null; crack(); shakeT=now; shakeAmp=strike.dist*.008; if(window.kirikBildir) kirikBildir(fx.name); }
   if(t>=T_END){ hammer.g.visible=false; strike=null; }
 }
 /* kısa sentez ses */

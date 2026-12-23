@@ -48,7 +48,8 @@ class TKemik{
   kesBir(hedef,nokta,normal,a,b,s,kaydir){
     const H=[].concat(hedef), n=new THREE.Vector3(...normal).normalize(), P=nokta.map((v,i)=>v/1000+n.getComponent(i)*kaydir), [u,w]=dik(n), A=(s.dalga==null?.7:s.dalga)/1000, f0=(s.faz||this.n)*1.7, e=(s.ince||1.6)/1000, y=[];
     const dal=(p,q)=>A*(.6*Math.sin(p*330+f0)*Math.cos(q*270+f0*2)+.3*Math.sin(p*760+q*610+f0)+.14*Math.sin(p*1900-q*1500+f0*3));
-    const f=(x,yy,z)=>{ const X=x-P[0],Y=yy-P[1],Z=z-P[2]; return X*n.x+Y*n.y+Z*n.z+dal(X*u.x+Y*u.y+Z*u.z,X*w.x+Y*w.y+Z*w.z); }, yak=(x,yy,z)=>Math.abs(f(x,yy,z))<.0035;
+    const f=(x,yy,z)=>{ const X=x-P[0],Y=yy-P[1],Z=z-P[2]; return X*n.x+Y*n.y+Z*n.z+dal(X*u.x+Y*u.y+Z*u.z,X*w.x+Y*w.y+Z*w.z); }, pay=Math.abs(A)*1.041+1e-9, uzak=.0035+pay;
+    f.duz=(x,yy,z)=>(x-P[0])*n.x+(yy-P[1])*n.y+(z-P[2])*n.z; f.pay=pay; const yak=(x,yy,z)=>Math.abs(f.duz(x,yy,z))<uzak&&Math.abs(f(x,yy,z))<.0035;
     const B=[1e9,1e9,1e9,-1e9,-1e9,-1e9]; this.par.forEach(p=>{ if(H.includes(p.ad)) for(const v of p.t) for(let i=0;i<3;i++){ if(v[i]<B[i]) B[i]=v[i]; if(v[i]>B[i+3]) B[i+3]=v[i]; } });
     const yuz=this.kesit(B,P,n,u,w,dal,f,yak,e,(s.kor||1.1)/1000,s.skleroz?KES.KORTEKS:s.kanal?KES.KANAL:KES.SUNGER);
     const yon=(t,g)=>{ const o=new Array(t.length); for(let i=0;i<t.length;i+=3) for(let j=0;j<3;j++){ const v=t[i+(g>0?j:(3-j)%3)].slice(); v[3]=n.x*g; v[4]=n.y*g; v[5]=n.z*g; o[i+j]=v; } return o; };
@@ -71,7 +72,9 @@ class TKemik{
       /* düzlemde sıklaştır: kenar bölmeleri kemik kenarında kalır, iç noktalar dalgalı yüzeye taşınır */
       const g=new Map(); let L=t.map(v=>{ let z=g.get(v); if(!z){ z=[v[0],v[1],0,0,0,0,0,0,0,0]; g.set(v,z); } return z; }); for(let i=0;i<3&&L.length;i++) for(const g of [1,-1]){ const s=P[i], a=[u.x,u.y,u.z][i], b=[w.x,w.y,w.z][i], m=g>0?B[i]-.001:B[i+3]+.001; L=kes({t:L,s:[]},(x,y)=>g*(s+a*x+b*y-m),n).A.t; }
       if(!L.length) return; L=sikla(L,()=>true,Math.max(e*1.25,.0016)); const yakin=[]; hs.forEach(({q,H})=>{ const N=q.length; for(let i=0,j=N-1;i<N;j=i++) if(ic(H[i][0],H[i][1],H[i][2],.006)||ic(H[j][0],H[j][1],H[j][2],.006)) yakin.push([q[j],q[i]]); });
-      const og=new Map(); T=T.concat(L.map(v=>{ let z=og.get(v); if(z) return z; let d=1e9; for(const [a,b] of yakin){ const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((v[0]-a.x)*dx+(v[1]-a.y)*dy)/(dx*dx+dy*dy||1e-20))), m=(v[0]-a.x-t*dx)**2+(v[1]-a.y-t*dy)**2; if(m<d) d=m; } d=Math.sqrt(d);
+      /* kenara uzaklık yalnız korteks kalınlığına kadar gerekir: kenar parçaları o boyda hücrelere dağıtılır, her nokta kendi hücresine bakar */
+      const hb=kor*1.02, hz=new Map(), ha=v=>Math.floor(v/hb); yakin.forEach(s=>{ const [a,b]=s, x1=ha(Math.max(a.x,b.x)+hb), y0=ha(Math.min(a.y,b.y)-hb), y1=ha(Math.max(a.y,b.y)+hb); for(let x=ha(Math.min(a.x,b.x)-hb);x<=x1;x++) for(let y=y0;y<=y1;y++){ const k=x*65536+y, l=hz.get(k); l?l.push(s):hz.set(k,[s]); } });
+      const og=new Map(); T=T.concat(L.map(v=>{ let z=og.get(v); if(z) return z; let d=1e9; const l=hz.get(ha(v[0])*65536+ha(v[1])); if(l) for(const [a,b] of l){ const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((v[0]-a.x)*dx+(v[1]-a.y)*dy)/(dx*dx+dy*dy||1e-20))), m=(v[0]-a.x-t*dx)**2+(v[1]-a.y-t*dy)**2; if(m<d) d=m; } d=Math.sqrt(d);
         const h=-dal(v[0],v[1]); z=[P[0]+u.x*v[0]+w.x*v[1]+n.x*h,P[1]+u.y*v[0]+w.y*v[1]+n.y*h,P[2]+u.z*v[0]+w.z*v[1]+n.z*h,n.x,n.y,n.z,1,1,1,KES.KORTEKS+(tur-KES.KORTEKS)*Math.max(0,Math.min(1,d/kor*1.4-.4))]; og.set(v,z); return z; })); });
     return T;
   }
@@ -155,7 +158,7 @@ function tkGoster(T,taraf){
     const ekle_=ge=>{ const a=new THREE.Mesh(ge,m); a.castShadow=a.receiveShadow=true; g.add(a); return a; }, ger=x.ger&&((t)=>{ const k=.85*Math.exp(-Math.pow((t-.5)/.26,2)); return [1,1-.34*k,1-.66*k]; });
     if(x.kopuk!=null){ const u=kopukUclar(x.G,x.kopuk,x.bos||3,rastgele(77+i*31)).map(ekle_); u.forEach(a=>a.matrixAutoUpdate=false); return {m,ag:u,koy:e=>{ u[0].matrix.copy(hM(x.a,e)); u[1].matrix.copy(hM(x.b,e)); u.forEach(a=>a.matrixWorldNeedsUpdate=true); }}; }
     const a=ekle_(izgaraGeom(x.G,{nt:24,boya:ger||undefined})); return {m,ag:[a],koy:e=>{ a.geometry.dispose(); a.geometry=izgaraGeom(izgaraTasi(x.G,hM(x.a,e),hM(x.b,e)),{nt:24,boya:ger||undefined}); }}; });
-  root.add(kok); fx={tk:T,mesh:ms[0],meshes:new Set(ms),mat,cam,bag,frags,kok,tm,t0:performance.now(),dir:1,p:0,name:T.ad}; ms.forEach(m=>m.visible=false); TK.acik=T;
+  root.add(kok); fx={tk:T,mesh:ms[0],meshes:new Set(ms),mat,cam,bag,frags,kok,tm,t0:saat,dir:1,p:0,name:T.ad}; ms.forEach(m=>m.visible=false); TK.acik=T;
   /* parça adları: taşınan parçanın üzerindeki noktayı izler */
   TK.etiket=et.map(e=>{ const ta=kemikler[e.kemik]?null:tm.find(x=>tkAglar(e.kemik,taraf).includes(x.m)); if(ta||!kemikler[e.kemik]&&TKEMIK[e.kemik]!==undefined||/\//.test(e.kemik||'')) return {ad:e.ad,capa:()=>{ const v=e.nokta.clone(); v.x*=sg; if(ta) v.applyQuaternion(ta.m.quaternion).add(ta.m.position); return v.add(rootBase); }};
     const K=kemikler[e.kemik]||Object.values(kemikler)[0], f=frags.find(x=>x.K===K&&x.ad===e.parca); return {ad:e.ad,capa:()=>{ const v=e.nokta.clone(); if(f&&fx&&fx.tk===T){ const p=fx.p; v.sub(f.base).applyAxisAngle(f.axis,f.ang*p).add(f.base).addScaledVector(f.trans,p); } if(K.sol) v.x=-v.x-K.kay; return v.add(rootBase); }}; });

@@ -133,11 +133,12 @@ function omuzTemel(s){
   // korakoakromiyal bağ: geniş tabanı korakoidin dış kenarında, dar ucu akromionun ön kenarında (Gray's Anatomy)
   levhaBag(s,'omz-ka-bag',ara5([[-22,8,15],[-18.5,6,21],[-14.5,3,27]].map(q=>sk(...q))),ara5([[-2,17,11],[3,17,13],[9,18,12]].map(q=>sk(...q))),.0018,O.y.clone().add(O.z).normalize(),aS);
 }
+/* kurulum adımlarını sırayla verir; js/arayuz.js aralarda tarayıcıya sıra bırakır */
 function buildKnee(){
   const sides=['R','L'].filter(s=>meshOf('distal-femur',s));
-  if(!sides.length) return;
+  if(!sides.length) return [];
   const mx=sides.map(s=>cen(vertsOf(meshOf('distal-femur',s))).x).reduce((a,b)=>a+b,0)/sides.length;
-  sides.forEach(s=>{
+  const diz=s=>{
     const L=landmarks(s,mx); if(!L) return; KNEE[s]=L;
     /* n(iç, yukarı, ön): plato merkezine göre mm. Noktalar kemiğin en yakın yüzeyine oturur. */
     const pc=cen(vertsOf(L.T).filter(v=>v.y>L.yT-.014)); pc.y=L.yT; const n=(m,y,a)=>pt(L,pc,a/1000,m/1000,y/1000), TS=meshOf('tibia-saft',s);
@@ -166,8 +167,8 @@ function buildKnee(){
         segs[sg]=addSoft(mesh,id,s,{seg:sg,segName:nm,axis:L.A.clone()}); });
       MENI[s+w]={path,segs,id};
     });
-  });
-  ['R','L'].forEach(s=>{ try{ buildShoulder(s); }catch(e){ console.error('omuz',s,e); } try{ buildAnkle(s,mx); }catch(e){ console.error('ayak bileği',s,e); } });
+  };
+  return [...sides.map(s=>()=>diz(s)),...['R','L'].flatMap(s=>[()=>buildShoulder(s),()=>buildAnkle(s,mx)])];
 }
 
 /* ---- omurga: birleşik ağı omurlara ayır ---- */

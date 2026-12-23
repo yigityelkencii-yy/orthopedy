@@ -15,6 +15,7 @@ const yazi_=(k,p,g)=>`${k}${g?' semi-expanded':''} ${p}px Mona, system-ui, sans-
 /* ekranda panelden kalan boş alan (bos), künyenin üstünde kalan 'acik' yüksekliğe sığar; bakılan nokta o alanın ortasına gelir.
    Boş alanın alt ve üst kenarı zaten paydır, bu yüzden ölçek biraz büyük tutulur */
 function sahneKatman(w,h,acik){
+  kaliteKoy(0);
   const k=camera.clone(), o=Math.min(w/bos.w,acik*1.12/bos.h), bw=canvas.width, bh=canvas.height, X=W/2-w/o/2, Y=H/2-acik/2/o;
   const ss=Math.ceil(w*2/bw)*Math.ceil(h*2/bh)>16?1:2, q=1/(o*ss), tw=bw-bw%ss, th=bh-bh%ss; // çift örnek: kırık yüzeyinin ince dokusu pürüzlenmez
   const c=el('canvas'); c.width=w; c.height=h; const x=c.getContext('2d');
