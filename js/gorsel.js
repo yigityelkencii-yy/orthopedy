@@ -67,8 +67,9 @@ const metinler=()=>{ const {kayit,K,kod,tip}=konu; return {bas:kayit.ad+': '+tip
 /* taşıma, kamera ve solma bitene kadar bekle */
 async function dursun(){ const t=performance.now(); while((camTween||strike||kur||kirli>0||fx&&(fx.dir<0||fx.p<1))&&performance.now()-t<5000) await new Promise(r=>requestAnimationFrame(r)); }
 async function resimUret(){
-  const t=metinler(), {w,h}=ORAN[sec_.oran], u=Math.min(w,h)/1080, ad=sec_.ad&&TK.etiket.length, hepsi=t.bas+t.alt+SEMATIK+LISANS+TK.etiket.map(e=>e.ad).join('');
+  const acik=TK.acik, yer=location.hash, t=metinler(), {w,h}=ORAN[sec_.oran], u=Math.min(w,h)/1080, ad=sec_.ad&&TK.etiket.length, hepsi=t.bas+t.alt+SEMATIK+LISANS+TK.etiket.map(e=>e.ad).join('');
   await Promise.all([[700,1],[600],[450]].map(([k,g])=>document.fonts.load(yazi_(k,40,g),hepsi).catch(()=>{}))); await dursun();
+  if(TK.acik!==acik||location.hash!==yer) throw new DOMException('görünüm değişti','AbortError'); // ad ile görüntü ayrı tiplerden olmasın
   if(!TK.acik||renderer.getContext().isContextLost()) throw new Error('3B görünüm kapalı');
   const c=el('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'), R=RENK(), k=kunyeKur(x,w,h,u,t), S=sahneKatman(w,h,k.y);
   zeminCiz(x,w,h);

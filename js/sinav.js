@@ -67,6 +67,7 @@
   function ileri(){ if(!S||S.soru.secim==null) return; if(sonSoru()) return bitir(); sonrakiSoru(); if(dar()&&sayfa.dataset.boy!=='yarim'){ sayfa.dataset.boy='yarim'; resize(); } soruAc(); }
   function soruAc(){ ciz_(); govde.scrollTop=0; const h=govde.querySelector('h1'); if(h) h.focus({preventScroll:true}); sahneKur(); }
   const gec=h=>{ history.replaceState(null,'',h); uygula(); };
+  window.sinavSuruyor=()=>!!S&&!S.bitti;
   function bitir(){ sira++; if(!S.yanit) S=null; else { S.bitti=true; S.soru=S.sonraki=null; } gec(S?'#/sinav/sonuc':'#/sinav'); basaOdak(); }
   const basaOdak=()=>{ const h=govde.querySelector('h1'); if(h) h.focus({preventScroll:true}); };
 

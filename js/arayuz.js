@@ -12,12 +12,12 @@ let hazirMi=false, duzenle=null, sahneSon='';
 
 /* ---------- yönlendirme ---------- */
 function uygula(){
-  const h=decodeURIComponent(location.hash.replace(/^#\/?/,'')).split('/'), onceki=D.sayfa+D.yapi+D.bolge+D.kayit; duzenle=null; aramaKapat(); menuKapat(); katKapat();
+  const h=decodeURIComponent(location.hash.replace(/^#\/?/,'')).split('/'), onceki=D.sayfa+D.yapi+D.bolge+D.kayit; duzenle=null; aramaKapat(); menuKapat(); katKapat(); const gp=$('gorsel'); if(gp&&gp.open) gp.close();
   const [t,a,b,c,no]=h, tik=D.tiklama, ekOnce=EK.sayfa[D.sayfa]; D.tiklama=false; D.tip=null; D.ek=[]; if(ekOnce&&ekOnce.kapat) ekOnce.kapat(t);
   if(LH.active&&t!=='lauge-hansen') LH.close();
   if(t==='bolge'&&BOLGE[a]){ if(a==='genel') Object.assign(D,{sayfa:'yapi',bolge:'genel',yapi:'genel',kayit:null}); else Object.assign(D,{sayfa:'bolge',bolge:a,yapi:null,kayit:null}); }
   else if(t==='yapi'&&RINFO[a]) Object.assign(D,{sayfa:'yapi',bolge:BOLGE_OF[a],yapi:a,kayit:null});
-  else if(t==='kayit'&&KAYIT_ID[a]){ const o=KAYIT_ID[a]; const y=b&&RINFO[b]?b:(o.yapilar.includes(D.yapi)?D.yapi:o.yapilar[0]); Object.assign(D,{sayfa:'kayit',kayit:o,yapi:y,bolge:BOLGE_OF[y]}); if(b==='tip'&&c) D.tip={slug:c,i:Math.max(0,(parseInt(no,10)||1)-1)}; sonEkle(o.id); }
+  else if(t==='kayit'&&KAYIT_ID[a]){ const o=KAYIT_ID[a]; const y=b&&RINFO[b]?b:(o.yapilar.includes(D.yapi)?D.yapi:o.sonYapi||o.yapilar[0]); o.sonYapi=y; Object.assign(D,{sayfa:'kayit',kayit:o,yapi:y,bolge:BOLGE_OF[y]}); if(b==='tip'&&c) D.tip={slug:c,i:Math.max(0,(parseInt(no,10)||1)-1)}; sonEkle(o.id); }
   else if(t==='lauge-hansen') Object.assign(D,{sayfa:'lh',bolge:'ayak',yapi:'malleol',kayit:null,lh:A.lh[a]?a:'SER'});
   else if(t==='dizin') Object.assign(D,{sayfa:'dizin',bolge:null,yapi:null,kayit:null});
   else if(Object.hasOwn(EK.sayfa,t)) Object.assign(D,{sayfa:t,bolge:null,yapi:null,kayit:null,ek:h.slice(1)});
@@ -191,6 +191,7 @@ function tipSerit(m,K,o){
 /* adresteki tipi aç: 3B seçici, yoksa tip kartı ya da tablo satırı */
 function tipAc(){
   const t=D.tip; if(!t||D.sayfa!=='kayit') return; if(D.serit&&D.serit.o===D.kayit&&webgl){ if(!hazirMi) return; if(D.serit.ac(t.slug,t.i)) return; }
+  const ty=D.kayit.rec&&D.kayit.rec.types.find(x=>tipSlug(x.code)===t.slug); if(ty&&ty.scene&&ty.scene.effect==='lh'&&webgl){ if(hazirMi) location.replace('#/lauge-hansen/'+ty.scene.lh); return; } // geri tuşu buraya dönüp yeniden yönlendirmesin
   const kart=govde.querySelector('.tip[data-tip="'+CSS.escape(t.slug)+'"]'), h=kart||[...govde.querySelectorAll('.zengin tbody tr')].find(r=>r.cells[0]&&tipSlug(r.cells[0].textContent)===t.slug); if(!h) return;
   govde.querySelectorAll('.on').forEach(x=>{ if(x.matches('.tip,tr')) x.classList.remove('on'); }); h.classList.add('on'); const b=kart&&hazirMi&&kart.querySelector('button'); if(b) b.click(); h.scrollIntoView({block:'center'});
 }
@@ -414,5 +415,5 @@ const yukleJS=u=>new Promise((ok,hata)=>{ const s=document.createElement('script
   [['Omurga',splitSpine],['Yumuşak doku',buildKnee],['Kıkırdak',kikirdakKur],['Dişler',disleriKur],['Kondiller',kondilleriKur],['Bone',buildCap]].forEach(([a,f])=>{ try{ f(); }catch(e){ console.error(a+' kurulamadı',e); } });
   hazirMi=true; resize(true); const t=new THREE.Vector3(); controls.target.copy(t); camera.position.set(-.35,.12,1).normalize().multiplyScalar(uzaklik(dar()?.62:1.02,1.8)*1.34); $('yukle').remove();
   sahneEsle(); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); tipAc(); if(D.sayfa==='ev'&&!reduce) kurulus(); else document.body.classList.add('hazir'); requestAnimationFrame(loop);
-}).catch(e=>{ $('yukle').classList.add('hata'); $('yukle').lastElementChild.textContent='3B model yüklenemedi ('+e.message+'). Sınıflamalara arama ve dizinden ulaşabilirsiniz.'; });
+}).catch(e=>{ $('yukle').classList.add('hata'); $('yukle').lastElementChild.textContent='3B model yüklenemedi ('+e.message+'). Sınıflamalara arama ve dizinden ulaşabilirsiniz.'; if(Object.hasOwn(EK.sayfa,D.sayfa)) ciz_(); });
 window.ATLAS_CHECK=validate;

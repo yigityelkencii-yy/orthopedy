@@ -47,7 +47,7 @@ function tabloCiz(){
   if(ayni){ const tr=el('tr'); hucre(tr,null,2).append(el('span','acik','İki yerleşim tabloda aynı satırdadır.')); g.append(tr); }
   if(webgl){ const tr=el('tr'); E.model=[0,1].map(()=>{ const d=hucre(tr,null), s=el('span'); d.append(el('small','','3B modelde'),s); return s; }); g.append(tr); modelYaz(); }
 }
-const modelYaz=()=>E&&E.model&&E.model.forEach((s,i)=>s.textContent=Y[i]&&Y[i].ad===anahtar(i)?Y[i].tk.etiket.map(e=>e.ad).join('. ')+'.':'Hazırlanıyor');
+const modelYaz=()=>E&&E.model&&E.model.forEach((s,i)=>s.textContent=Y[i]&&Y[i].ad===anahtar(i)?Y[i].tk.etiket.map(e=>e.ad).join('. ')+'.':$('yukle')&&$('yukle').classList.contains('hata')?'Model açılamadı':'Hazırlanıyor');
 
 /* ---------- sayfa ---------- */
 const kayitAdr=()=>tipAdres(P.o,P.a.kod,P.a.i);
@@ -145,7 +145,7 @@ function cizim(){
 /* ---------- açılış ve kapanış ---------- */
 function ac(){
   if(!P||P.hata) return; yazilar(); if(!webgl||!hazirMi) return; if(!dinle) dinleyiciler(); if(!acik){ sonGorus=''; oran=0; }
-  acik=true; window.ikiliCizim=cizim; E.ekran.hidden=false; canvas.style.cursor=''; $('tip').hidden=true; yerles(); sahneKur(); kur();
+  acik=true; window.ikiliCizim=cizim; E.ekran.hidden=false; canvas.style.cursor=''; setHover(null,null); $('tip').hidden=true; yerles(); sahneKur(); kur();
 }
 function kapat(t){
   if(t==='karsilastir'&&acik) { const p=coz(decodeURIComponent(location.hash).split('/').slice(2)); if(!p.hata) return; }

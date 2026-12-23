@@ -17,7 +17,7 @@ const tipAdres=(o,kod,i)=>'#/kayit/'+o.id+'/tip/'+tipSlug(kod)+(i?'/'+(i+1):'');
 function kayitTipleri(o){
   if(o.tipler_) return o.tipler_; const T=o.cls&&TIPLER[o.cls.t], l=[];
   if(T) Object.entries(T.tip).forEach(([kod,t])=>l.push({kod,uc3b:true,alt:t.alt?t.alt.map(x=>x.ad):null}));
-  else if(o.rec) o.rec.types.forEach(t=>l.push({kod:t.code,uc3b:!!(t.scene&&t.scene.effect)}));
+  else if(o.rec) o.rec.types.filter(t=>!(t.scene&&t.scene.effect==='lh')).forEach(t=>l.push({kod:t.code,uc3b:!!(t.scene&&t.scene.effect)}));
   else if(o.cls&&o.cls.html&&!/kaynaklar \([KE] num/i.test(o.cls.t)){ const d=new DOMParser().parseFromString(o.cls.html,'text/html'), g=new Set(); d.querySelectorAll('tbody tr').forEach(r=>{ const kod=r.cells[0]?r.cells[0].textContent.trim().replace(/\s+/g,' '):''; if(kod&&kod.length<=40&&r.cells.length>1&&!g.has(kod)){ g.add(kod); l.push({kod}); } }); }
   return o.tipler_=l;
 }

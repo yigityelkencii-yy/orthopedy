@@ -9,7 +9,7 @@
 
   /* ---------- yeni sürüm satırı ---------- */
   const satir_=document.body.appendChild(el('div')); satir_.id='yeniSurum'; satir_.hidden=true;
-  const ileti=el('span'), yenile=dg('Yenile',()=>{ const not_=document.querySelector('#sayfaGovde form.form'); if(!yenile.dataset.sor&&(not_||location.hash==='#/sinav/soru')){ yenile.dataset.sor=1; ileti.textContent=not_?'Açık notunuz kaydedilmedi. Önce kaydedin.':'Yenilerseniz süren sınav silinir.'; yenile.textContent='Yine de yenile'; setTimeout(sade_,8000); return; } location.reload(); },'ana');
+  const ileti=el('span'), yenile=dg('Yenile',()=>{ const not_=document.querySelector('#sayfaGovde form.form'); if(!yenile.dataset.sor&&(not_||window.sinavSuruyor&&sinavSuruyor())){ yenile.dataset.sor=1; ileti.textContent=not_?'Açık notunuz kaydedilmedi. Önce kaydedin.':'Yenilerseniz süren sınav silinir.'; yenile.textContent='Yine de yenile'; setTimeout(sade_,8000); return; } location.reload(); },'ana');
   ileti.setAttribute('role','status'); satir_.append(ileti,yenile,dg('Sonra',()=>{ ertelenen=surum; satir_.hidden=true; }));
   let ilk='', surum='', ertelenen='', son=0, bekle=0;
   function sade_(){ delete yenile.dataset.sor; yenile.textContent='Yenile'; ileti.textContent='Yeni sürüm hazır.'; }
