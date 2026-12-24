@@ -9,6 +9,11 @@
 - Saydam tuvalde ışık saçan efektte renk önceden alfa ile çarpılır ve hiçbir kanal alfayı aşmaz; aşarsa kemiğin dışında görünmez.
 - Açılış işi `await nefes()` ile parçalara bölünür; kemik ağları açılıştan sonra kare kare inceltilir (`incelTik`).
 
+## Tip açıkken görünüş
+- `tkPerde(konum)` (`js/tip-kirik.js`): tipin kendi yönü dışında bakılınca kırığın önüne giren kemikleri silikleştirir (`TK.perde`, `applyLayers` uygular). `flyTo` ve sürükleme sonu çağırır. Kendi yönündeki görünüş ve yer değiştiren kemikler değişmez.
+- Telefonda `.tk` kutusuzdur (`display:contents`); yapışan bölüm `.tk-bas`, altındaki `.tk-tan` tablodaki satırın aynısıdır (`tipOlcut`, `js/tip-adres.js`, karşılaştırmayla ortak).
+- `araHepsi` (`js/veri.js`): dolgu sözcükler atılır, `ARA_ES` eş anlamlıları eklenir, sonuç yoksa en yakın yazılış denenir.
+
 ## Kemik kırma
 - `startStrike` kırığı önceden hesaplar (`kirikKur`), `strikeTick` vuruş anında `fracture` ile gösterir. Yarıda kesmek için hep `vurusBirak()`.
 - Yeni alet: `ALET` tablosuna `{vur,son,sars,sarsSure,kur,ciz,gizle}`; isteğe bağlı `patlat`, `ses`, `hazirla`, `tur`, `sav`, `kirinti`. Adı `ALET_AD`a, düğmesi `index.html` içindeki `#aletler`e. `gizle` her şeyi (ışık, ses, kemik parıltısı) eski hâline döndürmeli.
@@ -34,6 +39,7 @@ Playwright ve Chromium hazır kurulu. Önce depo kökünde: `python3 -I -m http.
 | Arama, sınav, karşılaştırma, resim, internetsiz | `node tipara.js`, `aramabak.js` (kısaltmalar, evre adresleri, önizleme etiketleri), `sinavbak.js`, `krsbak.js`, `gorbak.js`, `cev.js` |
 | Kemik kırma, yarıda kesme | `node kotu.js 8766 masa K`, `tel`, `azalt`; gerçek tıklama ve ses: `node tik.js 8766` |
 | Kırma karelerini görmek | `node kare.js 8766 patlama femur-saft 390 844 K 500 860 1000` (son sayılar ms) |
+| Tip açıkken kırığın önü açık mı; telefonda ölçüt görünüyor mu | `node gorunus.js 8766 0` … `3` (sonuna `L` sol taraf); `node tip-tel.js 8766 0` … `2` |
 | Ekran boyutları (28 boyut, dört parça) | `node yer.js 8766 0 K` … `3` |
 | Telefon alt paneli | `node panel.js 8766` ve `node panel-birak.js 8766 0` … `4` (beş parça; türlü anlarda bırakma) |
 | Hız (yavaş telefon benzetimi) | `node hiz.js 8766 yeni` |

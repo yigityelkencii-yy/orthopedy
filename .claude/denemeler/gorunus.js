@@ -1,0 +1,13 @@
+/* Tip açıkken bakış düğmeleri: kırığın ne kadarı başka kemiğin arkasında kalıyor. node gorunus.js 8766 <parça 0-3> [R|L] */
+const [port,no,yan='R']=process.argv.slice(2);const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const p=await b.newPage({viewport:{width:700,height:540},reducedMotion:'reduce'});const er=[];p.on('pageerror',e=>er.push(e.message));await p.goto('http://127.0.0.1:'+port+'/');await p.waitForFunction(()=>hazirMi,null,{timeout:90000});
+const r=await p.evaluate(async([no,yan])=>{ const bek=ms=>new Promise(r=>setTimeout(r,ms)), rc=new THREE.Raycaster(), out=[], sure=[];
+ const olc=()=>{ scene.updateMatrixWorld(true); const k=camera.position, t=controls.target, d=k.distanceTo(t), n=[], own=new Set(); fx.kok.traverse(o=>{ if(!o.isMesh) return; own.add(o); const P=o.geometry.attributes.position, s=Math.max(1,Math.floor(P.count/60)); for(let i=0;i<P.count;i+=s){ const v=new THREE.Vector3().fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld); if(v.distanceTo(t)<d*.28) n.push(v); } });
+  const l=[...boneParts(),...ctxMeshes].filter(m=>!fx.meshes.has(m)&&m.userData.hop>=.5), ad={}; let q=0; const N=n.slice(0,70); N.forEach(v=>{ const y=v.clone().sub(k), L=y.length(); rc.set(k,y.normalize()); rc.near=.02; rc.far=L-.006; const h=rc.intersectObjects(l,false); if(h.length){ q++; const a=h[0].object.userData.k; ad[a]=(ad[a]||0)+1; } });
+  return [N.length?Math.round(100*q/N.length):0,Object.entries(ad).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]).join('+')]; };
+ const L=Object.keys(TIPLER).map(t=>[KAYIT.find(o=>o.cls&&o.cls.t===t),TIPLER[t]]).filter(x=>x[0]);
+ for(let i=+no;i<L.length;i+=4){ const [o,K]=L[i], ks=Object.keys(K.tip); D.taraf=yan; git(tipAdres(o,ks[Math.min(1,ks.length-1)],0)); for(let j=0;j<60&&(!fx||!fx.tk);j++) await bek(30); if(!fx||!fx.tk){ out.push([o.id,null]); continue; } const s={}; await bek(60);
+  for(const v of ['on','arka','sag','sol']){ const t=performance.now(); document.querySelector('[data-view='+v+']').click(); sure.push(performance.now()-t); for(let j=0;j<40&&camTween;j++) await bek(25); s[v]=olc(); } out.push([o.id,s]); }
+ return {out,sure:sure.sort((a,b)=>a-b)}; },[no,yan]);
+r.out.forEach(([i,s])=>{ if(!s) return console.log('AÇILMADI',i); const k=Object.entries(s).filter(([,x])=>x[0]>=30).map(([v,x])=>v+' %'+x[0]+' '+x[1]); if(k.length) console.log(i,k.join(' | ')); });
+console.log(JSON.stringify({parca:no,yan,kayit:r.out.length,yaridan_cok:['on','arka','sag','sol'].map(v=>v+':'+r.out.filter(([,s])=>s&&s[v][0]>=50).length).join(' '),tiklama_ms:[r.sure[r.sure.length>>1],r.sure[r.sure.length-1]].map(Math.round),hata:er}));await b.close()})()

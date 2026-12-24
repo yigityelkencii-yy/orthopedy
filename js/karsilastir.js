@@ -35,11 +35,7 @@ function satirlar(o,K){
   return o.satir_=s;
 }
 const metin=h=>h.textContent.trim().replace(/\s+/g,' ');
-/* bir tipin ölçütleri: [başlık, hücre]. Aynı satırda iki tip varsa (Judet–Letournel) ölçüt satır değil hücredir */
-function olcut(g){
-  const S=satirlar(P.o,P.K), s=S[g.kod]; if(!s) return []; const sr=s.t.tHead&&s.t.tHead.rows, bas=sr&&sr.length?[...sr[sr.length-1].cells].map(metin):[], tek=Object.values(S).some(x=>x!==s&&x.sr===s.sr), kisa=x=>sade(x).replace(/^tip /,''), k=kisa(g.kod), ad=kisa(metin(s.h));
-  return [...s.sr.cells].map((h,i)=>[bas[i]||'',h]).filter(([,h])=>tek?h===s.h:h!==s.h||!(k===ad||k.endsWith(' '+ad)));
-}
+const olcut=g=>tipOlcut(satirlar(P.o,P.K),g.kod);
 function tabloCiz(){
   const t=E.tablo, S=satirlar(P.o,P.K), [a,b]=[P.a,P.b].map(olcut), ayni=S[P.a.kod]&&S[P.a.kod]===S[P.b.kod], g=t.tBodies[0]; g.textContent='';
   const hucre=(tr,x,n)=>{ const d=el('td'); if(n) d.colSpan=n; if(x){ if(x[0]) d.append(el('small','',x[0])); d.append(...[...x[1].childNodes].map(y=>document.importNode(y,true))); } tr.append(d); return d; };

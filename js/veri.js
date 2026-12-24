@@ -241,19 +241,45 @@ function komsuYapilar(k){ if(SID[k]) return []; const s=new Set(); recsFor2(k).f
 BOLGELER.forEach(b=>b.sayi=KAYIT.filter(o=>o.bolgeler.includes(b.id)).length);
 
 /* ---------- arama ---------- */
+/* aramayı daraltmayan sözcükler; yalnız bunlar yazıldıysa yine aranır */
+const ARA_BOS=new Set('kirik kirigi kiriklar kiriklari kemik kemigi kemikler kemikleri siniflama siniflamasi siniflamalari siniflandirma siniflandirmasi siniflandirmalari fracture fractures classification bone the ve ile'.split(' '));
+/* günlük ve İngilizce adlar → sitedeki yazılış. Yalnız aramada kullanılır, ekranda metin olarak görünmez */
+const ARA_ES={bimalleolar:['malleol'],trimalleolar:['malleol'],boksor:['metakarp'],boxer:['metakarp'],kopruck:['klavikula'],koprucuk:['klavikula'],kurek:['skapula'],kapagi:['patella'],uyluk:['femur'],kaval:['tibia'],topuk:['kalkaneus'],asik:['talus'],legen:['pelvis'],boyun:['boynu','servikal'],sirt:['torakal'],bel:['lomber'],parmak:['falanks'],tarak:['metakarp','metatars'],
+ clavicle:['klavikula'],collarbone:['klavikula'],scapula:['skapula'],shoulder:['omuz'],humeral:['humerus'],elbow:['dirsek'],forearm:['onkol'],wrist:['el bilegi'],hand:['el'],scaphoid:['skafoid'],carpal:['karpal'],metacarpal:['metakarp'],phalanx:['falanks'],phalangeal:['falanks'],finger:['falanks'],radial:['radius'],ulnar:['ulna'],hip:['kalca'],pelvic:['pelvis'],sacral:['sakrum'],sacrum:['sakrum'],acetabular:['asetabulum'],acetabulum:['asetabulum'],femoral:['femur'],intertrochanteric:['intertrokanterik'],subtrochanteric:['subtrokanterik'],
+ knee:['diz'],plateau:['plato'],tibial:['tibia'],fibular:['fibula'],patellar:['patella'],ankle:['ayak bilegi'],foot:['ayak'],calcaneus:['kalkaneus'],calcaneal:['kalkaneus'],heel:['kalkaneus'],talar:['talus'],metatarsal:['metatars'],midfoot:['orta ayak'],toe:['ayak falanks'],spine:['omurga'],spinal:['omurga'],cervical:['servikal'],thoracic:['torakal'],lumbar:['lomber'],
+ neck:['boynu'],head:['basi'],shaft:['saft','diyafiz'],diaphyseal:['diyafiz','saft'],proximal:['proksimal'],open:['acik'],pediatric:['pediatrik','cocuk'],periprosthetic:['periprostetik'],dislocation:['cikik']};
+/* eski AO/OTA yazımı: 23-C3 → 2R3C3 */
+const araYaz=s=>sade(s).replace(/\b23 ?([abc]) ?(\d?)\b/g,'2r3$1$2');
+const araSozcuk=s=>{ const t=s.split(' ').filter(Boolean), k=t.filter(w=>!ARA_BOS.has(w)); return k.length?k:t; };
+/* önce yazıldığı gibi, sonra dolgu sözcükler atılarak aranır; hiç sonuç yoksa en yakın yazılış denenir */
+function araHepsi(v){
+  const dene=s=>{ const t=araSozcuk(s), k=t.join(' '), tl=tipAra(s); return {s:k,t,tl:tl.length||k===s?tl:tipAra(k),r:ara(s,30)}; }, var_=d=>d.tl.length||d.r.yapi.length||d.r.kayit.length||d.r.notlar&&d.r.notlar.length;
+  const s=araYaz(v), a=dene(s); if(var_(a)) return a; const y=araYakin(a.t); if(y){ const b=dene(y); if(var_(b)) return {...b,yeni:true}; } return a;
+}
+/* yazım yanlışı: bulunamayan sözcüğün yerine başlıklarda ve eş adlarda geçen en yakın sözcük (“schazker” → “schatzker”) */
+let ARA_SOZLUK=null;
+function araYakin(t){
+  if(!ARA_SOZLUK){ const s=new Map(); KAYIT.forEach(o=>[o.a1,...o.a2,o.a3].join(' ').split(' ').forEach(w=>{ if(w.length>3&&!/\d/.test(w)&&!ARA_BOS.has(w)) s.set(w,(s.get(w)||0)+1); })); ARA_SOZLUK=[...s]; }
+  const uzak=(a,b,en)=>{ if(Math.abs(a.length-b.length)>en) return 9; let p=[], c=[...Array(b.length+1).keys()], pp; for(let i=1;i<=a.length;i++){ pp=p; p=c; c=[i]; for(let j=1;j<=b.length;j++){ c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) c[j]=Math.min(c[j],pp[j-2]+1); } } return c[b.length]; };
+  const bul=w=>{ if(w.length<4||/\d/.test(w)) return null; const en=w.length>7?2:1; let y=null, e=[9,0]; ARA_SOZLUK.forEach(([x,n])=>{ const u=w.startsWith(x)&&w.length-x.length<6?.5:uzak(w,x,en); if(u<=en&&(u<e[0]||u===e[0]&&(u===.5?x.length>y.length:n>e[1]))){ e=[u,n]; y=x; } }); return y; };
+  const bilinen=w=>ARA_SOZLUK.some(([x])=>x.startsWith(w))||ARA_ES[w], bir=t.length>1&&bul(t.join('')); if(bir) return bir;
+  let d=false; const y=t.map(w=>{ if(w.length<4||bilinen(w)) return w; const x=bul(w); if(x) d=true; return x||w; }); return d?y.join(' '):null;
+}
 function ara(q,n=40){
-  const t=sade(q).split(' ').filter(Boolean); if(!t.length) return {kayit:[],yapi:[]};
+  const t0=araYaz(q).split(' ').filter(Boolean), t=araSozcuk(t0.join(' ')); if(!t.length) return {kayit:[],yapi:[]};
   /* “3” yazınca “III”, “iii” yazınca “3” geçen kayıtlar da bulunur */
   const es=t.map(w=>{ const k=kodSade(w), m=k.match(/^(\d{1,2})([a-e]?)$/); return [...new Set([w,k,m&&ROMA_[m[1]]?ROMA_[m[1]]+m[2]:w])]; });
-  const puan=(o)=>{ let p=0; for(const L of es){ let s=0; L.forEach((w,i)=>s=Math.max(s,puan1(o,w,i>0))); if(!s) return 0; p+=s; }
-    if(o.a1===t.join(' ')) p+=60; return p/t.length+(o.durum[1]==='bad'?-12:0)+(o.tur==='rec'?2:0); };
+  /* eş anlamlılar ve yumuşayan ünsüz: “bilek” → “bileği” */
+  const es2=t.map(w=>[...(Object.hasOwn(ARA_ES,w)?ARA_ES[w]:[]),...(w.length>3&&w.endsWith('k')?[w.slice(0,-1)+'g']:[])]);
+  const puan=(o)=>{ let p=0; for(let j=0;j<es.length;j++){ let s=0; es[j].forEach((w,i)=>s=Math.max(s,puan1(o,w,i>0))); es2[j].forEach(w=>s=Math.max(s,puan1(o,w,false)*.95)); if(!s) return 0; p+=s; }
+    if(o.a1===t0.join(' ')) p+=60; return p/t.length+(o.durum[1]==='bad'?-12:0)+(o.tur==='rec'?2:0)+(t.every(w=>(' '+o.a3).includes(' '+w))?4:0)-(/^taslak/.test(o.durum[0]||'')?2:0); };
   /* tam: eşdeğer yazım yalnız tam sözcükte aranır, yoksa “5” → “v” bütün v'li sözcükleri bulurdu */
   const puan1=(o,w,tam)=>{ const W=' '+w+(tam?' ':''), var_=x=>(' '+x+' ').includes(W); let s=0;
       if(var_(o.a1)) s=60+(o.a1.startsWith(w)?25:0); else if(o.a2.some(var_)) s=50; else if(!tam&&o.a1.includes(w)) s=38; else if(var_(o.a3)) s=24; else if(var_(o.a4)) s=8;
       return s; };
   const kayit=KAYIT.map(o=>[puan(o),o]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]||a[1].ad.localeCompare(b[1].ad,'tr')).slice(0,n).map(x=>x[1]);
-  const yapi=Object.keys(BOLGE_OF).filter(k=>{ const h=' '+sade(RINFO[k].name+' '+RINFO[k].lat+' '+BOLGE[BOLGE_OF[k]].ad); return t.every(w=>h.includes(' '+w)); }).slice(0,8);
-  const notlar=ITEMS.filter(e=>{ const h=' '+sade(e.title+' '+e.body); return t.every(w=>h.includes(' '+w)); });
+  const yapi=Object.keys(BOLGE_OF).filter(k=>{ const h=' '+sade(RINFO[k].name+' '+RINFO[k].lat+' '+BOLGE[BOLGE_OF[k]].ad); return t.every((w,j)=>[w,...es2[j]].some(x=>h.includes(' '+x))); }).slice(0,8);
+  const notlar=ITEMS.filter(e=>{ const h=' '+sade(e.title+' '+e.body); return t0.every(w=>h.includes(' '+w)); });
   return {kayit,yapi,notlar};
 }
 /* K / E kaynak numaraları → kaynak metni. K20 ve sonrasının künyeleri kitapçıkta “Sık karıştırılan isimler” bölümünün altındadır; hangi bölümde olursa olsun okunur */

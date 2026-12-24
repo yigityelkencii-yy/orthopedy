@@ -145,7 +145,7 @@ function flyTo(target,pos,ms,kaydetme){
   const o0=camera.position.clone().sub(controls.target), o1=pos.clone().sub(target), q=new THREE.Quaternion().setFromUnitVectors(o0.clone().normalize(),o1.clone().normalize());
   const aci=o0.angleTo(o1);
   camTween={t0:saat,ms:reduce?0:(ms||620+aci*260),fromT:controls.target.clone(),toT:target.clone(),d0:o0.clone().normalize(),r0:o0.length(),r1:o1.length(),q,s:new THREE.Spherical().setFromVector3(o0),e:new THREE.Spherical().setFromVector3(o1)};
-  let dt=camTween.e.theta-camTween.s.theta; dt=Math.atan2(Math.sin(dt),Math.cos(dt)); camTween.dt=dt; ciz();
+  let dt=camTween.e.theta-camTween.s.theta; dt=Math.atan2(Math.sin(dt),Math.cos(dt)); camTween.dt=dt; ciz(); if(TK.acik) tkPerde(pos);
 }
 const _s=new THREE.Spherical();
 function camTik(now){
@@ -206,16 +206,16 @@ function applyLayers(){
     if(sb){ vis=vis&&sb.has(u.k)&&u.side===SELX.side; op=Math.min(op,.6); }
     if(fade) op=Math.min(op,.3);
     if(TK.soluk.has('*'+u.k)||(TK.soluk.has(u.k)||TK.soluk.has(m))&&u.side!==(SELX.side==='L'?'R':'L')) op=Math.min(op,.2);
-    u.hop=vis&&!u.lhHide&&!cekilen(u)&&!TK.gizle.has('*'+u.k)&&!(yl&&(u.side===karsi_||!yl.has(u.k)&&!yl.has(m)))&&!((TK.gizle.has(u.k)||TK.gizle.has(m))&&u.side!==(SELX.side==='L'?'R':'L'))&&!(TK.acik&&TK.acik.karsi&&u.side===(SELX.side==='L'?'R':'L')&&(KOL_K.has(u.k)||TK.acik.karsi>1&&(u.k==='skapula'||u.k==='klavikula')))?op:0; if(u.lhHide){ m.material.opacity=0; m.visible=false; } });
+    u.hop=vis&&!u.lhHide&&!cekilen(u)&&!TK.gizle.has('*'+u.k)&&!(yl&&(u.side===karsi_||!yl.has(u.k)&&!yl.has(m)))&&!((TK.gizle.has(u.k)||TK.gizle.has(m))&&u.side!==(SELX.side==='L'?'R':'L'))&&!(TK.acik&&TK.acik.karsi&&u.side===(SELX.side==='L'?'R':'L')&&(KOL_K.has(u.k)||TK.acik.karsi>1&&(u.k==='skapula'||u.k==='klavikula')))?op:0; if(u.lhHide){ m.material.opacity=0; m.visible=false; } if(TK.perde.has(m)) u.hop=Math.min(u.hop,TK.perde.get(m)); });
   const gh=GOVDE_ACAN.has(sahneBolge)||fade||sb;
-  ctxMeshes.forEach(m=>{ const u=m.userData; u.hop=sb||TK.gizle.has(u.k)||TK.gizle.has(m)||yl&&!yl.has(u.k)&&!yl.has(m)||!(u.kem?LAY.kemik:LAY.govde)?0:(gh||TK.soluk.has('_gogus'))&&(u.k==='_gogus'||!gh&&u.k==='_disk')?.13:Math.min(u.kem&&fade?.3:1,LAY.opacity); });
+  ctxMeshes.forEach(m=>{ const u=m.userData; u.hop=sb||TK.gizle.has(u.k)||TK.gizle.has(m)||yl&&!yl.has(u.k)&&!yl.has(m)||!(u.kem?LAY.kemik:LAY.govde)?0:(gh||TK.soluk.has('_gogus'))&&(u.k==='_gogus'||!gh&&u.k==='_disk')?.13:Math.min(u.kem&&fade?.3:1,LAY.opacity); if(TK.perde.has(m)) u.hop=Math.min(u.hop,TK.perde.get(m)); });
   SOFT.forEach(m=>{ const u=m.userData, S=SID[u.k]||{}, g=GK[S.grup], sel=matchSel(u);
     let vis=!!LAY[u.katman]&&(!g||LAY.bolge[g])&&(u.k!=='omz-deltoid'||LAY.deltoid);
     if(sb) vis=sel; else if(sel) vis=true;
     if(EFX.hidden.has(m)||LHH.active||TK.gizle.has(u.k)||u.es&&(u.es.visible||EFX.hidden.has(u.es))) vis=false;
     m.visible=vis; const mt=m.material; if(mt.userData.uSec) mt.userData.uSec.value=sel?.4:0;
     matAyar(m,fade&&!sel?.16:u.dusuk&&!sel?.4:1); m.renderOrder=mt.transparent?3:1; });
-  ACC.group.visible=!!LAY.aksesuar&&LAY.govde&&!sb&&!yl&&!TK.gizle.has('_kafa'); boneAyar(LAY.opacity,LAY.kesit!=='yok');
+  ACC.group.visible=!!LAY.aksesuar&&LAY.govde&&!sb&&!yl&&!TK.gizle.has('_kafa')&&!TK.perde.has('_kafa'); boneAyar(LAY.opacity,LAY.kesit!=='yok');
   showFootprints(SELX.k,SELX.side,LAY.tutunma&&!!SELX.k&&!LHH.active);
   kesitUygula(); ciz(true); if(window.katmanEsle) katmanEsle();
 }

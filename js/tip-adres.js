@@ -29,6 +29,12 @@ function tipSatirlari(K,z){
     const x=bol?bol+' '+x0.replace(/^Tip /,''):x0, kod=L.filter(k=>x===k||x===k.replace(/^(Tip|Zon|Evre) /,'')||x.startsWith(k+' ')).sort((a,b)=>b.length-a.length)[0]; if(kod&&!g.has(kod)){ g.add(kod); y.push({kod,tr,h}); } }));
   return y;
 }
+/* bir tipin ölçütleri: [başlık, hücre]. S={kod:{h: tip adının hücresi, sr: satır, t: tablo}}. Aynı satırda iki tip varsa (Judet–Letournel) ölçüt satır değil hücredir */
+const hucreMetni=h=>h.textContent.trim().replace(/\s+/g,' ');
+function tipOlcut(S,kod){
+  const s=S[kod]; if(!s) return []; const sr=s.t.tHead&&s.t.tHead.rows, bas=sr&&sr.length?[...sr[sr.length-1].cells].map(hucreMetni):[], tek=Object.values(S).some(x=>x!==s&&x.sr===s.sr), kisa=x=>sade(x).replace(/^tip /,''), k=kisa(kod), ad=kisa(hucreMetni(s.h));
+  return [...s.sr.cells].map((h,i)=>[bas[i]||'',h]).filter(([,h])=>tek?h===s.h:h!==s.h||!(k===ad||k.endsWith(' '+ad)));
+}
 /* aranabilir sözcükler; “44B” içinde “B2” → “44b2”, “II” içinde “B” → “2b” bileşik kodu da eklenir */
 function tipSozcuk(kod,alt){
   const a=sade(kod).split(' ').filter(w=>!TIP_BOS.has(w)).map(kodSade), b=alt?sade(alt).split(' ').map(kodSade):[], s=new Set([...a,...b]);

@@ -2,7 +2,7 @@
    Ölçüler sağ taraf için, iskelet koordinatında milimetredir (x mediale, y yukarı, z öne artar); sol taraf aynalanır.
    Kırık hatları ve tip tanımları js/tip-tanim.js içindedir. */
 'use strict';
-const TK={acik:null,soluk:new Set(),gizle:new Set(),yalniz:null};
+const TK={acik:null,soluk:new Set(),gizle:new Set(),yalniz:null,perde:new Map()};
 const TKEMIK={femur:['femur-basi','femur-boynu','intertrokanterik','subtrokanterik','femur-saft','distal-femur'],tibia:['tibia-plato','tibia-saft','distal-tibia','malleol/0'],fibula:['fibula','malleol/1'],
   humerus:['proksimal-humerus','humerus-saft','distal-humerus'],radius:['radius-basi','radius-saft','distal-radius'],ulna:['olekranon','ulna-saft','distal-ulna'],klavikula:['klavikula'],patella:['patella'],
   pelvis:['asetabulum','pelvis'],sakrum:['sakrum'],skapula:['skapula'],oksiput:['_oksiput'],C1:['ust-servikal/0'],C2:['ust-servikal/1'],
@@ -130,7 +130,7 @@ class TKemik{
 /* implant malzemeleri: metal, polietilen, çimento; 'bosluk' gevşek implantın çevresindeki radyolüsen hattın karşılığıdır */
 const implantMat=(()=>{ const T={metal:[0xb3bdc6,.3,.3],poli:[0xe9eef0,.42,0],cimento:[0xb9b2a6,.85,0],bosluk:[0x2c1a16,.95,0]}, g={}; return t=>g[t]=g[t]||new THREE.MeshStandardMaterial({color:hx(T[t][0]),roughness:T[t][1],metalness:T[t][2],side:t==='bosluk'?THREE.DoubleSide:THREE.FrontSide}); })();
 function tkKapat(){ if(fx&&fx.tk) healNow(); }
-function tkBitti(){ TK.acik=null; TK.etiket=[]; TK.soluk=new Set(); TK.gizle=new Set(); TK.yalniz=null; applyLayers(); if(window.tipDurum) tipDurum(); }
+function tkBitti(){ TK.acik=null; TK.etiket=[]; TK.soluk=new Set(); TK.gizle=new Set(); TK.yalniz=null; TK.perde=new Map(); applyLayers(); if(window.tipDurum) tipDurum(); }
 /* tanımı kur ve göster. T: {kur(o), yon, odak:[x,y,z], cap, soluk, gizle, yalniz}; yalniz verilirse kırılan kemik ve listedekiler dışında kemik görünmez */
 function tkGoster(T,taraf){
   healNow(); vurusBirak(); clearEffects(); taraf=taraf==='L'?'L':'R';
@@ -165,4 +165,19 @@ function tkGoster(T,taraf){
   const ag=l=>new Set([].concat(...(l||[]).map(k=>/\//.test(k)?tkAglar(k,taraf):[k]))); TK.soluk=ag(T.soluk); TK.gizle=ag(T.gizle); TK.yalniz=T.yalniz?ag(T.yalniz):null; applyLayers();
   if(reduce) fx.p=1; poseFx(fx.p); ciz(true);
 }
-function tkOdak(T,taraf){ const L=taraf==='L', c=new THREE.Vector3(T.odak[0]/1000,T.odak[1]/1000,T.odak[2]/1000), d=new THREE.Vector3(...T.yon).normalize(); if(L){ c.x*=-1; d.x*=-1; } c.add(rootBase); const r=T.cap/1000; flyTo(c,c.clone().addScaledVector(d,Math.max(.12,uzaklik(r,r)+r*.3))); }
+const tkBak=(T,taraf)=>{ const L=taraf==='L', c=new THREE.Vector3(...T.odak).divideScalar(1000), d=new THREE.Vector3(...T.yon).normalize(); if(L){ c.x*=-1; d.x*=-1; } return {c:c.add(rootBase),d}; };
+/* bakis: sahnedeki yön; verilmezse tipin kendi öğretici yönü */
+function tkOdak(T,taraf,bakis){ const {c,d}=tkBak(T,taraf), r=T.cap/1000; flyTo(c,c.clone().addScaledVector(bakis||d,Math.max(.12,uzaklik(r,r)+r*.3))); }
+/* tipin kendi yönü dışında bakılınca kırığın önüne giren kemikler silikleşir. Kol kırıklarında arkadaki gövde ve bacaklar da çekilir.
+   Tipin kendi yönündeki görünüş tanımda verildiği gibi kalır; kırılan ya da tipte yer değiştiren kemiklere dokunulmaz */
+const KOLDA=new Set(kemikOf(['kol-dirsek','onkol','el'])), _perde=new THREE.Raycaster();
+function tkPerde(poz){
+  const T=TK.acik; if(!T||!fx||fx.tk!==T||D.sayfa!=='kayit'&&D.sayfa!=='sinav') return; const yan=SELX.side==='L'?'L':'R', {c,d}=tkBak(T,yan), y=poz.clone().sub(c).normalize(), g=new Map();
+  if(y.angleTo(d)>.2){ const hepsi=[...boneParts(),...ctxMeshes].filter(m=>!fx.meshes.has(m)&&!fx.tm.some(t=>t.m===m));
+    if([...fx.meshes].every(m=>KOLDA.has(m.userData.k))) hepsi.forEach(m=>{ const u=m.userData; if(u.ctx||u.side!==yan||!KOL_K.has(u.k)&&u.k!=='klavikula'&&u.k!=='skapula'){ g.set(m,0); g.set(u.k,0); } });
+    const a=new THREE.Vector3(0,1,0).cross(y); if(a.lengthSq()<1e-4) a.set(1,0,0); a.normalize(); const b=y.clone().cross(a), r=T.cap/1000, on=new Set(), l=hepsi.filter(m=>!g.has(m)); let kapali=0, n=0;
+    [[0,1],[.16,5],[.3,8],[.5,9],[.72,10]].forEach(([k,N])=>{ if(k>.3&&kapali<n*.15) return; const aday=k>.3?l.filter(m=>!on.has(m)):l; for(let i=0;i<N;i++){ const w=i/N*Math.PI*2, p=c.clone().addScaledVector(a,Math.cos(w)*k*r).addScaledVector(b,Math.sin(w)*k*r), v=p.clone().sub(poz), u=v.length(); _perde.set(poz,v.normalize()); _perde.near=0; _perde.far=u-.004; const h=_perde.intersectObjects(aday,false); if(k<=.3){ n++; if(h.length) kapali++; } h.forEach(x=>on.add(x.object)); } });
+    if(kapali>=n*.15) on.forEach(m=>{ g.set(m,.1); g.set(m.userData.k,.1); }); }
+  const e=TK.perde; if(e.size===g.size&&[...g].every(([m,o])=>e.get(m)===o)) return; TK.perde=g; applyLayers();
+}
+controls.addEventListener('end',()=>tkPerde(camera.position));
