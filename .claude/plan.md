@@ -1,6 +1,6 @@
 # Geliştirme planı (2026-12-24)
 
-Kullanıcının isteğiyle araştırıldı: benzer kaynaklar, sitenin telefon ve masaüstünde denenmesi, hız ölçümü. Hiçbiri yapılmadı; kullanıcı hangi işi isterse o yapılır, yayın izni ayrıca sorulur. Biten işi buradan sil.
+Kullanıcının isteğiyle araştırıldı: benzer kaynaklar, sitenin telefon ve masaüstünde denenmesi, hız ölçümü. Kullanıcı hangi işi isterse o yapılır, yayın izni ayrıca sorulur. Biten işi buradan sil.
 Yön: 3B modeller sitenin farkı, ama araştırmalarda 3B'nin tek başına yararı karışık; asıl kazanç alıştırma, geri bildirim ve aralıklı tekrardan geliyor. Yeni efekt yerine bunlara ağırlık ver.
 
 ## 0. Impeccable denetimi bulguları (2026-12-24, düzeltilmedi; uzman gerekmez)
@@ -11,14 +11,10 @@ Puan 13/20: erişilebilirlik 2, hız 2, renk düzeni 3, ekran uyumu 3, bütünl�
 - Yazılar iki kat büyütülünce telefonda site adı kesiliyor, "Sıfırla" ve "Sol" ekran dışına taşıyor.
 - Yüksek karşıtlık modunda seçili tip ve Sağ/Sol ayırt edilmiyor (`[aria-pressed=true]`, `forced-colors` kuralı yok).
 - Lauge–Hansen sayfasının sekme başlığı yok; ana sayfada `h1` yok; yol bağlantıları 22 px (telefonda en az 24).
-Önceden bilinip yeniden görülenler 1. ve 2. maddede: tip düğmeleri, odak kaybı, 3B'nin klavyeyle dönmemesi, açılış süresi.
+Önceden bilinip yeniden görülenler: tip düğmeleri, odak kaybı ve 3B'nin klavyeyle dönmemesi (1. işte düzeltildi), açılış süresi (2. maddede).
 
-## 1. Telefonda okuma, temiz 3B görünüş, arama (uzman gerekmez)
-- Telefonda tip düğmeleri (`.tk`, `css/atlas.css`) yapışkan ve çok uzun: altında ortanca 145 px metin kalıyor, 128 kaydın 40'ında 100 px'ten az. Tek satır kaydırmalı şerit yap; altına seçilen tipin kendi tablo satırını aynen koy (`tipSerit`, `js/arayuz.js`).
-- Tip açıkken Ön/Arka/Sağ/Sol dünya eksenine göre bakıyor, araya başka kemik giriyor (Sol'da 125 tipin 35'inde kırığın yarıdan çoğu kapalı; Evans–Jensen + Sol: yalnız kemik duvarı). Engelleyen uzak kemikleri soldur (`TK.soluk/gizle/yalniz` var). Telefonda da görünüş düğmesi. "Sıfırla" kırığı da kapatıyor: kamera ile kırığı ayır. "Sağ/Sol" hem taraf hem yön anlamında.
-- Arama (`ara`, `js/veri.js`): "distal radius kırığı" önce ulna taslağını getiriyor; bilek, bimalleolar, trimalleolar, boksör, 23C, schazker, galeazi, lis frank sonuç vermiyor. Eş anlamlı listesini uzmana göster.
-- 3B'si olan 128 kaydın 70'inde "Taslak" yazısı "3B" işaretini gizliyor (`satir`).
-- Klavye: kayıt açılınca odak kayboluyor; 3B klavyeyle dönmüyor.
+## 1. Telefonda okuma, temiz 3B görünüş, arama: YAPILDI (2026-12-24), yayın izni bekliyor
+`claude/brave-thompson-43m2v5` dalında. Yayına alınınca bu bölümü sil. Uzmana gösterilecek tek şey: arama eş anlamlıları (`ARA_ES`, `js/veri.js`; yalnız aramada kullanılır, ekranda yazmaz).
 
 ## 2. Hızlı açılış ve sağlamlık (uzman gerekmez)
 - Yavaş telefon benzetiminde model 6,8 → 3,1 sn (denendi). İki parça: iskelet dosyasını sırayı bozmadan sıkıştırmak (gzip 2570 → 1392 KB) ve ana sayfada gizli olan bağ/kas/kıkırdağı (`buildKnee`, yaklaşık 2,5 sn) sonra kurmak. Örnek: `ornekler/iskelet-sikistir.js`, `ornekler/hizli-acilis.patch` (ölçüm satırları `__m` atılacak; yollar deneme klasörüne göre). Şekiller bire bir aynı çıktı (306 ağ, 2299 parça).
@@ -38,7 +34,7 @@ Puan 13/20: erişilebilirlik 2, hız 2, renk düzeni 3, ekran uyumu 3, bütünl�
 Var olan modellerden ön-arka ve yan röntgen benzeri görüntü; çalıştığı denendi (`ornekler/rontgen.js`: Garden III, Gartland–Werley II, Schatzker II). Yan görünüşte yalnız ilgili kemikler, Schatzker II'deki küçük izler, gerçek telefonda deneme. "Temsilî, gerçek röntgen değildir" yazmalı.
 
 ## 5. Eksik 3B: göğüs-bel omurgası (uzman şekilleri onaylamalı)
-Torakal ve lomber kırıkların hiçbirinde 3B yok: AO Spine torakolomber, Denis, Magerl, OF. Sonra Ada–Miller, Allen–Ferguson, akromiyoklaviküler çıkık (Allman/Rockwood kaydını önce kontrol et).
+Torakal ve lomber kırıklarda yalnız TLICS'in dört morfolojisi 3B; AO Spine torakolomber, Denis, Magerl ve OF'de yok. Sonra Ada–Miller, Allen–Ferguson, akromiyoklaviküler çıkık (Allman/Rockwood kaydını önce kontrol et).
 
 ## 6. Bulunabilirlik ve öğretmen araçları
 Google bütün siteyi tek sayfa görüyor; yayın sırasında her kayda düz sayfa ve site haritası üretilebilir (metin aynen; 97 taslak ve 148 yalnız liste kaydı kullanıcı onaylamadan dizine girmesin; Search Console kullanıcının hesabını ister). Karşılaştırmayı resim olarak indirme, tam ekran sunum, her kayıtta paylaşma düğmesi. Menüdeki "İçerik durumu ve iş kuyruğu" herkese görünüyor.
