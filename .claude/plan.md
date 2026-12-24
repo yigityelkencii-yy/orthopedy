@@ -3,13 +3,7 @@
 Kullanıcının isteğiyle araştırıldı: benzer kaynaklar, sitenin telefon ve masaüstünde denenmesi, hız ölçümü. Kullanıcı hangi işi isterse o yapılır, yayın izni ayrıca sorulur. Biten işi buradan sil.
 Yön: 3B modeller sitenin farkı, ama araştırmalarda 3B'nin tek başına yararı karışık; asıl kazanç alıştırma, geri bildirim ve aralıklı tekrardan geliyor. Yeni efekt yerine bunlara ağırlık ver.
 
-## 0. Denetim düzeltmeleri: YAPILDI (2026-12-24), yayın izni bekliyor
-`claude/project-thread-3og9j5` dalında. Impeccable (13/20) ve Apple denetiminin bulguları ile 2. maddenin ilk iki satırı (hızlı açılış). Yayına alınınca bu bölümü ve o iki satırı sil.
-Kalan: yazılar iki kat büyütülünce telefonda site adı hâlâ üç nokta ile kısalıyor (yer yok). Uygulanmaması önerilen: yarı saydam çubuklar (karşıtlığı düşürür), sistem yazı tipi (kimliği bozar).
-
 ## 2. Hızlı açılış ve sağlamlık (uzman gerekmez)
-- Yavaş telefon benzetiminde model 6,8 → 3,1 sn (denendi). İki parça: iskelet dosyasını sırayı bozmadan sıkıştırmak (gzip 2570 → 1392 KB) ve ana sayfada gizli olan bağ/kas/kıkırdağı (`buildKnee`, yaklaşık 2,5 sn) sonra kurmak. Örnek: `ornekler/iskelet-sikistir.js`, `ornekler/hizli-acilis.patch` (ölçüm satırları `__m` atılacak; yollar deneme klasörüne göre). Şekiller bire bir aynı çıktı (306 ağ, 2299 parça).
-- Tuzak: köşe sırasını değiştiren sıkıştırma (meshopt reorder) bağları 3 mm'ye kadar kaydırır, kırıkları değiştirir; kullanma. Dosya adı `.json` olmalı (`sw.js` bulsun). `araclar/*.py` `iskelet.js` okur, kaynağı sakla. Doğrudan Lauge–Hansen adreslerini dene.
 - Not sessizce kaybolabiliyor: yazma başarısız olsa da kaydedilmiş görünür (`store.put`, `js/veri.js`). Uyarı ver, `navigator.storage.persist()` iste, yedeği dosya olarak indir.
 - Protez tiplerinde bellek 635 MB'ye çıkıyor (`TKemik.onbellek`, `js/tip-kirik.js`); son 1-2 kaydı tut.
 - iPhone: ses `interrupted` durumundan dönmüyor (`audioReady`); not alanı 15 px, yedek kutusu 13 px (Safari 16 px altında yakınlaşır).
@@ -38,4 +32,4 @@ Google bütün siteyi tek sayfa görüyor; yayın sırasında her kayda düz say
 - Benzeri: Fracture 3D (İngilizce/Almanca uygulama, son güncellemesi 2018 görünüyor). "Dünyada tek" deme.
 
 ## Gereksiz bulunanlar
-three.js sürüm yükseltme (büyük, riskli, kazancı az), ek gölge efekti.
+Yarı saydam çubuklar (karşıtlığı düşürür), sistem yazı tipi (kimliği bozar), köşe sırasını değiştiren sıkıştırma (bağları kaydırır). three.js sürüm yükseltme (büyük, riskli, kazancı az), ek gölge efekti.
