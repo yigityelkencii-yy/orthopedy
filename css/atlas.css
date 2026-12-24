@@ -14,10 +14,15 @@
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{font:400 15px/1.55 Mona,system-ui,sans-serif;color:var(--yazi);background:var(--ortu-derin);-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:0;padding:0}button,a,label{touch-action:manipulation}
+button{cursor:pointer;background:none;border:0;padding:0}
+/* basılı görünüm: parmak değdiği anda. scale ayrı özelliktir, etiketlerin transform ile verilen yerini bozmaz */
+html{-webkit-tap-highlight-color:transparent}
+:is(button:not(:disabled,#tut),.ub,.dg,.cip,.lhtip a):active{scale:.96;opacity:.72}:is(.ks,.so,.yl a,.sira a,.et,.yol a,summary):active{opacity:.6}#tut:active i{background:var(--soluk)}
+button,a,label{touch-action:manipulation}
 a{color:var(--mor)} [hidden]{display:none!important}
 h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0;border:0}
-:focus-visible{outline:3px solid #a98bf0;outline-offset:2px;border-radius:4px}
+:root{--odak:var(--mor)}#ust,#sahne,#yeniSurum,.atla{--odak:#fff}#menu,#sonuc,#kat{--odak:#5b35b5}
+:focus-visible{outline:3px solid var(--odak);outline-offset:2px;border-radius:4px}
 ::selection{background:#cdbcf4}
 .atla{position:fixed;left:12px;top:-60px;z-index:50;background:#fff;padding:10px 16px;border-radius:6px}.atla:focus{top:12px}
 
@@ -63,7 +68,7 @@ body.hazir #gl,#yukle~#gl{opacity:1}#sahne:not(:has(#yukle)) #gl{opacity:1}
 #etiketler{position:absolute;inset:0;pointer-events:none}
 .et{position:absolute;left:0;top:0;pointer-events:auto;height:30px;line-height:30px;display:flex;gap:8px;white-space:nowrap;text-decoration:none;color:#fff;font-weight:600;font-size:14px;border-radius:6px;padding:0 8px}
 .et.ev{border:0;font-family:inherit;text-align:left;white-space:normal;width:max-content;max-width:196px;height:auto;line-height:1.25;padding:6px 9px;cursor:pointer;font-size:13.5px}
-.et i{font-style:normal;font-weight:450;color:var(--ortu-soluk)}
+.et i{font-style:normal;font-weight:450;color:var(--ortu-soluk)}[data-sayfa=kapali] .et:not(.genel) i{color:#fff}.et.genel i{color:var(--ortu-yazi)}
 [data-sayfa=kapali] .et{font-size:16px;font-stretch:106%}
 [data-sayfa=acik] .et{background:rgb(12 54 54/.78)}
 .et:hover,.et.vur,[data-sayfa=acik] .et:hover,[data-sayfa=acik] .et.vur{background:var(--ortu-derin)}.et.on,[data-sayfa=acik] .et.on{background:var(--kagit);color:var(--mor-koyu)}
@@ -93,10 +98,10 @@ body.hazir #gl,#yukle~#gl{opacity:1}#sahne:not(:has(#yukle)) #gl{opacity:1}
 #tut{display:none}
 #olcu{position:absolute;width:var(--sayfa);height:0;visibility:hidden;pointer-events:none} /* panelin son genişliği; js/sahne.js bosAlan() okur */
 #sayfaUst{flex:none;display:flex;align-items:center;gap:12px;padding:12px 16px 8px 32px;min-height:52px}
-.yol{flex:1;min-width:0;font-size:14px;display:flex;flex-wrap:wrap;gap:0 8px;color:var(--soluk)}.yol a{color:var(--mor);text-decoration:none;font-weight:550}.yol a:hover{text-decoration:underline}.yol .ay{color:#9db3b0}
+.yol{flex:1;min-width:0;font-size:14px;line-height:1.86;display:flex;flex-wrap:wrap;gap:0 8px;color:var(--soluk)}.yol a{color:var(--mor);text-decoration:none;font-weight:550}.yol a:hover{text-decoration:underline}.yol .ay{color:#9db3b0}
 .kapat{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;flex:none}.kapat:hover{background:var(--yuzey)}.kapat svg{width:18px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #sayfaGovde{flex:1;overflow-y:auto;padding:4px 32px 64px;outline:0;overscroll-behavior:contain;scrollbar-color:#b4c8c5 transparent}
-h1{font-size:30px;line-height:1.14;font-weight:700;font-stretch:108%;letter-spacing:-.018em;text-wrap:balance}
+h1:focus-visible{outline:0}h1{font-size:30px;line-height:1.14;font-weight:700;font-stretch:108%;letter-spacing:-.018em;text-wrap:balance}
 .bas{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}.bas>div:first-child{min-width:0}
 .lat{font-size:15px;color:var(--soluk);margin-top:4px}
 .bl{display:flex;align-items:baseline;gap:10px;font-size:16px;font-weight:650;line-height:1.35;margin:30px 0 8px}.bas+.bl{margin-top:0}
@@ -187,6 +192,7 @@ dialog h2{font-size:22px;font-weight:700;margin-bottom:8px}dialog textarea{heigh
 /* telefon ve dikey tablet. Koşul js/sahne.js dar() ile aynı olmalı; panelin %58'i ve #arac'ın yeri bosAlan() içinde kullanılır */
 @media (max-width:559px),(max-width:859px) and (min-height:521px){
   :root{--ust:104px;--alt:max(12px,env(safe-area-inset-bottom))}
+  #ad{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-height:44px}.tk-ust{flex-wrap:wrap}#arac{max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}#arac::-webkit-scrollbar{display:none}
   #ust{grid-template-columns:1fr auto;grid-template-rows:44px 44px;gap:4px 8px;padding:4px 14px 8px}#araKap{grid-row:2;grid-column:1/-1}#araKap kbd{display:none}#q{font-size:16px;padding-right:12px;text-overflow:ellipsis}
   #sonuc{left:0;right:0;max-height:44dvh}.ub{padding:0 10px}#ad{font-size:16px}
   #menu{width:min(320px,calc(100vw - 28px))}#menu>button{min-height:44px}.anah{min-height:40px}
@@ -202,7 +208,7 @@ dialog h2{font-size:22px;font-weight:700;margin-bottom:8px}dialog textarea{heigh
   [data-sayfa=acik] #arac{left:auto;right:10px;top:8px;bottom:auto}[data-sayfa=acik]:not(.tipli) #arac .bg{display:none}.yan{display:none}
   [data-sayfa=acik] #kat{top:42%;left:0;right:0;bottom:0;max-height:none;padding:18px 18px calc(18px + var(--alt));border-radius:16px 16px 0 0;z-index:9}
   #fxnote{left:12px;right:12px;top:10px;bottom:auto;max-width:none;font-size:12.5px;padding:8px 10px}[data-sayfa=acik] #fxnote{top:auto;bottom:calc(58% + 8px)}
-  #sayfa{top:auto;width:100%;height:58%;border-radius:16px 16px 0 0;transform:translateY(102%);transition:transform .4s var(--egri),visibility 0s .4s}
+  #sayfa{top:auto;width:100%;height:58%;border-radius:16px 16px 0 0;transform:translateY(102%);transition:transform .4s var(--egri),visibility 0s .4s;box-shadow:0 90px 0 var(--kagit)} /* gölge: üst sınırda esneyince altta boşluk görünmez */
   [data-sayfa=acik] #sayfa,[data-sayfa=genis] #sayfa{transition:transform .4s var(--egri),visibility 0s} /* boy değişimi: js/arayuz.js panelGec() */
   #sayfa[data-boy=tam],[data-sayfa=genis] #sayfa{height:100%}[data-sayfa=genis] #tut{display:none}
   #tut{display:block;position:relative;height:28px;flex:none}#tut::before{content:"";position:absolute;inset:-14px 0 -4px}#tut,#sayfaUst{touch-action:none}#tut i{display:block;width:44px;height:5px;border-radius:3px;background:#9db3b0;margin:0 auto}
@@ -232,7 +238,14 @@ dialog h2{font-size:22px;font-weight:700;margin-bottom:8px}dialog textarea{heigh
   [data-sayfa=acik] #oklar,[data-sayfa=acik] .et,[data-sayfa=acik] #arac .bg{display:none!important}
   .lhtip,.yl,.dizin .kl{grid-template-columns:1fr}.lhtip{grid-template-columns:1fr 1fr}.tip{display:block}.tip>.dg{margin-top:10px}.yarac .sec{flex:0 1 auto}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  /* panel kaymaz, yumuşakça belirir */
+  #sayfa{opacity:0;transition:opacity .18s,transform 0s .18s,visibility 0s .18s!important}[data-sayfa=acik] #sayfa,[data-sayfa=genis] #sayfa{opacity:1;transition:opacity .18s!important}
+  :is(button,.ub,.dg,.cip,.lhtip a):active{scale:none!important}
+}
+/* yüksek karşıtlık: renk silinince seçili olan kaybolmasın */
+@media (forced-colors:active){:is([aria-pressed=true],[aria-current],[aria-selected],.et.on),tr.on>*{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important}:is([aria-pressed=true],[aria-current]) *{color:inherit!important}:focus-visible{outline-color:CanvasText}}
+#evBas{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* sınav */
 #sayfa #sayfaGovde:has(.sn){padding-bottom:0}.sn{min-height:100%;display:flex;flex-direction:column;align-items:stretch}.sn h1{font-size:26px;outline:0}.sn h1+p{margin-top:8px;max-width:62ch}.sn>.sec{align-self:flex-start}

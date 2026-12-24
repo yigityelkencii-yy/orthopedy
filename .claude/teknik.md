@@ -14,6 +14,9 @@
 - Telefonda `.tk` kutusuzdur (`display:contents`); yapışan bölüm `.tk-bas`, altındaki `.tk-tan` tablodaki satırın aynısıdır (`tipOlcut`, `js/tip-adres.js`, karşılaştırmayla ortak).
 - `araHepsi` (`js/veri.js`): dolgu sözcükler atılır, `ARA_ES` eş anlamlıları eklenir, sonuç yoksa en yakın yazılış denenir.
 
+- İskelet `veri/iskelet.json`dan gelir (kayıpsız sıkıştırılmış, `js/iskelet-ac.js` açar). Kaynağı `veri/iskelet.js` ve `iskelet-golge.js`dir; değişirlerse `node araclar/iskelet_sikistir.js` çalıştır (bire bir aynı değilse yazmaz). Sayfa dosyadan açılınca kaynak okunur.
+- Ana sayfada bağ ve kaslar iskelet göründükten sonra kurulur (`yumusakKur`, `js/arayuz.js`); bitene kadar `yumusakSuren` true. Kemik inceltme o sırada bekler, yoksa bağlar inceltilmiş kemiğe oturur ve şekil değişir. Denemede `hazir` sınıfı yetmez, `!yumusakSuren` da beklenir.
+
 ## Kemik kırma
 - `startStrike` kırığı önceden hesaplar (`kirikKur`), `strikeTick` vuruş anında `fracture` ile gösterir. Yarıda kesmek için hep `vurusBirak()`.
 - Yeni alet: `ALET` tablosuna `{vur,son,sars,sarsSure,kur,ciz,gizle}`; isteğe bağlı `patlat`, `ses`, `hazirla`, `tur`, `sav`, `kirinti`. Adı `ALET_AD`a, düğmesi `index.html` içindeki `#aletler`e. `gizle` her şeyi (ışık, ses, kemik parıltısı) eski hâline döndürmeli.
@@ -22,7 +25,7 @@
 ## Ekran düzeni
 - Telefon: `(max-width:559px),(max-width:859px) and (min-height:521px)`; `dar()` ile aynı kalmalı.
 - Yatay telefon: `(min-width:560px) and (max-width:959px) and (max-height:520px)`.
-- Telefonda alt panelin boyu yükseklikle değil kaydırmayla değişir (`panelGec`, `js/arayuz.js`). Dokunmatikte düğmeler en az 40 px.
+- Telefonda alt panelin boyu yükseklikle değil kaydırmayla değişir (`panelGec`, `js/arayuz.js`); yay parmağın hızını devralır, bırakınca `cekBirak` tam, yarım ya da kapalı durağı seçer. Dokunmatikte düğmeler en az 40 px.
 
 ## İnternetsiz kullanım
 `sw.js`, `index.html`den ulaşılan dosyaları kendisi bulur. Sonradan yüklenen dosya js içinde tam yolla yazılmalı. `js/cevrimdisi.js`, `arayuz.js`ten sonra kalmalı. Yayından sonra ilk açılışta eski sürüm görünebilir; kullanıcıya bir iki kez yenilemesini söyle.
@@ -42,6 +45,7 @@ Playwright ve Chromium hazır kurulu. Önce depo kökünde: `python3 -I -m http.
 | Tip açıkken kırığın önü açık mı; telefonda ölçüt görünüyor mu | `node gorunus.js 8766 0` … `3` (sonuna `L` sol taraf); `node tip-tel.js 8766 0` … `2` |
 | Ekran boyutları (28 boyut, dört parça) | `node yer.js 8766 0 K` … `3` |
 | Telefon alt paneli | `node panel.js 8766` ve `node panel-birak.js 8766 0` … `4` (beş parça; türlü anlarda bırakma) |
+| Panelin hissi (savurma, tutma, çekip kapatma) | `node panel-his.js 8766` |
 | Hız (yavaş telefon benzetimi) | `node hiz.js 8766 yeni` |
 | 3B şekiller aynı kaldı mı | değişiklikten önce ve sonra `node iz.js 8766 0 4 K/iz-once-0.json` … (dört parça; sonrakiler `iz-sonra-0.json`), sonra `python3 -I kiyas.py K` |
 

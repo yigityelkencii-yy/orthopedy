@@ -8,11 +8,11 @@ const govde=$('sayfaGovde'), ustB=$('sayfaUst'), sayfa=$('sayfa');
 const git=h=>{ if(location.hash!==h) history.pushState(null,'',h); uygula(); };
 const YAPI=k=>'#/yapi/'+k, BLG=b=>'#/bolge/'+b;
 const ekSayfa=()=>Object.hasOwn(EK.sayfa,D.sayfa)?EK.sayfa[D.sayfa]:{};
-let acildi=false, hazirMi=false, duzenle=null, sahneSon='';
+let acildi=false, hazirMi=false, adresYok=false, yumusakSuren=false, bekTik, duzenle=null, sahneSon='';
 
 /* ---------- yönlendirme ---------- */
 function uygula(){
-  const h=decodeURIComponent(location.hash.replace(/^#\/?/,'')).split('/'), onceki=D.sayfa+D.yapi+D.bolge+D.kayit; duzenle=null; aramaKapat(); menuKapat(); katKapat(); const gp=$('gorsel'); if(gp&&gp.open) gp.close();
+  const h=decodeURIComponent(location.hash.replace(/^#\/?/,'')).split('/'), onceki=D.sayfa+D.yapi+D.bolge+D.kayit; duzenle=null; adresYok=false; aramaKapat(); menuKapat(); katKapat(); const gp=$('gorsel'); if(gp&&gp.open) gp.close();
   const [t,a,b,c,no]=h, tik=D.tiklama, ekOnce=EK.sayfa[D.sayfa]; D.tiklama=false; D.tip=null; D.ek=[]; if(ekOnce&&ekOnce.kapat) ekOnce.kapat(t);
   if(LH.active&&t!=='lauge-hansen') LH.close();
   if(t==='bolge'&&BOLGE[a]){ if(a==='genel') Object.assign(D,{sayfa:'yapi',bolge:'genel',yapi:'genel',kayit:null}); else Object.assign(D,{sayfa:'bolge',bolge:a,yapi:null,kayit:null}); }
@@ -21,7 +21,7 @@ function uygula(){
   else if(t==='lauge-hansen') Object.assign(D,{sayfa:'lh',bolge:'ayak',yapi:'malleol',kayit:null,lh:Object.hasOwn(A.lh,a||'')?a:'SER',lhEvre:Math.max(0,parseInt(b,10)||0)});
   else if(t==='dizin') Object.assign(D,{sayfa:'dizin',bolge:null,yapi:null,kayit:null});
   else if(Object.hasOwn(EK.sayfa,t)) Object.assign(D,{sayfa:t,bolge:null,yapi:null,kayit:null,ek:h.slice(1)});
-  else Object.assign(D,{sayfa:'ev',bolge:null,yapi:null,kayit:null});
+  else { Object.assign(D,{sayfa:'ev',bolge:null,yapi:null,kayit:null}); adresYok=!!t; }
   const eks=EK.sayfa[D.sayfa];
   if(!tik) { D.etiket=null; if(D.taraf[0]==='V') D.taraf='R'; }
   document.body.dataset.sayfa=D.sayfa==='ev'?'kapali':D.sayfa==='dizin'?'genis':eks&&eks.duzen||'acik';
@@ -29,9 +29,12 @@ function uygula(){
   ciz_(); if(onceki!==D.sayfa+D.yapi+D.bolge+D.kayit) govde.scrollTop=0;
   /* tıklanan bağlantı silindiyse klavye ve ekran okuyucu yeni sayfanın başlığından sürer */
   if(acildi&&onceki!==D.sayfa+D.yapi+D.bolge+D.kayit&&document.activeElement===document.body&&!eks){ const h=govde.querySelector('h1'); if(h){ h.tabIndex=-1; h.focus({preventScroll:true}); } } acildi=true;
-  document.title=(D.kayit?D.kayit.ad+' | ':D.yapi&&D.sayfa!=='lh'?RINFO[D.yapi].name+' | ':D.bolge&&D.sayfa==='bolge'?BOLGE[D.bolge].ad+' | ':D.sayfa==='dizin'?'Dizin | ':eks?eks.baslik+' | ':'')+'Kırık Sınıflandırma İskeleti';
-  sahneEsle(tik); if(eks&&eks.ac) eks.ac(); tipAc();
+  document.title=(D.kayit?D.kayit.ad+' | ':D.sayfa==='lh'?'Lauge–Hansen mekanizma modeli | ':D.yapi?RINFO[D.yapi].name+' | ':D.bolge&&D.sayfa==='bolge'?BOLGE[D.bolge].ad+' | ':D.sayfa==='dizin'?'Dizin | ':eks?eks.baslik+' | ':'')+'Kırık Sınıflandırma İskeleti';
+  $('evBas').hidden=D.sayfa!=='ev'; if(yumusakSuren&&D.sayfa!=='ev'){ hazirMi=false; bekTik=tik; } sahneEsle(tik); if(eks&&eks.ac) eks.ac(); tipAc(); adresNot();
 }
+function adresNot(){ if(!adresYok) return; ipucuGizle(); note('Bu bağlantı bulunamadı; adres eksik ya da yanlış olabilir. Aradığınız sınıflamayı aramadan ya da dizinden açabilirsiniz.'); }
+/* "İçeriğe geç": adres değişmez, yoksa ana sayfaya dönülür */
+document.querySelector('.atla').onclick=e=>{ e.preventDefault(); const h=D.sayfa==='ev'?[...document.querySelectorAll('#etiketler a,#serit a')].find(x=>x.offsetWidth):govde.querySelector('h1'); if(h){ if(h.tagName==='H1') h.tabIndex=-1; h.focus(); } else govde.focus(); };
 addEventListener('hashchange',uygula);
 function ciz_(){ D.serit=null; ustB.textContent=''; govde.textContent=''; (({ev(){},bolge:bolgeCiz,yapi:yapiCiz,kayit:kayitCiz,dizin:dizinCiz,lh:lhCiz})[D.sayfa]||EK.sayfa[D.sayfa].ciz)(); etiketKur(); seritCiz(); bakisKur(); }
 
@@ -384,20 +387,40 @@ document.querySelectorAll('[data-alet]').forEach(b=>b.onclick=()=>{ vurusBirak()
 /* telefonda alt panel: yarım (%58) ↔ tam boy, tutamağa dokunarak ya da kaydırarak. Panel yalnız taşınır: metin her karede yeniden yerleşmez, model hesabı sürerken takılmaz */
 const panelUst=()=>{ const d=document.body.dataset.sayfa; return d==='genis'||d==='acik'&&sayfa.dataset.boy==='tam'?0:d==='acik'?.42:null; };   // üst kenarın yeri, alanın payı; null: kapalı
 let panelSon=panelUst(), panelAn=null, cek=null, cekSon=-1e9;
-function panelBirak(){ sayfa.style.height=sayfa.style.transform=''; void sayfa.offsetHeight; sayfa.style.transition=''; }
-function panelGec(t0,t1){ // üst kenar t0'dan t1'e, px
-  if(panelAn) panelAn.cancel(); Object.assign(sayfa.style,{transition:'none',height:'100%',transform:`translateY(${t1}px)`});
-  const a=panelAn=sayfa.animate([{transform:`translateY(${t0}px)`},{transform:`translateY(${t1}px)`}],{duration:reduce?0:340,easing:'cubic-bezier(.22,.8,.24,1)'}); a.onfinish=()=>{ if(panelAn===a){ panelAn=null; if(!(cek&&cek.basladi)) panelBirak(); } };   // parmak yalnız basılıysa da yerleşir; sürükleniyorsa cekBirak bitirir
+function panelBirak(){ sayfa.style.transition='none'; sayfa.style.height=sayfa.style.transform=''; void sayfa.offsetHeight; sayfa.style.transition=''; }
+/* Yay: aşmadan yerleşir ve başlangıç hızını devralır (px, px/sn). Yarıda tutulunca o anki yer ve hız panelYay'dan okunur */
+const YAY=2*Math.PI/.36;
+const yayYer=(y,t)=>y.t1+(y.a+y.b*t)*Math.exp(-YAY*t), yayHiz=(y,t)=>(y.b-YAY*(y.a+y.b*t))*Math.exp(-YAY*t);
+let panelYay=null;
+const panelAni=()=>panelAn&&panelYay?Math.max(0,(panelAn.currentTime||0)/1000):0;
+function panelSimdi(){ return panelAn&&panelYay?{y:yayYer(panelYay,panelAni()),v:yayHiz(panelYay,panelAni())}:null; }
+const paneliKoy=y=>Object.assign(sayfa.style,{transition:'none',height:'100%',transform:`translateY(${y}px)`});
+function panelGec(t0,t1,v,bitince){ // üst kenar t0'dan t1'e, px; v: bırakma hızı
+  if(panelAn) panelAn.cancel(); paneliKoy(t1);
+  const y={t1,a:t0-t1,b:0}; y.b=(v||0)+YAY*y.a; let s=.2; while(s<.9&&(Math.abs(yayYer(y,s)-t1)>.4||Math.abs(yayHiz(y,s))>12)) s+=.02;
+  const n=Math.ceil(s*60), k=reduce?[{opacity:.35},{opacity:1}]:Array.from({length:n+1},(_,i)=>({transform:`translateY(${i===n?t1:yayYer(y,s*i/n)}px)`}));
+  panelYay=reduce?{t1,a:0,b:0}:y; const a=panelAn=sayfa.animate(k,{duration:reduce?160:s*1000,easing:'linear'});
+  a.onfinish=()=>{ if(panelAn!==a) return; panelAn=null; if(bitince) bitince(); else if(!cek) panelBirak(); };
 }
 { const g=new MutationObserver(()=>{ const o=panelSon, y=panelSon=panelUst(), H=$('alan').clientHeight; if(o===y||o===null||!dar()) return;
-    if(y!==null) return panelGec(o*H,y*H);
-    if(panelAn){ panelAn.cancel(); panelAn=null; panelBirak(); } if(o===0){ sayfa.style.height='100%'; setTimeout(()=>{ if(!panelAn&&!(cek&&cek.basladi)) sayfa.style.height=''; },420); } });   // kapanırken boyu değişmeden iner
+    if(y!==null){ const s=panelSimdi(); return panelGec(s?s.y:o*H,y*H,s?s.v:0); }
+    cek=null; if(panelAn){ panelAn.cancel(); panelAn=null; } if(sayfa.style.transform) panelBirak(); if(o===0){ sayfa.style.height='100%'; setTimeout(()=>{ if(!panelAn&&!cek) sayfa.style.height=''; },420); } });   // kapanırken boyu değişmeden iner
   g.observe(document.body,{attributes:true,attributeFilter:['data-sayfa']}); g.observe(sayfa,{attributes:true,attributeFilter:['data-boy']}); }
-sayfa.addEventListener('pointerdown',e=>{ if(dar()&&e.isPrimary&&document.body.dataset.sayfa==='acik'&&e.target.closest('#tut,#sayfaUst')&&!e.target.closest('a,.kapat')) cek={y:e.clientY,id:e.pointerId,ust:panelUst(),H:$('alan').clientHeight,basladi:false}; });
-sayfa.addEventListener('pointermove',e=>{ if(!cek||e.pointerId!==cek.id) return; const d=e.clientY-cek.y; if(!cek.basladi){ if(Math.abs(d)<7) return; cek.basladi=true; sayfa.setPointerCapture(cek.id); if(panelAn){ panelAn.cancel(); panelAn=null; } Object.assign(sayfa.style,{transition:'none',height:'100%'}); }
-  cek.t=Math.max(0,Math.min(cek.H*.6,cek.ust*cek.H+d)); cek.d=d; sayfa.style.transform=`translateY(${cek.t}px)`; });
-const cekBirak=e=>{ if(!cek||e.pointerId!==cek.id) return; const c=cek; cek=null; if(!c.basladi) return; cekSon=performance.now(); const boy=c.d<-24?'tam':c.d>24?'yarim':c.ust?'yarim':'tam'; panelSon=boy==='tam'?0:.42; sayfa.dataset.boy=boy; panelGec(c.t,panelSon*c.H); };
+/* sınırın ötesinde panel giderek ağırlaşır */
+const direnc=(d,H)=>d*H*.55/(H+.55*d);
+sayfa.addEventListener('pointerdown',e=>{ if(!dar()||!e.isPrimary||document.body.dataset.sayfa!=='acik'||!e.target.closest('#tut,#sayfaUst')||e.target.closest('a,.kapat')) return;
+  const H=$('alan').clientHeight, s=panelSimdi(); if(s){ panelAn.cancel(); panelAn=null; paneliKoy(s.y); }   // hareket eden panel dokunulduğu yerde durur
+  cek={y:e.clientY,id:e.pointerId,ust:panelUst(),t0:s?s.y:panelUst()*H,t:s?s.y:panelUst()*H,H,basladi:false,tutuldu:!!s,iz:[[e.timeStamp,e.clientY]]}; });
+sayfa.addEventListener('pointermove',e=>{ if(!cek||e.pointerId!==cek.id) return; if(!cek.basladi){ if(Math.abs(e.clientY-cek.y)<7) return; cek.basladi=true; cek.y=e.clientY-Math.sign(e.clientY-cek.y)*(cek.tutuldu?6:0); try{ sayfa.setPointerCapture(cek.id); }catch(h){} }
+  cek.iz.push([e.timeStamp,e.clientY]); while(cek.iz.length>2&&e.timeStamp-cek.iz[0][0]>90) cek.iz.shift();
+  const t=cek.t0+e.clientY-cek.y; cek.t=t<0?-direnc(-t,cek.H):Math.min(t,cek.H); paneliKoy(cek.t); });
+/* parmağın hızı ileriye taşınır; panel varacağı yere en yakın durağa gider: tam, yarım ya da kapalı */
+const cekBirak=e=>{ if(!cek||e.pointerId!==cek.id) return; const c=cek; cek=null; if(!c.basladi){ if(c.tutuldu) panelGec(c.t,c.ust*c.H); return; } cekSon=performance.now();
+  const [a,b]=[c.iz[0],c.iz[c.iz.length-1]], v=e.type==='pointercancel'||e.timeStamp-b[0]>90||b[0]<=a[0]?0:Math.max(-4000,Math.min(4000,(b[1]-a[1])/(b[0]-a[0])*1000)), son=c.t+v*.3, Y=.42*c.H;
+  if(son>(Y+c.H)/2&&c.t>=Y*.98) return panelGec(c.t,c.H,v,()=>git('#/'));   // yarımın altına çekilen panel kapanır; tam boydan tek savurma yalnız yarıma indirir
+  const boy=son<Y/2?'tam':'yarim'; panelSon=boy==='tam'?0:.42; sayfa.dataset.boy=boy; panelGec(c.t,panelSon*c.H,v); };
 addEventListener('pointerup',cekBirak); addEventListener('pointercancel',cekBirak);   // pencerede: panelin dışında bırakılırsa da biter
+document.addEventListener('touchstart',()=>{},{passive:true});   // iOS Safari basılı görünümü (:active) yalnız dokunma dinleyicisi varsa gösterir
 $('tut').onclick=()=>{ if(performance.now()-cekSon>350) sayfa.dataset.boy=sayfa.dataset.boy==='tam'?'yarim':'tam'; };
 addEventListener('keydown',e=>{ if(document.querySelector('dialog[open]')) return; const yaz=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!/checkbox|radio|range/.test(e.target.type);
   if((e.key==='/'&&!yaz)||(e.key.toLowerCase()==='k'&&(e.metaKey||e.ctrlKey))){ e.preventDefault(); q.focus(); q.select(); return; }
@@ -458,10 +481,19 @@ note(''); uygula();
 const yukleJS=u=>new Promise((ok,hata)=>{ const s=document.createElement('script'); s.src=u; s.onload=ok; s.onerror=()=>hata(new Error(u+' okunamadı')); document.head.append(s); });
 /* kurulum adımları arasında tarayıcıya sıra verilir: yüklenirken arama ve sayfalar takılmaz */
 const nefes=()=>new Promise(r=>setTimeout(r,0));
-(webgl?Promise.all([yukleJS('veri/iskelet.js'),yukleJS('veri/iskelet-golge.js').catch(()=>{})]):Promise.reject(new Error('tarayıcı WebGL desteklemiyor'))).then(async()=>{
-  decode(window.ISKELET,window.ISKELET_GOLGE); window.ISKELET=window.ISKELET_GOLGE=null; await nefes();
-  for(const [a,f] of [['Omurga',splitSpine],...buildKnee().map(f=>['Yumuşak doku',f]),['Kıkırdak',kikirdakKur],['Dişler',disleriKur],['Kondiller',kondilleriKur],['Bone',buildCap]]){ try{ f(); }catch(e){ console.error(a+' kurulamadı',e); } await nefes(); }
-  hazirMi=true; resize(true); const t=new THREE.Vector3(); controls.target.copy(t); camera.position.set(-.35,.12,1).normalize().multiplyScalar(uzaklik(dar()?.62:1.02,1.8)*1.34); $('yukle').remove();
-  sahneEsle(); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); tipAc(); if(D.sayfa==='ev'&&!reduce) kurulus(); else document.body.classList.add('hazir'); requestAnimationFrame(loop);
+/* sıkıştırılmış iskelet; açılamazsa (ör. sayfa dosyadan açıldı) kaynağı. Kaynağın yolu bilerek parçalı: sw.js onu da önbelleğe almasın */
+const iskeletAl=()=>(location.protocol==='file:'?Promise.reject():fetch('veri/iskelet.json')).then(r=>{ if(!r.ok) throw new Error('iskelet '+r.status); return r.arrayBuffer(); }).then(iskeletAc).catch(()=>{ const k='veri/'+'iskelet'; return Promise.all([yukleJS(k+'.js'),yukleJS(k+'-golge.js').catch(()=>{})]).then(()=>{ const r={D:window.ISKELET,ao:window.ISKELET_GOLGE}; window.ISKELET=window.ISKELET_GOLGE=null; return r; }); });
+const kurAdim=async(l,ara)=>{ for(const [a,f] of l){ try{ f(); }catch(e){ console.error(a+' kurulamadı',e); } await (ara?ara():nefes()); } };
+/* bağ ve kaslar ana sayfada görünmez: iskelet belirdikten sonra kurulur. Bu sırada başka sayfa açılırsa ara verilmeden bitirilir, sahne sonra eşlenir */
+async function yumusakKur(l){
+  const ara=()=>new Promise(r=>setTimeout(r,hazirMi?60:0)); while(hazirMi&&!document.body.classList.contains('hazir')) await ara();
+  await kurAdim(l,ara); yumusakSuren=false; if(hazirMi) return applyLayers();
+  hazirMi=true; sahneEsle(bekTik); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); tipAc(); adresNot(); }
+(webgl?iskeletAl():Promise.reject(new Error('tarayıcı WebGL desteklemiyor'))).then(async({D:isk,ao})=>{
+  decode(isk,ao); await nefes(); await kurAdim([['Omurga',splitSpine]]);
+  const yumusak=buildKnee().map(f=>['Yumuşak doku',f]); yumusakSuren=D.sayfa==='ev'; if(!yumusakSuren) await kurAdim(yumusak);
+  await kurAdim([['Kıkırdak',kikirdakKur],['Dişler',disleriKur],['Kondiller',kondilleriKur],['Bone',buildCap]]);
+  hazirMi=!yumusakSuren||D.sayfa==='ev'; resize(true); const t=new THREE.Vector3(); controls.target.copy(t); camera.position.set(-.35,.12,1).normalize().multiplyScalar(uzaklik(dar()?.62:1.02,1.8)*1.34); $('yukle').remove();
+  sahneEsle(); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); tipAc(); adresNot(); if(D.sayfa==='ev'&&!reduce) kurulus(); else document.body.classList.add('hazir'); requestAnimationFrame(loop); if(yumusakSuren) yumusakKur(yumusak);
 }).catch(e=>{ $('yukle').classList.add('hata'); $('yukle').lastElementChild.textContent='3B model yüklenemedi ('+e.message+'). Sınıflamalara arama ve dizinden ulaşabilirsiniz.'; if(Object.hasOwn(EK.sayfa,D.sayfa)) ciz_(); });
 window.ATLAS_CHECK=validate;
