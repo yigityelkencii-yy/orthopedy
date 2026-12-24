@@ -40,12 +40,13 @@ Derlemesiz HTML, CSS ve JS; three.js r128 depoda (`lib/`). `main`e gönderilen h
 Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğrudan adresleri (`#/kayit/<kayıt>/tip/<tip>`); sınav (`#/sinav`); yan yana karşılaştırma (`#/karsilastir/…`); resim indirme; not alma ve yedekleme; Lauge–Hansen modeli (`#/lauge-hansen/SER`, evre için `/SER/2`); internetsiz kullanım. Menünün en altındaki soluk kemik simgesi gizli alet çantasını açar (çekiç, yıldırım, patlama); bilerek gizlidir, başka yerde duyurma.
 
 ## Bekleyenler
-- Geliştirme planı `.claude/plan.md` içinde (6 iş + uzmanla yapılacaklar). Kullanıcı bir işi seçince oradan başla; seçmediğini kendiliğinden yapma.
+- Geliştirme planı `.claude/plan.md` içinde (denetim bulguları, 6 iş, uzmanla yapılacaklar). Kullanıcı bir işi seçince oradan başla; seçmediğini kendiliğinden yapma.
 - Uzmanın metin notları: kullanıcı getirecek. Önceki 302 maddelik karşılaştırmanın ayrıntısı `claude/blissful-goodall-tnw5em` dalında, `devir/` içinde (`DEVAM.md`den başla). 12'si uygulandı: 01-13, 02-17, 07-5, 08-7, 08-15, 09-3, 10-15, 10-17, 11-6, 12-25, 13-4, 13-14. Kalanları kendiliğinden uygulama. `devir/` klasörünü `main`e alma.
 - iPhone: kullanıcı "her şey normal" dedi (madde, model ve iOS sürümü belirtmedi; PR 2, 3, 4 yayından önceki sürüm). Kodda görülen, telefonda doğrulanmamış iki şüphe: arama ya da kilitten sonra ses susabilir (`audioReady`, `js/kirik.js`, yalnız `suspended` durumuna bakıyor); not alanı 15 px olduğu için Safari yakınlaşabilir (`.form`, `css/atlas.css`).
 - Sınavdaki 117 sınıflamanın en az 58'i "taslak" kayıt (soruda "Taslak" yazar). Taslakları dışarıda bırakan seçenek önerildi, kullanıcı "Şimdilik kalsın" dedi; kendiliğinden ekleme.
 
 ## Yapılan işler (yeni olan üstte, her iş tek satır)
+- 2026-12-24: Site "impeccable" becerisiyle denetlendi (13/20); bulgular `.claude/plan.md` 0. maddede. Site dosyası değişmedi.
 - 2026-12-24: Geliştirme araştırması yapıldı, plan yazıldı (`.claude/plan.md`). Site dosyası değişmedi.
 - 2026-12-23: iPhone için 10 maddelik deneme listesi verildi; kullanıcı sorun bildirmedi. Site dosyası değişmedi.
 - 2026-12-23: Fare dışarıda bırakılınca kaba kalan kemikler ve kısa yavaşlamadan sonra yükselmeyen çözünürlük düzeltildi. Yayında (PR #4).
