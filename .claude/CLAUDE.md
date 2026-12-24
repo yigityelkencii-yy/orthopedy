@@ -47,6 +47,7 @@ Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğru
 - Sınavdaki 117 sınıflamanın en az 58'i "taslak" kayıt (soruda "Taslak" yazar). Taslakları dışarıda bırakan seçenek önerildi, kullanıcı "Şimdilik kalsın" dedi; kendiliğinden ekleme.
 
 ## Yapılan işler (yeni olan üstte, her iş tek satır)
+- 2026-12-24: Site "apple-design" becerisiyle denetlendi; bulgular `.claude/plan.md` 0. maddede. Site dosyası değişmedi.
 - 2026-12-24: Telefonda tek sıra tip düğmeleri ve altında ölçüt, kırığın önünü kapatan kemiklerin silikleşmesi, dış/iç yan düğmeleri, kırığı kapatmayan Sıfırla, eş anlamlı ve yazım yanlışına dayanıklı arama, klavye. Yayında değil: `claude/brave-thompson-43m2v5` dalında.
 - 2026-12-24: Site "impeccable" becerisiyle denetlendi (13/20); bulgular `.claude/plan.md` 0. maddede. Site dosyası değişmedi.
 - 2026-12-24: Geliştirme araştırması yapıldı, plan yazıldı (`.claude/plan.md`). Site dosyası değişmedi.
