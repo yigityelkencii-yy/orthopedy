@@ -1,4 +1,4 @@
-/* 3B sahne: iskelet, malzeme, ışık, kamera, seçim ve katmanlar. Geometri veri/iskelet.js'ten olduğu gibi okunur. */
+/* 3B sahne: iskelet, malzeme, ışık, kamera, seçim ve katmanlar. Geometri veri/iskelet.json'dan (js/iskelet-ac.js) olduğu gibi okunur. */
 'use strict';
 const hx=h=>new THREE.Color(h).convertSRGBToLinear();
 const sahneEl=$('sahne'), canvas=$('gl');
@@ -61,7 +61,7 @@ function kemikMat(o){
 }
 function decode(D,golge){
   const ac=s=>{ const b=atob(s), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; };
-  const buf=ac(D.b64).buffer, ao=golge?ac(golge):null; let o=0;
+  const buf=D.buf||ac(D.b64).buffer, ao=typeof golge==='string'?ac(golge):golge||null; let o=0;
   const koyu=hx(0x6d4426);
   D.parts.forEach(p=>{
     const q=new Uint16Array(buf,p.po,p.nv*3), pos=new Float32Array(p.nv*3), col=new Float32Array(p.nv*3);
@@ -276,7 +276,7 @@ function* inceltAdim(g,tur,cosA,enAz){   // ara ara durur: büyük ağ birkaç k
 const seciRay=THREE.Mesh.prototype.raycast; function kabaRay(r,h){ const g=this.geometry; this.geometry=this.userData.kabaG; seciRay.call(this,r,h); this.geometry=g; }
 let incelen=null, incelIs=null;
 function incelTik(){ // açılış bitince, kare başına birkaç milisaniye
-  if(!incelen){ if(kur||!document.body.classList.contains('hazir')) return; incelen=[...boneParts(),...ctxMeshes.filter(m=>!m.userData.ana&&(!kaba||m.userData.k==='_kafa'))]; }
+  if(!incelen){ if(kur||yumusakSuren||!document.body.classList.contains('hazir')) return; incelen=[...boneParts(),...ctxMeshes.filter(m=>!m.userData.ana&&(!kaba||m.userData.k==='_kafa'))]; }
   if(!incelen.length&&!incelIs||camTween||strike||fx||LH.active||bas||kal||saat-sonHareket<120) return; const t0=performance.now(), sure=kaba?4:6; let yeni=false;
   while(performance.now()-t0<sure){
     if(!incelIs){ if(!incelen.length) break; const m=incelen.shift(), g=m.geometry; incelIs={m,g,i:inceltAdim(g,kaba?1:2,Math.cos((kaba?12:m.userData.ctx?11:7)*Math.PI/180),m.userData.ctx?.0022:.0011)}; }

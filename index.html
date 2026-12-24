@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="simge/iskelet-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="Kırık İskeleti">
 <link rel="stylesheet" href="css/atlas.css">
-<link rel="preload" href="veri/iskelet.js" as="script" fetchpriority="low">
+<link rel="preload" href="veri/iskelet.json" as="fetch" crossorigin fetchpriority="low">
 </head>
 <body>
 <a class="atla" href="#sayfaGovde">İçeriğe geç</a>
@@ -53,6 +53,7 @@
 </header>
 <main id="alan">
   <section id="sahne" aria-label="3B iskelet">
+    <h1 id="evBas" hidden>Kırık Sınıflandırma İskeleti</h1>
     <canvas id="gl" aria-label="Döndürülebilir 3B iskelet. Ok tuşları döndürür, artı ve eksi yaklaştırır. Aynı içeriğe bölge düğmeleri, arama ve dizinden ulaşılabilir."></canvas>
     <svg id="oklar" aria-hidden="true"></svg>
     <div id="etiketler"></div>
@@ -115,6 +116,7 @@
 <script src="js/karsilastir.js"></script>
 <script src="js/gorsel.js"></script>
 <script src="js/lauge-hansen.js"></script>
+<script src="js/iskelet-ac.js"></script>
 <script src="js/arayuz.js"></script>
 <script src="js/cevrimdisi.js"></script>
 </body>

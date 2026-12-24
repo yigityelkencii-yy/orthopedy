@@ -1,7 +1,7 @@
 // görüntü kalitesi: (1) fare modelin dışında bırakılınca yüzey inceltmesi sürer mi, (2) kısa yavaşlamadan sonra çözünürlük gidip gelmeden yükselir mi
 const {chromium}=require('playwright');const p=process.argv[2]||8766;let hata=0;const yaz=(ok,ad,x)=>{if(!ok)hata++;console.log((ok?'tamam ':'HATA ')+ad+' → '+JSON.stringify(x))};
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-const ac=async()=>{const c=await b.newContext({serviceWorkers:'block',viewport:{width:1000,height:640},deviceScaleFactor:2});const g=await c.newPage();g.on('pageerror',e=>yaz(false,'sayfa hatası',e.message));await g.goto(`http://127.0.0.1:${p}/index.html`);await g.waitForFunction(()=>document.body.classList.contains('hazir'),null,{timeout:60000});await g.evaluate(()=>{renderer.render=()=>{}});return g};
+const ac=async()=>{const c=await b.newContext({serviceWorkers:'block',viewport:{width:1000,height:640},deviceScaleFactor:2});const g=await c.newPage();g.on('pageerror',e=>yaz(false,'sayfa hatası',e.message));await g.goto(`http://127.0.0.1:${p}/index.html`);await g.waitForFunction(()=>document.body.classList.contains('hazir')&&(typeof yumusakSuren==='undefined'||!yumusakSuren),null,{timeout:60000});await g.evaluate(()=>{renderer.render=()=>{}});return g};
 // 1: gerçek fare; bırakma yeri tuval dışındaki bir öğe
 await Promise.all(['üst çubuk','etiket','iptal'].map(async yer=>{const g=await ac();
  const n=await g.evaluate(y=>{const r=canvas.getBoundingClientRect();let a=null;for(let i=2;i<innerWidth&&!a;i+=7)for(let j=2;j<innerHeight;j+=7)if(document.elementFromPoint(i,j)===canvas&&document.elementFromPoint(i+60,j+20)===canvas){a=[i,j];break}

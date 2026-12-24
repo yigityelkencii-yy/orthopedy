@@ -6,7 +6,7 @@ p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,400)));p.on('console',m=>{
 const U='http://127.0.0.1:8766/index.html';const T=async(ad,f)=>{const t=Date.now();try{const r=await f();console.log((r===false?'HATA ':'tamam ')+ad+(r!==true&&r!==undefined&&r!==false?' → '+JSON.stringify(r):'')+' '+(Date.now()-t)+'ms')}catch(e){console.log('HATA '+ad+': '+e.message.split('\n')[0].slice(0,200))}};
 const E=(f,a)=>p.evaluate(f,a), bek=ms=>p.waitForTimeout(ms), H=()=>E(()=>location.hash), git=async h=>{await E(x=>{location.hash=x},h)};p.setDefaultTimeout(9000);
 await p.goto(U+(G==='lh'?'#/lauge-hansen/SER':''));
-if(G!=='webglsiz')await p.waitForFunction(()=>document.body.classList.contains('hazir'),null,{timeout:45000});else await bek(1500);
+if(G!=='webglsiz')await p.waitForFunction(()=>document.body.classList.contains('hazir')&&(typeof yumusakSuren==='undefined'||!yumusakSuren),null,{timeout:45000});else await bek(1500);
 const g={
  async gezinme(){
   await T('klavye / aramayı odaklar',async()=>{await p.keyboard.press('/');return E(()=>document.activeElement.id==='q')});
