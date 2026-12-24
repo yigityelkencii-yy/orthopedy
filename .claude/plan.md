@@ -3,24 +3,9 @@
 Kullanıcının isteğiyle araştırıldı: benzer kaynaklar, sitenin telefon ve masaüstünde denenmesi, hız ölçümü. Kullanıcı hangi işi isterse o yapılır, yayın izni ayrıca sorulur. Biten işi buradan sil.
 Yön: 3B modeller sitenin farkı, ama araştırmalarda 3B'nin tek başına yararı karışık; asıl kazanç alıştırma, geri bildirim ve aralıklı tekrardan geliyor. Yeni efekt yerine bunlara ağırlık ver.
 
-## 0. Impeccable denetimi bulguları (2026-12-24, düzeltilmedi; uzman gerekmez)
-Puan 13/20: erişilebilirlik 2, hız 2, renk düzeni 3, ekran uyumu 3, bütünlük 3 (her biri 4 üzerinden). Becerinin kendi tarayıcısı çalışmadı (izin yok); ölçümler axe-core ve Playwright ile. Yeni olanlar:
-- Bilgisayarda ana sayfadaki kayıt sayıları soluk: karşıtlık 3,06-4,23, gereken 4,5 (`.et i`, `--ortu-soluk`). axe bunu görmez, zemin geçişli olduğu için "belirsiz" der.
-- Klavye odak halkası (`#a98bf0`, `:focus-visible`) beyazda 2,75, sahnede 1,8-2,5; gereken 3. Açık ve koyu zemine ayrı renk.
-- Bozuk `#/kayit/…` adresi uyarısız ana sayfayı açıyor (`uygula`, `js/arayuz.js`).
-- Yazılar iki kat büyütülünce telefonda site adı kesiliyor, "Sıfırla" ve "Sol" ekran dışına taşıyor.
-- Yüksek karşıtlık modunda seçili tip ve Sağ/Sol ayırt edilmiyor (`[aria-pressed=true]`, `forced-colors` kuralı yok).
-- Lauge–Hansen sayfasının sekme başlığı yok; ana sayfada `h1` yok; yol bağlantıları 22 px (telefonda en az 24).
-Önceden bilinip yeniden görülenler: tip düğmeleri, odak kaybı ve 3B'nin klavyeyle dönmemesi (düzeltildi, yayında), açılış süresi (2. maddede).
-
-### Apple tasarım denetimi (2026-12-24, düzeltilmedi; uzman gerekmez)
-Yeni bulgular; benzetilmiş dokunuşla ölçüldü. Yerleri: `panelGec`, `cekBirak`, `pointermove` (`js/arayuz.js`).
-- Panel hızı dikkate almıyor: 24 px'i geçmeyen hızlı savurma geri dönüyor, uzun ama yavaş 30 px sürükleme boy değiştiriyor.
-- Panel hareket ederken tutulunca durmuyor; 8 px oynatınca 19 px sıçrıyor (hedef konumdan başlıyor, görünen yerden değil).
-- Yarım panel 300 px aşağı çekilse de kapanmıyor, geri dönüyor; sınırlarda direnç yok, sert duruyor.
-- Hiçbir düğmede basılı görünüm yok (`:active` kuralı sıfır).
-- Hareket azaltma açıkken panel yumuşak solma yerine birden beliriyor.
-Uygulanmaması önerilen: yarı saydam çubuklar (karşıtlığı düşürür), sistem yazı tipi (kimliği bozar).
+## 0. Denetim düzeltmeleri: YAPILDI (2026-12-24), yayın izni bekliyor
+`claude/project-thread-3og9j5` dalında. Impeccable (13/20) ve Apple denetiminin bulguları ile 2. maddenin ilk iki satırı (hızlı açılış). Yayına alınınca bu bölümü ve o iki satırı sil.
+Kalan: yazılar iki kat büyütülünce telefonda site adı hâlâ üç nokta ile kısalıyor (yer yok). Uygulanmaması önerilen: yarı saydam çubuklar (karşıtlığı düşürür), sistem yazı tipi (kimliği bozar).
 
 ## 2. Hızlı açılış ve sağlamlık (uzman gerekmez)
 - Yavaş telefon benzetiminde model 6,8 → 3,1 sn (denendi). İki parça: iskelet dosyasını sırayı bozmadan sıkıştırmak (gzip 2570 → 1392 KB) ve ana sayfada gizli olan bağ/kas/kıkırdağı (`buildKnee`, yaklaşık 2,5 sn) sonra kurmak. Örnek: `ornekler/iskelet-sikistir.js`, `ornekler/hizli-acilis.patch` (ölçüm satırları `__m` atılacak; yollar deneme klasörüne göre). Şekiller bire bir aynı çıktı (306 ağ, 2299 parça).
