@@ -13,6 +13,15 @@ Puan 13/20: erişilebilirlik 2, hız 2, renk düzeni 3, ekran uyumu 3, bütünl�
 - Lauge–Hansen sayfasının sekme başlığı yok; ana sayfada `h1` yok; yol bağlantıları 22 px (telefonda en az 24).
 Önceden bilinip yeniden görülenler: tip düğmeleri, odak kaybı ve 3B'nin klavyeyle dönmemesi (1. işte düzeltildi), açılış süresi (2. maddede).
 
+### Apple tasarım denetimi (2026-12-24, düzeltilmedi; uzman gerekmez)
+Yeni bulgular; benzetilmiş dokunuşla ölçüldü, `claude/brave-thompson-43m2v5` dalında da duruyor. Yerleri: `panelGec`, `cekBirak`, `pointermove` (`js/arayuz.js`).
+- Panel hızı dikkate almıyor: 24 px'i geçmeyen hızlı savurma geri dönüyor, uzun ama yavaş 30 px sürükleme boy değiştiriyor.
+- Panel hareket ederken tutulunca durmuyor; 8 px oynatınca 19 px sıçrıyor (hedef konumdan başlıyor, görünen yerden değil).
+- Yarım panel 300 px aşağı çekilse de kapanmıyor, geri dönüyor; sınırlarda direnç yok, sert duruyor.
+- Hiçbir düğmede basılı görünüm yok (`:active` kuralı sıfır).
+- Hareket azaltma açıkken panel yumuşak solma yerine birden beliriyor.
+Uygulanmaması önerilen: yarı saydam çubuklar (karşıtlığı düşürür), sistem yazı tipi (kimliği bozar).
+
 ## 1. Telefonda okuma, temiz 3B görünüş, arama: YAPILDI (2026-12-24), yayın izni bekliyor
 `claude/brave-thompson-43m2v5` dalında. Yayına alınınca bu bölümü sil. Uzmana gösterilecek tek şey: arama eş anlamlıları (`ARA_ES`, `js/veri.js`; yalnız aramada kullanılır, ekranda yazmaz).
 
