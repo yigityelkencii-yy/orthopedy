@@ -1,0 +1,44 @@
+# Geliştirme planı (2026-12-24)
+
+Kullanıcının isteğiyle araştırıldı: benzer kaynaklar, sitenin telefon ve masaüstünde denenmesi, hız ölçümü. Hiçbiri yapılmadı; kullanıcı hangi işi isterse o yapılır, yayın izni ayrıca sorulur. Biten işi buradan sil.
+Yön: 3B modeller sitenin farkı, ama araştırmalarda 3B'nin tek başına yararı karışık; asıl kazanç alıştırma, geri bildirim ve aralıklı tekrardan geliyor. Yeni efekt yerine bunlara ağırlık ver.
+
+## 1. Telefonda okuma, temiz 3B görünüş, arama (uzman gerekmez)
+- Telefonda tip düğmeleri (`.tk`, `css/atlas.css`) yapışkan ve çok uzun: altında ortanca 145 px metin kalıyor, 128 kaydın 40'ında 100 px'ten az. Tek satır kaydırmalı şerit yap; altına seçilen tipin kendi tablo satırını aynen koy (`tipSerit`, `js/arayuz.js`).
+- Tip açıkken Ön/Arka/Sağ/Sol dünya eksenine göre bakıyor, araya başka kemik giriyor (Sol'da 125 tipin 35'inde kırığın yarıdan çoğu kapalı; Evans–Jensen + Sol: yalnız kemik duvarı). Engelleyen uzak kemikleri soldur (`TK.soluk/gizle/yalniz` var). Telefonda da görünüş düğmesi. "Sıfırla" kırığı da kapatıyor: kamera ile kırığı ayır. "Sağ/Sol" hem taraf hem yön anlamında.
+- Arama (`ara`, `js/veri.js`): "distal radius kırığı" önce ulna taslağını getiriyor; bilek, bimalleolar, trimalleolar, boksör, 23C, schazker, galeazi, lis frank sonuç vermiyor. Eş anlamlı listesini uzmana göster.
+- 3B'si olan 128 kaydın 70'inde "Taslak" yazısı "3B" işaretini gizliyor (`satir`).
+- Klavye: kayıt açılınca odak kayboluyor; 3B klavyeyle dönmüyor.
+
+## 2. Hızlı açılış ve sağlamlık (uzman gerekmez)
+- Yavaş telefon benzetiminde model 6,8 → 3,1 sn (denendi). İki parça: iskelet dosyasını sırayı bozmadan sıkıştırmak (gzip 2570 → 1392 KB) ve ana sayfada gizli olan bağ/kas/kıkırdağı (`buildKnee`, yaklaşık 2,5 sn) sonra kurmak. Örnek: `ornekler/iskelet-sikistir.js`, `ornekler/hizli-acilis.patch` (ölçüm satırları `__m` atılacak; yollar deneme klasörüne göre). Şekiller bire bir aynı çıktı (306 ağ, 2299 parça).
+- Tuzak: köşe sırasını değiştiren sıkıştırma (meshopt reorder) bağları 3 mm'ye kadar kaydırır, kırıkları değiştirir; kullanma. Dosya adı `.json` olmalı (`sw.js` bulsun). `araclar/*.py` `iskelet.js` okur, kaynağı sakla. Doğrudan Lauge–Hansen adreslerini dene.
+- Not sessizce kaybolabiliyor: yazma başarısız olsa da kaydedilmiş görünür (`store.put`, `js/veri.js`). Uyarı ver, `navigator.storage.persist()` iste, yedeği dosya olarak indir.
+- Protez tiplerinde bellek 635 MB'ye çıkıyor (`TKemik.onbellek`, `js/tip-kirik.js`); son 1-2 kaydı tut.
+- iPhone: ses `interrupted` durumundan dönmüyor (`audioReady`); not alanı 15 px, yedek kutusu 13 px (Safari 16 px altında yakınlaşır).
+- Yayından önce otomatik deneme (GitHub Actions). Önce: denemeler hata bulunca sıfırdan farklı kodla çıkmalı. `iz.js` ağ inceltmesi bitmeden ölçüyor olabilir (`sonHareket=-1e9` gerekli), 3B işlerinden önce düzelt.
+
+## 3. Çalışma düzeni (uzman gerekmez; yalnız var olan metin kullanılır)
+- Şu an yalnız bölge başına son 50 doğru/yanlış saklanıyor; sayfa yenilenince süren sınav ve yanlış listesi gidiyor (`js/sinav.js`).
+- Tip başına kayıt, kalıcı "Yanlışlarım", yarım sınavı sürdürme, "Bugün tekrar et" (aralıklı tekrar; yalnız zorları sorma), bölge ilerlemesi; hepsi yedeğe girsin.
+- Kemik, bölge ya da kayıttan sınav başlatma; metinden tipe ve tipten metne sorular; a-e seçmeli ve UEGS gibi doğru/yanlış/bilmiyorum biçimi.
+- Hata: çok bölgeli AO/OTA kayıtları yalnız femurda çizilip bütün bölgelerin puanını etkiliyor.
+
+## 4. Röntgen görünümü (uzman görünüşe bakmalı)
+Var olan modellerden ön-arka ve yan röntgen benzeri görüntü; çalıştığı denendi (`ornekler/rontgen.js`: Garden III, Gartland–Werley II, Schatzker II). Yan görünüşte yalnız ilgili kemikler, Schatzker II'deki küçük izler, gerçek telefonda deneme. "Temsilî, gerçek röntgen değildir" yazmalı.
+
+## 5. Eksik 3B: göğüs-bel omurgası (uzman şekilleri onaylamalı)
+Torakal ve lomber kırıkların hiçbirinde 3B yok: AO Spine torakolomber, Denis, Magerl, OF. Sonra Ada–Miller, Allen–Ferguson, akromiyoklaviküler çıkık (Allman/Rockwood kaydını önce kontrol et).
+
+## 6. Bulunabilirlik ve öğretmen araçları
+Google bütün siteyi tek sayfa görüyor; yayın sırasında her kayda düz sayfa ve site haritası üretilebilir (metin aynen; 97 taslak ve 148 yalnız liste kaydı kullanıcı onaylamadan dizine girmesin; Search Console kullanıcının hesabını ister). Karşılaştırmayı resim olarak indirme, tam ekran sunum, her kayıtta paylaşma düğmesi. Menüdeki "İçerik durumu ve iş kuyruğu" herkese görünüyor.
+
+## Uzmanla birlikte (içerik gerekir, kendiliğinden yapma)
+- "Hangi tip?" soru soru yönlendirme: asetabulum ve omurga için küçük çalışmalarda isabeti artırdı (PMID 30229234, 32875857). 3-5 sınıflamayla başla.
+- Gerçek röntgenle alıştırma: en güçlü kanıt burada (PMID 41484022, 21512374). Kullanılabilir küme: GRAZPEDWRI-DX, çocuk el bileği, CC BY 4.0 (PMC9122976); etiketleri uzman denetlemeli. MURA ve Radiopaedia görsellerini alma.
+- Sınıflamanın güvenilirliği notu; her kayıtta inceleyen uzman, tarih, hata bildir.
+- AO çizimleri ve Orthobullets metni izinsiz kullanılamaz; kendi modelimiz ve kendi sözümüz.
+- Benzeri: Fracture 3D (İngilizce/Almanca uygulama, son güncellemesi 2018 görünüyor). "Dünyada tek" deme.
+
+## Gereksiz bulunanlar
+three.js sürüm yükseltme (büyük, riskli, kazancı az), ek gölge efekti.
