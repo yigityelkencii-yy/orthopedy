@@ -3,6 +3,16 @@
 Kullanıcının isteğiyle araştırıldı: benzer kaynaklar, sitenin telefon ve masaüstünde denenmesi, hız ölçümü. Kullanıcı hangi işi isterse o yapılır, yayın izni ayrıca sorulur. Biten işi buradan sil.
 Yön: 3B modeller sitenin farkı, ama araştırmalarda 3B'nin tek başına yararı karışık; asıl kazanç alıştırma, geri bildirim ve aralıklı tekrardan geliyor. Yeni efekt yerine bunlara ağırlık ver.
 
+## 0. Impeccable denetimi bulguları (2026-12-24, düzeltilmedi; uzman gerekmez)
+Puan 13/20: erişilebilirlik 2, hız 2, renk düzeni 3, ekran uyumu 3, bütünlük 3 (her biri 4 üzerinden). Becerinin kendi tarayıcısı çalışmadı (izin yok); ölçümler axe-core ve Playwright ile. Yeni olanlar:
+- Bilgisayarda ana sayfadaki kayıt sayıları soluk: karşıtlık 3,06-4,23, gereken 4,5 (`.et i`, `--ortu-soluk`). axe bunu görmez, zemin geçişli olduğu için "belirsiz" der.
+- Klavye odak halkası (`#a98bf0`, `:focus-visible`) beyazda 2,75, sahnede 1,8-2,5; gereken 3. Açık ve koyu zemine ayrı renk.
+- Bozuk `#/kayit/…` adresi uyarısız ana sayfayı açıyor (`uygula`, `js/arayuz.js`).
+- Yazılar iki kat büyütülünce telefonda site adı kesiliyor, "Sıfırla" ve "Sol" ekran dışına taşıyor.
+- Yüksek karşıtlık modunda seçili tip ve Sağ/Sol ayırt edilmiyor (`[aria-pressed=true]`, `forced-colors` kuralı yok).
+- Lauge–Hansen sayfasının sekme başlığı yok; ana sayfada `h1` yok; yol bağlantıları 22 px (telefonda en az 24).
+Önceden bilinip yeniden görülenler: tip düğmeleri, odak kaybı ve 3B'nin klavyeyle dönmemesi (1. işte düzeltildi), açılış süresi (2. maddede).
+
 ## 1. Telefonda okuma, temiz 3B görünüş, arama: YAPILDI (2026-12-24), yayın izni bekliyor
 `claude/brave-thompson-43m2v5` dalında. Yayına alınınca bu bölümü sil. Uzmana gösterilecek tek şey: arama eş anlamlıları (`ARA_ES`, `js/veri.js`; yalnız aramada kullanılır, ekranda yazmaz).
 
