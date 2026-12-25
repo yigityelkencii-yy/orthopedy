@@ -145,11 +145,11 @@ function recOku(m,o,k){
   m.append(el('h2','','Değerlendirme'),dl,el('h2','','Kaynaklar'),kaynakListe(r.sources,true));
   m.append(el('p','acik','Kaynak durumu: '+r.source_status+'. 3B gösterim: '+r.visualization_status+'. Son kontrol: '+r.last_verified+'.'));
 }
-const refBag=id=>{ const S=A.kaynaklar[id], a=el('a','ref',id); if(S){ if(S.url){ a.href=S.url; a.target='_blank'; a.rel='noopener'; } a.title=S.author+(S.year?' ('+S.year+')':'')+'. '+S.title; } return a; };
+const refBag=id=>{ const S=A.kaynaklar[id], a=el('a','ref',id); if(S){ if(S.url){ a.href=S.url; a.target='_blank'; a.rel='noopener'; } a.title=(S.author?S.author+(S.year?' ('+S.year+')':'')+'. ':'')+S.title; } return a; };
 function kaynakListe(ids,uzun){ const ol=el('ol','kaynak'); ids.forEach(id=>{ const S=A.kaynaklar[id]; if(!S) return; const li=el('li'); li.append(el('b','',id),' ');
-    li.append(uzun?S.author+(S.year?' ('+S.year+')':'')+'. '+S.title+(S.journal?'. '+S.journal:'')+'. ':S.title+'. '); if(uzun){ if(S.doi) li.append('DOI '+S.doi+'. '); if(S.pmid) li.append('PMID '+S.pmid+'. '); if(S.pmc) li.append(S.pmc+'. '); }
+    li.append(uzun?(S.author?S.author+(S.year?' ('+S.year+')':'')+'. ':'')+S.title+(S.journal?'. '+S.journal:'')+'. ':S.title+'. '); if(uzun){ if(S.doi) li.append('DOI '+S.doi+'. '); if(S.pmid) li.append('PMID '+S.pmid+'. '); if(S.pmc) li.append(S.pmc+'. '); }
     if(S.url){ const a=bag(S.url,'','Kaynağı aç'); a.target='_blank'; a.rel='noopener'; li.append(a); }
-    li.append(el('small','',(uzun?'Erişim: '+A.erisim+'. Düzey: ':'')+S.erisim+'. '+(uzun?'Desteklediği: ':'')+S.destek)); ol.append(li); }); return ol; }
+    li.append(el('small','',(uzun?'Erişim: '+(S.erisim_tarihi||A.erisim)+'. Düzey: ':'')+S.erisim+'. '+(uzun?'Desteklediği: ':'')+S.destek)); ol.append(li); }); return ol; }
 const REF=/\[((?:[KE]\d+)(?:\s*[–\-,;]\s*[KE]?\d+)*)\]/g;
 function clsOku(m,o){
   const e=o.cls; const es=o.esad.filter(x=>sade(x)!==o.a1); if(es.length) m.append(el('p','esad','Eş ad: '+es.join(', ')));
