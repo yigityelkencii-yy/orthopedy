@@ -44,10 +44,12 @@ Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğru
 - Geliştirme planı `.claude/plan.md` içinde (işler ve uzmanla yapılacaklar). Kullanıcı bir işi seçince oradan başla; seçmediğini kendiliğinden yapma.
 - Uzmana gösterilecek: arama eş anlamlıları (`ARA_ES`, `js/veri.js`; yalnız aramada kullanılır, ekranda yazmaz).
 - Uzmanın metin notları: kullanıcı getirecek. Önceki 302 maddelik karşılaştırmanın ayrıntısı `claude/blissful-goodall-tnw5em` dalında, `devir/` içinde (`DEVAM.md`den başla). 12'si uygulandı: 01-13, 02-17, 07-5, 08-7, 08-15, 09-3, 10-15, 10-17, 11-6, 12-25, 13-4, 13-14. Kalanları kendiliğinden uygulama. `devir/` klasörünü `main`e alma.
+- ChatGPT denetimi: kullanıcıdan güncel `CLASSIFICATION_3B.json` ya da `Ortopedi_Ozel_Isimli_Siniflamalar.docx` istendi. Gelirse siteyle karşılaştırılıp fark listesi çıkarılır; metin yalnız madde madde onayla değişir. Oradaki "doğrulandı" sözü yapay zekâ çıktısıdır, kaynak yerine geçmez.
 - iPhone: kullanıcı "her şey normal" dedi (madde, model ve iOS sürümü belirtmedi; PR 2, 3, 4 yayından önceki sürüm). Kodda görülen, telefonda doğrulanmamış iki şüphe: arama ya da kilitten sonra ses susabilir (`audioReady`, `js/kirik.js`, yalnız `suspended` durumuna bakıyor); not alanı 15 px olduğu için Safari yakınlaşabilir (`.form`, `css/atlas.css`).
 - Sınavdaki 117 sınıflamanın en az 58'i "taslak" kayıt (soruda "Taslak" yazar). Taslakları dışarıda bırakan seçenek önerildi, kullanıcı "Şimdilik kalsın" dedi; kendiliğinden ekleme.
 
 ## Yapılan işler (yeni olan üstte, her iş tek satır)
+- 2026-12-25: Site incelendi (son sürüm yayında, açılan sayfalarda hata yok). Kullanıcının ChatGPT'de yürüttüğü sınıflama denetiminin paylaşılan özeti okundu (Pauwels'ten AO/OTA 32'ye); ayrıntı özetinde değil, oradaki Word ve JSON dosyalarında. Site dosyası değişmedi.
 - 2026-12-24: Denetim düzeltmeleri: savrulan, tutulan ve aşağı çekilince kapanan telefon paneli, basılı düğme görünümü, okunur sayılar ve odak çerçevesi, bozuk bağlantı uyarısı, hızlı açılış (benzetimde yaklaşık 10 → 6 sn). Yayında (PR #5). Gerçek telefonda denenmedi.
 - 2026-12-24: Site "apple-design" becerisiyle denetlendi; bulgular PR #5 ile düzeltildi. Site dosyası değişmedi.
 - 2026-12-24: Telefonda tek sıra tip düğmeleri ve altında ölçüt, kırığın önünü kapatan kemiklerin silikleşmesi, dış/iç yan düğmeleri, kırığı kapatmayan Sıfırla, eş anlamlı ve yazım yanlışına dayanıklı arama, klavyeyle 3B. Yayında. Gerçek telefonda denenmedi.
