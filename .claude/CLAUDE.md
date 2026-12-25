@@ -49,6 +49,7 @@ Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğru
 - Sınavdaki 117 sınıflamanın en az 58'i "taslak" kayıt (soruda "Taslak" yazar). Taslakları dışarıda bırakan seçenek önerildi, kullanıcı "Şimdilik kalsın" dedi; kendiliğinden ekleme.
 
 ## Yapılan işler (yeni olan üstte, her iş tek satır)
+- 2026-12-25: Kullanıcının ikinci ChatGPT sohbeti (el bileği 3B denemesi) okundu. Kaynağı sitedekiyle aynı (BodyParts3D); üçgen sayısı radius ve ulnada sitede biraz fazla, skafoid ve lunatumda az. Sitede skafoidin birkaç köşesi lunatumun içinde (sağda 7, solda 2; 352'de); düzeltilmedi. Site dosyası değişmedi.
 - 2026-12-25: Site incelendi (son sürüm yayında, açılan sayfalarda hata yok). Kullanıcının ChatGPT'de yürüttüğü sınıflama denetiminin paylaşılan özeti okundu (Pauwels'ten AO/OTA 32'ye); ayrıntı özetinde değil, oradaki Word ve JSON dosyalarında. Site dosyası değişmedi.
 - 2026-12-24: Denetim düzeltmeleri: savrulan, tutulan ve aşağı çekilince kapanan telefon paneli, basılı düğme görünümü, okunur sayılar ve odak çerçevesi, bozuk bağlantı uyarısı, hızlı açılış (benzetimde yaklaşık 10 → 6 sn). Yayında (PR #5). Gerçek telefonda denenmedi.
 - 2026-12-24: Site "apple-design" becerisiyle denetlendi; bulgular PR #5 ile düzeltildi. Site dosyası değişmedi.
