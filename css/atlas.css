@@ -270,7 +270,7 @@ dialog h2{font-size:22px;font-weight:700;margin-bottom:8px}dialog textarea{heigh
 #alan #sahne.sn-bekle #gl{opacity:0}#alan #sahne:has(#snPerde) #gl{transition-duration:.15s}
 @media (hover:none){.sn-s kbd{display:none}}
 @media (max-width:559px),(max-width:859px) and (min-height:521px){
-  #ad{white-space:normal;font-size:14.5px;line-height:1.2}.sn h1{font-size:20px}.sn-q{font-size:16px;margin-bottom:10px}.sn-s button{min-height:46px;padding:6px 12px}.sn-s.kisa button{justify-content:center;padding:6px 8px}.sn-s.kisa kbd{display:none}.sn-b{grid-template-columns:1fr 1fr}.sn-b button{padding:9px 10px;gap:9px}
+  #ad{white-space:normal;font-size:14.5px;line-height:1.2}.sn h1{font-size:20px}.sn-q{font-size:16px;margin-bottom:10px}.sn-s button{min-height:46px;padding:6px 12px}.sn-s.kisa button{justify-content:center;padding:6px 8px}.sn-s.kisa kbd{display:none}.sn-b{grid-template-columns:repeat(2,minmax(0,1fr))}.sn-b button{overflow-wrap:anywhere}.sn-b button{padding:9px 10px;gap:9px}
   .sn-ayak{padding:10px 0 var(--alt)}.sn-ayak .dg{min-height:44px;padding:0 13px}.sn .sec button{min-height:44px;padding:0 18px}.sn-r h2{font-size:18px}#snPerde{inset:0 0 58% 0}
 }
 @media (min-width:560px) and (max-width:959px) and (max-height:520px){.sn h1{font-size:20px}.sn-ayak{padding:8px 0}.sn-ayak .dg,.sn .sec button{min-height:44px}}
@@ -310,6 +310,13 @@ dialog h2{font-size:22px;font-weight:700;margin-bottom:8px}dialog textarea{heigh
   #yeniSurum{left:var(--sol);bottom:64px}#yeniSurum .dg,#menu>button{min-height:44px}[data-sayfa=genis] #yeniSurum{bottom:12px}body:has(#yeniSurum:not([hidden])) #fxnote{bottom:128px}
 }
 @media (min-width:660px) and (max-width:959px) and (max-height:520px){[data-sayfa=acik].tipli #arac .bg{display:flex!important}.yan{display:none}#arac .bg button{min-width:36px}[data-sayfa=acik].tipli #arac button{padding:0 clamp(5px,calc((100vw - 580px)/24),10px)}}
+/* alçak geniş ekran (yatay telefon, basık pencere): 20 bölge etiketi sığmaz, ana sayfada altta tek sıra şerit olur; js/sahne.js alcak() ile aynı kalmalı */
+@media (min-width:860px) and (max-height:599px),(min-width:560px) and (max-height:520px){
+  [data-sayfa=kapali] #oklar,[data-sayfa=kapali] .et{display:none!important}
+  #serit{display:flex;position:absolute;left:0;right:0;bottom:0;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px var(--sag,20px) 10px var(--sol,20px);-webkit-mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 30px),transparent);mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 30px),transparent)}#serit:empty{display:none}#serit::-webkit-scrollbar{display:none}
+  #serit .cip{flex:none;background:var(--kagit);min-height:40px;border-radius:20px}
+  [data-sayfa=kapali] #arac{bottom:62px}[data-sayfa=kapali] #kat{bottom:112px;max-height:calc(100% - 120px)}[data-sayfa=kapali] :is(#fxnote,#yeniSurum){bottom:116px}
+}
 /* dar telefonlar: başlık iki satırda, görünüm çubuğu ekranın içinde kalır */
 @media (max-width:379px){#ad{font-size:13px;font-stretch:100%}.ub{padding:0 7px;font-size:14px}}
 @media (max-width:319px){#ust{padding-left:10px;padding-right:10px;column-gap:4px}#ad{font-size:11.5px}.ub{padding:0 5px;font-size:13px}#arac{font-size:12.5px;padding:3px}#arac .bg{margin-right:1px;padding-right:1px}#arac button{padding:0 4px}}

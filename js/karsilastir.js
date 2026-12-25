@@ -77,7 +77,7 @@ function tipSec(i,n){ const k=i?'b':'a', q=i?'a':'b', g=P.L[n]; if(g===P[q]) P[q
 const anahtar=i=>{ const g=i?P.b:P.a; return [P.o.id,g.kod,g.i,D.taraf==='L'?'L':'R'].join('|'); };
 const nesneler=()=>[...parts,...ctxMeshes];
 /* kayıt sayfasındaki sahne ayarı (js/arayuz.js sahneEsle) */
-function sahneKur(){ const y=P.o.yapilar[0]; sahneBolge=BOLGE_OF[y]; SELX.k=SID[y]?y:null; SELX.side=D.taraf==='L'?'L':'R'; SELX.ek=null; SELX.mode=SELX.k&&IC.has(y)?'saydam':'yok'; if(LAY.kesit!=='yok') LAY.kesit='yok'; applyLayers(); }
+function sahneKur(){ const y=P.o.yapilar[0]; sahneBolge=SAHNE_OF[y]; SELX.k=SID[y]?y:null; SELX.side=D.taraf==='L'?'L':'R'; SELX.ek=null; SELX.mode=SELX.k&&IC.has(y)?'saydam':'yok'; if(LAY.kesit!=='yok') LAY.kesit='yok'; applyLayers(); }
 function birini(i){
   const g=i?P.b:P.a; tkGoster(g.T,SELX.side); fx.p=1; poseFx(1);
   const y={ad:anahtar(i),fx,tk:{acik:TK.acik,etiket:TK.etiket,soluk:TK.soluk,gizle:TK.gizle,yalniz:TK.yalniz},tm:fx.tm.map(({m})=>({m,p:m.position.clone(),q:m.quaternion.clone()}))};

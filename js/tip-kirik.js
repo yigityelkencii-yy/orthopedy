@@ -170,7 +170,7 @@ const tkBak=(T,taraf)=>{ const L=taraf==='L', c=new THREE.Vector3(...T.odak).div
 function tkOdak(T,taraf,bakis){ const {c,d}=tkBak(T,taraf), r=T.cap/1000; flyTo(c,c.clone().addScaledVector(bakis||d,Math.max(.12,uzaklik(r,r)+r*.3))); }
 /* tipin kendi yönü dışında bakılınca kırığın önüne giren kemikler silikleşir. Kol kırıklarında arkadaki gövde ve bacaklar da çekilir.
    Tipin kendi yönündeki görünüş tanımda verildiği gibi kalır; kırılan ya da tipte yer değiştiren kemiklere dokunulmaz */
-const KOLDA=new Set(kemikOf(['kol-dirsek','onkol','el'])), _perde=new THREE.Raycaster();
+const KOLDA=new Set(kemikOf(['humerus','onkol','el'])), _perde=new THREE.Raycaster();
 function tkPerde(poz){
   const T=TK.acik; if(!T||!fx||fx.tk!==T||D.sayfa!=='kayit'&&D.sayfa!=='sinav') return; const yan=SELX.side==='L'?'L':'R', {c,d}=tkBak(T,yan), y=poz.clone().sub(c).normalize(), g=new Map();
   if(y.angleTo(d)>.2){ const hepsi=[...boneParts(),...ctxMeshes].filter(m=>!fx.meshes.has(m)&&!fx.tm.some(t=>t.m===m));

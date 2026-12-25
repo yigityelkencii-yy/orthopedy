@@ -200,22 +200,38 @@ function validate(){
   return issues;
 }
 
-/* ---------- bölge haritası: hekimin aradığı eklem/segment sırası ---------- */
+/* ---------- bölge haritası: hekimin aradığı eklem/segment sırası (adlar kullanıcı kararı; “kol” sözcüğü kullanılmaz) ---------- */
 const BOLGELER=[
- {id:'omuz',ad:'Omuz',k:['klavikula','skapula','proksimal-humerus'],yum:'omuz',kol:'sol',capa:'proksimal-humerus'},
- {id:'kol-dirsek',ad:'Kol ve dirsek',k:['humerus-saft','distal-humerus','radius-basi','olekranon'],kol:'sol',capa:'distal-humerus'},
+ {id:'omuz',ad:'Omuz',k:['klavikula','skapula'],yum:'omuz',kol:'sol',capa:'klavikula'},
+ {id:'proksimal-humerus',ad:'Proksimal humerus',k:['proksimal-humerus'],kol:'sol',capa:'proksimal-humerus'},
+ {id:'humerus-saft',ad:'Humerus şaftı',k:['humerus-saft'],kol:'sol',capa:'humerus-saft'},
+ {id:'distal-humerus',ad:'Distal humerus',k:['distal-humerus'],kol:'sol',capa:'distal-humerus'},
+ {id:'dirsek',ad:'Dirsek',k:['radius-basi','olekranon'],kol:'sol',capa:'radius-basi'},
  {id:'onkol',ad:'Önkol',k:['radius-saft','ulna-saft'],kol:'sol',capa:'radius-saft'},
- {id:'el',ad:'El bileği ve el',k:['distal-radius','distal-ulna','skafoid','karpal','metakarp','el-falanks'],kol:'sol',capa:'metakarp'},
+ {id:'el-bilegi',ad:'El bileği',k:['distal-radius','distal-ulna','skafoid','karpal'],kol:'sol',capa:'distal-radius'},
+ {id:'metakarp',ad:'Metakarplar',k:['metakarp'],kol:'sol',capa:'metakarp'},
+ {id:'el-falanks',ad:'El falanksları',k:['el-falanks'],kol:'sol',capa:'el-falanks'},
  {id:'omurga',ad:'Omurga',k:['ust-servikal','subaksiyel-servikal','torakal','lomber'],kol:'sag',capa:'torakal'},
- {id:'pelvis-kalca',ad:'Pelvis ve kalça',k:['pelvis','sakrum','asetabulum','femur-basi','femur-boynu','intertrokanterik','subtrokanterik'],kol:'sag',capa:'asetabulum'},
- {id:'uyluk-diz',ad:'Uyluk ve diz',k:['femur-saft','distal-femur','patella','tibia-plato'],yum:'diz',kol:'sag',capa:'distal-femur'},
- {id:'bacak',ad:'Bacak',k:['tibia-saft','fibula'],kol:'sag',capa:'tibia-saft'},
- {id:'ayak',ad:'Ayak bileği ve ayak',k:['distal-tibia','malleol','talus','kalkaneus','orta-ayak','metatars','ayak-falanks'],yum:'ayak',kol:'sag',capa:'talus'},
+ {id:'pelvis',ad:'Pelvis ve asetabulum',k:['pelvis','sakrum','asetabulum'],kol:'sag',capa:'pelvis'},
+ {id:'proksimal-femur',ad:'Proksimal femur',k:['femur-basi','femur-boynu','intertrokanterik','subtrokanterik'],kol:'sag',capa:'intertrokanterik'},
+ {id:'femur-saft',ad:'Femur şaftı',k:['femur-saft'],kol:'sag',capa:'femur-saft'},
+ {id:'distal-femur',ad:'Distal femur',k:['distal-femur'],kol:'sag',capa:'distal-femur'},
+ {id:'diz',ad:'Diz',k:['patella','tibia-plato'],yum:'diz',kol:'sag',capa:'tibia-plato'},
+ {id:'kruris',ad:'Kruris',k:['tibia-saft','fibula'],kol:'sag',capa:'tibia-saft'},
+ {id:'ayak-bilegi',ad:'Ayak bileği',k:['distal-tibia','malleol'],yum:'ayak',kol:'sag',capa:'malleol'},
+ {id:'tarsal',ad:'Tarsal kemikler',k:['talus','kalkaneus','orta-ayak'],kol:'sag',capa:'orta-ayak'},
+ {id:'metatars',ad:'Metatarslar',k:['metatars'],kol:'sag',capa:'metatars'},
+ {id:'ayak-falanks',ad:'Ayak falanksları',k:['ayak-falanks'],kol:'sag',capa:'ayak-falanks'},
  {id:'genel',ad:'Genel',k:['genel'],aciklama:'Bölgeye özgü olmayan travma sınıflamaları, skorlar ve kaynak listeleri'}
 ];
+/* eski bölge adresleri açılmaya devam eder */
+const ESKI_BOLGE={'kol-dirsek':'dirsek',el:'el-bilegi','pelvis-kalca':'pelvis','uyluk-diz':'diz',bacak:'kruris',ayak:'ayak-bilegi'};
+/* 3B sahne komşuluğu: hangi kemiklerin çekileceği ve komşu etiketleri buradan gelir; ekranda yazmaz, bölge adlarından bağımsızdır */
+const SAHNE_B={omuz:['klavikula','skapula','proksimal-humerus'],humerus:['humerus-saft','distal-humerus','radius-basi','olekranon'],onkol:['radius-saft','ulna-saft'],el:['distal-radius','distal-ulna','skafoid','karpal','metakarp','el-falanks'],omurga:['ust-servikal','subaksiyel-servikal','torakal','lomber'],pelvis:['pelvis','sakrum','asetabulum','femur-basi','femur-boynu','intertrokanterik','subtrokanterik'],diz:['femur-saft','distal-femur','patella','tibia-plato'],kruris:['tibia-saft','fibula'],ayak:['distal-tibia','malleol','talus','kalkaneus','orta-ayak','metatars','ayak-falanks'],genel:['genel']};
 const GK={'Diz yumuşak doku (şematik)':'diz','Omuz yumuşak doku (şematik)':'omuz','Ayak bileği bağları (şematik)':'ayak'};
 const BOLGE={}, BOLGE_OF={};
-BOLGELER.forEach(b=>{ BOLGE[b.id]=b; b.yumusak=b.yum?A.yapilar.filter(s=>GK[s.grup]===b.yum).map(s=>s.id):[]; [...b.k,...b.yumusak].forEach(k=>BOLGE_OF[k]=b.id); });
+BOLGELER.forEach(b=>{ BOLGE[b.id]=b; b.yumusak=b.yum?A.yapilar.filter(s=>GK[s.grup]===b.yum).map(s=>s.id):[]; b.tek=b.k.length===1&&!b.yumusak.length; [...b.k,...b.yumusak].forEach(k=>BOLGE_OF[k]=b.id); });
+const SAHNE_OF={}; Object.entries(SAHNE_B).forEach(([s,l])=>l.forEach(k=>SAHNE_OF[k]=s)); A.yapilar.forEach(y=>{ if(GK[y.grup]) SAHNE_OF[y.id]=GK[y.grup]; });
 
 /* ---------- birleşik kayıt listesi ---------- */
 const KUNYE=/^\[?([KE]\d+)\]?\s+(\S[\s\S]{20,})$/; // “K31 Jensen JS. …” ve “[K94] Rorabeck CH. …” biçimindeki kaynakça satırı
@@ -241,11 +257,13 @@ const KAYIT=[], KAYIT_ID={}, KAYIT_REC={}, KAYIT_CLS={};
     const p=kap.querySelector('p'); o.ozet=(p?p.textContent:'').replace(/\s+/g,' ').trim();
     ek(o); KAYIT_CLS[i]=o;
   });
-  KAYIT.forEach(o=>{ o.bolgeler=[...new Set(o.yapilar.map(k=>BOLGE_OF[k]).filter(Boolean))];
+  const ESKI_AD=new Set(['Omuz kuşağı','Skapulohumeral bölge','Kol ve dirsek','Önkol','El bileği ve el','Pelvis ve kalça','Uyluk ve diz','Ayak bileği ve ayak']);   // kitapçığın bölüm adı yerine sitenin bölge adı yazılır
+  KAYIT.forEach(o=>{ o.bolgeler=[...new Set(o.yapilar.map(k=>BOLGE_OF[k]).filter(Boolean))]; if(ESKI_AD.has(o.cins)) o.cins=o.bolgeler.map(b=>BOLGE[b].ad).join(', ');
     o.a1=sade(o.ad); o.a2=o.esad.map(sade); o.a3=sade([o.kod.join(' '),o.yapilar.map(k=>RINFO[k].name).join(' '),o.bolgeler.map(b=>BOLGE[b].ad).join(' ')].join(' ')); o.a4=sade(o.govde); });
 }
-/* taslak ve içerik bekleyen kayıtlar listelerde de açıkça işaretlenir */
-const uyari=o=>{ const [t,c]=o.durum; if(!t||c==='ok') return null; if(/^taslak/.test(t)) return 'Taslak'; if(/^yalnız ad/.test(t)) return 'Yalnız ad'; if(/^liste/.test(t)) return 'Kısa özet'; if(/^lezyon/.test(t)) return 'Lezyon adı'; return null; };
+/* yalnız adı bulunan ve sınıflama olmayan kayıtlar listelerde işaretlenir. Kaynak doğrulaması bekleyenler (durumOf: taslak) kullanıcı kararıyla ekranda işaretlenmez; listesi .claude/taslaklar.md */
+const taslakMi=o=>/^taslak/.test(o.durum[0]||'');
+const uyari=o=>{ const [t,c]=o.durum; if(!t||c==='ok') return null; if(/^yalnız ad/.test(t)) return 'Yalnız ad'; if(/^liste/.test(t)) return 'Kısa özet'; if(/^lezyon/.test(t)) return 'Lezyon adı'; return null; };
 
 /* bir yapının kayıtları: [{baslik, liste:[{o|not, }]}] — ilişki türüne göre, özgün sırayla */
 function yapiKayitlari(k){
@@ -254,7 +272,7 @@ function yapiKayitlari(k){
     const recs=softRecs(k), fam=new Set([k,...desc(k)]);
     const own=recs.filter(r=>{ const u=new Set(r.structure_ids.filter(x=>SID[x]&&SID[x].katman!=='kompleks').map(unitOf)); return r.structure_ids.some(x=>fam.has(x))&&u.size<=1; });
     const lab=S.katman==='kas'||S.grup==='Omuz yumuşak doku (şematik)'?['Bu tendona / kasa özgü sistemler','Tüm manşeti veya kompleksi değerlendiren sistemler']:['Bu yapıya özgü sistemler','Kompleksin bütününü değerlendiren sistemler'];
-    return [{ad:lab[0],l:rc(own),bos:'Bu yapıya özgü kaynaklı kayıt yok.'},{ad:lab[1],l:rc(recs.filter(r=>!own.includes(r)))},{ad:'Kitapçık ve taslak kayıtları',l:cl}].filter(g=>g.l.length||g.bos);
+    return [{ad:lab[0],l:rc(own),bos:'Bu yapıya özgü kaynaklı kayıt yok.'},{ad:lab[1],l:rc(recs.filter(r=>!own.includes(r)))},{ad:'Kitapçık kayıtları',l:cl}].filter(g=>g.l.length||g.bos);
   }
   const by={dogrudan:[],eklem:[],komsu:[]};
   recsFor2(k).forEach(r=>by[relRec(r,k)].push(KAYIT_REC[r.id])); cl.forEach(o=>by[relEnt({title:o.ad},k)].push(o));
@@ -270,8 +288,8 @@ BOLGELER.forEach(b=>b.sayi=KAYIT.filter(o=>o.bolgeler.includes(b.id)).length);
 const ARA_BOS=new Set('kirik kirigi kiriklar kiriklari kemik kemigi kemikler kemikleri siniflama siniflamasi siniflamalari siniflandirma siniflandirmasi siniflandirmalari fracture fractures classification bone the ve ile'.split(' '));
 /* günlük ve İngilizce adlar → sitedeki yazılış. Yalnız aramada kullanılır, ekranda metin olarak görünmez */
 const ARA_ES={bimalleolar:['malleol'],trimalleolar:['malleol'],boksor:['metakarp'],boxer:['metakarp'],kopruck:['klavikula'],koprucuk:['klavikula'],kurek:['skapula'],kapagi:['patella'],uyluk:['femur'],kaval:['tibia'],topuk:['kalkaneus'],asik:['talus'],legen:['pelvis'],boyun:['boynu','servikal'],sirt:['torakal'],bel:['lomber'],parmak:['falanks'],tarak:['metakarp','metatars'],
- clavicle:['klavikula'],collarbone:['klavikula'],scapula:['skapula'],shoulder:['omuz'],humeral:['humerus'],elbow:['dirsek'],forearm:['onkol'],wrist:['el bilegi'],hand:['el'],scaphoid:['skafoid'],carpal:['karpal'],metacarpal:['metakarp'],phalanx:['falanks'],phalangeal:['falanks'],finger:['falanks'],radial:['radius'],ulnar:['ulna'],hip:['kalca'],pelvic:['pelvis'],sacral:['sakrum'],sacrum:['sakrum'],acetabular:['asetabulum'],acetabulum:['asetabulum'],femoral:['femur'],intertrochanteric:['intertrokanterik'],subtrochanteric:['subtrokanterik'],
- knee:['diz'],plateau:['plato'],tibial:['tibia'],fibular:['fibula'],patellar:['patella'],ankle:['ayak bilegi'],foot:['ayak'],calcaneus:['kalkaneus'],calcaneal:['kalkaneus'],heel:['kalkaneus'],talar:['talus'],metatarsal:['metatars'],midfoot:['orta ayak'],toe:['ayak falanks'],spine:['omurga'],spinal:['omurga'],cervical:['servikal'],thoracic:['torakal'],lumbar:['lomber'],
+ clavicle:['klavikula'],collarbone:['klavikula'],scapula:['skapula'],shoulder:['omuz','proksimal humerus'],omuz:['proksimal humerus'],kol:['humerus','onkol'],dirsek:['distal humerus'],el:['metakarp'],kalca:['proksimal femur','asetabulum'],diz:['distal femur'],bacak:['kruris','tibia'],cruris:['kruris'],ayak:['tarsal','metatars'],humeral:['humerus'],elbow:['dirsek','distal humerus'],forearm:['onkol'],wrist:['el bilegi'],hand:['el','metakarp'],scaphoid:['skafoid'],carpal:['karpal'],metacarpal:['metakarp'],phalanx:['falanks'],phalangeal:['falanks'],finger:['falanks'],radial:['radius'],ulnar:['ulna'],hip:['kalca','proksimal femur','asetabulum'],pelvic:['pelvis'],sacral:['sakrum'],sacrum:['sakrum'],acetabular:['asetabulum'],acetabulum:['asetabulum'],femoral:['femur'],intertrochanteric:['intertrokanterik'],subtrochanteric:['subtrokanterik'],
+ knee:['diz','distal femur'],plateau:['plato'],tibial:['tibia'],fibular:['fibula'],patellar:['patella'],ankle:['ayak bilegi'],foot:['ayak','tarsal','metatars'],calcaneus:['kalkaneus'],calcaneal:['kalkaneus'],heel:['kalkaneus'],talar:['talus'],metatarsal:['metatars'],midfoot:['orta ayak'],leg:['kruris','tibia'],toe:['ayak falanks'],spine:['omurga'],spinal:['omurga'],cervical:['servikal'],thoracic:['torakal'],lumbar:['lomber'],
  neck:['boynu'],head:['basi'],shaft:['saft','diyafiz'],diaphyseal:['diyafiz','saft'],proximal:['proksimal'],open:['acik'],pediatric:['pediatrik','cocuk'],periprosthetic:['periprostetik'],dislocation:['cikik']};
 /* eski AO/OTA yazımı: 23-C3 → 2R3C3 */
 const araYaz=s=>sade(s).replace(/\b23 ?([abc]) ?(\d?)\b/g,'2r3$1$2');
@@ -303,7 +321,8 @@ function ara(q,n=40){
       if(var_(o.a1)) s=60+(o.a1.startsWith(w)?25:0); else if(o.a2.some(var_)) s=50; else if(!tam&&o.a1.includes(w)) s=38; else if(var_(o.a3)) s=24; else if(var_(o.a4)) s=8;
       return s; };
   const kayit=KAYIT.map(o=>[puan(o),o]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]||a[1].ad.localeCompare(b[1].ad,'tr')).slice(0,n).map(x=>x[1]);
-  const yapi=Object.keys(BOLGE_OF).filter(k=>{ const h=' '+sade(RINFO[k].name+' '+RINFO[k].lat+' '+BOLGE[BOLGE_OF[k]].ad); return t.every((w,j)=>[w,...es2[j]].some(x=>h.includes(' '+x))); }).slice(0,8);
+  const yapi=Object.keys(BOLGE_OF).filter(k=>{ const h=' '+sade(RINFO[k].name+' '+RINFO[k].lat+' '+BOLGE[BOLGE_OF[k]].ad); return t.every((w,j)=>[w,...es2[j]].some(x=>h.includes(' '+x))); })
+    .sort((a,b)=>!!SID[a]-!!SID[b]).slice(0,8);
   const notlar=ITEMS.filter(e=>{ const h=' '+sade(e.title+' '+e.body); return t0.every(w=>h.includes(' '+w)); });
   return {kayit,yapi,notlar};
 }

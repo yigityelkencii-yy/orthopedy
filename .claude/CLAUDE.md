@@ -14,7 +14,7 @@ Ortopedi kırık sınıflamalarının Türkçe, 3B iskelet üzerinden gezilen at
 1. **Tıbbi metne dokunma.** "Emin olmadığın hiçbir şeye dokunma." Bilgileri bir uzman kitaplardan derledi; internette bulunmaması yanlış olduğunu göstermez. Uzman metinleri tek tek inceliyor, notlarını kullanıcı getirecek. Metin ancak kullanıcı o maddeyi onaylarsa değişir.
 2. Kaynak, sayı, yazar ya da alıntı uydurma. Son karar ortopedi uzmanınındır.
 3. Doğru anatomi çok önemli. Başarım ya da görünüm işi, 3B kırık şekillerini değiştirmemeli.
-4. Telefonda ana sayfadaki bölge etiketleri için kullanıcı "Böyle kalsın" dedi; değiştirme.
+4. Telefonda ana sayfadaki bölge şeridinin biçimi için kullanıcı "Böyle kalsın" dedi; değiştirme. Bölge adı olarak "Kol" sözcüğü kullanılmaz (kullanıcı isteği); bölgeler `BOLGELER`de (`js/veri.js`) kemik ve segment adlarıyla durur.
 5. `sw.js` dosyasını silme (internetsiz kullanım). Bozulursa `KAPALI=true` yapılıp yayımlanır.
 6. Depo herkese açık: gizli bilgi, e-posta, anahtar yazma.
 
@@ -48,9 +48,10 @@ Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğru
 - Kitapçık kararları (2026-12-25): kullanıcı 9 maddeyi onayladı: 12-20, 12-23, 12-24, 07-15, 07-16, 07-4, 02-14, 15-1 ve Melone IIA; ayrıca Chauffeur, Die-punch ve Torus kayıtlarını istedi (`veri/atlas.js` `kayitlar`, kimlikleri `R-ELB-…`, kaynakları `EB-…`; 3B şekilleri yok). Yayında. "Kalsın" dedikleri: 14-15 Beavis–Lee IV, 15-6 Sangeorzan 2, Kuwada 3 cm sınırı, Seinsheimer IIIB "spiral"; yeniden önerme. Seçmediği yeni sınıflamaları ekleme.
 - Güncel Word kitapçığı (sitedeki `kitap` bunun eski sürümüdür) depoda değildir ve konmamalı: depo herkese açık, içinde Orthobullets notları var. Yeni işte kullanıcıdan istenir. İçindeki "model testi", "kişisel çalışma", "PDF s." gibi iç notlar siteye alınmaz.
 - iPhone: kullanıcı "her şey normal" dedi (madde, model ve iOS sürümü belirtmedi; PR 2, 3, 4 yayından önceki sürüm). Kodda görülen, telefonda doğrulanmamış iki şüphe: arama ya da kilitten sonra ses susabilir (`audioReady`, `js/kirik.js`, yalnız `suspended` durumuna bakıyor); not alanı 15 px olduğu için Safari yakınlaşabilir (`.form`, `css/atlas.css`).
-- Sınavdaki sınıflamaların yarısı kadarı (AO kaldırılmadan önce 117'nin en az 58'i) "taslak" kayıt (soruda "Taslak" yazar). Taslakları dışarıda bırakan seçenek önerildi, kullanıcı "Şimdilik kalsın" dedi; kendiliğinden ekleme.
+- Kaynak doğrulaması bekleyen 88 kayıt (eski "Taslak"lar): kullanıcı yazının ekranda görünmemesini, kayıtların "başka zaman" ele alınmasını istedi. Liste `.claude/taslaklar.md` içinde; kullanıcı açmadan başlama. Sınavdaki kayıtların yarısı kadarı bunlardan; sınavdan çıkarma önerisine "Şimdilik kalsın" dedi.
 
 ## Yapılan işler (yeni olan üstte, her iş tek satır)
+- 2026-12-25: Bölgeler 10'dan 21'e ayrıldı ("Kol", "Bacak", "Uyluk" kalktı; Pelvis ve asetabulum ile Proksimal femur ayrı; eski adresler yönlenir), "Taslak" yazıları kaldırıldı. `claude/trusting-gauss-uzi4op` dalında, yayın izni bekliyor. 3B komşuluğu bölge adlarından ayrıldı (`SAHNE_B`, `js/veri.js`).
 - 2026-12-25: Kitapçık kararları uygulandı: 9 metin düzeltmesi, 3 yeni kayıt (Chauffeur, Die-punch, Torus; 260 → 263), kaynaklarda "null" yazısı düzeltildi. Yayında.
 - 2026-12-25: AO adını taşıyan 17 kayıt siteden kaldırıldı (277 → 260 kayıt; sınav 117 → 106 sınıflama). Yayında.
 - 2026-12-25: Güncel Word kitapçığı siteyle karşılaştırıldı, karar sayfası hazırlandı. Site dosyası değişmedi.

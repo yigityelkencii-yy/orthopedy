@@ -123,10 +123,11 @@ function bosAlan(){
   const r=sahneEl.getBoundingClientRect(), a=document.body.dataset.sayfa==='acik';
   let x=0,y=0,w=r.width,h=r.height;
   if(a){ if(dar()) h=Math.max(120,r.height*.42); else w=Math.max(240,r.width-$('olcu').offsetWidth); } // panelin son ölçüsü: geçiş sürerken ölçülen boy ya da en yanıltır
-  else if(dar()&&document.body.dataset.sayfa==='kapali') h=Math.max(120,$('arac').offsetTop-4); // ana sayfada çubuk ve bölge şeridi altta yer kaplar
+  else if((dar()||alcak())&&document.body.dataset.sayfa==='kapali') h=Math.max(120,$('arac').offsetTop-4); // ana sayfada çubuk ve bölge şeridi altta yer kaplar
   return {x,y,w,h};
 }
 const dar=()=>innerWidth<560||innerWidth<860&&innerHeight>520;   // css/atlas.css telefon koşulu; yatay telefon masaüstü düzenini kullanır
+const alcak=()=>!dar()&&innerHeight<600;   // alçak geniş ekran: ana sayfada etiketler sığmaz, bölgeler telefondaki gibi altta şerittir
 function resize(anlik){
   const r=sahneEl.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height);
   tuvalAyar(W,H); camera.aspect=W/H; bos=bosAlan();
@@ -169,7 +170,7 @@ const YON={klavikula:[-.1,.3,1],skapula:[-.3,.12,-1],'proksimal-humerus':[-.4,.1
  'omz-rotator-manset':[-.7,.5,-.7],'omz-supraspinatus':[-.35,.9,-.65],'omz-infraspinatus':[-.35,.1,-1],'omz-teres-minor':[-.45,-.02,-1],'omz-subskapularis':[.35,0,1],'omz-deltoid':[-1,.15,.5],'omz-biseps-uzun':[-.3,.1,1],'omz-kk-bag':[-.05,.05,1],'omz-ak-bag':[-.3,.7,.8],'omz-ka-bag':[-.7,.4,.8],
  'ayb-sindesmoz':[-.4,.08,1],'ayb-aitfl':[-.45,.06,1],'ayb-dfas':[-.45,.06,1],'ayb-pitfl':[-.3,.08,-1],'ayb-tl':[-.3,.08,-1],'ayb-iol':[-.3,.05,1],'ayb-atfl':[-.85,.12,.65],'ayb-cfl':[-1,.02,-.05],'ayb-ptfl':[-.5,.05,-1],
  'ayb-spring':[1,-.1,.35],'ayb-deltoid':[1,.06,.25],'ayb-deltoid-yuzeyel':[1,.06,.25],'ayb-deltoid-derin':[1,.06,.05],'ayb-dl-tn':[1,.1,.45],'ayb-dl-ts':[1,.05,.35],'ayb-dl-tc':[1,.05,.15],'ayb-dl-spt':[1,.1,-.45],'ayb-dl-dat':[1,.1,.45],'ayb-dl-dpt':[1,.1,-.35]};
-const YON_BOLGE={omuz:[-.35,.15,1],'kol-dirsek':[-.3,0,1],onkol:[-.2,0,1],el:[0,0,1],omurga:[.55,.02,.85],'pelvis-kalca':[-.1,.08,1],'uyluk-diz':[-.2,.05,1],bacak:[-.25,0,1],ayak:[-.6,.45,1]};
+const YON_BOLGE={omuz:[-.35,.15,1],dirsek:[-.3,0,1],onkol:[-.2,0,1],'el-bilegi':[0,0,1],omurga:[.55,.02,.85],pelvis:[-.1,.08,1],'proksimal-femur':[-.25,.02,1],diz:[-.2,.05,1],kruris:[-.25,0,1],'ayak-bilegi':[-.15,.08,1],tarsal:[-.7,.45,.8]};
 const taraflilar=(k,side)=>{ const a=byRegion[k]||[]; const t=a.filter(m=>m.userData.side===side); return t.length?t:a; };
 function kutu(ms){ const b=new THREE.Box3(), t=new THREE.Box3(); ms.forEach(m=>{ if(!m.geometry.boundingBox) m.geometry.computeBoundingBox(); b.union(t.copy(m.geometry.boundingBox)); }); return b.translate(rootBase); }
 function odakla(ms,yon,side,pay){
@@ -180,7 +181,7 @@ function odakla(ms,yon,side,pay){
   const p=pay||1.55; flyTo(c,c.clone().addScaledVector(d,Math.max(.2,uzaklik(iz(sag)*p+.03,iz(ust)*p+.03)+iz(d)/2)));
 }
 function focusRegion(k,side){ odakla(taraflilar(k,side||'R'),YON[k],side,['radius-saft','ulna-saft','humerus-saft','femur-saft','tibia-saft','fibula','torakal'].includes(k)?1.25:SID[k]?{omuz:1.3,diz:1.75}[GK[SID[k].grup]]||2:1.75); }
-function focusBolge(id,side){ const b=BOLGE[id]; if(!b||id==='genel') return setView('on'); odakla(b.k.flatMap(k=>k==='pelvis'||k==='sakrum'?byRegion[k]:id==='pelvis-kalca'?byRegion[k]:taraflilar(k,side||'R')),YON_BOLGE[id],side,1.22); }
+function focusBolge(id,side){ const b=BOLGE[id]; if(!b||id==='genel') return setView('on'); odakla(b.k.flatMap(k=>id==='pelvis'?byRegion[k]:taraflilar(k,side||'R')),YON_BOLGE[id],side,1.22); }
 
 /* ---------- katmanlar ve seçim ---------- */
 const LAY={kemik:true,kas:false,tendon:false,bag:false,menisk:false,deltoid:false,bolge:{diz:false,omuz:false,ayak:false},govde:true,aksesuar:true,tutunma:true,opacity:1,kesit:'yok'};
@@ -191,13 +192,13 @@ const clipPlane=new THREE.Plane(new THREE.Vector3(1,0,0),0);
 const matchSel=u=>SELX.k&&u.side===SELX.side&&(u.k===SELX.k||anc(u.k).includes(SELX.k)||!!SELX.ek&&SELX.ek.has(u.k));
 function selBones(){ const S=SID[SELX.k]; if(!S) return null; const ks=new Set();
   [SELX.k,...desc(SELX.k)].forEach(id=>{ const an=(SID[id]||{}).anatomi; (an&&an.kemikler||[]).forEach(b=>ks.add(b)); });
-  if(!ks.size) (BOLGE[BOLGE_OF[SELX.k]]||{k:[]}).k.concat(GK[S.grup]==='diz'?['fibula']:[]).forEach(b=>ks.add(b)); return ks; }
+  if(!ks.size) (SAHNE_B[SAHNE_OF[SELX.k]]||[]).concat(GK[S.grup]==='diz'?['fibula']:[]).forEach(b=>ks.add(b)); return ks; }
 const GOVDE_ACAN=new Set(['omuz','omurga']);
 function matAyar(m,op){ const mt=m.material; const t=op<.999; mt.transparent=t; mt.opacity=op; mt.depthWrite=op>.6; m.castShadow=op>.6; }
 /* bölgeye bakarken görüşü kapatanlar çekilir: bacakta karşı bacak, kalça ve bacakta kollar */
-const kemikOf=ids=>BOLGELER.filter(b=>ids.includes(b.id)).flatMap(b=>b.k);
-const BACAK=new Set(['uyluk-diz','bacak','ayak']), KALCA=new Set(['pelvis-kalca',...BACAK]);
-const BACAK_K=new Set(['femur-basi','femur-boynu','intertrokanterik','subtrokanterik',...kemikOf([...BACAK])]), KOL_K=new Set(['proksimal-humerus',...kemikOf(['kol-dirsek','onkol','el'])]);
+const kemikOf=ids=>ids.flatMap(i=>SAHNE_B[i]);
+const BACAK=new Set(['diz','kruris','ayak']), KALCA=new Set(['pelvis',...BACAK]);
+const BACAK_K=new Set(['femur-basi','femur-boynu','intertrokanterik','subtrokanterik',...kemikOf([...BACAK])]), KOL_K=new Set(['proksimal-humerus',...kemikOf(['humerus','onkol','el'])]);
 const cekilen=u=>(BACAK.has(sahneBolge)&&u.side===(D.taraf==='L'?'R':'L')&&BACAK_K.has(u.k))||(KALCA.has(sahneBolge)&&KOL_K.has(u.k));
 function applyLayers(){
   const karsi_=SELX.side==='L'?'R':'L', yl=TK.yalniz;

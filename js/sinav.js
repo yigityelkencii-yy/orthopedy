@@ -82,7 +82,7 @@
     setTimeout(adim,reduce?20:140);
   }
   function goster(s){
-    if(taraf0==null) taraf0=D.taraf; LAY.kesit='yok'; D.taraf=SELX.side=s.taraf; SELX.k=null; SELX.mode='yok'; sahneBolge=BOLGE_OF[s.h.o.yapilar[0]]; if(window.katmanEsle) katmanEsle();
+    if(taraf0==null) taraf0=D.taraf; LAY.kesit='yok'; D.taraf=SELX.side=s.taraf; SELX.k=null; SELX.mode='yok'; sahneBolge=SAHNE_OF[s.h.o.yapilar[0]]; if(window.katmanEsle) katmanEsle();
     tkGoster(s.is.T,s.taraf); tkOdak(s.is.T,s.taraf); camTween.ms=0; camHist.length=0; note(''); perde(false); durum(s); if(s.secim!=null){ etiketKur(); parcaYaz(); arkada(); }
   }
   /* telefonda sahne etiketleri gösterilmez; parça adları panelde de yazar */
