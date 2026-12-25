@@ -51,7 +51,7 @@ Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğru
 - Kaynak doğrulaması bekleyen 88 kayıt (eski "Taslak"lar): kullanıcı yazının ekranda görünmemesini, kayıtların "başka zaman" ele alınmasını istedi. Liste `.claude/taslaklar.md` içinde; kullanıcı açmadan başlama. Sınavdaki kayıtların yarısı kadarı bunlardan; sınavdan çıkarma önerisine "Şimdilik kalsın" dedi.
 
 ## Yapılan işler (yeni olan üstte, her iş tek satır)
-- 2026-12-25: Bölgeler 10'dan 21'e ayrıldı ("Kol", "Bacak", "Uyluk" kalktı; Pelvis ve asetabulum ile Proksimal femur ayrı; eski adresler yönlenir), "Taslak" yazıları kaldırıldı. `claude/trusting-gauss-uzi4op` dalında, yayın izni bekliyor. 3B komşuluğu bölge adlarından ayrıldı (`SAHNE_B`, `js/veri.js`).
+- 2026-12-25: Bölgeler 10'dan 21'e ayrıldı ("Kol", "Bacak", "Uyluk" kalktı; Pelvis ve asetabulum ile Proksimal femur ayrı; eski adresler yönlenir), "Taslak" yazıları kaldırıldı. Yayında. 3B komşuluğu bölge adlarından ayrıldı (`SAHNE_B`, `js/veri.js`).
 - 2026-12-25: Kitapçık kararları uygulandı: 9 metin düzeltmesi, 3 yeni kayıt (Chauffeur, Die-punch, Torus; 260 → 263), kaynaklarda "null" yazısı düzeltildi. Yayında.
 - 2026-12-25: AO adını taşıyan 17 kayıt siteden kaldırıldı (277 → 260 kayıt; sınav 117 → 106 sınıflama). Yayında.
 - 2026-12-25: Güncel Word kitapçığı siteyle karşılaştırıldı, karar sayfası hazırlandı. Site dosyası değişmedi.
