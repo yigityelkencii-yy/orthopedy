@@ -1,7 +1,7 @@
 // yerleşim taraması: node yer.js port grup(0..n) klasör
 const {chromium}=require('playwright');const [,,p,G,K]=process.argv;
 const EK=[[320,568,1],[360,640,1],[375,667,1],[390,844,1],[430,932,1],[280,653,1],[568,320,1],[667,375,1],[844,390,1],[932,430,1],[600,960,1],[768,1024,1],[820,1180,1],[1024,1366,1],[1024,768,1],[1180,820,1],[1024,600,0],[1280,720,0],[1366,768,0],[1920,1080,0],[2560,1440,0],[3440,1440,0],[3840,2160,0],[717,512,1],[960,540,0],[860,600,0],[1280,480,0],[412,915,1]];
-const SAY=[['ev','#/'],['bolge','#/bolge/uyluk-diz'],['yapi','#/yapi/diz-ocb'],['kayit','#/kayit/ao-ota-eklem-ucu-kiriklari-ortak-mantik-13-33-41-43'],['dizin','#/dizin'],['lh','#/lauge-hansen/SER'],['sinav','#/sinav'],['krs','#/karsilastir']];
+const SAY=[['ev','#/'],['bolge','#/bolge/uyluk-diz'],['yapi','#/yapi/diz-ocb'],['kayit','#/kayit/pediatrik-lateral-kondil-jakob-weiss-ve-song'],['dizin','#/dizin'],['lh','#/lauge-hansen/SER'],['sinav','#/sinav'],['krs','#/karsilastir']];
 (async()=>{const b=await chromium.launch();const L=EK.filter((x,i)=>i%4==G);
 for(const [w,h,t] of L){const c=await b.newContext({serviceWorkers:'block',viewport:{width:w,height:h},hasTouch:!!t,isMobile:!!t,deviceScaleFactor:1,reducedMotion:'reduce'});const g=await c.newPage();g.on('pageerror',e=>console.log('ERR',w,h,e.message));
 await g.goto(`http://localhost:${p}/index.html`);await g.waitForFunction(()=>document.body.classList.contains('hazir')&&(typeof yumusakSuren==='undefined'||!yumusakSuren),null,{timeout:60000});await g.evaluate(()=>{const r=renderer.render.bind(renderer);window.__r=r;});

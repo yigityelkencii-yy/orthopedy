@@ -142,6 +142,31 @@ CLS.e.forEach((e,i)=>{
   e.eslendi=tg; if(A.duzeltme[e.t]) e.duzeltme=A.duzeltme[e.t]; LMAP.done++;
 });
 
+/* ---- siteden kaldırılan kayıtlar (kullanıcı isteği, 25 Aralık 2026): AO adını taşıyan sınıflamalar ----
+   Metinleri veri/ içinde durur, çünkü kayıt adresleri ve bölge eşlemesi sıra numarasına bağlıdır. Buradaki başlık sayfalarda, aramada,
+   sınavda ve karşılaştırmada çıkmaz; satırı silmek kaydı geri getirir. Liste eşlemesinden sonra çalışmalıdır. */
+const KALDIRILAN=new Set([
+  'AO/OTA skapula kırıkları (14)',
+  'AO/OTA diyafiz kırıkları – ortak kodlama (12, 22, 32, 42)',
+  'AO/OTA eklem ucu kırıkları – ortak mantık (13, 33, 41, 43)',
+  'AO/OTA 13B3: distal humerus koronal kısmi eklem içi kırıklar',
+  'Distal radius AO/OTA: sürüm ayrımı ve modifiye AO kaydı',
+  'AO sürümleri: karşılaştırma ve kullanım sınırları',
+  'AO/OTA: güvenilirlik kanıtı ve sürüme aktarım sınırı',
+  'AO/OTA proksimal femur (31A trokanterik, 31B boyun) – 2018',
+  'AO/OTA patella kırıkları (34)',
+  'AO/OTA distal tibia 43: ana tipler ve morfolojik gruplar',
+  'AO/OTA malleol kırıkları (44) – 2018',
+  'OTA açık kırık sınıflaması (OTA-OFC, 2010)',
+  'AOSpine sakral yaralanma sınıflaması',
+  'AO Spine subaksiyel servikal sınıflama (faset ve modifikatörlerle)',
+  'AO Spine–DGOU osteoporotik kırık (OF) sınıflaması',
+  'AO Spine torakolomber yaralanma sınıflaması (2013) ve TL AOSIS',
+  'AO Magerl torakolomber sınıflaması (1994, tarihsel)'
+].map(norm));
+Object.keys(CLS.m).forEach(k=>{ CLS.m[k]=CLS.m[k].filter(i=>!KALDIRILAN.has(norm(CLS.e[i].t))); });
+for(let i=REC.length;i--;) if(KALDIRILAN.has(norm(REC[i].name_tr))) REC.splice(i,1);
+
 /* ---- ilişki türleri ---- */
 const anc=k=>{ const a=[]; let s=SID[k]; while(s&&s.ust){ a.push(s.ust); s=SID[s.ust]; } return a; };
 const desc=k=>A.yapilar.filter(s=>anc(s.id).includes(k)).map(s=>s.id);
