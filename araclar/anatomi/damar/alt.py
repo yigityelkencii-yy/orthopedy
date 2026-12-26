@@ -132,9 +132,9 @@ ek(W,'V. femoralis',[(-71,533,82),fv(548,-8,-1),fv(565,-7.5,-3),fv(600,-6,-5),fv
 ek(W,'V. profunda femoris',[v('A. profunda femoris',590,-1,4),v('A. profunda femoris',640,1,4.8),v('A. profunda femoris',690,2,5.5),v('A. profunda femoris',740,4,5.5),v('A. profunda femoris',770,6,5),(-62,785,131),(-50,798,138)],(1.8,2.8),uc='V. femoralis',gir=('adduktor','pektineus'))
 E_='vn-bacak-derin'
 for q,a in((-1,'medial'),(1,'lateral')):
-    es(E_,f'V. tibialis anterior, {a}','A. tibialis anterior',(1.3,1.),yan=-q,a=.09,b=.97)
-    es(E_,f'V. tibialis posterior, {a}','A. tibialis posterior',(1.4,1.1),yan=-q,a=.04,b=.97)
-    es(E_,f'V. peronea, {a}','A. peronea (fibularis)',(1.3,1.),yan=-q,a=.05,b=.8,gir=('fhl','tibialis-post','soleus'))
+    es(E_,f'V. tibialis anterior, {a}','A. tibialis anterior',(1.3,1.),yan=-q,a=.03,b=.97,ebe='V. poplitea')
+    es(E_,f'V. tibialis posterior, {a}','A. tibialis posterior',(1.4,1.1),yan=-q,a=.04,b=.97,ebe='V. poplitea')
+    es(E_,f'V. peronea, {a}','A. peronea (fibularis)',(1.3,1.),yan=-q,a=.05,b=.8,gir=('fhl','tibialis-post','soleus'),ebe=f'V. tibialis posterior, {a}')
 G='vn-safena-magna'
 ek(G,'V. saphena magna',[(-69,44,131),(-65,52,115),(-61.5,61,100),n(SAF,75,-.5,2.6),n(SAF,95,-1,2.6),n(SAF,130,-.6,2.8),n(SAF,180,0,2.8),n(SAF,240,.6,2.8),n(SAF,300,1,2.8),n(SAF,340,2,-1.5),(-45,365,69),(-34,393,63),(-28,419,61),(-25,446,63),(-25,470,72),(-25,507,86),(-33,557,108),(-35,617,121),(-35,677,130),(-34,712,136),(-31,754,143),(-32,782,150),(-36,799,152),(-41.5,808,146)],(1.6,2.4),uc='V. femoralis',gir=('sartorius','grasilis'))
 G='vn-safena-parva'
