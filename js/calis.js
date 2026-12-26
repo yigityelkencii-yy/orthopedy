@@ -132,7 +132,7 @@
   /* ---------- sayfalar ---------- */
   const ekran=()=>{ const e=D.ek[0]; return S&&!S.bitti&&S.soru&&S.yas===YAS&&e==='soru'?'soru':S&&S.bitti&&(e==='soru'||e==='sonuc')?'sonuc':'bas'; };
   const baslik=x=>{ const h=el('h1','',x); h.tabIndex=-1; return h; }, ayak=(...l)=>{ const d=el('div','sn-ayak'); d.append(...l.filter(Boolean)); return d; };
-  const not_=()=>el('p','acik','Kas ve sinir modeli yaklaşıktır; yanıtlar sitedeki kitap kaynaklı kayıtlardan gelir.');
+  const not_=o=>el('p','acik',o.konu!=='kemik'?'Kas ve sinir modeli yaklaşıktır; yanıtlar sitedeki kitap kaynaklı kayıtlardan gelir.':o.tur==='plak'?'Büyüme plaklarının yeri ve kalınlığı modelde şematiktir.':'');
   const sekme=a=>{ const n=el('nav','sec cl-sek'); n.setAttribute('aria-label','Çalışma türü'); [['calis','Anatomi','#/calis'],['sinav','Sınıflamalar','#/sinav']].forEach(([k,x,h])=>{ const b=bag(h,'',x); if(k===a) b.setAttribute('aria-current','page'); n.append(b); }); return n; };
   /* çoklu seçim: en az biri açık kalır */
   function coklu(ad,hep,al,koy){ const g=el('div','sec cl-cok'); g.setAttribute('role','group'); g.setAttribute('aria-label',ad); hep.forEach(([k,x])=>{ const b=el('button','',x); b.type='button'; b.setAttribute('aria-pressed',al().includes(k)); b.onclick=()=>{ const l=al(), v=l.includes(k)?l.filter(q=>q!==k):hep.map(q=>q[0]).filter(q=>q===k||l.includes(q)); if(!v.length) return; koy(v); yaz(); [...g.children].forEach((c,i)=>c.setAttribute('aria-pressed',al().includes(hep[i][0]))); }; g.append(b); }); return g; }
@@ -171,7 +171,7 @@
     if(!s.bitti){ m.append(ayak(bul||s.secenek?dg('Bilmiyorum',()=>yanitla(false)):null,bit())); govde.append(m); return; }
     const r=el('section','sn-r'), h=el('h2',s.dogruMu?'dogru':'yanlis'); h.id='snSonuc'; h.tabIndex=-1; h.append(im(s.dogruMu),s.bic==='kart'?(s.dogruMu?'Bildiniz':'Bilemediniz'):s.dogruMu?'Doğru: '+(s.dogru||s.ad):'Doğru yanıt: '+(s.dogru||s.ad)); r.append(h);
     if(bul) r.append(el('p','cl-renk',s.dogruMu?'':'Modelde yeşil: '+s.ad+(s.secim?'. Turuncu: dokunduğunuz yer, '+s.secim:'')+'.')); if(o.alan==='uyar'||o.alan==='tutunan'){ const k=H.KAS.find(x=>H.ad(x)===s.dogru); if(k&&s.dogru) r.append(el('p','cl-renk',H.ad(k)+': '+[H.yer(k,'başlangıç'),H.yer(k,'sonlanma')].filter(Boolean).join(' → '))); }
-    r.append(satirlar(H.ozet(o))); r.append(el('p','acik',donus(o)),not_()); m.append(r); const son=sonMu();
+    r.append(satirlar(H.ozet(o))); r.append(el('p','acik',donus(o)),not_(o)); m.append(r); const son=sonMu();
     m.append(ayak(dg(son?'Sonucu gör':'Sonraki soru',ileri,'ana'),bag(adresi(o),'dg','Sayfasını aç'),son?null:bit())); govde.append(m);
   }
   function kartAc(){ const s=S.soru; if(!s||s.acildi) return; s.acildi=true; ciz_(); const h=$('snSonuc'); if(h) h.focus({preventScroll:true}); }
