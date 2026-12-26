@@ -23,18 +23,32 @@ function modelKas(p){
   const m=modelAc(p), g=new THREE.BufferGeometry(); g.setAttribute('lif',new THREE.BufferAttribute(modelLif(p,m),3)); g.setAttribute('position',new THREE.BufferAttribute(m.P.map(x=>x*.001),3)); g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(m.nv*3).fill(1),3)); g.setIndex(new THREE.BufferAttribute(m.I,1)); g.computeVertexNormals(); g.computeBoundingSphere();
   { const N=g.attributes.normal, Y=new Float32Array(m.nv*2), n=p.n; for(let i=0;i<m.nv;i++){ let h=0,c=0; for(let e=0;e<3;e++) h+=(m.P[i*3+e]-p.uc[e])*n[e]; c=N.getX(i)*n[0]+N.getY(i)*n[1]+N.getZ(i)*n[2]; Y[i*2]=h; Y[i*2+1]=1-Math.abs(c); } g.setAttribute('lifYan',new THREE.BufferAttribute(Y,2)); }   // kasın yan yüzü: yelpaze düzlemine dik uzaklık (mm) ve yüzün düzlemden sapması
   return addSoft(new THREE.Mesh(g,ortakMat('kas',1)),p.id,p.s,{segName:p.bo||'',dusuk:!!SID[p.id].yuzeyel,model:true}); }
+/* boru ağlarının (sinir, damar) iki üçgen listesi vardır, köşeler ortaktır. seyrek: düz giden yerde ara halkalar atlanır, biçim yarıçapın %6'sından az oynar.
+   sik: bütün halkalar; akım, ileti ve kas hareketi köşeleri oynattığı için onlar açıkken kullanılır. w: halkadaki köşe, a–b: halka aralığı */
+function boruSeyrek(P,w,a,b,r){
+  const C=[], I=[], tut=[a], pay=r*.06, V=(i,j)=>[C[j][0]-C[i][0],C[j][1]-C[i][1],C[j][2]-C[i][2]], cos=(x,y)=>(x[0]*y[0]+x[1]*y[1]+x[2]*y[2])/(Math.hypot(...x)*Math.hypot(...y)||1);
+  for(let i=a;i<=b;i++){ const c=[0,0,0]; for(let j=0;j<w-1;j++) for(let e=0;e<3;e++) c[e]+=P[(i*w+j)*3+e]/(w-1); C[i]=c; }
+  const duz=(i,j)=>{ const d=V(i,j), L=Math.hypot(...d); if(L<1e-7) return false; for(let k=i+1;k<j;k++){ const q=V(i,k), t=(q[0]*d[0]+q[1]*d[1]+q[2]*d[2])/L/L; if(Math.hypot(q[0]-d[0]*t,q[1]-d[1]*t,q[2]-d[2]*t)>pay) return false; } return cos(V(i,i+1),V(j-1,j))>.985; };
+  /* uçtaki kapak halkaları hep kalır */
+  for(let i=a;i<b;){ let j=i+1; if(i>a+3) while(j<b-3&&j-i<24&&duz(i,j+1)) j++; tut.push(j); i=j; }
+  for(let k=1;k<tut.length;k++) for(let j=1;j<w;j++){ const x=tut[k-1]*w+j-1, y=tut[k]*w+j-1; I.push(x,y,x+1,y,y+1,x+1); } return I; }
+const boruSira=(l,n)=>new THREE.BufferAttribute(n>65535?new Uint32Array(l):new Uint16Array(l),1);
+/* sik (dizi ya da öznitelik) ve seyrek listeyi ağa koy */
+let boruSikMi=false;
+function boruKoy(g,sik,seyrek){ const n=g.attributes.position.count; g.userData={sik:sik.isBufferAttribute?sik:boruSira(sik,n),seyrek:boruSira(seyrek,n)}; g.setIndex(boruSikMi?g.userData.sik:g.userData.seyrek); }
+function boruSik(){ const s=AKIM.acik||!!HRK.acik; if(s===boruSikMi) return; boruSikMi=s; SOFT.forEach(m=>{ const g=m.geometry; if(g.userData.sik) g.setIndex(s?g.userData.sik:g.userData.seyrek); }); }
 /* pc: tek kayıtta birden çok çizgi (kökler); tek ağda birleşir */
 function modelSinir(p){
-  if(p.pc){ const l=p.pc.map(x=>modelBoru(Object.assign({},p,{p:x}))), n=l.reduce((s,a)=>s+a.g.attributes.position.count,0), g=new THREE.BufferGeometry(), I=[]; let o=0;
+  if(p.pc){ const l=p.pc.map(x=>modelBoru(Object.assign({},p,{p:x}))), n=l.reduce((s,a)=>s+a.g.attributes.position.count,0), g=new THREE.BufferGeometry(), I=[], S=[]; let o=0;
     ['position','normal','lif','color'].forEach(k=>{ const F=new Float32Array(n*3); let j=0; l.forEach(a=>{ F.set(a.g.attributes[k].array,j); j+=a.g.attributes[k].array.length; }); g.setAttribute(k,new THREE.BufferAttribute(F,3)); });
-    l.forEach(a=>{ const i=a.g.index.array; for(let k=0;k<i.length;k++) I.push(i[k]+o); o+=a.g.attributes.position.count; a.g.dispose(); }); g.setIndex(I); g.computeBoundingSphere(); return modelSinirEk(p,g,l[l.length>>1].orta); }
-  const a=modelBoru(p); return modelSinirEk(p,a.g,a.orta); }
+    l.forEach(a=>{ const i=a.g.index.array; for(let k=0;k<i.length;k++) I.push(i[k]+o); a.seyrek.forEach(x=>S.push(x+o)); o+=a.g.attributes.position.count; a.g.dispose(); }); boruKoy(g,I,S); g.computeBoundingSphere(); return modelSinirEk(p,g,l[l.length>>1].orta); }
+  const a=modelBoru(p); boruKoy(a.g,a.g.index,a.seyrek); return modelSinirEk(p,a.g,a.orta); }
 function modelBoru(p){
   const q=[], s=[0,0,0]; for(let i=0;i<p.p.length;i+=3){ for(let e=0;e<3;e++) s[e]+=p.p[i+e]; q.push(V3(s[0]*1e-4,s[1]*1e-4,s[2]*1e-4)); }
   const c=new THREE.CatmullRomCurve3(q,false,'centripetal'), n=Math.max(6,q.length*2), g=new THREE.TubeGeometry(c,n,p.r*.001,8,false), k=g.attributes.position.count, L=c.getLength()*1000, F=new Float32Array(k*3);
   for(let i=0;i<k;i++){ F[i*3]=(i%9)/8*p.r*6.283; F[i*3+1]=((i/9)|0)/n*L; F[i*3+2]=-99; } { const P=g.attributes.position; [[0,0],[n,1]].forEach(([r,t])=>{ const o=c.getPointAt(t); for(let j=0;j<9;j++) P.setXYZ(r*9+j,o.x,o.y,o.z); }); }   /* uçlar kapalı */
   g.setAttribute('lif',new THREE.BufferAttribute(F,3)); g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(k*3).fill(1),3)); g.computeBoundingSphere();
-  return {g,orta:c.getPoint(.5)}; }
+  return {g,orta:c.getPoint(.5),seyrek:boruSeyrek(g.attributes.position.array,9,0,n,p.r*.001)}; }
 function modelSinirEk(p,g,orta){
   const ad=SID[p.id].name_tr, m=addSoft(new THREE.Mesh(g,ortakMat('sinir',1)),p.id,p.s,{model:true,bolumAd:p.ad,orta}); m.userData.label=p.ad||ad; return m; }
 /* dosyalar ilk istekte yüklenir; sayfa dosyadan açıldığında da çalışsın diye script olarak. Önkol, dirseği geçen sinirler ve kaslar için omuz dosyasını da ister */

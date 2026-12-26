@@ -97,7 +97,7 @@ vec2 akG(vec4 k){ return vec2(akM(k.x)*abs(k.z),akS(k.x)*max(k.w,0.)); }\n`;
   const turler=m=>{ const e=M.get(m); if(e.t) return e.t; const A=m.geometry.attributes.akim, t=new Set(); for(let i=0;i<A.count;i+=4){ const z=A.getZ(i), w=A.getW(i); if(z<0) t.add('otonom'); else { if(z>0) t.add('motor'); if(w>0) t.add('duyu'); } } return e.t=[...t]; };
   function oynat(a){ oynar=a; son=performance.now(); lejantEsle(); if(a) basla(); }
   function hizKoy(h){ hiz=h; yaz(); lejantEsle(); }
-  function koy(a,sessiz){ if(!webgl) return; acik=a; if(!sessiz) yaz(); if(a){ kur(); oynar=!reduce; basla(); } else { oynar=false; sok(); } lejantEsle(); ciz(); }   // hareket azaltma açıksa durgun açılır, Oynat düğmesi yine çalışır
+  function koy(a,sessiz){ if(!webgl) return; acik=a; boruSik(); if(!sessiz) yaz(); if(a){ kur(); oynar=!reduce; basla(); } else { oynar=false; sok(); } lejantEsle(); ciz(); }   // hareket azaltma açıksa durgun açılır, Oynat düğmesi yine çalışır
   { const al=applyLayers; applyLayers=function(){ al(); if(acik){ if(SOFT.length!==say) kur(); else malzeme(); lejantEsle(); } }; }
   { const yc=yapiCiz, dugme=()=>{ const k=D.yapi&&SID[D.yapi]&&KAT[SID[D.yapi].katman], h=k&&govde.querySelector('.bas'); if(!h) return; const b=el('button','dg k ak-ac',k==='damar'?'Akımı göster':'İletiyi göster'); b.type='button'; b.onclick=()=>{ if(!acik) koy(true); oynat(true); }; h.after(b); }; yapiCiz=function(){ yc(); dugme(); }; if(D.sayfa==='yapi') dugme(); }
   if(acik){ const b=setInterval(()=>{ if(typeof hazirMi==='undefined'||!hazirMi||yumusakSuren) return; clearInterval(b); koy(true,true); },300); }

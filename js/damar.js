@@ -19,10 +19,10 @@ function damarBoru(p){
   h.forEach(([t,o,k],i)=>{ const e=Math.round(t*n), q=c.getPointAt(t), r=p.r[0]+(p.r[1]-p.r[0])*t, T=f.tangents[e], A1=f.normals[e], B1=f.binormals[e]; q.addScaledVector(T,o*r*.001);
     for(let j=0;j<w;j++){ const v=i*w+j, a=j/ks*6.28319; y.set(0,0,0).addScaledVector(A1,-Math.cos(a)).addScaledVector(B1,Math.sin(a)); for(let x=0;x<3;x++) P[v*3+x]=q.getComponent(x)+y.getComponent(x)*r*Math.max(k,.02)*.001; y.multiplyScalar(k).addScaledVector(T,o).normalize(); y.toArray(N,v*3); F[v*3]=j/ks*r*6.283; F[v*3+1]=t*L+o*r; F[v*3+2]=-99; K[v]=p.a+F[v*3+1]; }
     if(i) for(let j=1;j<w;j++){ const a=w*(i-1)+j-1, b=w*i+j-1; ix.push(a,b,a+1,b,b+1,a+1); } });
-  const g=new THREE.BufferGeometry(); g.setIndex(nv>65535?new THREE.BufferAttribute(new Uint32Array(ix),1):new THREE.BufferAttribute(new Uint16Array(ix),1)); g.setAttribute('position',new THREE.BufferAttribute(P,3)); g.setAttribute('normal',new THREE.BufferAttribute(N,3));
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(P,3)); g.setAttribute('normal',new THREE.BufferAttribute(N,3));
   g.setAttribute('akis',new THREE.BufferAttribute(K,1)); g.setAttribute('lif',new THREE.BufferAttribute(F,3)); g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(nv*3).fill(1),3)); g.computeBoundingSphere();
-  if(!p.bl) return [{g,L,bg:p.bg,orta:c.getPoint(.5)}];
-  const I=g.index.array, m=h.length-1; let a=0; return p.bl.map(([t,bg])=>{ const b=t>=1?m:Math.min(m-1,Math.max(a+1,nk+Math.round(t*n))), x=new THREE.BufferGeometry(); Object.keys(g.attributes).forEach(k=>x.setAttribute(k,g.attributes[k])); x.setIndex(new THREE.BufferAttribute(I.slice(a*ks*6,b*ks*6),1)); x.boundingSphere=g.boundingSphere.clone(); const o={g:x,L,bg,orta:c.getPointAt((a+b)/2/m)}; a=b; return o; });
+  const m=h.length-1, seyrek=(a,b)=>boruSeyrek(P,w,a,b,rm*.001); if(!p.bl){ boruKoy(g,ix,seyrek(0,m)); return [{g,L,bg:p.bg,orta:c.getPoint(.5)}]; }
+  let a=0; return p.bl.map(([t,bg])=>{ const b=t>=1?m:Math.min(m-1,Math.max(a+1,nk+Math.round(t*n))), x=new THREE.BufferGeometry(); Object.keys(g.attributes).forEach(k=>x.setAttribute(k,g.attributes[k])); boruKoy(x,ix.slice(a*ks*6,b*ks*6),seyrek(a,b)); x.boundingSphere=g.boundingSphere.clone(); const o={g:x,L,bg,orta:c.getPointAt((a+b)/2/m)}; a=b; return o; });
 }
 async function damarKur(M,q){
   Object.entries(M.komsu).forEach(([k,l])=>DAMAR_KOMSU[k]=new Set(l)); let i=0;
