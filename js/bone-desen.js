@@ -1,7 +1,7 @@
 /* Bonenin ortopedik alet deseni. Çizimler özgündür: üretici modeli, marka ya da hazır desen kopyası değildir.
    Aletler tek bir dokuya açılışta bir kez çizilir. Her nokta bonenin yüzeyine taşınarak çizildiği için tepede uzama, arkada ek yeri olmaz. */
 'use strict';
-const BD_RENK={kumas:'#101113',cizgi:'#d2c9b4',metal:'#69747c',sap:'#ad6230',kemik:'#a3977a'};   // sahne ışığı renkleri açar: siyah kumaş bu yüzden tam siyah değil
+const BD_RENK={kumas:'#101113',cizgi:'#d2c9b4',metal:'#1a1c1f',sap:'#1a1c1f',kemik:'#1a1c1f'};   // sahne ışığı renkleri açar: siyah kumaş bu yüzden tam siyah değil
 const BD_EN=1.56;               // dokunun kenarı: tepeden bu kadar açı (radyan) uzağa yeter
 const bdUv=(az,el)=>{ const r=(Math.PI/2-el)/BD_EN/2; return [.5+r*Math.sin(az),.5+r*Math.cos(az)]; };
 
