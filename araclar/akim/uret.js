@@ -7,10 +7,11 @@ const DOSYA={damar:['ust-damar','alt-damar'],sinir:['omurga-anatomi','omuz-anato
 Object.values(DOSYA).flat().forEach(f=>(0,eval)(fs.readFileSync(path.join(K,'veri',f+'.js'),'utf8')));
 const egri=d=>{ const q=[],s=[0,0,0]; for(let i=0;i<d.length;i+=3){ for(let e=0;e<3;e++) s[e]+=d[i+e]; q.push(V3(s[0]*1e-4,s[1]*1e-4,s[2]*1e-4)); } return {c:new THREE.CatmullRomCurve3(q,false,'centripetal'),nq:q.length}; };
 /* ---------- sinir türleri: K karma, M motor, D duyu, O otonom (merkezden çevreye), Y sinir lifi değil. Dayanak: kayıtların "motor" ve "duyu" satırları (veri/atlas.js); "Yok" yazan satır o türü kapatır.
+   Obturatorun arka dalı karmadır: adduktorlara motor, diz eklem kapsülüne duyu (Hoppenfeld s. 832). Baxter: kitaplarda yalnız abduktor digiti minimi siniri (Miller s. 216, 536), motor kalır; ekranda EKSIK_LIF notu çıkar.
    Dalların türü kaydın tümünden farklıysa buradadır. ---------- */
 const TUR={'sn-aksiller|Teres minör dalı':'M','sn-aksiller|Üst lateral brakiyal kutanöz dal':'D','sn-supraskapular|Supraspinatus dalı':'M','sn-supraskapular|İnfraspinatus dalı':'M','sn-muskulokutanoz|Lateral önkol kutanöz siniri':'D',
  'sn-radial|Yüzeyel dal':'D','sn-radial|Arka antebrakiyal kutanöz sinir':'D','sn-medianus|Palmar kutanöz dal':'D','sn-ulnaris|Dorsal dal':'D','sn-dijital-palmar':'D','sn-genitofemoral|Femoral dal':'D',
- 'sn-femoral|Rektus femoris dalı':'M','sn-femoral|Vastus lateralis dalı':'M','sn-femoral|Vastus medialis dalı':'M','sn-femoral|Ön kutanöz dal':'D','sn-obturator|Arka dal':'M','sn-peroneal-derin|Lateral (motor) dal':'M',
+ 'sn-femoral|Rektus femoris dalı':'M','sn-femoral|Vastus lateralis dalı':'M','sn-femoral|Vastus medialis dalı':'M','sn-femoral|Ön kutanöz dal':'D','sn-peroneal-derin|Lateral (motor) dal':'M',
  'sn-peroneal-yuzeyel|Medial dorsal kutanöz dal':'D','sn-peroneal-yuzeyel|İntermediyer dorsal kutanöz dal':'D','sn-plantar-medial|Başparmak medial dalı':'D','sn-plantar-lateral|Derin dal':'M','sn-plantar-lateral|İlk dal (Baxter)':'M','sn-medulla|Filum terminale':'Y','sn-sempatik':'O'};
 const atlas=(()=>{ const s=fs.readFileSync(path.join(K,'veri/atlas.js'),'utf8'); (0,eval)(s.replace(/^\s*(const|let|var)\s+/m,'window.')); return window.ATLAS||global.ATLAS; })(), KY={}; atlas.yapilar.forEach(y=>KY[y.id]=y.anatomi);
 const turu=p=>TUR[p.id+'|'+(p.ad||'')]||TUR[p.id]||(!KY[p.id]?'K':KY[p.id].motor==='Yok'?'D':KY[p.id].duyu==='Yok'?'M':'K');
