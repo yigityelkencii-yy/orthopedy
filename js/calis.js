@@ -208,5 +208,4 @@
   const yd=document.querySelector('[data-is=yedek]'), yd0=yd.onclick; yd.onclick=e=>{ yd0.call(yd,e); const n=Object.keys(depo.k).length; if(!n) return; try{ const j=JSON.parse($('bakText').value); j.calis=depo.k; $('bakText').value=JSON.stringify(j); msg(ITEMS.length+' not ve '+n+' çalışılmış soru hazır.'); }catch(h){} };
   const it0=importText; importText=async function(x){ let n=0; try{ const j=JSON.parse(x); if(j&&j.calis&&typeof j.calis==='object') Object.entries(j.calis).forEach(([id,v])=>{ if(kayitMi(v)&&(!depo.k[id]||depo.k[id][4]<v[4])){ depo.k[id]=v.map(Number); n++; } }); }catch(e){} if(n) yaz(); await it0(x); if(n) msg($('bakMsg').textContent+' '+n+' sorunun çalışma ilerlemesi eklendi.'); };
   window.CALIS={depo,isle,durum,kalemler,basla:(ids,bic)=>{ const l=kalemler().filter(o=>ids.includes(o.id)); if(!basla(l,0,bic||BICIM.map(x=>x[0]))) return false; git('#/calis/soru'); return true; },get S(){ return S; },dokun,yanitla,ileri};
-  if(location.hash.startsWith('#/calis')) uygula();
 })();

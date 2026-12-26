@@ -16,6 +16,13 @@ Sayılar benzetimdir: işlemci 4 kat yavaşlatılır, ekran kartının süresi �
 | Kas hareketi başlarken donma | 1 535 ms | 593 ms |
 | Bütün kırık tipleri açıldıktan sonra bellek | 603 MB | en çok 195 MB |
 
+## Gerçek cihazlar (`olcum.html`)
+| Tarih | Cihaz | İskelet görünür | Ana sayfa | Bütün katmanlar | Akım ve ileti | Kas hareketi | Düzey |
+|---|---|---|---|---|---|---|---|
+| 26 Aralık 2026 | Windows dizüstü, Intel Iris Xe, Chrome, 1536×790 ×1,25 | 1,0 sn | 60 kare/sn | 60 | 60 | 60 | Otomatik → Ayrıntılı |
+
+60 büyük olasılıkla ekranın üst sınırıdır; pay göstermez. Sonraki ölçümlerde "bir çizim … ms" de yazılır. Telefon sonucu bekleniyor.
+
 ## Neler yapıldı (görüneni değiştirmez)
 - Çalışma soruları ancak gerekince ve 13 kat hızlı kurulur (`js/calis-havuz.js`); 1893 soru aynı.
 - Uzaktan bakınca ve gölgede özgün ağ çizilir (`kabaCiz`, `KABA_MM`, `js/sahne.js`). Geri almak: `KABA_MM=0`.

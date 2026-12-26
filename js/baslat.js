@@ -3,8 +3,8 @@
 /* ---------- başlat: arayüz hemen, iskelet arkadan ---------- */
 store.all().then(a=>{ depoHazir=true; ITEMS=a.filter(o=>o&&RINFO[o.region]); if(ITEMS.length||!store.persistent()) ciz_(); });
 note(''); uygula();
-/* sayfa doğrudan açıldıysa ilk çizim, kas hareketi ve çalışma dosyaları gelmeden yapılır; "Kasılınca" ve "çalış" bölümleri için bir kez daha çizilir */
-if(ekHazir) addEventListener('DOMContentLoaded',()=>{ if(D.sayfa==='yapi'||D.sayfa==='bolge') ciz_(); });
+/* sayfa doğrudan açıldıysa ilk yönlendirme, sonra gelen dosyalar okunmadan yapılır. Hepsi gelince adres yeniden çözülür (#/calis, #/manset gibi sayfaları onlar tanıtır; tanınmayan adresin uyarısı da burada çıkar), "Kasılınca" ve "çalış" bölümleri çizilir */
+if(ekHazir) addEventListener('DOMContentLoaded',()=>{ if(adresYok||D.sayfa==='cocuk') uygula(); else if(D.sayfa==='yapi'||D.sayfa==='bolge') ciz_(); });
 const yukleJS=u=>new Promise((ok,hata)=>{ const s=document.createElement('script'); s.src=u; s.onload=ok; s.onerror=()=>hata(new Error(u+' okunamadı')); document.head.append(s); });
 /* kurulum adımları arasında tarayıcıya sıra verilir: yüklenirken arama ve sayfalar takılmaz */
 const nefes=()=>new Promise(r=>setTimeout(r,0));
@@ -23,5 +23,5 @@ async function yumusakKur(l){
   await kurAdim([['Kıkırdak',kikirdakKur],['Dişler',disleriKur],['Kondiller',kondilleriKur],['Bone',buildCap]]);
   hazirMi=!yumusakSuren||D.sayfa==='ev'; resize(true); const t=new THREE.Vector3(); controls.target.copy(t); camera.position.set(-.35,.12,1).normalize().multiplyScalar(uzaklik(dar()?.62:1.02,1.8)*1.34); $('yukle').remove();
   sahneEsle(); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); tipAc(); adresNot(); if(D.sayfa==='ev'&&!reduce) kurulus(); else document.body.classList.add('hazir'); requestAnimationFrame(loop); if(yumusakSuren) yumusakKur(yumusak);
-}).catch(e=>{ $('yukle').classList.add('hata'); $('yukle').lastElementChild.textContent='3B model yüklenemedi ('+e.message+'). Sınıflamalara arama ve dizinden ulaşabilirsiniz.'; if(Object.hasOwn(EK.sayfa,D.sayfa)) ciz_(); });
+}).catch(e=>{ $('yukle').classList.add('hata'); $('yukle').lastElementChild.textContent='3B model yüklenemedi ('+e.message+'). Sınıflamalara arama ve dizinden ulaşabilirsiniz.'; if(Object.hasOwn(EK.sayfa,D.sayfa)) ciz_(); ekIste().catch(()=>{}); });
 window.ATLAS_CHECK=validate;

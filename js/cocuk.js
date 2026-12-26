@@ -60,7 +60,7 @@ function risserSec(){
   const r=el('input'); r.type='range'; r.min=0; r.max=5; r.step=1; r.value=RISSER.evre; r.setAttribute('aria-label','Risser evresi'); const no=el('div','rno'); for(let i=0;i<6;i++) no.append(el('span','',i)); const p=el('p','','');
   const koy=()=>{ RISSER.evre=+r.value; [...sv.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===RISSER.surum)); const e=RISSER.evre; r.setAttribute('aria-valuetext',RISSER.surum+' '+e); p.textContent=RISSER.surum+' '+e+': '+RISSER_AD[RISSER.surum][e]+'. '+(e?'Triradiat kıkırdak bu evreden önce kapanır.':'Triradiat kıkırdak bu evrede açık ya da kapalı olabilir; modelde açık çizildi.'); if(COCUK.hazir) risserKoy(); };
   r.oninput=koy; koy(); w.append(ust,r,no,p); const a=bag('#/kayit/risser-evrelemesi-abd-ve-fransiz-surumleri','','Risser kaydını aç'), q=el('p','acik','Kemikleşme krestin dış ucundan içe ilerler. '); q.append(a); w.append(q,dg('Pelvise yaklaş',()=>pelvisOdak())); return w; }
-function pelvisOdak(){ odakla(byRegion.pelvis,[-.25,.35,1],null,1.15); }
+function pelvisOdak(){ if(byRegion.pelvis) odakla(byRegion.pelvis,[-.25,.35,1],null,1.15); }
 function cocukCiz(){
   const yeni=D.ek[0]==='6'?6:12; if(yeni!==COCUK_YAS){ COCUK_YAS=yeni; if(COCUK.hazir) yasBoya(); } yasDurum();
   sayfaBasi([['İskelet','#/'],['Çocuk']]); const bas=el('div','bas'), ic=el('div'); ic.append(el('h1','','Çocuk iskeleti'),el('p','lat',(COCUK_YAS===6?'6':'12–13')+' yaş, şematik')); const ys=el('div','sec'); ys.setAttribute('role','group'); ys.setAttribute('aria-label','Yaş'); [[6,'6 yaş','#/cocuk/6'],[12,'12–13 yaş','#/cocuk']].forEach(([y,ad,h])=>{ const b=el('button','',ad); b.type='button'; b.setAttribute('aria-pressed',COCUK_YAS===y); b.onclick=()=>git(h); ys.append(b); }); bas.append(ic,ys); govde.append(bas);
@@ -71,4 +71,4 @@ function cocukCiz(){
   govde.append(bolum('Kemikleşme merkezleri: belirme ve kapanma')); A.cocuk.yas.forEach(([ad,r])=>{ const d=el('details','yum'), s=el('summary','bl'); s.append(ad,el('i','',r.length)); const w=el('div','tw zengin'), t=el('table'), h=el('tr'); ['Merkez','Belirme','Kapanma'].forEach(x=>h.append(el('th','',x))); const th=el('thead'); th.append(h); const tb=el('tbody'); r.forEach(q=>{ const tr=el('tr'); q.forEach(x=>tr.append(el('td','',x))); tb.append(tr); }); t.append(th,tb); w.append(t); d.append(s,w); govde.append(d); });
   govde.append(el('p','acik',A.cocuk.yas_kaynak)); }
 EK.sayfa.cocuk={baslik:'Çocuk bölümü',duzen:'acik',ciz:cocukCiz,ac(){ ['kas','sinir','arter','ven','tendon','bag','menisk','deltoid'].forEach(x=>LAY[x]=false); applyLayers(); if(D.ek[0]==='risser') pelvisOdak(); else setView('on'); },kapat(){}};
-window.yasDurumu=yasDurum; yasYer(); if(location.hash.startsWith('#/cocuk')){ note(''); uygula(); } else yasDurum();   // ilk yönlendirme bu sayfayı tanımıyordu: uyarısı silinir
+window.yasDurumu=yasDurum; yasYer(); yasDurum();

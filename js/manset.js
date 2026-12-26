@@ -12,5 +12,4 @@ EK.sayfa.manset={baslik:'Rotator manşet rüptürü',duzen:'acik',ac:goster,ciz(
   const bas=el('div','bas'), t=tarafSec(); t.addEventListener('click',goster); bas.append(el('h1','','Rotator manşet rüptürü'),t); govde.append(bas);
   GRUP.forEach(([ad,l])=>{ const k=l.map(i=>KAYIT_ID[i]).filter(Boolean); if(!k.length) return; const L=el('div','kl'); k.forEach(o=>L.append(satir(o,YAPI_))); govde.append(bolum(ad,k.length),L); });
   govde.append(bolum('Manşetin yapıları'),yapiListe(A.yapilar.filter(y=>y.ust===YAPI_).map(y=>y.id))); }};
-if(location.hash.startsWith('#/manset')) uygula();
 })();

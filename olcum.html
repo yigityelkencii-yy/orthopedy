@@ -27,7 +27,9 @@ async function basla(){
     say('Hazırlanıyor…'); await bekle("ekHazir&&!yumusakSuren&&incelen&&!incelen.length",90); await bek(1500); w=f.contentWindow;
     /* sahneyi 3 sn döndürür; ardışık karelerin arasını ölçer */
     const dondur=async(ad,don)=>{ say(ad+' ölçülüyor…'); await bek(900); const A=[]; await new Promise(r=>{ let o=0; const s=performance.now(), k=t=>{ if(o) A.push(t-o); o=t; if(don) kos("camera.position.applyAxisAngle(new THREE.Vector3(0,1,0),.03);controls.update();ciz()"); if(performance.now()-s<3000) w.requestAnimationFrame(k); else r(); }; w.requestAnimationFrame(k); });
-      const m=orta(A), tak=A.filter(x=>x>50).length; S.push([ad,(1000/m).toFixed(0)+' kare/sn'+(tak?', '+tak+' takılma':'')]); };
+      /* ekran hızı kareyi sınırlar; asıl yük, bitene kadar beklenen tek çizimin süresidir (bir piksel okumak ekran kartını bekletir) */
+      const yuk=kos("(()=>{ const g=renderer.getContext(), p=new Uint8Array(4), L=[], ciz1=()=>renderer.render(scene,camera); for(let i=0;i<24;i++){ const t=performance.now(); camera.position.applyAxisAngle(new THREE.Vector3(0,1,0),.03); controls.update(); uzaktaKaba(ciz1); g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,p); L.push(performance.now()-t); } ciz(); return L.slice(4).sort((a,b)=>a-b)[10]; })()");
+      const m=orta(A), tak=A.filter(x=>x>50).length; S.push([ad,(1000/m).toFixed(0)+' kare/sn, bir çizim '+yuk.toFixed(1)+' ms'+(tak?', '+tak+' takılma':'')]); };
     await dondur('Ana sayfa',true);
     kos("Object.keys(LAY.bolge).forEach(b=>LAY.bolge[b]=true); LAY.kas=LAY.sinir=LAY.arter=LAY.ven=true; applyLayers()"); await bek(1500); await dondur('Kas, sinir ve damarların hepsi açık',true);
     kos("AKIM.koy(true); AKIM.oynat(true)"); await bek(1200); await dondur('Kan akımı ve sinir iletimi',false); kos("AKIM.koy(false); Object.keys(LAY.bolge).forEach(b=>LAY.bolge[b]=false); LAY.kas=LAY.sinir=LAY.arter=LAY.ven=false; applyLayers(); location.hash='#/yapi/ks-biseps-uzun'");
@@ -36,7 +38,7 @@ async function basla(){
     S.push(['Görünüm ayarı',kos("JSON.stringify(localStorage.getItem('gorunum-kip')||'')").replace(/[\\"{}]/g,'').replace(/,/g,', ')||'otomatik'],['Ekran',innerWidth+'×'+innerHeight+' ×'+(devicePixelRatio||1)],['Ekran kartı',gpu||'bilinmiyor'],['Cihaz',navigator.userAgent]);
   }catch(e){ S.push(['Ölçüm yarıda kaldı',String(e.message||e)]); }
   f.remove(); d.hidden=true; const T=$('tablo'); T.textContent=''; S.forEach(([a,b])=>{ const r=T.insertRow(), h=document.createElement('th'); h.scope='row'; h.textContent=a; r.append(h); r.insertCell().textContent=b; }); T.hidden=false;
-  metin='Hız ölçümü '+new Date().toLocaleString('tr-TR')+'\n'+S.map(x=>x.join(': ')).join('\n'); $('mesaj').textContent='Bitti. Saniyede 30 kare ve üstü akıcıdır.'; $('kopya').hidden=$('basla').hidden=false; $('basla').textContent='Yeniden ölç'; $('kopya').focus();
+  metin='Hız ölçümü '+new Date().toLocaleString('tr-TR')+'\n'+S.map(x=>x.join(': ')).join('\n'); $('mesaj').textContent='Bitti. Saniyede 30 kare ve üstü akıcıdır. Bir çizim 16 ms altındaysa cihazda pay var demektir.'; $('kopya').hidden=$('basla').hidden=false; $('basla').textContent='Yeniden ölç'; $('kopya').focus();
 }
 $('basla').onclick=basla;
 $('kopya').onclick=async()=>{ let ok=true; try{ await navigator.clipboard.writeText(metin); }catch(e){ const t=document.createElement('textarea'); t.value=metin; document.body.append(t); t.select(); ok=document.execCommand('copy'); t.remove(); } $('mesaj').textContent=ok?'Kopyalandı.':'Kopyalanamadı; tabloyu ekran görüntüsüyle alabilirsiniz.'; };
