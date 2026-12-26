@@ -1,0 +1,16 @@
+// Bölgeden bölgeye geçince görünmesi gereken kemik eksik mi; sahne önceki sayfadan bağımsız mı; öteki bacağa dokununca oraya geçiliyor mu.
+// node bolge.js <port> [masa|tel]   (hata varsa 1 ile biter)
+const {chromium}=require('playwright'), [,,port='8766',tip='masa']=process.argv;
+(async()=>{ const b=await chromium.launch(), c=await b.newContext({viewport:tip==='tel'?{width:390,height:844}:{width:1536,height:790},reducedMotion:'reduce',serviceWorkers:'block'}), p=await c.newPage(), hata=[]; p.on('pageerror',e=>hata.push(String(e)));
+  await p.goto(`http://127.0.0.1:${port}/`); await p.waitForFunction(()=>document.body.classList.contains('hazir')&&!yumusakSuren&&ekHazir,null,{timeout:60000});
+  const r=await p.evaluate(async()=>{ const ciz0=renderer.render; renderer.render=()=>{}; const kotu=[]; let n=0; const kare=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r)))), V=(x,y,z)=>new THREE.Vector3(x,y,z);
+    const tamam=m=>m.visible&&m.material.opacity>.99&&(m.geometry.index||m.geometry.attributes.position).count>0&&m.geometry.drawRange.count>0, eksik=()=>boneParts().filter(m=>!tamam(m)).map(m=>m.userData.k+m.userData.side);
+    const iz=()=>boneParts().concat(ctxMeshes).map(m=>m.visible?m.material.opacity.toFixed(2):'-').join()+camera.position.toArray().map(x=>x.toFixed(3)), B=['#/bolge/diz','#/bolge/ayak-bilegi','#/bolge/kruris','#/bolge/femur-saft','#/bolge/pelvis','#/bolge/metatars','#/yapi/kalkaneus','#/yapi/fibula','#/'], ilk={}, t0=performance.now();
+    for(const s of ['R','L']) for(const y of B) for(const g of B){ if(g===y) continue; if(performance.now()-t0>50000) break; D.taraf=s; git(g); await kare(); D.taraf=s; git(y); await kare(); n++; const k=s+y, z=iz(); if(ilk[k]==null) ilk[k]=z; else if(ilk[k]!==z) kotu.push(g+' → '+k+' ilk açılıştan farklı');
+      /* uzaktan ve önden bakınca iskelet eksiksizdir */
+      const h=controls.target.clone(), e=camera.position.clone(); for(const [ad,u] of [['uzak',e.clone().sub(h).setLength(3)],['önden',V(0,0,.7)]]){ camera.position.copy(h).add(u); controls.update(); ciz(); await kare(); await kare(); const x=eksik(); if(x.length) kotu.push(g+' → '+k+' '+ad+': '+x.length+' kemik yok ('+x.slice(0,3)+')'); } }
+    /* öteki bacağa dokunma */
+    D.taraf='R'; git('#/bolge/diz'); await kare(); const m=meshOf('patella','L'); m.geometry.computeBoundingBox(); const h=controls.target.clone(); camera.position.copy(h).add(V(0,0,1.6)); controls.update(); camera.updateMatrixWorld(); ciz(); await kare(); await kare();
+    const q=m.geometry.boundingBox.getCenter(V(0,0,0)).applyMatrix4(m.matrixWorld).project(camera), k=canvas.getBoundingClientRect(), e={clientX:(q.x*.5+.5)*k.width+k.left,clientY:(-q.y*.5+.5)*k.height+k.top,button:0,bubbles:true,pointerType:'mouse'}; canvas.dispatchEvent(new PointerEvent('pointerdown',e)); canvas.dispatchEvent(new PointerEvent('pointerup',e)); await kare(); if(location.hash!=='#/yapi/patella'||D.taraf!=='L') kotu.push('sol patellaya dokununca: '+location.hash+' '+D.taraf);
+    renderer.render=ciz0; return {n,kotu}; });
+  r.kotu.concat(hata).slice(0,25).forEach(x=>console.log('HATA',x)); console.log(r.n+' geçiş, '+(r.kotu.length+hata.length)+' hata'); await b.close(); process.exit(r.kotu.length+hata.length?1:0); })();

@@ -36,6 +36,11 @@ Sayılar benzetimdir: işlemci 4 kat yavaşlatılır, ekran kartının süresi �
 ## Kısmalar (görüneni değiştiren)
 Yok. Telefonda metin kutularının yazısı 16 px oldu (iPhone dokununca sayfayı büyütmesin): `css/arac.css` son satırı.
 
+## Bacakta kaybolan kemikler (26 Aralık 2026, kullanıcı bildirdi)
+Bozuk çizim bulunmadı: dokunma, bölge ve doku gezintilerinde ağlar, saydamlık ve kamera doğruydu; sorun hız işinden önceki sürümde de var. Bacakta bir yere dokununca öteki bacak ile iki kol bilerek gizleniyordu (183 kemikten 72'si kalıyordu) ve uzaklaşınca da dönmüyordu; öteki bacağa dokunulamıyordu.
+Artık yalnız yakından yandan bakarken çekilirler (`CEK`, `cekBak`, `js/sahne.js`). Geri almak: `cekBak` içinde `hep=true`.
+Resim kıyası bunu neden yakalamadı: iki sürüm yalnız birbirine benziyor mu diye bakıldı, gizleme ikisinde de vardı; uzaklaşınca ya da öteki tarafa geçince ne göründüğü hiç denenmedi. Deneme: `node bolge.js 8766 masa` ve `tel` (yayındaki sürümde yüzlerce hata verir).
+
 ## Kalanlar, sırayla
 1. Kas hareketi düğmesine ilk basışta yavaş telefonda ~0,6 sn hazırlık (`HRK.secKas`): bölünebilir.
 2. Bütün katmanlar açıkken 1866 çizim: aynı malzemeli borular birleştirilebilir; seçme ve soldurma ağ ağ çalıştığı için dikkat ister.

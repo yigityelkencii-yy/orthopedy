@@ -158,7 +158,7 @@ function flyTo(target,pos,ms,kaydetme){
   const o0=camera.position.clone().sub(controls.target), o1=pos.clone().sub(target), q=new THREE.Quaternion().setFromUnitVectors(o0.clone().normalize(),o1.clone().normalize());
   const aci=o0.angleTo(o1);
   camTween={t0:saat,ms:reduce?0:(ms||620+aci*260),fromT:controls.target.clone(),toT:target.clone(),d0:o0.clone().normalize(),r0:o0.length(),r1:o1.length(),q,s:new THREE.Spherical().setFromVector3(o0),e:new THREE.Spherical().setFromVector3(o1)};
-  let dt=camTween.e.theta-camTween.s.theta; dt=Math.atan2(Math.sin(dt),Math.cos(dt)); camTween.dt=dt; ciz(); if(TK.acik) tkPerde(pos);
+  let dt=camTween.e.theta-camTween.s.theta; dt=Math.atan2(Math.sin(dt),Math.cos(dt)); camTween.dt=dt; ciz(); if(TK.acik) tkPerde(pos); if(KALCA.has(sahneBolge)&&cekBak()) applyLayers();
 }
 const _s=new THREE.Spherical();
 function camTik(now){
@@ -210,15 +210,21 @@ const GOGUS_KAS=new Set(['ks-pektoralis-major','ks-pektoralis-minor','ks-serratu
 const GOVDE_ACAN=new Set(['omuz','omurga']);
 function saydamlik(mt,op){ mt.transparent=op<.999; mt.opacity=op; mt.depthWrite=op>.6; }
 function matAyar(m,op,sec){ const u=m.userData; if(u.model) m.material=ortakMat(u.katman,op,sec); else { saydamlik(m.material,op); if(sec!=null&&m.material.userData.uSec) m.material.userData.uSec.value=sec?.4:0; } m.castShadow=op>.6; }
-/* bölgeye bakarken görüşü kapatanlar çekilir: bacakta karşı bacak, kalça ve bacakta kollar */
+/* bölgeye yakından yandan bakarken görüşü kapatanlar çekilir: bacakta karşı bacak, kalça ve bacakta bakılan yandaki kol. Önden, arkadan ve uzaktan bakınca yerlerinde dururlar:
+   kullanıcı oradan öteki tarafa dokunabilsin. Tip açıkken, sınavda, çalışmada ve karşılaştırmada hepsi çekilir (o görünüşler buna göre ayarlı) */
+const CEK={bacak:false,R:false,L:false}, _ck=new THREE.Vector3();
+function cekBak(){ // değiştiyse true; kamera uçuyorsa varacağı yere göre
+  if(camTween) _ck.setFromSpherical(camTween.e); else _ck.copy(camera.position).sub(controls.target); const hep=!!TK.acik||!!window.ikiliCizim||!!(EK.sayfa[D.sayfa]||{}).kilit, d=_ck.length(), yan=_ck.x/(d||1), pay=on=>on?-.05:0; let fark=false;
+  const koy=(k,v)=>{ if(CEK[k]!==v){ CEK[k]=v; fark=true; } }, yakin=d<1.6;
+  koy('bacak',hep||yakin&&Math.abs(yan)>.45+pay(CEK.bacak)); koy('R',hep||yakin&&-yan>.32+pay(CEK.R)); koy('L',hep||yakin&&yan>.32+pay(CEK.L)); return fark; }
 const kemikOf=ids=>ids.flatMap(i=>SAHNE_B[i]);
 const BACAK=new Set(['diz','kruris','ayak']), KALCA=new Set(['pelvis',...BACAK]);
 const BACAK_K=new Set(['femur-basi','femur-boynu','intertrokanterik','subtrokanterik',...kemikOf([...BACAK])]), KOL_K=new Set(['proksimal-humerus',...kemikOf(['humerus','onkol','el'])]);
-const cekilen=u=>(BACAK.has(sahneBolge)&&u.side===(D.taraf==='L'?'R':'L')&&BACAK_K.has(u.k))||(KALCA.has(sahneBolge)&&KOL_K.has(u.k));
+const cekilen=u=>(CEK.bacak&&BACAK.has(sahneBolge)&&u.side===(D.taraf==='L'?'R':'L')&&BACAK_K.has(u.k))||(CEK[u.side]&&KALCA.has(sahneBolge)&&KOL_K.has(u.k));
 /* kemikleri çekilen kol ve bacağın kas ve sinirleri de çekilir */
-const cekilenDoku=(u,g)=>!!u.model&&(BACAK.has(sahneBolge)&&u.side===(D.taraf==='L'?'R':'L')&&(!!SAHNE_K[g]||g==='diz')&&g!=='govde'||KALCA.has(sahneBolge)&&(g==='humerus'||g==='onkol'||g==='el'));
+const cekilenDoku=(u,g)=>!!u.model&&(CEK.bacak&&BACAK.has(sahneBolge)&&u.side===(D.taraf==='L'?'R':'L')&&(!!SAHNE_K[g]||g==='diz')&&g!=='govde'||CEK[u.side]&&KALCA.has(sahneBolge)&&(g==='humerus'||g==='onkol'||g==='el'));
 function applyLayers(){
-  COCUK.onEsle(); const karsi_=SELX.side==='L'?'R':'L', yl=TK.yalniz;
+  cekBak(); COCUK.onEsle(); const karsi_=SELX.side==='L'?'R':'L', yl=TK.yalniz;
   const sb=SELX.mode==='izole'?selBones():null, fade=SELX.mode==='saydam'&&SELX.k&&SID[SELX.k];
   const ck=COCUK.acik(); boneParts().forEach(m=>{ const u=m.userData; let vis=LAY.kemik, op=LAY.opacity;
     if(sb){ vis=vis&&sb.has(u.k)&&u.side===SELX.side; op=Math.min(op,.6); }
@@ -346,7 +352,7 @@ function loop(now){
     if(!kal||saat-sonHareket<160) return; kaliteKoy(0); kirli=1; golgeKirli=true; }
   kirli--; const doner=sonKonum.distanceToSquared(camera.position)>1e-9;
   if(doner||kur||strike||fx&&fx.p<1||LH.tw&&!LH.tw.bitti||typeof HRKA!=='undefined'&&HRKA.oyn){ if(saat-sonHareket<250) sevOlc(g); sonHareket=saat; kaliteKoy(sev); }
-  if(doner){ sonKonum.copy(camera.position); golgeKirli=true; if(LAY.kesit!=='yok') kesitUygula(); }
+  if(doner){ if(!camTween&&KALCA.has(sahneBolge)&&cekBak()) applyLayers(); sonKonum.copy(camera.position); golgeKirli=true; if(LAY.kesit!=='yok') kesitUygula(); }
   const ga=SEVIYE[kal].g; if(golgeKirli&&(ga===1||kirli===0||++golgeSira%ga===0)){ isikTik(); renderer.shadowMap.needsUpdate=true; golgeKirli=false; }
   if(zemin) zemin.material.opacity=Math.max(0,Math.min(1,(camera.position.y+1.2)*1.2));
   if(window.ikiliCizim) ikiliCizim(); else uzaktaKaba(()=>renderer.render(scene,camera)); if(window.etiketCiz) etiketCiz();   // ikiliCizim: js/karsilastir.js
