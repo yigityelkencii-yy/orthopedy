@@ -112,15 +112,15 @@ function buildCap(){
   // alet deseni: yalnız tepe bölümünde; şerit düz kalır, yazı okunur
   const yuz=(az,el)=>{ const q=((az+Math.PI)/(2*Math.PI)*NA%NA+NA)%NA, i=Math.floor(q); return kon(i,el,.0022)[0].lerp(kon((i+1)%NA,el,.0022)[0],q-i).sub(c); };
   const desen=new THREE.CanvasTexture(boneDeseni(yuz,kaba?1024:2048)); desen.anisotropy=8; ACC.yuz=yuz; ACC.kenar=az=>kenarEl(az)+SERIT;
-  const kumas=dikis=>{ const m=new THREE.MeshStandardMaterial({color:hx(0x24405c),roughness:.86,metalness:0,side:THREE.DoubleSide});
+  const kumas=dikis=>{ const m=new THREE.MeshStandardMaterial({color:hx(BD_RENK.kumas),roughness:.86,metalness:0,side:THREE.DoubleSide});
     m.onBeforeCompile=sh=>{ if(dikis) sh.uniforms.uDesen={value:desen}; sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vB;varying vec2 vS;'+(dikis?'attribute vec2 bd;varying vec2 vD;':'')).replace('#include <begin_vertex>','#include <begin_vertex>\nvB=position;vS=uv;'+(dikis?'vD=bd;':''));
       sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vB;varying vec2 vS;'+(dikis?'varying vec2 vD;uniform sampler2D uDesen;':'')+GURULTU+BONE_SHADER).replace('#include <color_fragment>',`#include <color_fragment>
-        ${dikis?`vec3 ds_=pow(texture2D(uDesen,vD).rgb,vec3(2.2)); if(vS.y>${(SERIT*.09).toFixed(5)}&&gl_FrontFacing) diffuseColor.rgb=ds_;`:''}
+        ${dikis?`vec3 ds_=sRGBToLinear(vec4(texture2D(uDesen,vD).rgb,1.)).rgb; if(vS.y>${(SERIT*.09).toFixed(5)}&&gl_FrontFacing) diffuseColor.rgb=ds_;`:''}
         diffuseColor.rgb*=.95+.07*kN(vB*900.)+.03*kN(vB*140.);
         ${dikis?`float bh=${(SERIT*.09).toFixed(5)}; float ust=step(bh+.001,vS.y);
         float iz=max(ds(vS.y-.0026,.00028),ds(vS.y-bh+.0030,.00028))*step(.35,fract(vS.x*330.));
         float ek=ds(abs(vB.x+.0006)-.033,.0004)*ust;
-        diffuseColor.rgb*=1.-.3*ek-.35*ds(vS.y-bh-.0008,.0007); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.52,.62),.6*iz); if(!gl_FrontFacing) diffuseColor.rgb*=.45;`:''}`); };
+        diffuseColor.rgb*=1.-.35*ds(vS.y-bh-.0008,.0007); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.5,.48,.43),max(.6*iz,.045*ek)); if(!gl_FrontFacing) diffuseColor.rgb*=.45;`:''}`); };
     m.customProgramCacheKey=()=>'bone'+dikis; return m; };
   const cap=new THREE.Mesh(g,kumas(true)); cap.castShadow=cap.receiveShadow=true;
   // arkadan bağ: düğüm, iki ilmek, iki uç
