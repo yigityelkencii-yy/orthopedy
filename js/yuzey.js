@@ -39,13 +39,17 @@ if(webgl){ YUZEY.kur(); if(!HAFIF) try{ scene.environment=ortamKur(); gokIsik.in
 /* köşe gölgesi: köşe renginin parlaklığından okunur; renk payı (çocuk iskeletinin epifiz ve fizi gibi) ayrılır.
    Dolaylı ışığı tam, doğrudan ışığı yarım kısar; koyulukta renk ısınır */
 const GOLGE_RENK=hx(0x6d4426).multiplyScalar(.5), GK3='vec3('+[GOLGE_RENK.r*1.1,GOLGE_RENK.g,GOLGE_RENK.b].map(x=>x.toFixed(5)).join(',')+')';
-/* kıkırdak payı: erişkin kemikte mavi kanaldan düşülmüştür (decode, js/sahne.js); renkle birlikte bölünür, ara değer alır, kırık parçalarına geçer */
-const GOLGE_OKU=`float ao_=clamp((max(vColor.r,max(vColor.g,vColor.b))-.084)/.916,0.,1.); vec3 kb_=mix(${GK3},vec3(1.),ao_), tnt=vec3(1.); float kik_=0.; if(uBoya>.5) tnt=vColor/kb_; else kik_=clamp((kb_.b-vColor.b)/3.,0.,1.);`;
+/* köşe rengi üç şey taşır: gömülü gölge (kırmızı kanaldan okunur), boya (fiz bandı, epifiz, zon çizgisi: kırmızı–yeşil oranı bozulur)
+   ve kıkırdak payı (boyasız kemikte mavi kanaldan 3 katı düşülmüştür; decode, js/sahne.js). Renkle birlikte bölünür, ara değer alır, kırık parçalarına geçer */
+const GOLGE_OKU=`float ao_=clamp((vColor.r-${(GOLGE_RENK.r*1.1).toFixed(5)})/${(1-GOLGE_RENK.r*1.1).toFixed(5)},0.,1.), kik_=0.; vec3 kb_=mix(${GK3},vec3(1.),ao_), tnt=vec3(1.);
+    if(abs(vColor.g/kb_.g-1.)>.05){ ao_=clamp((max(vColor.r,max(vColor.g,vColor.b))-.084)/.916,0.,1.); tnt=vColor/mix(${GK3},vec3(1.),ao_); } else kik_=clamp((kb_.b-vColor.b)/3.,0.,1.);`;
+/* gömülü gölgeyi k oranında hafiflet; kıkırdak payı aynı kalır (v: köşe, renk 6–8. sayılar) */
+function golgeAcik(v,k){ const R=GOLGE_RENK.r*1.1, B=GOLGE_RENK.b, e=B+(1-B)*(v[6]-R)/(1-R), pay=Math.max(0,e-v[8]); v[6]=1-(1-v[6])*k; v[7]=1-(1-v[7])*k; v[8]=1-(1-v[8]-pay)*k-pay; }
 const kipAd=()=>HAFIF?'-h':'';
 const GOLGE_ISIK=`{ vec3 aR=pow(vec3(ao_),vec3(.92,1.06,1.16)); reflectedLight.indirectDiffuse*=aR; reflectedLight.indirectSpecular*=ao_*ao_; float dk=mix(1.,ao_,.45); reflectedLight.directDiffuse*=dk; reflectedLight.directSpecular*=smoothstep(.15,.8,ao_); if(vKes>.5){ reflectedLight.indirectSpecular*=.15; reflectedLight.directSpecular*=.4; reflectedLight.indirectDiffuse*=.82; } }`;
 /* veri/eklem-yuzu.js: köşe başına 0–15 kıkırdak payı, uzunluk kodlu */
 function eklemAc(b64,ac){ const b=ac(b64), o=[]; for(let i=0;i<b.length;){ const v=b[i]>>4; let n=(b[i++]&15)+1; if(n===16){ let e; do{ e=b[i++]; n+=e; }while(e===255); } while(n--) o.push(v); } return o; }
 /* üç eksenden örnekleme: x,y,z düzlemleri yüzey normaline göre karışır; g eğim */
-const UC=`uniform sampler2D uKem;uniform mat3 normalMatrix;uniform vec3 uBone;uniform float uBoya;
+const UC=`uniform sampler2D uKem;uniform mat3 normalMatrix;uniform vec3 uBone;
 vec4 uc3(vec3 p,vec3 w,out vec3 g){ vec4 x=texture2D(uKem,p.zy),y=texture2D(uKem,p.xz+.37),z=texture2D(uKem,p.xy+.71); vec2 a=x.xy-.5,b=y.xy-.5,c=z.xy-.5; g=vec3(0.,a.y,a.x)*w.x+vec3(b.x,0.,b.y)*w.y+vec3(c.x,c.y,0.)*w.z; return x*w.x+y*w.y+z*w.z; }
 `;

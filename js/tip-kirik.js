@@ -34,7 +34,7 @@ class TKemik{
     const kaba_=this.ms.some(m=>!m.userData.kabaG); let t=[]; this.ms.forEach(m=>t=t.concat(corba(kaba_&&m.userData.kabaG||m.geometry)));
     if(this.sol){ const g=new Map(); t=t.map(v=>{ let q=g.get(v); if(!q){ q=v.slice(); q[0]=-v[0]-this.kay; q[3]=-v[3]; g.set(v,q); } return q; }); for(let i=0;i<t.length;i+=3) [t[i+1],t[i+2]]=[t[i+2],t[i+1]]; }
     /* bölge ağlarındaki gömülü gölge eklem yüzünde leke gibi durmasın */
-    new Set(t).forEach(v=>{ for(let i=6;i<9;i++) v[i]=1-(1-v[i])*.4; }); this.ham=t; this.par=[{ad:'ana',t,sinir:[]}];
+    new Set(t).forEach(v=>golgeAcik(v,.4)); this.ham=t; this.par=[{ad:'ana',t,sinir:[]}];
   }
   /* 'hedef' parçalarını nokta–normal düzlemiyle kes; normal yönündeki parça a, öteki b adını alır.
      s: dalga (mm), kor (korteks mm), kanal (diyafiz boşluğu), ince (kenar boyu mm).
@@ -128,7 +128,7 @@ class TKemik{
   oynat(ad,h){ this.hareket[ad]=h; return this; }
 }
 /* implant malzemeleri: metal, polietilen, çimento; 'bosluk' gevşek implantın çevresindeki radyolüsen hattın karşılığıdır */
-const implantMat=(()=>{ const T={metal:[0xb3bdc6,.3,.3],poli:[0xe9eef0,.42,0],cimento:[0xb9b2a6,.85,0],bosluk:[0x2c1a16,.95,0]}, g={}; return t=>g[t]=g[t]||new THREE.MeshStandardMaterial({color:hx(T[t][0]),roughness:T[t][1],metalness:T[t][2],side:t==='bosluk'?THREE.DoubleSide:THREE.FrontSide}); })();
+const implantMat=(()=>{ const T={metal:HAFIF?[0xb3bdc6,.3,.3]:[0x8f989f,.27,.88],poli:[0xdfe5e7,.42,0],cimento:[0xb9b2a6,.85,0],bosluk:[0x2c1a16,.95,0]}, g={}; return t=>g[t]=g[t]||new THREE.MeshStandardMaterial({color:hx(T[t][0]),roughness:T[t][1],metalness:T[t][2],side:t==='bosluk'?THREE.DoubleSide:THREE.FrontSide}); })();
 function tkKapat(){ if(fx&&fx.tk) healNow(); }
 function tkBitti(){ TK.acik=null; TK.etiket=[]; TK.soluk=new Set(); TK.gizle=new Set(); TK.yalniz=null; TK.perde=new Map(); applyLayers(); if(window.tipDurum) tipDurum(); }
 /* tanımı kur ve göster. T: {kur(o), yon, odak:[x,y,z], cap, soluk, gizle, yalniz}; yalniz verilirse kırılan kemik ve listedekiler dışında kemik görünmez */
@@ -154,7 +154,7 @@ function tkGoster(T,taraf){
   const sg=taraf==='L'?-1:1, tm=[]; tasinan.forEach(x=>x.ks.forEach(k=>tkAglar(k,x.karsi?oteki:taraf).filter(m=>!ms.includes(m)).forEach(m=>{ const s=x.karsi?-sg:sg, y={m,t:M(x.t)}; y.t.x*=s; if(x.don){ y.ek=new THREE.Vector3(x.don.eks[0],x.don.eks[1]*s,x.don.eks[2]*s).normalize(); y.ang=x.don.aci*Math.PI/180; y.mer=M(x.don.mer); y.mer.x*=s; } tm.push(y); })));
   const hM=(u,e)=>{ const K=kemikler[u[0]], y=K?K.hareket[u[1]||'ana']:tasinan.find(x=>x.ks.some(k=>k===u[0]||(TKEMIK[u[0]]||[]).includes(k))), h=y&&(K?y:{t:y.t,...y.don}), m=new THREE.Matrix4(); if(!h) return m;
     const q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(...(h.eks||[0,0,1])).normalize(),(h.aci||0)*Math.PI/180*e), b=M(h.mer||[0,0,0]); return m.compose(b.clone().negate().applyQuaternion(q).add(b).addScaledVector(M(h.t||[0,0,0]),e),q,new THREE.Vector3(1,1,1)); };
-  const bag=baglar.map((x,i)=>{ const g=new THREE.Group(), K=kemikler[x.b[0]]||kemikler[x.a[0]], m=dokuMat('bag',x.renk); if(taraf==='L'){ g.scale.x=-1; g.position.x=K?-K.kay:0; } kok.add(g);
+  const bag=baglar.map((x,i)=>{ const g=new THREE.Group(), K=kemikler[x.b[0]]||kemikler[x.a[0]], m=dokuMat('bag',x.renk==null?COL_TIP.bag:x.renk); if(taraf==='L'){ g.scale.x=-1; g.position.x=K?-K.kay:0; } kok.add(g);
     const ekle_=ge=>{ const a=new THREE.Mesh(ge,m); a.castShadow=a.receiveShadow=true; g.add(a); return a; }, ger=x.ger&&((t)=>{ const k=.85*Math.exp(-Math.pow((t-.5)/.26,2)); return [1,1-.34*k,1-.66*k]; });
     if(x.kopuk!=null){ const u=kopukUclar(x.G,x.kopuk,x.bos||3,rastgele(77+i*31)).map(ekle_); u.forEach(a=>a.matrixAutoUpdate=false); return {m,ag:u,koy:e=>{ u[0].matrix.copy(hM(x.a,e)); u[1].matrix.copy(hM(x.b,e)); u.forEach(a=>a.matrixWorldNeedsUpdate=true); }}; }
     const a=ekle_(izgaraGeom(x.G,{nt:24,boya:ger||undefined})); return {m,ag:[a],koy:e=>{ a.geometry.dispose(); a.geometry=izgaraGeom(izgaraTasi(x.G,hM(x.a,e),hM(x.b,e)),{nt:24,boya:ger||undefined}); }}; });

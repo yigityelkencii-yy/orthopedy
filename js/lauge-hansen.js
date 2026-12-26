@@ -154,7 +154,7 @@ function lhApply(S,nabiz){
       if(o.ciz!=='k'){ if(o.m1.geometry!==o.kopuk[0]) o.m1.geometry.dispose(); o.m1.geometry=o.kopuk[0]; o.m2.geometry=o.kopuk[1]; o.ciz='k'; }
       koy(o.m1,Mo); koy(o.m2,Mi); const c=LH_KOPUK.clone().lerp(hx(0xffd34d),o.yeni?nabiz*.8:0); o.m1.material.color.copy(c); o.m2.material.color.copy(c);
     } else { const an=Mo.elements.concat(Mi.elements).map(x=>x.toFixed(5)).join(); if(o.ciz===an) return; o.ciz=an;
-      if(!o.kopuk||o.m1.geometry!==o.kopuk[0]) o.m1.geometry.dispose(); o.m1.geometry=izgaraGeom(izgaraTasi(Lg.G,Mo,Mi)); koy(o.m1,LH_BIR); o.m1.material.color.copy(hx(COL.bag)); }
+      if(!o.kopuk||o.m1.geometry!==o.kopuk[0]) o.m1.geometry.dispose(); o.m1.geometry=izgaraGeom(izgaraTasi(Lg.G,Mo,Mi)); koy(o.m1,LH_BIR); o.m1.material.color.copy(hx(COL_TIP.bag)); }
   });
 }
 const LH_BIR=new THREE.Matrix4();

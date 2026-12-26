@@ -15,7 +15,7 @@ function cocukAg(p){
   if(p.t==='risser'||p.kod==='iliak-krest') sp=m.b.slice(m.o+((p.nv+1)>>1),m.o+((p.nv+1)>>1)+p.nv);
   for(let i=0;i<p.nv;i++) for(let e=0;e<3;e++) C[i*3+e]=ao[i]*r[e];
   g.setAttribute('position',new THREE.BufferAttribute(m.P.map(x=>x*.001),3)); g.setAttribute('color',new THREE.BufferAttribute(C,3)); g.setIndex(new THREE.BufferAttribute(m.I,1)); g.computeVertexNormals(); g.computeBoundingSphere(); g.computeBoundingBox();
-  const kap=A.cocuk.kapanis[p.kod], q=new THREE.Mesh(g,kemikMat({boyali:true})); q.castShadow=q.receiveShadow=true;
+  const kap=A.cocuk.kapanis[p.kod], q=new THREE.Mesh(g,kemikMat()); q.castShadow=q.receiveShadow=true;
   q.userData={k:p.k||COCUK_ANA[p.kem],r:p.r,side:p.s,label:p.isim+(p.t==='fiz'&&kap?', kapanış '+ikiYas(kap)+' yaş':''),ad:p.isim,cocuk:true,tur:p.t,kod:p.kod,ao,sp,axis:V3(0,1,0)}; COCUK.g.add(q); COCUK.m.push(q); p.r.forEach(k=>COCUK.k.add(k)); }
 function cocukYukle(){ return cocukIs||(cocukIs=yukleJS('veri/cocuk-iskelet.js').then(async()=>{ const L=window.COCUK_ISKELET; window.COCUK_ISKELET=null; const g=COCUK.g=new THREE.Group(); g.visible=false; let i=0; for(const p of L){ cocukAg(p); if(!(++i%24)) await nefes(); } root.add(g); COCUK.esas=new Set(COCUK.m.map(m=>m.userData.k)); risserKoy(); if(COCUK_YAS===6) yasBoya(); COCUK.hazir=true; }).catch(e=>{ cocukIs=null; if(COCUK.g) root.remove(COCUK.g); COCUK.g=null; COCUK.m.length=0; throw e; })); }
 /* kemikleşmemiş bölüm mavi, kemikleşen bölüm kemik merkezi renginde; Risser 1'den önce triradiat kıkırdak kapanır */

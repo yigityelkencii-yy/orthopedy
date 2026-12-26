@@ -2,6 +2,8 @@
    iki yüzlü bir ızgaradır. Sağlam görünüm, kısmi yırtık, kopma ve retraksiyon aynı ızgaradan çizilir. */
 'use strict';
 const COL={bag:0xddd0b4,menisk:0xd3cdb9,tendon:0xe4d9c2,kas:0xe6dcc6};
+/* yaralanma tiplerinde bağ ve menisküs açık mavi kalır: krem renk kemik üstünde seçilmiyor */
+const COL_TIP={bag:0x9cc3d8,menisk:0x9fd3cb};
 /* lif sıklığı ve kabartısı */
 const LIF_AYAR={bag:[.062,.55],menisk:[.04,.28],tendon:[.05,.5],kas:[.034,.75],sinir:[.09,.22]};
 
@@ -15,14 +17,14 @@ function dokuShader(sh){
     vec2 lu=vec2(vLif.x,vLif.y*.16)*uLa.x; vec4 lx=texture2D(uLif,lu), ly=${HAFIF?'lx':'texture2D(uLif,lu*vec2(.31,.4)+.23)'}; vec3 lT_=vec3(0.);
     float lkm=smoothstep(-3.,3.,vLif.z+(lx.z-.5)*22.+(ly.y-.5)*14.);
     vec3 kc=diffuseColor.rgb*(.78+.27*lx.y+.13*ly.y); kc=mix(kc,diffuseColor.rgb*vec3(.50,.36,.27),lx.w*.5); float pz=.40+.1*lx.y;
-    if(lkm>.001){ vec3 et=mix(vec3(.14,.016,.012),vec3(.315,.05,.036),.5*lx.y+.5*ly.z); et=mix(et,vec3(.43,.19,.145),lx.w*.42+smoothstep(.72,.98,lx.y)*.16); et*=.84+.3*ly.y; kc=mix(kc,et,lkm); pz=mix(pz,.44+.12*lx.y,lkm); }
+    if(lkm>.001){ vec3 et=mix(vec3(.062,.0045,.0035),vec3(.205,.019,.014),.5*lx.y+.5*ly.z); et=mix(et,vec3(.30,.10,.075),lx.w*.40+smoothstep(.72,.98,lx.y)*.14); et*=.84+.3*ly.y; kc=mix(kc,et,lkm); pz=mix(pz,.44+.12*lx.y,lkm); }
     diffuseColor.rgb=kc*vColor;
     float egm=((lx.x-.5)*1.5+(ly.x-.5)*.8)*uLa.y*(1.-smoothstep(.9,3.2,fwidth(vLif.x)*uLa.x*26.));`)
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=pz;')
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
     { vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition); vec2 s0=dFdx(vLif.xy),s1=dFdy(vLif.xy); vec3 dS=q0*s1.y-q1*s0.y, dT=q1*s0.x-q0*s1.x; float yn=sign(s0.x*s1.y-s1.x*s0.y); dS*=yn; dT*=yn; dS-=dot(dS,normal)*normal; dT-=dot(dT,normal)*normal; float dl=length(dS); lT_=normalize(dT+1e-9); if(dl>1e-9) normal=normalize(normal-dS/dl*egm); }`)
    .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
-    ${HAFIF?'':`{ vec3 V=normalize(vViewPosition),Y=normalize(uIsik+V); float th=dot(lT_,Y), sn=sqrt(max(0.,1.-th*th)), yz=clamp(dot(normal,uIsik)*1.4+.1,0.,1.); totalEmissiveRadiance+=mix(vec3(.20,.19,.165),vec3(.10,.055,.05),lkm)*vColor*(pow(sn,46.)*yz*.8+pow(sn,9.)*yz*.14)*(.55+.9*lx.y); }`}
+    ${HAFIF?'':`{ vec3 V=normalize(vViewPosition),Y=normalize(uIsik+V); float th=dot(lT_,Y), sn=sqrt(max(0.,1.-th*th)), yz=clamp(dot(normal,uIsik)*1.4+.1,0.,1.); totalEmissiveRadiance+=mix(vec3(.20,.19,.165),vec3(.075,.034,.03),lkm)*vColor*(pow(sn,46.)*yz*.8+pow(sn,9.)*yz*.14)*(.55+.9*lx.y); }`}
     totalEmissiveRadiance+=uVR*uSec*(.05+.95*pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),2.2));`);
 }
 function dokuMat(katman,renk){

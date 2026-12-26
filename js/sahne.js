@@ -35,7 +35,7 @@ float kF(vec3 p){return .55*kN(p)+.3*kN(p*2.3)+.15*kN(p*5.1);}
 /* tutunma alanları: kemik yüzeyine boyanan şeritler (a.xyz–b.xyz, a.w yarıçap, b.w tür) */
 const TUT_BOS=Array.from({length:10},()=>new THREE.Vector4()), TUT_RENK={value:[new THREE.Color(),new THREE.Color(),hx(0x7c1c14)]};
 function kemikShader(sh){
-  const uT=this.userData.uT; sh.uniforms.uTn=uT.n; sh.uniforms.uTa=uT.a; sh.uniforms.uTb=uT.b; sh.uniforms.uTr=TUT_RENK; sh.uniforms.uKem=YUZEY.kem; sh.uniforms.uBone=YUZEY.bone; sh.uniforms.uBoya={value:this.userData.boyali?1:0};
+  const uT=this.userData.uT; sh.uniforms.uTn=uT.n; sh.uniforms.uTa=uT.a; sh.uniforms.uTb=uT.b; sh.uniforms.uTr=TUT_RENK; sh.uniforms.uKem=YUZEY.kem; sh.uniforms.uBone=YUZEY.bone;
   sh.uniforms.uV=this.userData.uV; sh.uniforms.uVR={value:VURGU};
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float kes;varying vec3 vK,vKn;varying float vKes;').replace('#include <begin_vertex>','#include <begin_vertex>\nvK=position;vKn=normal;vKes=kes;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vK,vKn;varying float vKes;uniform float uV;uniform vec3 uVR;uniform int uTn;uniform vec4 uTa[10],uTb[10];uniform vec3 uTr[3];'+GURULTU+UC)
@@ -63,7 +63,7 @@ function kemikShader(sh){
 }
 function kemikMat(o){
   o=o||{}; const m=new THREE.MeshStandardMaterial({color:hx(o.renk||BONE),roughness:.62,metalness:0,vertexColors:true,emissive:0x000000,side:o.cift?THREE.DoubleSide:THREE.FrontSide});
-  m.userData.uV={value:0}; m.userData.uT={n:{value:0},a:{value:TUT_BOS},b:{value:TUT_BOS}}; m.userData.boyali=!!o.boyali; m.onBeforeCompile=kemikShader; m.customProgramCacheKey=()=>'kemik'+kipAd(); m.extensions={derivatives:true}; return m;
+  m.userData.uV={value:0}; m.userData.uT={n:{value:0},a:{value:TUT_BOS},b:{value:TUT_BOS}}; m.onBeforeCompile=kemikShader; m.customProgramCacheKey=()=>'kemik'+kipAd(); m.extensions={derivatives:true}; return m;
 }
 function decode(D,golge){
   const ac=s=>{ const b=atob(s), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; };
