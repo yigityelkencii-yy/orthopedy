@@ -1,8 +1,10 @@
-/* Tipe özgü kırıklar: çocuk kırıkları. Kemik erişkin modelidir, büyüme plağı şematik bant olarak boyanır. Ölçüler sağ taraf, milimetre (bkz. js/tip-kirik.js). */
+/* Tipe özgü kırıklar: çocuk kırıkları. Kırık erişkin koordinatında tanımlanır, js/cocuk-tip.js epifiz ve plak renklerini koyup çocuk oranlarına aktarır. Ölçüler sağ taraf, milimetre (bkz. js/tip-kirik.js). */
 'use strict';
 (()=>{
-  const {X,Y,Z,RP,NC,PM,BEDEN,FE,FB,fUc,kay}=TIPY, T=TIPLER;
-  const NOT='Model erişkin kemiğidir. Büyüme plağı şematik bir bant olarak çizilmiştir; çocuk kemiğinin boyutu, kıkırdak payı ve kemikleşme merkezleri gösterilmez.';
+  const {X,Y,Z,RP,NC,PM,BEDEN,FE,FB,fUc,kay}=TIPY, T=TIPLER, ONCE=new Set(Object.keys(T));
+  /* kırığın çizildiği yaş: humerus alt uç kırıkları 6, ötekiler 12–13 yaş oranında (js/cocuk-tip.js) */
+  const NOT_=y=>'Kemik '+(y===6?'6':'12–13')+' yaş oranında ve şematiktir: turuncu epifiz ve apofizler, mavi büyüme plağı ve kıkırdaktır. Plakların kalınlığı ölçüm için kullanılmaz.', NOT=NOT_(12), NOT6=NOT_(6);
+  const yasli=(yas,g)=>{ Object.values(g.tip).forEach(t=>{ t.yas=yas; (t.alt||[]).forEach(a=>a.yas=yas); }); return g; };
   const AYK=['talus','kalkaneus','orta-ayak','metatars','ayak-falanks'], ONK=['olekranon','radius-basi','ulna-saft','radius-saft'], GOVDE=[...BEDEN,'*torakal'];
   const M={dalga:.6,kor:1.4,ince:1.3}, E={dalga:.4,kor:.9,ince:1.1};
 
@@ -25,7 +27,7 @@
   const SK=[[-211,1078,58],[0,-1,-.42]], MEN=[-211,1083,47.5];
   const gar=(h,ad,x,p)=>({odak:[-212,1068,58],yon:[-1,.06,.18],cap:104,gizle:GOVDE,karsi:1,...x,kur:o=>{ o.kemik('humerus').kes('ana',...SK,'dis','ana',M).oynat('dis',h); o.tasi(ONKOL,h.t,h); o.etiket(ad,p||[-236,1066,58],'humerus','dis'); }});
   const bukum=a=>({t:[0,0,0],eks:X,aci:a,mer:MEN});
-  T['Gartland']={not:NOT,tip:{
+  T['Gartland']={not:NOT6,tip:{
     I:gar({t:[0,-.5,-.3],eks:X,aci:1.2,mer:MEN},'Kayma yok ya da en az'),
     II:gar(bukum(20),'Arka korteks menteşe gibi temasta',{},[-211,1083,47.5]),
     IIA:gar(bukum(18),'Yalnız açılanma',{},[-211,1083,47.5]),
@@ -39,7 +41,7 @@
   const catlak=(p,ac,ad,e)=>lk((K,o)=>{ K.yarik('ana',p,LN,YU,ac,E); o.etiket(ad,e||[-231,1079,62],'humerus','ana'); });
   const tamK=(h,ad,x)=>lk((K,o)=>{ K.kes('ana',LP,LN,'kn','ana',E).oynat('kn',h); o.etiket(ad,[-233,1058,72],'humerus','kn'); },x);
   const DON={t:[-10,-3,3],eks:[.1,.25,1],aci:68,mer:[-228,1058,64]}, KAY={t:[-4.4,-2,-1.4]};
-  T['Pediatrik lateral kondil: Jakob, Weiss ve Song']={not:NOT,tip:{
+  T['Pediatrik lateral kondil: Jakob, Weiss ve Song']={not:NOT6,tip:{
     'Jakob I':catlak([-217.5,1053,64],3,'Eklem yüzü sağlam, menteşe korunmuş'),
     'Jakob II':tamK(KAY,'Hat eklem yüzünü geçer, dönme yok'),
     'Jakob III':tamK(DON,'Tam ayrılmış ve dönmüş',{cap:78}),
@@ -99,6 +101,8 @@
     II:boyun([-99,802.5,87],[.72,.68,.12],'Boynun ortasından',[-96,806,106]),
     III:boyun([-103,794,85],[.806,.592,.1],'Boyun tabanı',[-101,797,104]),
     IV:boyun([-112,796,82],[.785,.62,0],'Trokanterler arası',[-113,795,102])}};
+
+  Object.entries(TIPLER).forEach(([ad,g])=>{ if(!ONCE.has(ad)) yasli(/^(Gartland|Pediatrik lateral)/.test(ad)?6:12,g); });
 
   const PED='https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/';
   kay({

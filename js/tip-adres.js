@@ -47,7 +47,7 @@ function tipDizini(){
   if(TIP_DIZIN) return TIP_DIZIN; TIP_DIZIN=[];
   KAYIT.forEach(o=>{ const ad=[o.a1,...o.a2].join(' ').split(' '); kayitTipleri(o).forEach((t,no)=>(t.alt||[null]).forEach((x,i)=>TIP_DIZIN.push({o,no,i,t,x,ad,s:tipSozcuk(t.kod,x),kok:tipSozcuk(t.kod)}))); });
   /* Lauge–Hansen modelinin tipleri ve evreleri (“lauge per 1”): tabloda evre satırı yoktur, adres modelin evresini açar */
-  const lo=KAYIT.find(o=>o.a1==='lauge hansen'); if(lo) Object.entries(A.lh).forEach(([kod,v])=>{ const lh=sade(kod), ad=lo.a1.split(' '), kok=new Set([lh]);
+  const lo=KAYIT.find(o=>o.a1==='lauge hansen')||KAYIT.find(o=>o.rec&&o.rec.types.some(t=>t.scene&&t.scene.effect==='lh')); if(lo) Object.entries(A.lh).forEach(([kod,v])=>{ const lh=sade(kod), ad=['lauge','hansen'], kok=new Set([lh]);
     [0,...v.evreler.map(e=>e.no)].forEach(i=>TIP_DIZIN.push({o:lo,no:0,i,t:{kod},x:i?'Evre '+i:null,ad,s:new Set(i?[lh,String(i)]:[lh]),kok,lh})); });
   return TIP_DIZIN;
 }

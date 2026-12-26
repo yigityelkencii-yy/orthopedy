@@ -75,26 +75,27 @@ function tipSec(i,n){ const k=i?'b':'a', q=i?'a':'b', g=P.L[n]; if(g===P[q]) P[q
 
 /* ---------- iki kırık ---------- */
 const anahtar=i=>{ const g=i?P.b:P.a; return [P.o.id,g.kod,g.i,D.taraf==='L'?'L':'R'].join('|'); };
-const nesneler=()=>[...parts,...ctxMeshes];
+const nesneler=()=>[...parts,...ctxMeshes,...COCUK.m];
 /* kayıt sayfasındaki sahne ayarı (js/arayuz.js sahneEsle) */
 function sahneKur(){ const y=P.o.yapilar[0]; sahneBolge=SAHNE_OF[y]; SELX.k=SID[y]?y:null; SELX.side=D.taraf==='L'?'L':'R'; SELX.ek=null; SELX.mode=SELX.k&&IC.has(y)?'saydam':'yok'; if(LAY.kesit!=='yok') LAY.kesit='yok'; applyLayers(); }
 function birini(i){
   const g=i?P.b:P.a; tkGoster(g.T,SELX.side); fx.p=1; poseFx(1);
-  const y={ad:anahtar(i),fx,tk:{acik:TK.acik,etiket:TK.etiket,soluk:TK.soluk,gizle:TK.gizle,yalniz:TK.yalniz},tm:fx.tm.map(({m})=>({m,p:m.position.clone(),q:m.quaternion.clone()}))};
+  const y={ad:anahtar(i),fx,tk:{acik:TK.acik,etiket:TK.etiket,soluk:TK.soluk,gizle:TK.gizle,yalniz:TK.yalniz},tm:yerler()};
   Y[i]=y; yerine(y); durumAl(y);
 }
+const yerler=()=>fx.tm.map(({m})=>({m,p:m.position.clone(),q:m.quaternion.clone()}));
 const yerine=y=>{ y.fx.kok.visible=false; y.tm.forEach(({m})=>{ m.position.set(0,0,0); m.quaternion.set(0,0,0,1); }); };
 /* katmanlar bu tip için nasıl görünürdü: hedef opaklıklar beklemeden okunur, malzemelere dokunulmaz */
 function durumAl(y){
-  fx=y.fx; Object.assign(TK,y.tk); applyLayers();
-  y.l=nesneler().map(m=>{ const u=m.userData, mt=m.material; if(u.soft) return {v:m.visible,o:mt.opacity,t:mt.transparent,d:mt.depthWrite,c:m.castShadow,r:m.renderOrder,s:mt.userData.uSec&&mt.userData.uSec.value};
+  fx=y.fx; Object.assign(TK,y.tk); if(COCUK.tipYas(TK.acik)&&COCUK.tmEkle(fx.tm)){ poseFx(1); y.tm=yerler(); yerine(y); } applyLayers();   // çocuk iskeleti sonradan yüklendiyse taşınan parçaları eklenir
+  y.l=nesneler().map(m=>{ const u=m.userData, mt=m.material; if(u.soft||u.cocuk) return {v:m.visible,o:mt.opacity,t:mt.transparent,d:mt.depthWrite,c:m.castShadow,r:m.renderOrder,s:mt.userData.uSec&&mt.userData.uSec.value};
     const o=u.hop==null?1:u.hop, t=o<.999; return {v:o>.01&&!u.lhHide&&!fx.meshes.has(m),o,t,d:o>.6,c:o>.6,r:u.ctx?t?2:0:m.renderOrder}; });
-  y.bone=ACC.group.visible; fx=null; tkBitti();
+  y.bone=ACC.group.visible; y.cocuk=!!COCUK.g&&COCUK.g.visible; fx=null; tkBitti();
 }
 const oku=m=>{ const t=m.material; return {v:m.visible,o:t.opacity,t:t.transparent,d:t.depthWrite,c:m.castShadow,r:m.renderOrder,s:t.userData.uSec&&t.userData.uSec.value}; };
 const yaz=(N,l)=>N.forEach((m,i)=>{ const x=l[i], t=m.material; m.visible=x.v; m.castShadow=x.c; m.renderOrder=x.r; t.opacity=x.o; t.transparent=x.t; t.depthWrite=x.d; if(x.s!=null) t.userData.uSec.value=x.s; });
 const sok=y=>{ if(!y) return; fx=y.fx; healNow(); };
-const imzaAl=()=>JSON.stringify([LAY,SELX.k,SELX.side,SELX.mode,sahneBolge]);
+const imzaAl=()=>JSON.stringify([LAY,SELX.k,SELX.side,SELX.mode,sahneBolge,COCUK.m.length,!!COCUK.hazir]);
 /* eldeki kırıklar yeniden kullanılır (yer değiştirme, tek yarının değişmesi); eksikler sırayla kurulur, arada ekran tazelenir */
 function kur(){
   const is=++sira, eski=Y; Y=[0,1].map(i=>eski.find(y=>y&&y.ad===anahtar(i))||null); eski.forEach(y=>{ if(!Y.includes(y)) sok(y); });
@@ -106,7 +107,7 @@ function kur(){
 /* ---------- ortak kamera ---------- */
 /* iki tipin görüş alanını birlikte içine alan en küçük daire ve ortak yön */
 function gorus(){
-  const s=D.taraf==='L'?-1:1, [a,b]=[P.a,P.b].map(g=>({c:new THREE.Vector3(...g.T.odak).multiplyScalar(.001),r:g.T.cap/2000})), [ya,yb]=yonler(), d=a.c.distanceTo(b.c), yon=ayrik()?(P.bakis?yb:ya).clone():ya.clone().add(yb).normalize();
+  const s=D.taraf==='L'?-1:1, [a,b]=[P.a,P.b].map(g=>{ const z=tkGoz(g.T); return {c:new THREE.Vector3(...z.o).multiplyScalar(.001),r:z.cap/2000}; }), [ya,yb]=yonler(), d=a.c.distanceTo(b.c), yon=ayrik()?(P.bakis?yb:ya).clone():ya.clone().add(yb).normalize();
   let c,r; if(d+b.r<=a.r) ({c,r}=a); else if(d+a.r<=b.r) ({c,r}=b); else { r=(a.r+b.r+d)/2; c=a.c.clone().lerp(b.c,(r-a.r)/(d||1)); } c=c.clone(); c.x*=s; yon.x*=s;
   return {c:c.add(rootBase),yon,r,ad:[c,yon].map(v=>v.toArray().map(x=>x.toFixed(4))).join()+r.toFixed(4)};
 }
@@ -128,24 +129,24 @@ addEventListener('resize',()=>boyutla(oran));
 /* ---------- çizim ---------- */
 function cizim(){
   const s=imzaAl(); if(s!==imza){ imza=s; Y.forEach(y=>y&&durumAl(y)); }
-  const N=nesneler(), once=N.map(oku), bone=ACC.group.visible, g=renderer.shadowMap.needsUpdate||!golge2, L=anaIsik.shadow, asil=L.map; let ilk=asil;
+  const N=nesneler(), once=N.map(oku), bone=ACC.group.visible, cg=!!COCUK.g&&COCUK.g.visible, g=renderer.shadowMap.needsUpdate||!golge2, L=anaIsik.shadow, asil=L.map; let ilk=asil;
   oran=camera.position.distanceTo(controls.target)/birim(); renderer.setScissorTest(true);
   yer.forEach((r,i)=>{ const y=Y[i]; renderer.setViewport(r.x,H-r.h,r.w,r.h); renderer.setScissor(r.x,H-r.h,r.w,r.h); if(!y){ renderer.clear(); return; }
-    y.fx.kok.visible=true; y.tm.forEach(({m,p,q})=>{ m.position.copy(p); m.quaternion.copy(q); }); yaz(N,y.l); ACC.group.visible=y.bone;
+    y.fx.kok.visible=true; y.tm.forEach(({m,p,q})=>{ m.position.copy(p); m.quaternion.copy(q); }); yaz(N,y.l); ACC.group.visible=y.bone; if(COCUK.g) COCUK.g.visible=y.cocuk;
     /* her yarının gölge haritası ayrıdır: dokunmatikte gölge her karede yenilenmez */
     L.map=i?golge2:ilk; renderer.shadowMap.needsUpdate=g; camera.setViewOffset(W,H,W/2-r.cx,H/2-r.cy,r.w,r.h); renderer.render(scene,camera); if(i) golge2=L.map; else ilk=L.map;
     yerine(y); });
-  L.map=ilk; yaz(N,once); ACC.group.visible=bone; renderer.shadowMap.needsUpdate=false; renderer.setScissorTest(false); renderer.setViewport(0,0,W,H); renderer.setScissor(0,0,W,H); uygulaKay();
+  L.map=ilk; yaz(N,once); ACC.group.visible=bone; if(COCUK.g) COCUK.g.visible=cg; renderer.shadowMap.needsUpdate=false; renderer.setScissorTest(false); renderer.setViewport(0,0,W,H); renderer.setScissor(0,0,W,H); uygulaKay();
 }
 
 /* ---------- açılış ve kapanış ---------- */
 function ac(){
   if(!P||P.hata) return; yazilar(); if(!webgl||!hazirMi) return; if(!dinle) dinleyiciler(); if(!acik){ sonGorus=''; oran=0; }
-  acik=true; window.ikiliCizim=cizim; E.ekran.hidden=false; canvas.style.cursor=''; setHover(null,null); $('tip').hidden=true; yerles(); sahneKur(); kur();
+  acik=true; COCUK.zorla=COCUK.tipYas(P.a.T); window.ikiliCizim=cizim; E.ekran.hidden=false; canvas.style.cursor=''; setHover(null,null); $('tip').hidden=true; yerles(); sahneKur(); kur();
 }
 function kapat(t){
   if(t==='karsilastir'&&acik) { const p=coz(decodeURIComponent(location.hash).split('/').slice(2)); if(!p.hata) return; }
-  if(E&&E.ekran) E.ekran.remove(); E=null; P=null; if(!acik) return; acik=false; sira++; window.ikiliCizim=null; Y.forEach(sok); Y=[null,null]; if(golge2){ golge2.dispose(); golge2=null; } imza=''; camTween=null; ciz(true);
+  if(E&&E.ekran) E.ekran.remove(); E=null; P=null; if(!acik) return; acik=false; COCUK.zorla=0; sira++; window.ikiliCizim=null; Y.forEach(sok); Y=[null,null]; if(golge2){ golge2.dispose(); golge2=null; } imza=''; camTween=null; ciz(true);
 }
 function dinleyiciler(){
   dinle=true; const cubuk=$('arac');
