@@ -24,11 +24,34 @@
 <link rel="apple-touch-icon" href="simge/iskelet-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="Kırık İskeleti">
 <link rel="stylesheet" href="css/atlas.css">
+<link rel="stylesheet" href="css/arac.css">
 <link rel="stylesheet" href="css/calis.css">
 <link rel="stylesheet" href="css/akim.css">
 <link rel="preload" href="veri/iskelet.json" as="fetch" crossorigin fetchpriority="low">
 </head>
 <body>
+<svg hidden><symbol id="i-kemik" viewBox="0 0 24 24"><path d="M15.6 3.4a2.5 2.5 0 0 1 2.5 2.2 2.5 2.5 0 1 1-1.5 4.3L9.9 16.6a2.5 2.5 0 1 1-4.3 1.5 2.5 2.5 0 1 1 .5-3.9l7.1-7.1a2.5 2.5 0 0 1 2.4-3.7z"/></symbol>
+<symbol id="i-kas" viewBox="0 0 24 24"><path d="M3.5 20.5c2.2-1 2.3-3.2 3.3-6C8.3 10.3 11.5 7.8 15.5 7c2.4-.5 4.2-1.6 5-3.5.2 2.8-.4 5-1.5 7.1-2 3.9-4.9 5.9-8.7 6.9-2.7.7-4.6 1.3-6.8 3z"/><path d="M9.5 15c1-2.5 3-4.2 5.8-5"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 3.5c1.5 2.3 4 3 8 3s6.5-.7 8-3M4 20.5c1.5-2.3 4-3 8-3s6.5.7 8 3"/><path d="M8.5 6.5c-.9 3.5-.9 7.5 0 11M12 6.5v11M15.5 6.5c.9 3.5.9 7.5 0 11"/></symbol>
+<symbol id="i-sinir" viewBox="0 0 24 24"><path d="M12 2.5v19M12 7.5c0 3.5-5.5 3-5.5 7.5v2.5M12 7.5c0 3.5 5.5 3 5.5 7.5v2.5M6.5 15c0 1.5-2.5 1.5-2.5 4M17.5 15c0 1.5 2.5 1.5 2.5 4"/></symbol>
+<symbol id="i-damar" viewBox="0 0 24 24"><path d="M6 2.5c0 5.5 5 6 5 10.5S7.5 17 7.5 21.5M12 2.5c0 4.5 5 5.5 5 10.5s-3.5 5-3.5 8.5"/><path d="M17.5 9.5c1.5-.7 2.5-2 3-4"/><circle cx="12.7" cy="11.5" r=".9"/></symbol>
+<symbol id="i-on" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c.6-4.8 3.7-6.8 8.5-6.8s7.9 2 8.5 6.8"/><path d="M10.3 7.2v.1M13.7 7.2v.1" stroke-width="2.2"/></symbol>
+<symbol id="i-arka" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c.6-4.8 3.7-6.8 8.5-6.8s7.9 2 8.5 6.8M12 16.5V21"/></symbol>
+<symbol id="i-sag" viewBox="0 0 24 24"><path d="M15.3 6c1 1.3 1.7 2 2.2 2.9l-1.7.7c0 2-1.1 2.9-3.3 2.9a4.7 4.7 0 1 1 2.8-6.5z"/><path d="M7.5 21c0-4.3 1.2-6.3 4-6.3s4.5 2 4.5 6.3"/></symbol>
+<symbol id="i-sol" viewBox="0 0 24 24"><g transform="matrix(-1 0 0 1 24 0)"><path d="M15.3 6c1 1.3 1.7 2 2.2 2.9l-1.7.7c0 2-1.1 2.9-3.3 2.9a4.7 4.7 0 1 1 2.8-6.5z"/><path d="M7.5 21c0-4.3 1.2-6.3 4-6.3s4.5 2 4.5 6.3"/></g></symbol>
+<symbol id="i-hareket" viewBox="0 0 24 24"><circle cx="8.5" cy="14" r="2.5"/><path d="M8.5 16.5v5M10.3 12.2 17 5.5"/><path d="M19.8 9.5a11.5 11.5 0 0 1-4.6 9.7M15 15.7l.1 3.6 3.5.3"/></symbol>
+<symbol id="i-ayrinti" viewBox="0 0 24 24"><path d="M3.5 6.5h8M16.5 6.5h4M3.5 12h2.5M11 12h9.5M3.5 17.5h9.5M18 17.5h2.5"/><circle cx="14" cy="6.5" r="2.3"/><circle cx="8.5" cy="12" r="2.3"/><circle cx="15.5" cy="17.5" r="2.3"/></symbol>
+<symbol id="i-onceki" viewBox="0 0 24 24"><path d="M8.5 5 4 9.5 8.5 14M4 9.5h10a5.5 5.5 0 0 1 0 11H9"/></symbol>
+<symbol id="i-sifirla" viewBox="0 0 24 24"><path d="M4.5 4.5v5h5M4.9 9.5A8 8 0 1 1 4 13"/></symbol>
+<symbol id="i-cekic" viewBox="0 0 24 24"><path d="m12.5 3.5 8 8-2.7 2.7-8-8c.8-.8 1.5-1.9 2.7-2.7zM13 9.3l-9 9 2.7 2.7 9-9"/></symbol>
+<symbol id="i-simsek" viewBox="0 0 24 24"><path d="M13.5 2.5 5.5 13.5h5.7l-1.7 8 9-11.8h-6z"/></symbol>
+<symbol id="i-bomba" viewBox="0 0 24 24"><circle cx="10" cy="14.5" r="6.5"/><path d="m13.5 7.5 1.7-1.7 3.5 3.5L17 11M17 7.5c.5-2 1.5-2.7 3-2.5M21 2.5v.1M22.5 6.5v.1M18 3v.1"/></symbol>
+<symbol id="i-lauge" viewBox="0 0 24 24"><path d="M6 2.5V11a1.5 1.5 0 0 0 1.5 1.5h5.5V2.5M16.5 2.5V13l-1.3 2"/><path d="M5.5 15.5h8.5l6.5 3.5v1.5h-15z"/><path d="M20 6.5a4 4 0 0 1 0 6M18.7 11.3l1.3 1.4 1.7-.9"/></symbol>
+<symbol id="i-manset" viewBox="0 0 24 24"><circle cx="12.5" cy="15" r="5.5"/><path d="M2.5 9C6 7 9 6.5 12 6.7M16.5 8c1.8.9 3 2.3 3.7 4"/><path d="m13.3 5.2-.9 1.7.9 1.6M16.8 6.3l-.6 1.7.3 1.7"/></symbol>
+<symbol id="i-dizin" viewBox="0 0 24 24"><path d="M9 6h11.5M9 12h11.5M9 18h11.5M4 6h.1M4 12h.1M4 18h.1"/></symbol>
+<symbol id="i-calis" viewBox="0 0 24 24"><path d="M12 6.5C9.5 4.7 6.5 4.4 3.5 5v13.5c3-.6 6-.3 8.5 1.5 2.5-1.8 5.5-2.1 8.5-1.5V5c-3-.6-6-.3-8.5 1.5zM12 6.5V20"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 6h17M3.5 12h17M3.5 18h17"/></symbol>
+</svg>
 <a class="atla" href="#sayfaGovde">İçeriğe geç</a>
 <header id="ust">
   <a id="ad" href="#/">Kırık Sınıflandırma İskeleti</a>
@@ -39,9 +62,9 @@
     <div id="sonuc" role="listbox" aria-label="Arama sonuçları" hidden></div>
   </div>
   <nav id="ustNav" aria-label="Genel">
-    <a href="#/dizin" class="ub">Dizin</a>
-    <a href="#/calis" class="ub">Çalış</a>
-    <button class="ub" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Menü</button>
+    <a href="#/dizin" class="ub"><svg class="ik" aria-hidden="true"><use href="#i-dizin"/></svg><span>Dizin</span></a>
+    <a href="#/calis" class="ub"><svg class="ik" aria-hidden="true"><use href="#i-calis"/></svg><span>Çalış</span></a>
+    <button class="ub" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu"><svg class="ik" aria-hidden="true"><use href="#i-menu"/></svg><span>Menü</span></button>
     <div id="menu" hidden>
       <a href="#/calis">Anatomi çalış</a>
       <a href="#/sinav">Sınıflama sınavı</a>
@@ -51,8 +74,6 @@
       <label class="anah"><input type="checkbox" id="sesAc" checked><span>Ses</span></label>
       <p>3B kemik ağları: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 JP</a> (sadeleştirilip bölgelere ayrıldı). Dişler, kostal kıkırdaklar, diskler ve simfizis sonradan şematik olarak eklendi. Çocuk iskeletindeki büyüme plakları aynı kemikler üzerinde şematik olarak ayrıldı.</p>
       <p>Omuzdan ele, kalçadan ayağa, boyun, sırt ve gövde duvarı kas ağları: <a href="https://www.z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener">CC BY-SA 4.0</a> (iskelete oturtuldu, sadeleştirildi). Bu ağların bulunduğu veri/omuz-anatomi.js, onkol-anatomi.js, el-anatomi.js, kalca-anatomi.js, bacak-anatomi.js, omurga-anatomi.js, govde-anatomi.js, ust-damar.js ve alt-damar.js dosyaları aynı lisansla paylaşılır. Sinir yolları kitaplara göre yeniden çizildi; damar yolları aynı modelin eğrilerinden başlanıp kitaplardaki komşuluklara göre düzeltildi.</p>
-      <div id="aletler" role="group" aria-label="Kırma aleti" hidden><b>Neyle kıralım?</b><div class="sec"><button type="button" data-alet="cekic" aria-pressed="true">Çekiç</button><button type="button" data-alet="yildirim" aria-pressed="false">Yıldırım</button><button type="button" data-alet="patlama" aria-pressed="false">Patlama</button></div></div>
-      <button type="button" id="gizli" aria-label="Alet çantası" aria-expanded="false" aria-controls="aletler"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 7.2a3 3 0 0 1 4.9 1.9l.1 1.2 7 9.4 1.1.3a3 3 0 1 1-2.4 4.9a3 3 0 0 1-3.7-3.3l.1-.7-6-8.2-1-.3A3 3 0 0 1 9.5 7.2z"/></svg></button>
     </div>
   </nav>
 </header>
@@ -63,16 +84,78 @@
     <svg id="oklar" aria-hidden="true"></svg>
     <div id="etiketler"></div>
     <div id="yukle" role="status"><i></i><span>İskelet yükleniyor</span></div>
-    <p id="ipucu">Bir bölge seçin ya da doğrudan kemiğe dokunun. Sürükleyerek döndürün, <span class="fr">kaydırarak</span><span class="dok">iki parmakla</span> yakınlaşın.</p>
+    <p id="ipucu">Kemiğe ya da bölge adına dokunun. Sürükleyince döner, <span class="fr">kaydırınca</span><span class="dok">iki parmakla</span> yakınlaşır.</p>
     <p id="fxnote" role="status"></p>
     <div id="serit" role="navigation" aria-label="Bölgeler"></div>
-    <div id="arac" role="toolbar" aria-label="Görünüm">
-      <div class="bg" role="group" aria-label="Bakış yönü"><button type="button" data-view="on">Ön</button><button type="button" data-view="arka">Arka</button><button type="button" data-view="sag">Sağ</button><button type="button" data-view="sol">Sol</button></div>
-      <button type="button" id="katBtn" aria-expanded="false" aria-controls="kat">Katmanlar</button>
-      <button type="button" id="geriBtn" title="Önceki kamera konumu">Önceki konum</button>
-      <button type="button" id="normalBtn">Sıfırla</button>
+    <div id="sistem" class="cubuk" role="toolbar" aria-label="Dokuları göster" hidden>
+      <button type="button" data-s="kemik"><svg class="ik" aria-hidden="true"><use href="#i-kemik"/></svg><span>Kemik</span></button>
+      <button type="button" data-s="kas"><svg class="ik" aria-hidden="true"><use href="#i-kas"/></svg><span>Kas</span></button>
+      <button type="button" data-s="bag"><svg class="ik" aria-hidden="true"><use href="#i-bag"/></svg><span>Bağ</span></button>
+      <button type="button" data-s="sinir"><svg class="ik" aria-hidden="true"><use href="#i-sinir"/></svg><span>Sinir</span></button>
+      <button type="button" data-s="damar"><svg class="ik" aria-hidden="true"><use href="#i-damar"/></svg><span>Damar</span></button>
     </div>
-    <div id="kat" hidden></div>
+    <div id="arac" class="cubuk" role="toolbar" aria-label="Görünüm">
+      <div class="bg" role="group" aria-label="Bakış yönü"><button type="button" data-view="on"><svg class="ik" aria-hidden="true"><use href="#i-on"/></svg><span>Ön</span></button><button type="button" data-view="arka"><svg class="ik" aria-hidden="true"><use href="#i-arka"/></svg><span>Arka</span></button><button type="button" data-view="sag"><svg class="ik" aria-hidden="true"><use href="#i-sag"/></svg><span>Sağ</span></button><button type="button" data-view="sol"><svg class="ik" aria-hidden="true"><use href="#i-sol"/></svg><span>Sol</span></button></div>
+      <button type="button" id="harBtn" aria-expanded="false" aria-controls="har"><svg class="ik" aria-hidden="true"><use href="#i-hareket"/></svg><span>Hareket</span></button>
+      <button type="button" id="katBtn" aria-expanded="false" aria-controls="kat"><svg class="ik" aria-hidden="true"><use href="#i-ayrinti"/></svg><span>Ayrıntı</span></button>
+      <button type="button" id="geriBtn" title="Önceki kamera konumu"><svg class="ik" aria-hidden="true"><use href="#i-onceki"/></svg><span>Önceki</span></button>
+      <button type="button" id="normalBtn"><svg class="ik" aria-hidden="true"><use href="#i-sifirla"/></svg><span>Sıfırla</span></button>
+    </div>
+    <div id="hizli" class="cubuk" hidden>
+      <div role="group" aria-labelledby="kirAd"><b id="kirAd">Kemiği kır</b>
+        <button type="button" data-alet="cekic"><svg class="ik" aria-hidden="true"><use href="#i-cekic"/></svg><span>Çekiç</span></button>
+        <button type="button" data-alet="yildirim"><svg class="ik" aria-hidden="true"><use href="#i-simsek"/></svg><span>Şimşek</span></button>
+        <button type="button" data-alet="patlama"><svg class="ik" aria-hidden="true"><use href="#i-bomba"/></svg><span>El bombası</span></button>
+      </div>
+      <a href="#/lauge-hansen/SER"><svg class="ik" aria-hidden="true"><use href="#i-lauge"/></svg><span>Lauge–Hansen</span></a>
+      <a href="#/manset"><svg class="ik" aria-hidden="true"><use href="#i-manset"/></svg><span>Rotator manşet</span></a>
+    </div>
+    <section id="har" class="pnl" aria-label="Hareket" hidden>
+      <div class="pnl-b"><h2>Hareket</h2><button type="button" class="kapat" aria-label="Hareket panelini kapat"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+      <div class="har-d">
+        <button type="button" data-akim="damar" aria-pressed="false"><svg class="ik" aria-hidden="true"><use href="#i-damar"/></svg><span><b>Kan akımı</b><small>Atardamar ve toplardamarda yön</small></span></button>
+        <button type="button" data-akim="sinir" aria-pressed="false"><svg class="ik" aria-hidden="true"><use href="#i-sinir"/></svg><span><b>Sinir iletisi</b><small>Motor ve duyu iletisi</small></span></button>
+      </div>
+      <p class="acik" id="akimNot"></p>
+      <fieldset><legend>Kas kasılması</legend>
+        <label>Bölge<select id="harB"></select></label>
+        <label>Kas<select id="harK"></select></label>
+        <button type="button" class="dg ana" id="harO">Göster ve oynat</button>
+      </fieldset>
+    </section>
+    <section id="kat" class="pnl" aria-label="Ayrıntı" hidden>
+      <div class="pnl-b"><h2>Ayrıntı</h2><button type="button" class="kapat" aria-label="Ayrıntı panelini kapat"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+      <fieldset><legend>Hangi bölgede</legend>
+        <label class="anah"><input type="checkbox" data-b="omuz"><span>Omuz</span></label>
+        <label class="anah"><input type="checkbox" data-b="humerus"><span>Humerus çevresi</span></label>
+        <label class="anah"><input type="checkbox" data-b="onkol"><span>Önkol</span></label>
+        <label class="anah"><input type="checkbox" data-b="el"><span>El</span></label>
+        <label class="anah"><input type="checkbox" data-b="kalca"><span>Kalça</span></label>
+        <label class="anah"><input type="checkbox" data-b="uyluk"><span>Uyluk</span></label>
+        <label class="anah"><input type="checkbox" data-b="diz"><span>Diz</span></label>
+        <label class="anah"><input type="checkbox" data-b="bacak"><span>Bacak</span></label>
+        <label class="anah"><input type="checkbox" data-b="ayak"><span>Ayak bileği</span></label>
+        <label class="anah"><input type="checkbox" data-b="ayakkas"><span>Ayak</span></label>
+        <label class="anah"><input type="checkbox" data-b="omurga"><span>Boyun ve sırt</span></label>
+        <label class="anah"><input type="checkbox" data-b="govde"><span>Göğüs ve karın duvarı</span></label></fieldset>
+      <fieldset><legend>Hangi doku</legend>
+        <label class="anah"><input type="checkbox" data-l="bag"><span><i style="background:#ddd0b4"></i>Bağlar</span></label>
+        <label class="anah"><input type="checkbox" data-l="tendon"><span><i style="background:#e2dccd"></i>Tendonlar</span></label>
+        <label class="anah"><input type="checkbox" data-l="kas"><span><i style="background:#7c2a22"></i>Kas gövdeleri</span></label>
+        <label class="anah"><input type="checkbox" data-l="deltoid"><span>Yüzeyel kaslar (yarı saydam)</span></label>
+        <label class="anah"><input type="checkbox" data-l="sinir"><span><i style="background:#f0c020"></i>Sinirler</span></label>
+        <label class="anah"><input type="checkbox" data-l="arter"><span><i style="background:#c8261f"></i>Atardamarlar</span></label>
+        <label class="anah"><input type="checkbox" data-l="ven"><span><i style="background:#3f6bc6"></i>Toplardamarlar</span></label>
+        <label class="anah"><input type="checkbox" data-l="menisk"><span><i style="background:#d3cdb9"></i>Menisküsler</span></label>
+        <label class="anah"><input type="checkbox" data-l="tutunma"><span><i style="background:#1f9d63"></i><i style="background:#2f6fe0"></i>Seçili yapının tutunma alanları</span></label></fieldset>
+      <fieldset><legend>İskelet ve görünüm</legend>
+        <label class="anah"><input type="checkbox" data-l="kemik"><span>Kemikler</span></label>
+        <label class="anah"><input type="checkbox" data-l="govde"><span>Kafatası ve göğüs kafesi</span></label>
+        <label class="anah"><input type="checkbox" data-l="aksesuar"><span>Bone</span></label>
+      <label class="kay">Kemik opaklığı<input type="range" id="layOp" min="0.12" max="1" step="0.02" value="1"></label>
+      <div class="kay" role="group" aria-label="Kesit"><span>Kesit</span><div class="sec"><button type="button" data-k="yok">Kapalı</button><button type="button" data-k="sagittal">Sagittal</button><button type="button" data-k="koronal">Koronal</button></div></div></fieldset>
+      <p class="acik">Yumuşak dokular, kıkırdaklar, diskler ve dişler şematiktir; gerçek anatomik tarama değildir.</p>
+    </section>
   </section>
   <div id="olcu" aria-hidden="true"></div>
   <aside id="sayfa" aria-label="Sınıflamalar">
@@ -128,7 +211,9 @@
 <script src="js/grafi.js"></script>
 <script src="js/lauge-hansen.js"></script>
 <script src="js/iskelet-ac.js"></script>
+<script src="js/arac.js"></script>
 <script src="js/arayuz.js"></script>
+<script src="js/manset.js"></script>
 <script src="js/anatomi-model.js"></script>
 <script src="js/damar.js"></script>
 <script src="js/cocuk-oran.js"></script>

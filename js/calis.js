@@ -202,7 +202,6 @@
   function calisBag(){ const b=D.bolge, k=govde.querySelector('.bas'); if(!k||!webgl||!b||b==='genel'||govde.querySelector('.cl-git')) return; if(cocukMu()||hazirMi&&!bolgeSay(b)) return; const p=el('p','satir cl-git'); p.append(bag('#/calis/bolge/'+b,'dg k',BOLGE[b].ad+' anatomisini çalış')); k.after(p); }
   const bc=bolgeCiz, yc=yapiCiz; bolgeCiz=function(){ bc(); calisBag(); }; yapiCiz=function(){ yc(); calisBag(); };
   const cc=EK.sayfa.cocuk.ciz; EK.sayfa.cocuk.ciz=function(){ cc.call(this); const k=govde.querySelector('.bas'); if(k&&webgl){ const p=el('p','satir cl-git'); p.append(bag('#/calis/cocuk','dg k','Büyüme plaklarını ve yaşları çalış')); k.after(p); } };
-  if(webgl) sahneEl.append((()=>{ const a=bag('#/calis','','Anatomi çalış'); a.id='calisBtn'; a.addEventListener('click',()=>{ if(cocukMu()) a.href='#/calis/cocuk'; else a.href='#/calis'; },true); return a; })());
 
   /* ---------- yedek: notlarla birlikte çalışma ilerlemesi ---------- */
   const yd=document.querySelector('[data-is=yedek]'), yd0=yd.onclick; yd.onclick=e=>{ yd0.call(yd,e); const n=Object.keys(depo.k).length; if(!n) return; try{ const j=JSON.parse($('bakText').value); j.calis=depo.k; $('bakText').value=JSON.stringify(j); msg(ITEMS.length+' not ve '+n+' çalışılmış soru hazır.'); }catch(h){} };

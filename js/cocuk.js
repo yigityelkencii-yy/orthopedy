@@ -50,7 +50,9 @@ COCUK.tik=y=>{ if(!COCUK.hazir||!COCUK.g.visible) return false; let devam=false;
 /* ---------- seçim düğmesi ve sayfa ---------- */
 const yasSec=el('div','sec'); yasSec.id='yasSec'; yasSec.setAttribute('role','group'); yasSec.setAttribute('aria-label','İskelet'); [['eriskin','Erişkin'],['cocuk','Çocuk']].forEach(([y,ad])=>{ const b=el('button','',ad); b.type='button'; b.dataset.yas=y; b.onclick=()=>yasKoy(y); yasSec.append(b); }); sahneEl.append(yasSec); const yasEt=el('p'); yasEt.id='yasEt'; sahneEl.append(yasEt);
 function yasDurum(){ [...yasSec.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.yas===YAS)); document.body.classList.toggle('cocuk',YAS==='cocuk'); yasEt.textContent='Çocuk iskeleti, '+(COCUK_YAS===6?'6':'12–13')+' yaş, şematik'; }
-function yasKoy(y){ if(y==='cocuk'){ if(D.sayfa==='ev'||D.sayfa==='cocuk') return git('#/cocuk'); YAS=y; } else { YAS='eriskin'; if(D.sayfa==='cocuk') return git('#/'); } yasDurum(); ciz_(); applyLayers(); yenidenBak(); }
+function yasKoy(y){ if(y==='cocuk'){ if(D.sayfa==='ev'||D.sayfa==='cocuk') return git('#/cocuk'); YAS=y; } else { YAS='eriskin'; if(D.sayfa==='cocuk') return git('#/'); } yasDurum(); ciz_(); applyLayers(); yenidenBak(); if(document.activeElement===document.body) yasSec.querySelector('[aria-pressed=true]').focus({preventScroll:true}); }
+/* ana sayfada sahnenin köşesinde, öbür sayfalarda panel başlığında durur; çalışma sayfasının kendi seçimi vardır */
+window.yasYer=()=>{ const k=ustB.querySelector('.kapat'); if(k&&D.sayfa!=='calis') k.before(yasSec); else if(D.sayfa==='ev') sahneEl.append(yasSec); };
 /* iki iskelette aynı kemik başka yerde durur: odak yeniden kurulur */
 function yenidenBak(){ if(!hazirMi) return; sahneSon=''; sahneEsle(); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); }
 function risserSec(){
@@ -69,4 +71,4 @@ function cocukCiz(){
   govde.append(bolum('Kemikleşme merkezleri: belirme ve kapanma')); A.cocuk.yas.forEach(([ad,r])=>{ const d=el('details','yum'), s=el('summary','bl'); s.append(ad,el('i','',r.length)); const w=el('div','tw zengin'), t=el('table'), h=el('tr'); ['Merkez','Belirme','Kapanma'].forEach(x=>h.append(el('th','',x))); const th=el('thead'); th.append(h); const tb=el('tbody'); r.forEach(q=>{ const tr=el('tr'); q.forEach(x=>tr.append(el('td','',x))); tb.append(tr); }); t.append(th,tb); w.append(t); d.append(s,w); govde.append(d); });
   govde.append(el('p','acik',A.cocuk.yas_kaynak)); }
 EK.sayfa.cocuk={baslik:'Çocuk bölümü',duzen:'acik',ciz:cocukCiz,ac(){ ['kas','sinir','arter','ven','tendon','bag','menisk','deltoid'].forEach(x=>LAY[x]=false); applyLayers(); if(D.ek[0]==='risser') pelvisOdak(); else setView('on'); },kapat(){}};
-window.yasDurumu=yasDurum; if(location.hash.startsWith('#/cocuk')){ note(''); uygula(); } else yasDurum();   // ilk yönlendirme bu sayfayı tanımıyordu: uyarısı silinir
+window.yasDurumu=yasDurum; yasYer(); if(location.hash.startsWith('#/cocuk')){ note(''); uygula(); } else yasDurum();   // ilk yönlendirme bu sayfayı tanımıyordu: uyarısı silinir
