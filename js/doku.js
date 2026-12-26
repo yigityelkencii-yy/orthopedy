@@ -1,30 +1,33 @@
 /* Yumuşak doku yüzeyleri. Her bağ, tendon ve kas; lif yönünde (t: başlangıç → sonlanma) ve enine (s) örneklenmiş
    iki yüzlü bir ızgaradır. Sağlam görünüm, kısmi yırtık, kopma ve retraksiyon aynı ızgaradan çizilir. */
 'use strict';
-const COL={bag:0xa3c6d8,menisk:0xa6d6cf,tendon:0xe2dccd,kas:0xe2dccd}, KAS_RENK=hx(0x7c2a22);
+const COL={bag:0xddd0b4,menisk:0xd3cdb9,tendon:0xe4d9c2,kas:0xe6dcc6};
+/* lif sıklığı ve kabartısı */
+const LIF_AYAR={bag:[.062,.55],menisk:[.04,.28],tendon:[.05,.5],kas:[.034,.75],sinir:[.09,.22]};
 
-/* ---------- malzeme: lif dokusu + kas–tendon geçişi + seçimde kenar ışığı ---------- */
+/* ---------- malzeme: lif demetleri (js/yuzey.js dokusu; x enine, y boyuna mm) + kas–tendon geçişi + lif boyunca parlama + seçimde kenar ışığı ---------- */
 function dokuShader(sh){
-  sh.uniforms.uKas={value:KAS_RENK}; sh.uniforms.uVR={value:VURGU}; sh.uniforms.uSec=this.userData.uSec;
+  const a=LIF_AYAR[this.userData.tur]||LIF_AYAR.bag;
+  sh.uniforms.uVR={value:VURGU}; sh.uniforms.uSec=this.userData.uSec; sh.uniforms.uLif=YUZEY.lif; sh.uniforms.uIsik=YUZEY.isik; sh.uniforms.uLa={value:new THREE.Vector2(...a)};
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 lif;varying vec3 vLif;').replace('#include <begin_vertex>','#include <begin_vertex>\nvLif=lif;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vLif;uniform vec3 uKas,uVR;uniform float uSec;'+GURULTU)
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vLif;uniform vec3 uVR,uIsik;uniform float uSec;uniform vec2 uLa;uniform sampler2D uLif;')
    .replace('#include <color_fragment>',`
-    float lyk=1.-smoothstep(.35,1.5,fwidth(vLif.x));
-    float lf=.6*kN(vec3(vLif.x*1.35,vLif.y*.045,3.))+.4*kN(vec3(vLif.x*3.7,vLif.y*.1,11.));
-    float lkm=smoothstep(-5.,5.,vLif.z+(kN(vec3(vLif.x*.75,vLif.y*.03,23.))-.5)*26.);
-    diffuseColor.rgb=mix(diffuseColor.rgb,uKas*(.8+.4*kN(vec3(vLif.x*.35,vLif.y*.02,5.))),lkm);
-    #include <color_fragment>
-    diffuseColor.rgb*=1.+mix(.26,.7,lkm)*(lf-.55)*lyk;`)
-   .replace('#include <roughnessmap_fragment>','float roughnessFactor=roughness*mix(1.,1.18,lkm);')
+    vec2 lu=vec2(vLif.x,vLif.y*.16)*uLa.x; vec4 lx=texture2D(uLif,lu), ly=${HAFIF?'lx':'texture2D(uLif,lu*vec2(.31,.4)+.23)'}; vec3 lT_=vec3(0.);
+    float lkm=smoothstep(-3.,3.,vLif.z+(lx.z-.5)*22.+(ly.y-.5)*14.);
+    vec3 kc=diffuseColor.rgb*(.78+.27*lx.y+.13*ly.y); kc=mix(kc,diffuseColor.rgb*vec3(.50,.36,.27),lx.w*.5); float pz=.40+.1*lx.y;
+    if(lkm>.001){ vec3 et=mix(vec3(.14,.016,.012),vec3(.315,.05,.036),.5*lx.y+.5*ly.z); et=mix(et,vec3(.43,.19,.145),lx.w*.42+smoothstep(.72,.98,lx.y)*.16); et*=.84+.3*ly.y; kc=mix(kc,et,lkm); pz=mix(pz,.44+.12*lx.y,lkm); }
+    diffuseColor.rgb=kc*vColor;
+    float egm=((lx.x-.5)*1.5+(ly.x-.5)*.8)*uLa.y*(1.-smoothstep(.9,3.2,fwidth(vLif.x)*uLa.x*26.));`)
+   .replace('#include <roughnessmap_fragment>','float roughnessFactor=pz;')
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-    { float h=lf*mix(.00016,.00034,lkm)*lyk; vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),ra=cross(sy,normal),rb=cross(normal,sx); float dt=dot(sx,ra)*(gl_FrontFacing?1.:-1.);
-      vec3 gr=sign(dt)*(dFdx(h)*ra+dFdy(h)*rb); normal=normalize(abs(dt)*normal-gr); }`)
+    { vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition); vec2 s0=dFdx(vLif.xy),s1=dFdy(vLif.xy); vec3 dS=q0*s1.y-q1*s0.y, dT=q1*s0.x-q0*s1.x; float yn=sign(s0.x*s1.y-s1.x*s0.y); dS*=yn; dT*=yn; dS-=dot(dS,normal)*normal; dT-=dot(dT,normal)*normal; float dl=length(dS); lT_=normalize(dT+1e-9); if(dl>1e-9) normal=normalize(normal-dS/dl*egm); }`)
    .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
-    totalEmissiveRadiance+=diffuseColor.rgb*.05+uVR*uSec*(.05+.95*pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),2.2));`);
+    ${HAFIF?'':`{ vec3 V=normalize(vViewPosition),Y=normalize(uIsik+V); float th=dot(lT_,Y), sn=sqrt(max(0.,1.-th*th)), yz=clamp(dot(normal,uIsik)*1.4+.1,0.,1.); totalEmissiveRadiance+=mix(vec3(.20,.19,.165),vec3(.10,.055,.05),lkm)*vColor*(pow(sn,46.)*yz*.8+pow(sn,9.)*yz*.14)*(.55+.9*lx.y); }`}
+    totalEmissiveRadiance+=uVR*uSec*(.05+.95*pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),2.2));`);
 }
 function dokuMat(katman,renk){
   const m=new THREE.MeshStandardMaterial({color:hx(renk!=null?renk:COL[katman]),roughness:.46,metalness:0,vertexColors:true,side:THREE.DoubleSide});
-  m.userData.uSec={value:0}; m.onBeforeCompile=dokuShader; m.customProgramCacheKey=()=>'doku'; m.extensions={derivatives:true}; return m;
+  m.userData.uSec={value:0}; m.userData.tur=katman; m.onBeforeCompile=dokuShader; m.customProgramCacheKey=()=>'doku'+kipAd(); m.extensions={derivatives:true}; return m;
 }
 
 /* ---------- ızgara: {nt,ns,U,A (üst ve alt yüz, m), L (lif boyu, mm), W (en, mm), tm (kas–tendon bileşkesi, s başına t)} ---------- */

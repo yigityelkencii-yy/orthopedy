@@ -6,7 +6,7 @@ const kaba=matchMedia('(pointer: coarse)').matches;
 /* WebGL yoksa sayfa yine çalışır: yalnız 3B sahne kapalı kalır, içerik arama ve dizinden okunur */
 let webgl=true; const renderer=(()=>{ try{ return new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'}); }catch(e){ webgl=false; return {shadowMap:{},setPixelRatio(){},setSize(){},render(){}}; } })();
 renderer.outputEncoding=THREE.sRGBEncoding;
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=.9;
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFShadowMap; renderer.shadowMap.autoUpdate=false;
 renderer.localClippingEnabled=true; if(renderer.debug) renderer.debug.checkShaderErrors=false;   // hata sorgusu ilk çizimi bekletir
 const scene=new THREE.Scene();
@@ -35,18 +35,20 @@ float kF(vec3 p){return .55*kN(p)+.3*kN(p*2.3)+.15*kN(p*5.1);}
 /* tutunma alanları: kemik yüzeyine boyanan şeritler (a.xyz–b.xyz, a.w yarıçap, b.w tür) */
 const TUT_BOS=Array.from({length:10},()=>new THREE.Vector4()), TUT_RENK={value:[new THREE.Color(),new THREE.Color(),hx(0x7c1c14)]};
 function kemikShader(sh){
-  const uT=this.userData.uT; sh.uniforms.uTn=uT.n; sh.uniforms.uTa=uT.a; sh.uniforms.uTb=uT.b; sh.uniforms.uTr=TUT_RENK; sh.uniforms.uKem=YUZEY.kem; sh.uniforms.uBone=YUZEY.bone;
+  const uT=this.userData.uT; sh.uniforms.uTn=uT.n; sh.uniforms.uTa=uT.a; sh.uniforms.uTb=uT.b; sh.uniforms.uTr=TUT_RENK; sh.uniforms.uKem=YUZEY.kem; sh.uniforms.uBone=YUZEY.bone; sh.uniforms.uBoya={value:this.userData.boyali?1:0};
   sh.uniforms.uV=this.userData.uV; sh.uniforms.uVR={value:VURGU};
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float kes;varying vec3 vK,vKn;varying float vKes;').replace('#include <begin_vertex>','#include <begin_vertex>\nvK=position;vKn=normal;vKes=kes;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vK,vKn;varying float vKes;uniform float uV;uniform vec3 uVR;uniform int uTn;uniform vec4 uTa[10],uTb[10];uniform vec3 uTr[3];'+GURULTU+UC)
    .replace('#include <color_fragment>',GOLGE_OKU+`
     vec3 kw=pow(abs(normalize(vKn)),vec3(5.)), g1=vec3(0.), g2=vec3(0.), g3=vec3(0.); kw/=kw.x+kw.y+kw.z+1e-6; float pz;
     vec4 t1=uc3(vK*22.,kw,g1), t0=uc3(vK*7.,kw,g3), t2=${HAFIF?'vec4(.5,.5,0.,.5)':'uc3(vK*71.,kw,g2)'};
-    vec3 kc=mix(vec3(.52,.39,.235),vec3(.72,.615,.45),smoothstep(.18,.78,.6*t0.w+.4*t1.w)); kc*=.93+.14*t2.w; kc=mix(kc,vec3(.24,.085,.045),clamp(max(t1.z*.2,t2.z*.08),0.,1.)*.78);
-    kc=mix(vec3(.36,.17,.075),kc,smoothstep(.05,.8,ao_)); diffuseColor.rgb*=kc*tnt/uBone; pz=.56+.16*t1.w;
-    if(vKes>.5){ pz=.7; if(vKes>2.5) diffuseColor.rgb=mix(vec3(.16,.035,.022),vec3(.30,.085,.045),kN(vK*420.));
-    else if(vKes>1.5) diffuseColor.rgb=mix(vec3(.33,.07,.04),vec3(.74,.47,.31),smoothstep(.38,.66,.65*kN(vK*1500.)+.35*kN(vK*3100.)));
-    else diffuseColor.rgb=vec3(.84,.70,.50)*(.92+.1*kN(vK*900.)); }
+    vec3 kc=mix(vec3(.45,.325,.185),vec3(.655,.54,.375),smoothstep(.18,.78,.6*t0.w+.4*t1.w)); kc*=.93+.14*t2.w; kc=mix(kc,vec3(.24,.085,.045),clamp(max(t1.z*.2,t2.z*.08),0.,1.)*.78);
+    float kk=vKes>.5?0.:smoothstep(.30,.62,kik_+(t1.w-.5)*.14), kay=smoothstep(.10,.38,kik_)*(1.-kk)*(1.-step(.5,vKes)); ao_=mix(ao_,.42+.58*ao_,kk);
+    kc=mix(kc,vec3(.66,.44,.29),kay*.4); kc=mix(vec3(.36,.17,.075),kc,smoothstep(.05,.8,ao_)); kc=mix(kc,mix(vec3(.30,.31,.31),mix(vec3(.50,.565,.575),vec3(.60,.645,.63),t0.w),smoothstep(.05,.8,ao_)),kk);
+    diffuseColor.rgb*=kc*tnt/uBone; pz=mix(.56+.16*t1.w,.24+.08*t1.w,kk);
+    if(vKes>.5){ pz=.7; if(vKes>2.5) diffuseColor.rgb=mix(vec3(.15,.032,.02),vec3(.28,.078,.04),kN(vK*420.));
+    else if(vKes>1.5) diffuseColor.rgb=mix(vec3(.27,.045,.024),vec3(.62,.37,.23),smoothstep(.38,.66,.65*kN(vK*1500.)+.35*kN(vK*3100.)));
+    else diffuseColor.rgb=vec3(.74,.60,.41)*(.92+.1*kN(vK*900.)); }
     diffuseColor.rgb=mix(diffuseColor.rgb,uVR*(.25+1.*dot(diffuseColor.rgb,vec3(.33))),uV);
     if(uTn>0){ vec3 td=vec3(1.);
       for(int i=0;i<10;i++){ if(i>=uTn) break; vec3 pa=vK-uTa[i].xyz,ba=uTb[i].xyz-uTa[i].xyz; float d=length(pa-ba*clamp(dot(pa,ba)/max(dot(ba,ba),1e-10),0.,1.))-uTa[i].w; if(uTb[i].w<1.5) td.x=min(td.x,d); else if(uTb[i].w<2.5) td.y=min(td.y,d); else td.z=min(td.z,d); }
@@ -54,23 +56,24 @@ function kemikShader(sh){
       diffuseColor.rgb=mix(mix(mix(diffuseColor.rgb,uTr[0]*ay,ic.x*kn.x),uTr[1]*ay,ic.y*kn.y),uTr[2]*ay,ic.z*kn.z); diffuseColor.a=mix(diffuseColor.a,1.,max(ic.x,max(ic.y,ic.z))*.92); }`)
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=pz;')
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-    if(vKes<.5){ vec3 g=(g1*.7+g2*.42*smoothstep(.0011,.0002,fwidth(vK.x)+fwidth(vK.y)+fwidth(vK.z))+g3*.55)*.95, gn=normalMatrix*g; normal=normalize(normal-(gn-dot(gn,normal)*normal)); }
+    if(vKes<.5){ vec3 g=(g1*.7+g2*.42*smoothstep(.0011,.0002,fwidth(vK.x)+fwidth(vK.y)+fwidth(vK.z))+g3*.55)*.95*mix(1.,.1,kk), gn=normalMatrix*g; normal=normalize(normal-(gn-dot(gn,normal)*normal)); }
     else if(vKes<2.5) normal=normalize(normal+(vec3(kN(vK*1900.),kN(vK*1900.+19.),kN(vK*1900.+37.))-.5)*(vKes>1.5?.8:.22));`)
    .replace('#include <aomap_fragment>',GOLGE_ISIK)
-   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*(vKes>2.5?.08:vKes>1.5?.12:vKes>.5?.16:0.);');
+   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*(vKes>2.5?.08:vKes>1.5?.12:vKes>.5?.16:0.)+vec3(.05,.055,.052)*kk*pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.);');
 }
 function kemikMat(o){
   o=o||{}; const m=new THREE.MeshStandardMaterial({color:hx(o.renk||BONE),roughness:.62,metalness:0,vertexColors:true,emissive:0x000000,side:o.cift?THREE.DoubleSide:THREE.FrontSide});
-  m.userData.uV={value:0}; m.userData.uT={n:{value:0},a:{value:TUT_BOS},b:{value:TUT_BOS}}; m.onBeforeCompile=kemikShader; m.customProgramCacheKey=()=>'kemik'; m.extensions={derivatives:true}; return m;
+  m.userData.uV={value:0}; m.userData.uT={n:{value:0},a:{value:TUT_BOS},b:{value:TUT_BOS}}; m.userData.boyali=!!o.boyali; m.onBeforeCompile=kemikShader; m.customProgramCacheKey=()=>'kemik'+kipAd(); m.extensions={derivatives:true}; return m;
 }
 function decode(D,golge){
   const ac=s=>{ const b=atob(s), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; };
   const buf=D.buf||ac(D.b64).buffer, ao=typeof golge==='string'?ac(golge):golge||null; let o=0;
   const koyu=hx(0x6d4426);
+  const kik=window.EKLEM_YUZU?eklemAc(window.EKLEM_YUZU,ac):null; window.EKLEM_YUZU=null;
   D.parts.forEach(p=>{
     const q=new Uint16Array(buf,p.po,p.nv*3), pos=new Float32Array(p.nv*3), col=new Float32Array(p.nv*3);
     for(let i=0;i<q.length;i++) pos[i]=(q[i]/65535*D.ext+D.min[i%3])*.001;
-    for(let i=0;i<p.nv;i++){ const a=ao?ao[o+i]/255:1, t=Math.pow(Math.min(1,a*1.12),1.25); col[i*3]=koyu.r*.55+(1-koyu.r*.55)*t; col[i*3+1]=koyu.g*.5+(1-koyu.g*.5)*t; col[i*3+2]=koyu.b*.5+(1-koyu.b*.5)*t; }
+    for(let i=0;i<p.nv;i++){ const a=ao?ao[o+i]/255:1, t=Math.pow(Math.min(1,a*1.12),1.25); col[i*3]=koyu.r*.55+(1-koyu.r*.55)*t; col[i*3+1]=koyu.g*.5+(1-koyu.g*.5)*t; col[i*3+2]=koyu.b*.5+(1-koyu.b*.5)*t-(kik?kik[o+i]/5:0); }   // kıkırdak payı mavi kanaldan düşülür (js/yuzey.js KIK_OKU)
     o+=p.nv;
     const g=new THREE.BufferGeometry();
     g.setAttribute('position',new THREE.BufferAttribute(pos,3));
@@ -314,7 +317,7 @@ function isikTik(){
   _g.copy(camera.position).sub(controls.target); const d=_g.length(); _g.y*=.5; _g.normalize(); _r.set(0,1,0).cross(_g).normalize(); _u.set(0,1,0);
   const t=controls.target, R=Math.max(.12,Math.min(1.05,d*.3));
   const koy=(l,a,b,c)=>{ l.target.position.copy(t); l.position.copy(t).addScaledVector(_r,a*3).addScaledVector(_u,b*3).addScaledVector(_g,c*3); l.target.updateMatrixWorld(); };
-  koy(anaIsik,-.75,.9,.65); koy(dolgu,.9,.05,.6); koy(kenar,.7,.5,-1);
+  koy(anaIsik,-.75,.9,.65); koy(dolgu,.9,.05,.6); koy(kenar,.7,.5,-1); YUZEY.isik.value.copy(anaIsik.position).sub(t).normalize().transformDirection(camera.matrixWorldInverse);
   const s=anaIsik.shadow.camera; if(Math.abs(s.right-R)>.02*R){ s.left=s.bottom=-R; s.right=s.top=R; s.near=3.94-Math.max(.16,R*1.55); s.far=6.5; s.updateProjectionMatrix(); anaIsik.shadow.normalBias=.0009+R*.0009; }
 }
 let sonKonum=new THREE.Vector3(1e9,0,0), golgeSira=0;
