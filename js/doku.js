@@ -11,18 +11,20 @@ const LIF_AYAR={bag:[.062,.55],menisk:[.04,.28],tendon:[.05,.5],kas:[.034,.75],s
 function dokuShader(sh){
   const a=LIF_AYAR[this.userData.tur]||LIF_AYAR.bag;
   sh.uniforms.uVR={value:VURGU}; sh.uniforms.uSec=this.userData.uSec; sh.uniforms.uLif=YUZEY.lif; sh.uniforms.uIsik=YUZEY.isik; sh.uniforms.uLa={value:new THREE.Vector2(...a)};
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 lif;varying vec3 vLif;').replace('#include <begin_vertex>','#include <begin_vertex>\nvLif=lif;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vLif;uniform vec3 uVR,uIsik;uniform float uSec;uniform vec2 uLa;uniform sampler2D uLif;')
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 lif;attribute vec2 lifYan;varying vec3 vLif;varying vec2 vYan;').replace('#include <begin_vertex>','#include <begin_vertex>\nvLif=lif;vYan=lifYan;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vLif;varying vec2 vYan;uniform vec3 uVR,uIsik;uniform float uSec;uniform vec2 uLa;uniform sampler2D uLif;')
    .replace('#include <color_fragment>',`
     vec2 lu=vec2(vLif.x,vLif.y*.16)*uLa.x; vec4 lx=texture2D(uLif,lu), ly=${HAFIF?'lx':'texture2D(uLif,lu*vec2(.31,.4)+.23)'}; vec3 lT_=vec3(0.);
+    /* yan yüzde enine ölçü yüzeyde ilerlemez, demetler ağaç halkası gibi açılır: orada demet yelpaze düzlemine dik ölçüden okunur */
+    float yan=smoothstep(.13,.45,vYan.y), ex=(lx.x-.5)*1.5+(ly.x-.5)*.8, ey=0.; if(yan>0.){ vec2 lv=vec2(vYan.x,vLif.y*.16)*uLa.x+.41; vec4 lz=texture2D(uLif,lv), lw=${HAFIF?'lz':'texture2D(uLif,lv*vec2(.31,.4)+.23)'}; ey=(lz.x-.5)*1.5+(lw.x-.5)*.8; lx=mix(lx,lz,yan); ly=mix(ly,lw,yan); }
     float lkm=smoothstep(-3.,3.,vLif.z+(lx.z-.5)*22.+(ly.y-.5)*14.);
     vec3 kc=diffuseColor.rgb*(.78+.27*lx.y+.13*ly.y); kc=mix(kc,diffuseColor.rgb*vec3(.50,.36,.27),lx.w*.5); float pz=.40+.1*lx.y;
     if(lkm>.001){ vec3 et=mix(vec3(.062,.0045,.0035),vec3(.205,.019,.014),.5*lx.y+.5*ly.z); et=mix(et,vec3(.30,.10,.075),lx.w*.40+smoothstep(.72,.98,lx.y)*.14); et*=.84+.3*ly.y; kc=mix(kc,et,lkm); pz=mix(pz,.44+.12*lx.y,lkm); }
     diffuseColor.rgb=kc*vColor;
-    float egm=((lx.x-.5)*1.5+(ly.x-.5)*.8)*uLa.y*(1.-smoothstep(.9,3.2,fwidth(vLif.x)*uLa.x*26.));`)
+    float egm=uLa.y*(1.-smoothstep(.9,3.2,fwidth(mix(vLif.x,vYan.x,step(.5,yan)))*uLa.x*26.));`)
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=pz;')
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-    { vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition); vec2 s0=dFdx(vLif.xy),s1=dFdy(vLif.xy); vec3 dS=q0*s1.y-q1*s0.y, dT=q1*s0.x-q0*s1.x; float yn=sign(s0.x*s1.y-s1.x*s0.y); dS*=yn; dT*=yn; dS-=dot(dS,normal)*normal; dT-=dot(dT,normal)*normal; float dl=length(dS); lT_=normalize(dT+1e-9); if(dl>1e-9) normal=normalize(normal-dS/dl*egm); }`)
+    { vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition); bool ya=yan>.5; vec2 s0=dFdx(vLif.xy),s1=dFdy(vLif.xy),h2=vec2(dFdx(vYan.x),dFdy(vYan.x)); vec2 x2=vec2(s0.x,s1.x); if(ya){ s0.x=h2.x; s1.x=h2.y; } vec3 dS=q0*s1.y-q1*s0.y, dT=q1*s0.x-q0*s1.x; float yn=sign(s0.x*s1.y-s1.x*s0.y); dS*=yn; dT*=yn; dS-=dot(dS,normal)*normal; dT-=dot(dT,normal)*normal; float dl=length(dS); lT_=normalize(dT+1e-9); if(dl>1e-9){ vec3 k1=dS/dl; float e1=ya?ey*yan:ex*(1.-yan), e2=ya?ex*(1.-yan):ey*yan; vec2 o2=ya?x2:h2; vec3 yo=q0*o2.x+q1*o2.y; e1+=e2*(dot(k1,yo)<0.?-1.:1.); normal=normalize(normal-k1*e1*egm); } }`)
    .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
     ${HAFIF?'':`{ vec3 V=normalize(vViewPosition),Y=normalize(uIsik+V); float th=dot(lT_,Y), sn=sqrt(max(0.,1.-th*th)), yz=clamp(dot(normal,uIsik)*1.4+.1,0.,1.); totalEmissiveRadiance+=mix(vec3(.20,.19,.165),vec3(.075,.034,.03),lkm)*vColor*(pow(sn,46.)*yz*.8+pow(sn,9.)*yz*.14)*(.55+.9*lx.y); }`}
     totalEmissiveRadiance+=uVR*uSec*(.05+.95*pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),2.2));`);
