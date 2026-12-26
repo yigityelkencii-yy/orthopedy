@@ -42,7 +42,7 @@ function ciz_(){ D.serit=null; ustB.textContent=''; govde.textContent=''; (({ev(
 
 /* sayfa durumu → 3B sahne */
 function sahneEsle(tik){
-  if(!hazirMi) return; tkKapat(); clearEffects(); resize();
+  if(!hazirMi) return; if(typeof HRKA!=='undefined') HRKA.kapat(); tkKapat(); clearEffects(); resize();
   const k=D.sayfa==='yapi'||D.sayfa==='kayit'?D.yapi:null, anahtar=D.sayfa==='kayit'||D.sayfa==='yapi'?'y'+k+D.taraf:D.sayfa+D.bolge+(D.lh||'');
   sahneBolge=D.yapi?SAHNE_OF[D.yapi]:D.bolge?SAHNE_OF[BOLGE[D.bolge].k[0]]:null; sel={k:k&&!SID[k]?k:null,side:D.etiket||!/^[RL]$/.test(D.taraf)?(/^V/.test(D.taraf)?D.taraf:D.taraf):D.taraf};
   if(k&&(byRegion[k]||[]).every(m=>m.userData.side!==D.taraf)) sel.side=null;
@@ -106,7 +106,7 @@ function yapiCiz(){
   const bas=el('div','bas'), ic=el('div'); ic.append(el('h1','',info.name),el('p','lat',info.lat.replace(' · şematik geometri',''))); bas.append(ic);
   if(k!=='genel'&&(D.bolge!=='omurga'||S&&k!=='sn-medulla')&&k!=='sakrum') bas.append(tarafSec()); govde.append(bas);
   if(D.etiket&&!S&&sade(D.etiket)!==sade(info.name)){ const p=el('p','vurulan'); p.append(el('b','',D.etiket),el('span','','seçili')); govde.append(p); }
-  if(S) govde.append(anatomi(k),yapiAraci(k,S)); if(b&&b.tek) yaklasimCiz(b);
+  if(S){ govde.append(anatomi(k),yapiAraci(k,S)); const h=typeof HRKA!=='undefined'&&YAS!=='cocuk'&&HRKA.bolum(k); if(h) govde.querySelector('.anat').before(h); } if(b&&b.tek) yaklasimCiz(b);
   const kend=ITEMS.filter(e=>e.region===k).sort((a,b)=>a.t-b.t);
   yapiKayitlari(k,true).forEach(g=>{
     if(g.t==='komsu') return;

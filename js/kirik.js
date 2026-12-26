@@ -191,7 +191,7 @@ const ALET={cekic:{vur:T_HIT,son:T_END,sars:.008,sarsSure:150,gizle(){ hammer.g.
     hammer.arm.rotation.z=a; hammer.mats.forEach(m=>m.opacity=Math.max(0,op)); }}};
 let alet='cekic';
 function vurusBirak(){ if(!strike) return; strike.A.gizle(); strike=null; ciz(true); }
-function startStrike(mesh,point,viewDir,dist){
+function startStrike(mesh,point,viewDir,dist){ if(typeof HRKA!=='undefined') HRKA.kapat();
   if(LH.active||!kirikAcik||mesh.userData.soft) return; heal();
   if(reduce){ fracture(mesh,point); crack(); return; }
   vurusBirak(); const A=ALET[alet];

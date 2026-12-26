@@ -134,7 +134,7 @@ const implantMat=(()=>{ const T={metal:[0x8f989f,.27,.88],poli:[0xdfe5e7,.42,0],
 function tkKapat(){ if(fx&&fx.tk) healNow(); }
 function tkBitti(){ TK.acik=null; TK.etiket=[]; TK.soluk=new Set(); TK.gizle=new Set(); TK.yalniz=null; TK.perde=new Map(); applyLayers(); if(window.tipDurum) tipDurum(); }
 /* tanımı kur ve göster. T: {kur(o), yon, odak:[x,y,z], cap, soluk, gizle, yalniz}; yalniz verilirse kırılan kemik ve listedekiler dışında kemik görünmez */
-function tkGoster(T,taraf){ const cy=COCUK.tipYas(T);   // çocuk tipinde yaş
+function tkGoster(T,taraf){ if(typeof HRKA!=='undefined') HRKA.kapat(); const cy=COCUK.tipYas(T);   // çocuk tipinde yaş
   healNow(); vurusBirak(); clearEffects(); taraf=taraf==='L'?'L':'R';
   COCUK.bicimKoy(0);   // kırık her zaman erişkin kemikte kurulur; çocuk tipinde sonuç o yaşın oranlarına aktarılır (js/cocuk-tip.js)
   /* parçalar kapalı hacimdir, tek yüz yeter; çift yüz kemik kenarlarında noktalı koyu çizgi bırakır */
