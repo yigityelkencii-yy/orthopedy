@@ -94,7 +94,7 @@ function buildCap(){
   const N=[...goz.values()], yon=(az,el)=>V3(Math.cos(el)*Math.sin(az),Math.sin(el),Math.cos(el)*Math.cos(az));
   const dis=d=>{ let s=0,w=0,m=0; for(const q of N){ const t=d.x*q[0]+d.y*q[1]+d.z*q[2]; if(t<.95) continue; const a=Math.exp((t-1)*150); s+=a*q[3]; w+=a; if(t>.993&&q[3]>m) m=q[3]; } const o=w?s/w:.08; return Math.max(o+.0012,m); };
   const kenarEl=az=>{ const f=(Math.cos(az)+1)/2; return THREE.MathUtils.degToRad(-13+37*Math.pow(f,.9)); }, SERIT=THREE.MathUtils.degToRad(16);
-  const NA=120, NU=26, pos=[], uv=[], idx=[], Y=NA+1;
+  const NA=120, NU=26, pos=[], uv=[], bd=[], idx=[], Y=NA+1;
   const halka=[]; for(let j=0;j<=NU;j++) halka.push(j/NU);
   const G=[]; halka.forEach((t,j)=>{ const s=[]; for(let i=0;i<=NA;i++){ const az=-Math.PI+2*Math.PI*i/NA, e0=kenarEl(az); s.push(i===NA?0:dis(yon(az,e0+(Math.PI/2-e0)*t))); } s[NA]=s[0]; G.push(s); });
   { const o=G[NU].reduce((a,b)=>a+b)/Y; G[NU].fill(o); }
@@ -104,18 +104,22 @@ function buildCap(){
     const bol=.0055*Math.sin(Math.min(1,ust/.9)*Math.PI*.62)*(.45+.55*ar)*Math.cos(Math.max(0,t-.6)*1.6), buz=.0011*ar*Math.sin(az*34)*Math.exp(-ust*5)*Math.min(1,ust*14);
     return [c.clone().addScaledVector(yon(az,el),taban(i,t)+ek+bol+buz),az,el-e0]; };
   const kes=[[0,.0002],[-.012,.0016],[-.006,.0032],[.02,.0038],[SERIT*.5,.004],[SERIT-.02,.0038],[SERIT,.0032],[SERIT+.012,.0021],[SERIT+.05,.0022]]; const NK=22, son=kes[kes.length-1][0];
-  for(let j=0;j<kes.length+NK;j++) for(let i=0;i<=NA;i++){ const az=-Math.PI+2*Math.PI*i/NA, e0=kenarEl(az), [p,,e]=j<kes.length?kon(i,e0+kes[j][0],kes[j][1]):kon(i,e0+son+(Math.PI/2-e0-son)*(j-kes.length+1)/NK,.0022); pos.push(p.x,p.y,p.z); uv.push(az*.085,e*.09); }
+  for(let j=0;j<kes.length+NK;j++) for(let i=0;i<=NA;i++){ const az=-Math.PI+2*Math.PI*i/NA, e0=kenarEl(az), [p,,e]=j<kes.length?kon(i,e0+kes[j][0],kes[j][1]):kon(i,e0+son+(Math.PI/2-e0-son)*(j-kes.length+1)/NK,.0022); pos.push(p.x,p.y,p.z); uv.push(az*.085,e*.09); bd.push(...bdUv(az,e0+e)); }
   const M=kes.length+NK; for(let j=0;j<M-1;j++) for(let i=0;i<NA;i++){ const a=j*Y+i; idx.push(a,a+1,a+Y,a+1,a+Y+1,a+Y); }
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals();
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setAttribute('bd',new THREE.Float32BufferAttribute(bd,2)); g.setIndex(idx); g.computeVertexNormals();
   { const n=g.attributes.normal, a=V3(); for(let j=0;j<M;j++){ const p=j*Y,q=p+NA; a.set(n.getX(p)+n.getX(q),n.getY(p)+n.getY(q),n.getZ(p)+n.getZ(q)).normalize(); n.setXYZ(p,a.x,a.y,a.z); n.setXYZ(q,a.x,a.y,a.z); } for(let i=0;i<Y;i++) n.setXYZ((M-1)*Y+i,0,1,0); }
+  // alet deseni: yalnız tepe bölümünde; şerit düz kalır, yazı okunur
+  const yuz=(az,el)=>{ const q=((az+Math.PI)/(2*Math.PI)*NA%NA+NA)%NA, i=Math.floor(q); return kon(i,el,.0022)[0].lerp(kon((i+1)%NA,el,.0022)[0],q-i).sub(c); };
+  const desen=new THREE.CanvasTexture(boneDeseni(yuz,kaba?1024:2048)); desen.anisotropy=8; ACC.yuz=yuz; ACC.kenar=az=>kenarEl(az)+SERIT;
   const kumas=dikis=>{ const m=new THREE.MeshStandardMaterial({color:hx(0x24405c),roughness:.86,metalness:0,side:THREE.DoubleSide});
-    m.onBeforeCompile=sh=>{ sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vB;varying vec2 vS;').replace('#include <begin_vertex>','#include <begin_vertex>\nvB=position;vS=uv;');
-      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vB;varying vec2 vS;'+GURULTU+BONE_SHADER).replace('#include <color_fragment>',`#include <color_fragment>
+    m.onBeforeCompile=sh=>{ if(dikis) sh.uniforms.uDesen={value:desen}; sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vB;varying vec2 vS;'+(dikis?'attribute vec2 bd;varying vec2 vD;':'')).replace('#include <begin_vertex>','#include <begin_vertex>\nvB=position;vS=uv;'+(dikis?'vD=bd;':''));
+      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vB;varying vec2 vS;'+(dikis?'varying vec2 vD;uniform sampler2D uDesen;':'')+GURULTU+BONE_SHADER).replace('#include <color_fragment>',`#include <color_fragment>
+        ${dikis?`vec3 ds_=pow(texture2D(uDesen,vD).rgb,vec3(2.2)); if(vS.y>${(SERIT*.09).toFixed(5)}&&gl_FrontFacing) diffuseColor.rgb=ds_;`:''}
         diffuseColor.rgb*=.95+.07*kN(vB*900.)+.03*kN(vB*140.);
         ${dikis?`float bh=${(SERIT*.09).toFixed(5)}; float ust=step(bh+.001,vS.y);
         float iz=max(ds(vS.y-.0026,.00028),ds(vS.y-bh+.0030,.00028))*step(.35,fract(vS.x*330.));
-        float ek=ds(abs(vB.x+.0006)-.033,.0004)*ust, ek2=ds(abs(vB.x+.0006)-.0352,.00028)*ust*step(.35,fract(vB.z*330.+vB.y*330.));
-        diffuseColor.rgb*=1.-.45*ek-.35*ds(vS.y-bh-.0008,.0007); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.52,.62),.6*max(iz,ek2)); if(!gl_FrontFacing) diffuseColor.rgb*=.45;`:''}`); };
+        float ek=ds(abs(vB.x+.0006)-.033,.0004)*ust;
+        diffuseColor.rgb*=1.-.3*ek-.35*ds(vS.y-bh-.0008,.0007); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.52,.62),.6*iz); if(!gl_FrontFacing) diffuseColor.rgb*=.45;`:''}`); };
     m.customProgramCacheKey=()=>'bone'+dikis; return m; };
   const cap=new THREE.Mesh(g,kumas(true)); cap.castShadow=cap.receiveShadow=true;
   // arkadan bağ: düğüm, iki ilmek, iki uç
@@ -125,10 +129,10 @@ function buildCap(){
     const L=s>0?.058:.07; serit([D_(0,0,-.001),D_(s*.005,-.012,-.007),D_(s*.013,-L*.55,-.008),D_(s*(s>0?.019:.015),-L,-.004)],.0095,X); });
   const bg=new THREE.BufferGeometry(); bg.setAttribute('position',new THREE.Float32BufferAttribute(bag,3)); bg.setAttribute('uv',new THREE.Float32BufferAttribute(buv,2)); bg.setIndex(bi); bg.computeVertexNormals();
   const uclar=new THREE.Mesh(bg,kumas(false)), dugum=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),uclar.material); dugum.scale.set(.0068,.0058,.0048); dugum.position.copy(dg).add(V3(0,0,-.002)); uclar.castShadow=dugum.castShadow=true; uclar.receiveShadow=true;
-  // yazı: alın şeridinde, işlenmiş gibi
+  // yazı: alın şeridinde, işlenmiş gibi; ortadan 18° iskeletin soluna (karşıdan bakanın sağına) kayık
   const cv=document.createElement('canvas'); cv.width=1024; cv.height=160; const x=cv.getContext('2d'), tex=new THREE.CanvasTexture(cv); tex.anisotropy=8;
   const yaz=()=>{ x.clearRect(0,0,1024,160); x.fillStyle='#f4efe2'; x.font='600 112px "Mona", system-ui, sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText('dryemreyelkenci',512,78,1000); tex.needsUpdate=true; ciz(); }; yaz(); if(document.fonts&&document.fonts.load) document.fonts.load('600 112px "Mona"').then(yaz,()=>{});
-  const lp=[],lu=[],li=[], na=32, ne=4, or=NA/2, yay=9.2; for(let j=0;j<=ne;j++) for(let i=0;i<=na;i++){ const q=or+(i/na-.5)*2*yay, i0=Math.floor(q), f=q-i0, el=kenarEl(-Math.PI+2*Math.PI*q/NA)+SERIT*(.17+.66*j/ne), A=kon(i0,el,.0045)[0], E_=kon(i0+1,el,.0045)[0]; const p=A.lerp(E_,f); lp.push(p.x,p.y,p.z); lu.push(i/na,j/ne); }
+  const lp=[],lu=[],li=[], na=32, ne=4, or=NA/2+6, yay=9.2; for(let j=0;j<=ne;j++) for(let i=0;i<=na;i++){ const q=or+(i/na-.5)*2*yay, i0=Math.floor(q), f=q-i0, el=kenarEl(-Math.PI+2*Math.PI*q/NA)+SERIT*(.17+.66*j/ne), A=kon(i0,el,.0045)[0], E_=kon(i0+1,el,.0045)[0]; const p=A.lerp(E_,f); lp.push(p.x,p.y,p.z); lu.push(i/na,j/ne); }
   for(let j=0;j<ne;j++) for(let i=0;i<na;i++){ const a=j*(na+1)+i,b=a+1,d=a+na+1; li.push(a,b,d,b,d+1,d); }
   const lg=new THREE.BufferGeometry(); lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3)); lg.setAttribute('uv',new THREE.Float32BufferAttribute(lu,2)); lg.setIndex(li); lg.computeVertexNormals();
   const label=new THREE.Mesh(lg,new THREE.MeshStandardMaterial({map:tex,transparent:true,depthWrite:false,roughness:.8,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})); label.receiveShadow=true; label.renderOrder=6;
