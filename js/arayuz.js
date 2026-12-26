@@ -189,6 +189,7 @@ function clsOku(m,o){
   // düz metindeki adresleri bağlantı yap
   ns.forEach(n=>{ if(!kaynakca&&!kk.includes(n.parentNode)) return; const u=n.data.match(/https?:\/\/\S+/); if(u){ const a=bag(u[0],'',u[0]); a.target='_blank'; a.rel='noopener'; const i=n.data.indexOf(u[0]); n.replaceWith(n.data.slice(0,i),a,n.data.slice(i+u[0].length)); } });
   m.append(z);
+  if(typeof grafiBolum==='function') grafiBolum(m,o);
   if(tk) tk.dayanak(m);
   const var_=[...kul].sort((a,b)=>a[0].localeCompare(b[0])||+a.slice(1)-+b.slice(1)), bil=var_.filter(x=>KAYNAK[x]), yok=var_.filter(x=>!KAYNAK[x]);
   if(var_.length){ m.append(el('h2','','Kaynaklar')); if(bil.length){ const ol=el('ol','kaynak'); bil.forEach(x=>{ const li=el('li'); li.append(el('b','',x),' ',KAYNAK[x].t+' '); if(KAYNAK[x].u){ const a=bag(KAYNAK[x].u,'','Kaynağı aç'); a.target='_blank'; a.rel='noopener'; li.append(a); } ol.append(li); }); m.append(ol); }

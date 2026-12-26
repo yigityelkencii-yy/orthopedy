@@ -333,3 +333,7 @@ dialog h2{font-size:22px;font-weight:700;margin-bottom:8px}dialog textarea{heigh
 @media (max-width:559px),(max-width:859px) and (min-height:521px){#yasSec,[data-sayfa=acik] #yasSec{right:12px;top:10px}#yasEt,[data-sayfa=acik] #yasEt{right:12px;top:52px}}
 /* kas hareketi (js/hareket-arayuz.js) */
 .hrk{background:var(--yuzey);border-radius:10px;padding:12px 18px 14px;margin:14px 0}.hrk .bl{margin:2px 0 8px}.hrk>.sec{background:var(--kagit)}.hrk-s{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 4px}.hrk-a{margin:0;font-weight:600;font-variant-numeric:tabular-nums}.hrk input{width:100%;min-height:32px;accent-color:var(--mor);margin:0}.hrk-u{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600}.hrk .acik{margin:10px 0 0}
+
+/* gerçek grafi örnekleri (js/grafi.js) */
+.grf-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px 16px;margin:12px 0 14px}.grf figure{margin:0;min-width:0}.grf-f{display:grid;place-items:center;width:100%;background:#060c0c;border-radius:8px;overflow:hidden}.grf .grf-f{height:230px}.grf-f img{display:block;max-width:100%;width:auto;height:auto}.grf .grf-f img{max-height:230px}
+.grf figcaption{margin-top:8px;font-size:14.5px;line-height:1.45}.grf figcaption p{margin-top:3px}.grf-k{font-size:13px;line-height:1.45;color:var(--soluk);overflow-wrap:anywhere}#grafi{width:min(860px,94vw)}#grafi .grf-f img{max-height:62dvh}#grafi p{margin-top:8px}#grafi .satir{margin-top:14px}
