@@ -118,7 +118,7 @@ class TKemik{
   /* yüzey işaretleri, ilk kesimden önce çağrılır. fiz: büyüme plağı düzeyini kıkırdak renginde bant olarak boyar (yüz, bandın iki kenarından bölünür); kallus: hattın çevresinde periost kalınlaşması */
   _bant(nokta,normal,w,is){ const n=new THREE.Vector3(...normal).normalize(), P=nokta.map(v=>v/1000), f=v=>(v[0]-P[0])*n.x+(v[1]-P[1])*n.y+(v[2]-P[2])*n.z, t=sikla(this.ham,(x,y,z)=>Math.abs(f([x,y,z]))<w*1.3,.0009).map(v=>v), g=new Map(); this.ham=t.map(v=>{ const k=v.slice(0,6).map(q=>Math.round(q*1e7)).join(); let z=g.get(k); if(!z){ z=v.slice(); is(z,f(v)); g.set(k,z); } return z; }); this.par=[{ad:'ana',t:this.ham,sinir:[]}]; return this; }
   fiz(nokta,normal,kal,sinir,renk){ const w=(kal||1.1)/1000, r=renk||[.42,.66,.86], n=new THREE.Vector3(...normal).normalize(), P=nokta.map(v=>v/1000), f=k=>(x,y,z)=>(x-P[0])*n.x+(y-P[1])*n.y+(z-P[2])*n.z-k, u=kes({t:this.ham,s:[]},f(w),n), a=kes({t:u.B.t,s:[]},f(-w),n), o=a.A.t.slice();
-    for(let i=0;i<o.length;i+=3){ const m=[0,1,2].map(j=>(o[i][j]+o[i+1][j]+o[i+2][j])/.003); if(!sinir||sinir(...m)) for(let j=0;j<3;j++){ const v=o[i+j].slice(); for(let q=0;q<3;q++) v[6+q]*=r[q]; o[i+j]=v; } } this.ham=u.A.t.concat(a.B.t,o); this.par=[{ad:'ana',t:this.ham,sinir:[]}]; return this; }
+    for(let i=0;i<o.length;i+=3){ const m=[0,1,2].map(j=>(o[i][j]+o[i+1][j]+o[i+2][j])/.003); if(!sinir||sinir(...m)) for(let j=0;j<3;j++){ const v=o[i+j].slice(); v[8]+=kikPay(v); for(let q=0;q<3;q++) v[6+q]*=r[q]; o[i+j]=v; } } this.ham=u.A.t.concat(a.B.t,o); this.par=[{ad:'ana',t:this.ham,sinir:[]}]; return this; }
   kallus(nokta,normal,gen,kal){ const w=gen/1000; return this._bant(nokta,normal,w,(v,d)=>{ const q=Math.max(0,1-(d/w)**2), h=kal/1000*q*(1+.25*Math.sin(v[0]*900+v[1]*700)); v[0]+=v[3]*h; v[1]+=v[4]*h; v[2]+=v[5]*h; }); }
   /* geç dönem biçim bozukluğu (yanlış kaynama, çökme): d(x,y,z) mm cinsinden yer değiştirme alanıdır. Yüzey kesilmeden taşınır, normaller alanın türevinden yeniden bulunur; yer(x,y,z) sıklaştırılacak bölge */
   bicim(d,yer){ const g=new Map(), h=.3; this.ham=sikla(this.ham,(x,y,z)=>yer(x*1000,y*1000,z*1000),.0011).map(v=>{ let q=g.get(v); if(q) return q; q=v.slice(); g.set(v,q); const p=[v[0]*1000,v[1]*1000,v[2]*1000], a=d(...p); if(!a) return q;
@@ -128,7 +128,9 @@ class TKemik{
   oynat(ad,h){ this.hareket[ad]=h; return this; }
 }
 /* implant malzemeleri: metal, polietilen, çimento; 'bosluk' gevşek implantın çevresindeki radyolüsen hattın karşılığıdır */
-const implantMat=(()=>{ const T={metal:HAFIF?[0xb3bdc6,.3,.3]:[0x8f989f,.27,.88],poli:[0xdfe5e7,.42,0],cimento:[0xb9b2a6,.85,0],bosluk:[0x2c1a16,.95,0]}, g={}; return t=>g[t]=g[t]||new THREE.MeshStandardMaterial({color:hx(T[t][0]),roughness:T[t][1],metalness:T[t][2],side:t==='bosluk'?THREE.DoubleSide:THREE.FrontSide}); })();
+const implantMat=(()=>{ const T={metal:[0x8f989f,.27,.88],poli:[0xdfe5e7,.42,0],cimento:[0xb9b2a6,.85,0],bosluk:[0x2c1a16,.95,0]}, g={}; const f=t=>g[t]=g[t]||new THREE.MeshStandardMaterial({color:hx(T[t][0]),roughness:T[t][1],metalness:T[t][2],side:t==='bosluk'?THREE.DoubleSide:THREE.FrontSide});
+  /* hafif kipte yansıma yoktur: metal, boyası ve parlaklığıyla anlatılır */
+  return t=>{ const m=f(t); if(t==='metal'){ const [c,r,k]=HAFIF?[0xb3bdc6,.3,.3]:T.metal; m.color.copy(hx(c)); m.roughness=r; m.metalness=k; } return m; }; })();
 function tkKapat(){ if(fx&&fx.tk) healNow(); }
 function tkBitti(){ TK.acik=null; TK.etiket=[]; TK.soluk=new Set(); TK.gizle=new Set(); TK.yalniz=null; TK.perde=new Map(); applyLayers(); if(window.tipDurum) tipDurum(); }
 /* tanımı kur ve göster. T: {kur(o), yon, odak:[x,y,z], cap, soluk, gizle, yalniz}; yalniz verilirse kırılan kemik ve listedekiler dışında kemik görünmez */

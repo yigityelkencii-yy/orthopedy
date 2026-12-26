@@ -1,10 +1,12 @@
 /* Gerçekçi yüzey: kemik gözenek dokusu, bağ lif dokusu ve yumuşak stüdyo ışığı. Üçü de açılışta kodla üretilir; dışarıdan resim yoktur.
-   Dokunmatik cihazda hafif kip: küçük doku, daha az örnek, ortam yansıması yerine gökyüzü ışığı. Biçimlere dokunmaz. */
+   Hafif kip: küçük doku, daha az örnek, ortam yansıması yerine gökyüzü ışığı. Kipi js/kip.js seçer. Biçimlere dokunmaz. */
 'use strict';
-const HAFIF=window.HAFIF_KIP!=null?!!window.HAFIF_KIP:kaba;
-const YUZEY={kem:{value:null},lif:{value:null},isik:{value:new THREE.Vector3(0,0,1)},bone:{value:hx(BONE)}};
+/* secim: oto | ayrintili | hafif (elle); hiz: önceki açılışta ölçülen sonuç. Dokunmatik cihaz ölçülene kadar hafif başlar */
+const KIP=(()=>{ let o={}; try{ o=JSON.parse(localStorage.getItem('gorunum-kip'))||{}; }catch(e){} return {secim:['ayrintili','hafif'].includes(o.secim)?o.secim:'oto',hiz:['ayrintili','hafif'].includes(o.hiz)?o.hiz:null}; })();
+let HAFIF=window.HAFIF_KIP!=null?!!window.HAFIF_KIP:KIP.secim!=='oto'?KIP.secim==='hafif':KIP.hiz?KIP.hiz==='hafif':kaba;
+const YUZEY={N:0,ortam:null,kem:{value:null},lif:{value:null},isik:{value:new THREE.Vector3(0,0,1)},bone:{value:hx(BONE)}};
 {
-  const N=HAFIF?256:512, rast=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+  let N=256; const rast=s=>()=>(s=(s*16807)%2147483647)/2147483647;
   /* döşenebilir değer gürültüsü: nx × ny kafes */
   const kafes=(nx,ny,r)=>{ const L=new Float32Array(nx*ny), o=new Float32Array(N*N), y=t=>t*t*t*(t*(t*6-15)+10), X=new Uint16Array(N), F=new Float32Array(N); for(let i=0;i<L.length;i++) L[i]=r(); for(let i=0;i<N;i++){ const u=i/N*nx; X[i]=u|0; F[i]=y(u-X[i]); }
     for(let j=0;j<N;j++){ const v=j/N*ny, j0=v|0, fv=y(v-j0), a0=j0*nx, c0=(j0+1)%ny*nx; for(let i=0;i<N;i++){ const i0=X[i], i1=(i0+1)%nx, a=L[a0+i0], b=L[a0+i1], c=L[c0+i0], d=L[c0+i1], u=F[i]; o[j*N+i]=a+(b-a)*u+(c-a+(a-b-c+d)*u)*fv; } } return o; };
@@ -23,7 +25,7 @@ const YUZEY={kem:{value:null},lif:{value:null},isik:{value:new THREE.Vector3(0,0
   const lifDoku=()=>{ const r=rast(977), dem=yay(topla([[kafes(26,3,r),.6],[kafes(61,4,r),.4]])), ince=yay(topla([[kafes(120,6,r),.45],[kafes(230,9,r),.35],[kafes(64,5,r),.2]])), oluk=new Float32Array(N*N), kay=kafes(4,5,r);
     for(let k=0;k<46;k++){ const x0=r()*N, w=(1+1.5*r())*N/512, y0=r()*N, L=(.35+.6*r())*N, g=.45+.55*r(); for(let j=0;j<N;j++){ let d=Math.abs(j-y0); d=Math.min(d,N-d); const u=Math.max(0,1-Math.pow(d/(L/2),4)); if(!u) continue; const c=x0+(kay[j*N+(x0|0)]-.5)*9*N/512; for(let i=-6;i<=6;i++){ const t=Math.floor(c)+i, z=(t+.5-c)/w, q=((t%N)+N)%N; oluk[j*N+q]=Math.max(oluk[j*N+q],g*u*Math.exp(-z*z)); } } }
     const h=new Float32Array(N*N); for(let i=0;i<h.length;i++) h[i]=dem[i]*.55+ince[i]*.4-oluk[i]*.55; return doku([egim(h,1.7)[0],ince,dem,oluk]); };
-  YUZEY.kur=()=>{ YUZEY.kem.value=kemikDoku(); YUZEY.lif.value=lifDoku(); };
+  YUZEY.kur=()=>{ N=HAFIF?256:512; if(YUZEY.N>=N) return; YUZEY.N=N; [[YUZEY.kem,kemikDoku],[YUZEY.lif,lifDoku]].forEach(([u,f])=>{ if(u.value) u.value.dispose(); u.value=f(); }); };
 }
 /* yumuşak stüdyo ışığı: gökyüzü geçişi ve beş yumuşak panel, hesapla çizilir */
 function ortamKur(){
@@ -34,7 +36,10 @@ function ortamKur(){
   const t=new THREE.DataTexture(d,W,H,THREE.RGBAFormat); t.mapping=THREE.EquirectangularReflectionMapping; t.encoding=THREE.RGBEEncoding; t.minFilter=t.magFilter=THREE.NearestFilter; t.generateMipmaps=false; t.needsUpdate=true;
   const p=new THREE.PMREMGenerator(renderer), r=p.fromEquirectangular(t).texture; p.dispose(); t.dispose(); return r;
 }
-if(webgl){ YUZEY.kur(); if(!HAFIF) try{ scene.environment=ortamKur(); gokIsik.intensity=0; }catch(e){ console.warn('Ortam ışığı kurulamadı:',e.message); } }
+const GOK=gokIsik.intensity;
+/* dokuları ve ışığı kipe uydur; malzemeler js/kip.js'te yeniden derlenir */
+function isikKur(){ YUZEY.kur(); if(!HAFIF&&!YUZEY.ortam) try{ YUZEY.ortam=ortamKur(); }catch(e){ console.warn('Ortam ışığı kurulamadı:',e.message); } scene.environment=HAFIF?null:YUZEY.ortam; gokIsik.intensity=scene.environment?0:GOK; }
+if(webgl) isikKur();
 
 /* köşe gölgesi: köşe renginin parlaklığından okunur; renk payı (çocuk iskeletinin epifiz ve fizi gibi) ayrılır.
    Dolaylı ışığı tam, doğrudan ışığı yarım kısar; koyulukta renk ısınır */
@@ -44,7 +49,8 @@ const GOLGE_RENK=hx(0x6d4426).multiplyScalar(.5), GK3='vec3('+[GOLGE_RENK.r*1.1,
 const GOLGE_OKU=`float ao_=clamp((vColor.r-${(GOLGE_RENK.r*1.1).toFixed(5)})/${(1-GOLGE_RENK.r*1.1).toFixed(5)},0.,1.), kik_=0.; vec3 kb_=mix(${GK3},vec3(1.),ao_), tnt=vec3(1.);
     if(abs(vColor.g/kb_.g-1.)>.05){ ao_=clamp((max(vColor.r,max(vColor.g,vColor.b))-.084)/.916,0.,1.); tnt=vColor/mix(${GK3},vec3(1.),ao_); } else kik_=clamp((kb_.b-vColor.b)/3.,0.,1.);`;
 /* gömülü gölgeyi k oranında hafiflet; kıkırdak payı aynı kalır (v: köşe, renk 6–8. sayılar) */
-function golgeAcik(v,k){ const R=GOLGE_RENK.r*1.1, B=GOLGE_RENK.b, e=B+(1-B)*(v[6]-R)/(1-R), pay=Math.max(0,e-v[8]); v[6]=1-(1-v[6])*k; v[7]=1-(1-v[7])*k; v[8]=1-(1-v[8]-pay)*k-pay; }
+const kikPay=v=>Math.max(0,GOLGE_RENK.b+(1-GOLGE_RENK.b)*(v[6]-GOLGE_RENK.r*1.1)/(1-GOLGE_RENK.r*1.1)-v[8]);
+function golgeAcik(v,k){ const pay=kikPay(v); v[6]=1-(1-v[6])*k; v[7]=1-(1-v[7])*k; v[8]=1-(1-v[8]-pay)*k-pay; }
 const kipAd=()=>HAFIF?'-h':'';
 const GOLGE_ISIK=`{ vec3 aR=pow(vec3(ao_),vec3(.92,1.06,1.16)); reflectedLight.indirectDiffuse*=aR; reflectedLight.indirectSpecular*=ao_*ao_; float dk=mix(1.,ao_,.45); reflectedLight.directDiffuse*=dk; reflectedLight.directSpecular*=smoothstep(.15,.8,ao_); if(vKes>.5){ reflectedLight.indirectSpecular*=.15; reflectedLight.directSpecular*=.4; reflectedLight.indirectDiffuse*=.82; } }`;
 /* veri/eklem-yuzu.js: köşe başına 0–15 kıkırdak payı, uzunluk kodlu */

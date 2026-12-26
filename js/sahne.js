@@ -41,7 +41,8 @@ function kemikShader(sh){
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vK,vKn;varying float vKes;uniform float uV;uniform vec3 uVR;uniform int uTn;uniform vec4 uTa[10],uTb[10];uniform vec3 uTr[3];'+GURULTU+UC)
    .replace('#include <color_fragment>',GOLGE_OKU+`
     vec3 kw=pow(abs(normalize(vKn)),vec3(5.)), g1=vec3(0.), g2=vec3(0.), g3=vec3(0.); kw/=kw.x+kw.y+kw.z+1e-6; float pz;
-    vec4 t1=uc3(vK*22.,kw,g1), t0=uc3(vK*7.,kw,g3), t2=${HAFIF?'vec4(.5,.5,0.,.5)':'uc3(vK*71.,kw,g2)'};
+    vec4 t1=vec4(.5,.5,.02,.5), t0=t1, t2=vec4(.5,.5,0.,.5); float so_=smoothstep(.35,.75,opacity);   // saydam bağlam kemiğinde doku okunmaz
+    if(so_>0.){ ${HAFIF?'t1=mix(t1,uc3(vK*15.,kw,g1),so_); t1.w=.5+(t1.w-.5)*.6; t0=t1; g1*=1.5*so_;':'t1=mix(t1,uc3(vK*22.,kw,g1),so_); t0=mix(t0,uc3(vK*7.,kw,g3),so_); t2=mix(t2,uc3(vK*71.,kw,g2),so_); g1*=so_; g2*=so_; g3*=so_;'} }
     vec3 kc=mix(vec3(.45,.325,.185),vec3(.655,.54,.375),smoothstep(.18,.78,.6*t0.w+.4*t1.w)); kc*=.93+.14*t2.w; kc=mix(kc,vec3(.24,.085,.045),clamp(max(t1.z*.2,t2.z*.08),0.,1.)*.78);
     float kk=vKes>.5?0.:smoothstep(.30,.62,kik_+(t1.w-.5)*.14), kay=smoothstep(.10,.38,kik_)*(1.-kk)*(1.-step(.5,vKes)); ao_=mix(ao_,.42+.58*ao_,kk);
     kc=mix(kc,vec3(.66,.44,.29),kay*.4); kc=mix(vec3(.36,.17,.075),kc,smoothstep(.05,.8,ao_)); kc=mix(kc,mix(vec3(.30,.31,.31),mix(vec3(.50,.565,.575),vec3(.60,.645,.63),t0.w),smoothstep(.05,.8,ao_)),kk);
@@ -120,6 +121,7 @@ function sevOlc(g){ // g: hareketli iki kare arasındaki süre
   if(sevDene){ sevDene=false; if(o>22){ sev++; return; } sevKilit=false; }   // yükseltme denemesi: yetişmediyse eski seviyeye dön
   if(sevOnce&&o>sevOnce*.9){ sev--; sevOnce=0; sevKilit=true; return; }   // düşürmek işe yaramadı: ekran ya da güç tasarrufu sınırı, tam kaliteye dön
   sevOnce=0; if(o<=22){ if(sev&&++sevIyi>=sevBekle){ sevIyi=0; sevBekle=Math.min(64,sevBekle*2); sevDene=true; sev--; } return; }
+  if(sev===SEVIYE.length-1&&o>34&&window.kipYavas) kipYavas();
   sevIyi=0; if(!sevKilit&&sev<SEVIYE.length-1&&ekranOran()*SEVIYE[sev+1].k>=.7){ sevOnce=o; sev++; }
 }
 canvas.addEventListener('webglcontextrestored',()=>{ sonKonum.setScalar(1e9); ciz(true); }); addEventListener('visibilitychange',()=>{ if(!document.hidden) ciz(true); });
