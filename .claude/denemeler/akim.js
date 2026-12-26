@@ -1,0 +1,7 @@
+/* Akım ve ileti denemesi: sun.mjs üzerinden (DALLAR.md, betik/calisma). Kod parçasıdır: sh x.sh 9101 < akim.js . Kapalıyken çizim yok, açıkken kare akıyor, durdurunca duruyor, kapatınca malzeme eski hâlinde */
+const say=async ms=>{ const a=await p.evaluate(()=>renderer.info.render.frame); await bek(ms); return await p.evaluate(()=>renderer.info.render.frame)-a; }, s={};
+await p.evaluate(()=>{ localStorage.removeItem('akim'); location.hash='#/yapi/dm-radial'; }); await bek(6000); await p.evaluate(()=>AKIM.koy(false)); await bek(2500);
+const oz=()=>p.evaluate(()=>SOFT.filter(m=>['sinir','arter','ven'].includes(m.userData.katman)).every(m=>m.material.onBeforeCompile===dokuShader&&!m.children.length));
+s.kapaliKare=await say(2000); s.kapaliMalzeme=await oz(); await p.evaluate(()=>document.querySelector('.ak-ac').click()); await bek(3000); s.acikKare=await say(3000); s.durum=await p.evaluate(()=>[AKIM.acik,AKIM.oynar,$('akimK').hidden,$('akimAc').checked,localStorage.akim,$('akimK').innerText]);
+await p.evaluate(()=>AKIM.oynat(false)); await bek(2500); s.durgunKare=await say(2000); await p.evaluate(()=>{ AKIM.oynat(true); location.hash='#/'; }); await bek(4000); s.gorunmezKare=await say(2000); s.gizli=await p.evaluate(()=>[$('akimK').hidden,[...AKIM.M.keys()].filter(m=>m.visible).length]);
+await p.evaluate(()=>AKIM.koy(false)); await bek(2500); s.sonKare=await say(2000); s.sonMalzeme=await oz(); s.eksik=await p.evaluate(()=>AKIM.eksik.length); return s;
