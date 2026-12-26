@@ -9,9 +9,9 @@ const AKIM=(()=>{
   const SIS={arter:[-.38,0],ven:[-.30,0]};
   const RENK={arter:[0x7d0a08,0xff2f1f],ven:[0x0a1246,0x223699],motor:0x49e6ff,duyu:0xff5fe0,otonom:0x7dff8c};
   const u={faz:{value:new THREE.Vector4(0,0,0,0)}}, renk=h=>({value:hx(h)});   // faz: atardamar, toplardamar, sinir (mm, dalga boyuna göre kalan), titreşim saati
-  let acik=false, oynar=false, hiz='normal', say=-1, son=0, birikim=0, yukSay=0, yavas=0; const M=new Map(), Z=new Map();   // M: ağ → {h: ışıma}; Z: değiştirilen malzeme → özgün gölgelendiricisi
-  try{ const o=JSON.parse(localStorage.getItem('akim'))||{}; acik=!!o.acik; if(HIZ[o.hiz]) hiz=o.hiz; }catch(e){}
-  const yaz=()=>{ try{ localStorage.setItem('akim',JSON.stringify({acik,hiz})); }catch(e){} };
+  const tur={damar:false,sinir:false}; let acik=false, oynar=false, hiz='normal', say=-1, son=0, birikim=0, yukSay=0, yavas=0; const M=new Map(), Z=new Map();   // M: ağ → {h: ışıma}; Z: değiştirilen malzeme → özgün gölgelendiricisi
+  try{ const o=JSON.parse(localStorage.getItem('akim'))||{}; acik=!!o.acik; if(acik) Object.assign(tur,o.tur||{damar:true,sinir:true}); if(HIZ[o.hiz]) hiz=o.hiz; }catch(e){}
+  const yaz=()=>{ try{ localStorage.setItem('akim',JSON.stringify({acik,hiz,tur})); }catch(e){} };
 
   /* ---------- köşe bilgisi: x uzaklık, y yarıçap, z motor payı, w duyu payı (otonomda ikisi de -1) ---------- */
   const PAY={K:[1,1],M:[1,0],D:[0,1],O:[-1,-1],Y:[0,0],A:[0,0]}, kullanilan=new WeakMap();
@@ -61,7 +61,7 @@ vec2 akG(vec4 k){ return vec2(akM(k.x)*abs(k.z),akS(k.x)*max(k.w,0.)); }\n`;
       float z=.5+.30*sin(vAk.x*.33+ti*2.7)+.09*sin(vAk.x*1.5-ti*1.9), f=abs(fract(vA-z+.5)-.5), t=exp(-f*f*420.)*step(.35,fract(sin(ti*12.9+floor(vAk.x/7.))*437.)); vec3 r=akR(vAk,g)/max(g.x+g.y,.001); float a=clamp(e*(c*c*c*.62+t*.8*smoothstep(0.,.35,c)),0.,.92); r=mix(r,vec3(1.),t*.6); gl_FragColor=vec4(pow(min(r,vec3(1.)),vec3(1./2.2))*a,a); }`}); })());
 
   /* ---------- açma ve kapama: yalnız malzemenin gölgelendiricisi değişir ---------- */
-  function kur(){ say=SOFT.length; SOFT.forEach(m=>{ const kat=m.userData.katman; if(!KAT[kat]||!m.userData.model||M.has(m)) return; oznitelik(m); const e={h:null}; M.set(m,e);
+  function kur(){ say=SOFT.length; SOFT.forEach(m=>{ const kat=m.userData.katman; if(!tur[KAT[kat]]||!m.userData.model||M.has(m)) return; oznitelik(m); const e={h:null}; M.set(m,e);
       if(kat==='sinir'){ const h=e.h=new THREE.Mesh(m.geometry,isimaMat()); h.raycast=()=>{}; h.renderOrder=4; h.castShadow=false; h.frustumCulled=m.frustumCulled; m.add(h); } }); malzeme(); isimaEsle(); }
   /* malzemeler ağlar arasında ortaktır (ortakMat, js/doku.js); katman ya da seçim değişince ağ başka malzemeye geçebilir */
   function malzeme(){ M.forEach((e,m)=>{ const mt=m.material, kat=m.userData.katman; if(Z.has(mt)) return; Z.set(mt,{o:mt.onBeforeCompile,k:mt.customProgramCacheKey}); mt.onBeforeCompile=KAT[kat]==='damar'?SH[kat]:sinirShader; mt.customProgramCacheKey=()=>'akim-'+kat+kipAd(); mt.needsUpdate=true; }); }
@@ -88,18 +88,18 @@ vec2 akG(vec4 k){ return vec2(akM(k.x)*abs(k.z),akS(k.x)*max(k.w,0.)); }\n`;
   /* yalnız motor çizilen, ama eklem ya da periost duyusu taşıyabilen dallar: görününce not çıkar */
   const EKSIK_LIF=new Set(['sn-plantar-lateral|İlk dal (Baxter)','sn-supraskapular|Supraspinatus dalı','sn-supraskapular|İnfraspinatus dalı']), SEMATIK_='Şematik: hız ve şişme abartılıdır.';
   const AD={yavas:'Yavaş',normal:'Normal',hizli:'Hızlı'}; dur.onclick=()=>oynat(!oynar); hz.onclick=()=>hizKoy({yavas:'normal',normal:'hizli',hizli:'yavas'}[hiz]); kap.onclick=()=>koy(false);
-  const kutu=el('fieldset'); { kutu.append(el('legend','','Akım ve ileti')); const l=el('label','anah'), c=el('input'); c.type='checkbox'; c.id='akimAc'; l.append(c,el('span','','Damarda akımı, sinirde iletiyi canlandır')); c.onchange=()=>koy(c.checked); const p=el('p','acik'); kutu.append(l,p); const f=kat.querySelectorAll('fieldset')[1]; f.after(kutu); }
   let sonL=''; function lejantEsle(){
     const s=acik?gorunen():new Set(); varMi=s.size>0; const t=new Set(s); if(t.delete('sinir')) M.forEach((e,m)=>{ if(m.visible&&m.userData.katman==='sinir') turler(m).forEach(x=>t.add(x)); });
     let ek=false; M.forEach((e,m)=>{ if(m.visible&&EKSIK_LIF.has(m.userData.k+'|'+(m.userData.bolumAd||''))) ek=true; }); const k=[acik,oynar,hiz,ek,...t].join(); if(k===sonL) return; sonL=k; lej.hidden=!acik||!varMi;  dur.textContent=oynar?'Durdur':'Oynat'; hz.textContent='Hız: '+AD[hiz].toLocaleLowerCase('tr'); hz.setAttribute('aria-label','Hız: '+AD[hiz]+'. Değiştir');
     not_.textContent=SEMATIK_+(ek?' Yalnız motor görünen dallarda eklem ve periost duyu lifleri gösterilmez.':''); ll.textContent=''; SATIR.filter(x=>t.has(x[0])).forEach(([,h,ad])=>{ const li=el('li'); li.append(im(h),ad); ll.append(li); });
-    window.akimAlt=lej.hidden||dar()?0:lej.offsetTop+lej.offsetHeight+8; $('akimAc').checked=acik; kutu.querySelector('p').textContent=!acik?'Akımın yönünü ve sinirde motor ile duyu iletisini gösterir. Şematiktir.':varMi?'Hız, dalga boyu ve şişme gösterim içindir; gerçek değer değildir.':'Görmek için Sinirler, Atardamarlar ya da Toplardamarlar katmanını açın.'; }
+    window.akimAlt=lej.hidden||dar()?0:lej.offsetTop+lej.offsetHeight+8; aracSonra(); $('akimNot').textContent=!acik?'Akımın yönünü ve sinirde motor ile duyu iletisini gösterir. Şematiktir.':varMi?'Hız, dalga boyu ve şişme gösterim içindir; gerçek değer değildir.':'Görmek için Damar ya da Sinir düğmesini açın.'; }
   const turler=m=>{ const e=M.get(m); if(e.t) return e.t; const A=m.geometry.attributes.akim, t=new Set(); for(let i=0;i<A.count;i+=4){ const z=A.getZ(i), w=A.getW(i); if(z<0) t.add('otonom'); else { if(z>0) t.add('motor'); if(w>0) t.add('duyu'); } } return e.t=[...t]; };
   function oynat(a){ oynar=a; son=performance.now(); lejantEsle(); if(a) basla(); }
   function hizKoy(h){ hiz=h; yaz(); lejantEsle(); }
-  function koy(a,sessiz){ if(!webgl) return; acik=a; boruSik(); if(!sessiz) yaz(); if(a){ kur(); oynar=!reduce; basla(); } else { oynar=false; sok(); } lejantEsle(); ciz(); }   // hareket azaltma açıksa durgun açılır, Oynat düğmesi yine çalışır
+  function turKoy(t,v){ tur[t]=v; if(M.size) sok(); koy(tur.damar||tur.sinir); }
+  function koy(a,sessiz){ if(!webgl) return; acik=a; boruSik(); if(!a||!tur.damar&&!tur.sinir) tur.damar=tur.sinir=a; if(!sessiz) yaz(); if(a){ kur(); oynar=!reduce; basla(); } else { oynar=false; sok(); } lejantEsle(); ciz(); }   // hareket azaltma açıksa durgun açılır, Oynat düğmesi yine çalışır
   { const al=applyLayers; applyLayers=function(){ al(); if(acik){ if(SOFT.length!==say) kur(); else malzeme(); lejantEsle(); } }; }
-  { const yc=yapiCiz, dugme=()=>{ const k=D.yapi&&SID[D.yapi]&&KAT[SID[D.yapi].katman], h=k&&govde.querySelector('.bas'); if(!h) return; const b=el('button','dg k ak-ac',k==='damar'?'Akımı göster':'İletiyi göster'); b.type='button'; b.onclick=()=>{ if(!acik) koy(true); oynat(true); }; h.after(b); }; yapiCiz=function(){ yc(); dugme(); }; if(D.sayfa==='yapi') dugme(); }
+  { const yc=yapiCiz, dugme=()=>{ const k=D.yapi&&SID[D.yapi]&&KAT[SID[D.yapi].katman], h=k&&govde.querySelector('.bas'); if(!h) return; const b=el('button','dg k ak-ac',k==='damar'?'Akımı göster':'İletiyi göster'); b.type='button'; b.onclick=()=>{ if(!tur[k]) turKoy(k,true); oynat(true); }; h.after(b); }; yapiCiz=function(){ yc(); dugme(); }; if(D.sayfa==='yapi') dugme(); }
   if(acik){ const b=setInterval(()=>{ if(typeof hazirMi==='undefined'||!hazirMi||yumusakSuren) return; clearInterval(b); koy(true,true); },300); }
-  return {koy,oynat,hizKoy,ilerlet,eksik:[],u,M,SIS,DALGA,get acik(){ return acik; },get oynar(){ return oynar; }};
+  return {koy,tur,turKoy,oynat,hizKoy,ilerlet,eksik:[],u,M,SIS,DALGA,get acik(){ return acik; },get oynar(){ return oynar; }};
 })();

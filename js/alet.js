@@ -1,8 +1,8 @@
-/* Gizli alet çantası: menünün dibindeki küçük kemik simgesi. Çekicin yanında yıldırım ve patlama.
+/* Kırma aletleri: çekicin yanında şimşek (yildirim) ve el bombası (patlama). Seçim ana sayfadaki #hizli düğmelerinde (js/arac.js).
    Yalnız vuruşun görünüşü değişir; kırık türleri, metinler ve tip gösterimleri aynıdır. Kurulum ilk seçimde yapılır, kullanmayana yük olmaz.
    Parlama tek seferdir ve yalnız vuruş çevresindedir (ışığa duyarlılık); hareket azaltma açıksa hiç oynamaz. */
 'use strict';
-const ALET_AD={cekic:'Çekiç',yildirim:'Yıldırım',patlama:'Patlama'};
+const ALET_AD={cekic:'Çekiç',yildirim:'Şimşek',patlama:'El bombası'};
 let efk=null;
 /* parçacıklar: tek çizimde ateş, duman, kıvılcım, halka ve parlama. Birim: kamera uzaklığı; zaman: saniye.
    Renk önceden alfa ile çarpılmıştır; hiçbir kanal alfayı aşmaz, saydam tuvalin arkasındaki sayfayla her tarayıcıda aynı karışır */

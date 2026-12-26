@@ -48,7 +48,9 @@ Derlemesiz HTML, CSS ve JS; three.js r128 depoda (`lib/`). `main`e gönderilen h
 | Sayfalar, menü, tıklama, alt panel | `js/arayuz.js` |
 | 3B sahne, kamera, kalite ayarı, döngü | `js/sahne.js` |
 | Tıklanan kemiğin kırılması, çekiç, ses | `js/kirik.js` |
-| Yıldırım, patlama, gizli alet çantası | `js/alet.js` |
+| Sahnenin düğmeleri (dokular, görünüm, hareket ve ayrıntı panelleri, ana sayfadaki aletler, menü); işaretleme `index.html`, simgeler oradaki `#i-…` | `js/arac.js`, `css/arac.css` |
+| Rotator manşet rüptürü sayfası (`#/manset`) | `js/manset.js` |
+| Şimşek (`yildirim`) ve el bombası (`patlama`) canlandırması | `js/alet.js` |
 | Tipe özgü 3B kırıklar | `js/tip-kirik.js` (motor), `js/tip-<bölge>.js` (tanımlar) |
 | İskelet geometrisi (sıkıştırılmış) | `veri/iskelet.json`, `js/iskelet-ac.js`; üretici `araclar/iskelet_sikistir.js` |
 | Bağ, kas, eklem dokusu | `js/anatomi.js`, `js/doku.js`, `js/efekt.js`, `js/kikirdak.js` |
@@ -67,7 +69,7 @@ Derlemesiz HTML, CSS ve JS; three.js r128 depoda (`lib/`). `main`e gönderilen h
 3B, canlandırma, ekran düzeni ya da deneme işine başlamadan `.claude/teknik.md` dosyasını oku.
 
 ## Var olan özellikler
-Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğrudan adresleri (`#/kayit/<kayıt>/tip/<tip>`); sınav (`#/sinav`); yan yana karşılaştırma (`#/karsilastir/…`); resim indirme; not alma ve yedekleme; Lauge–Hansen modeli (`#/lauge-hansen/SER`, evre için `/SER/2`); internetsiz kullanım. Menünün en altındaki soluk kemik simgesi gizli alet çantasını açar (çekiç, yıldırım, patlama); bilerek gizlidir, başka yerde duyurma.
+Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğrudan adresleri (`#/kayit/<kayıt>/tip/<tip>`); sınav (`#/sinav`); yan yana karşılaştırma (`#/karsilastir/…`); resim indirme; not alma ve yedekleme; Lauge–Hansen modeli (`#/lauge-hansen/SER`, evre için `/SER/2`); internetsiz kullanım. Kırma aletleri (çekiç, şimşek, el bombası), Lauge–Hansen ve rotator manşet girişleri ana sayfanın sağ kenarındadır (kullanıcı isteği, 26 Aralık 2026).
 
 ## Bekleyenler
 - AO kayıtları: kullanıcı AO adını taşıyan 17 kaydın (AO/OTA, AO Spine, AO Magerl, OTA açık kırık) siteden kalkmasını istedi. Yayında. Başlıklar `KALDIRILAN` listesinde (`js/veri.js`); satırı silmek kaydı geri getirir. Metinler `veri/` içinde kalır, çünkü adresler ve bölge eşlemesi sıra numarasına bağlı. Yeni AO kaydı ekleme önerme.
@@ -82,6 +84,7 @@ Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğru
 - Kaynak doğrulaması (2026-12-26, kullanıcı "88 kaynağı doğrula" dedi): 58 kayıt doğrulandı (`"d"` alanı, `durumOf`), 30'u bekliyor; nedenleri `.claude/taslaklar.md` içinde. Kullanıcı "ekle ve dene" dedi: Topliss, Ahlbäck ve Kfuri–Schatzker tip III metinleri düzeltildi. Biyani tip 2–3 önerisi bekliyor (tek ikincil kaynak; önce Biyani 1995 tam metni). "Taslak" yazısı ekranda gösterilmez. Sınavdan çıkarma önerisine "Şimdilik kalsın" dedi.
 
 ## Yapılan işler (yeni olan üstte, her iş tek satır)
+- 2026-12-26: Düğmeler yenilendi: simge ve sözcük, solda Kemik/Kas/Bağ/Sinir/Damar, altta bakış, Hareket, Ayrıntı, Sıfırla; ana sayfada çekiç, şimşek, el bombası, Lauge–Hansen ve rotator manşet (`#/manset`). Telefonda Katmanlar ile Sıfırla’nın Erişkin/Çocuk seçiminin altında kalması düzeldi. Tıbbi metin değişmedi. `claude/dugmeler` dalında, yayında değil; gerçek telefonda denenmedi.
 - 2026-12-26: Bone siyah ortopedist bonesi oldu (kullanıcı: "siyah bone olsun"): 13 özgün ortopedik alet çizimi, "dryemreyelkenci" yazısı 18° iskeletin soluna kaydı. Tek renk çizgi desen (kullanıcı seçti). Betada yayında (kullanıcı: "Tek renkliyi yayımla", 26 Aralık); son sitede değil. Renkli sürüm istenirse `BD_RENK`: metal #69747c, sap #ad6230, kemik #a3977a. Benzetimde hafif kip, çocuk, saydamlık, kesit ve internetsiz açılışta hatasız; gerçek telefonda denenmedi.
 - 2026-12-26: Grafi örnekleri: Garden, Schatzker, Danis Weber, Neer, Gartland, Salter Harris sayfalarında tipi kullanıcının onayladığı 21 açık lisanslı grafi, "Grafi örnekleri" bölümü ve "Grafiyi göster" düğmesi. Boş: Garden II–IV, Neer 1 parça, Gartland II ve IV, Salter Harris V. Benzetimde hatasız, çevrimdışı açılıyor; gerçek telefonda denenmedi. Betada yayında (kullanıcı onayı); son sitede değil.
 - 2026-12-26: Damarlar, akım ve kas hareketi `claude/tum-surum` dalında birleşti. 48 ekstremite damarı (kaynak kitaplar), damarda dalga ve şişme, sinirde motor ve duyu iletisi, 132 kasta "Kasılınca" bölümü (199 eylem). Trapeziusun üst ve alt lif adları düzeltildi (kullanıcı onayı). Birleşmede derin venler ters akıyordu, yön tablosu yeniden üretildi. Benzetimde hatasız; gerçek telefonda denenmedi. Betada yayında (kullanıcı: "betada yayınla", 26 Aralık); nihai siteye beta onayından sonra.
