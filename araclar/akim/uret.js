@@ -15,8 +15,8 @@ const TUR={'sn-aksiller|Teres minör dalı':'M','sn-aksiller|Üst lateral brakiy
  'sn-peroneal-yuzeyel|Medial dorsal kutanöz dal':'D','sn-peroneal-yuzeyel|İntermediyer dorsal kutanöz dal':'D','sn-plantar-medial|Başparmak medial dalı':'D','sn-plantar-lateral|Derin dal':'M','sn-plantar-lateral|İlk dal (Baxter)':'M','sn-medulla|Filum terminale':'Y','sn-sempatik':'O'};
 const atlas=(()=>{ const s=fs.readFileSync(path.join(K,'veri/atlas.js'),'utf8'); (0,eval)(s.replace(/^\s*(const|let|var)\s+/m,'window.')); return window.ATLAS||global.ATLAS; })(), KY={}; atlas.yapilar.forEach(y=>KY[y.id]=y.anatomi);
 const turu=p=>TUR[p.id+'|'+(p.ad||'')]||TUR[p.id]||(!KY[p.id]?'K':KY[p.id].motor==='Yok'?'D':KY[p.id].duyu==='Yok'?'M':'K');
-/* iki uca birden boşalan venöz arklar; başlangıcı kalbe yakın çizilen derin venler; belirgin yönü olmayan ağ */
-const ARK=new Set(['Dorsal venöz ağ','Arcus venosus dorsalis pedis']), TERS=new Set(['vn-ust-derin','vn-bacak-derin']), AG=new Set(['Rete patellare']), ORTA=new Set(['Aorta abdominalis (son bölüm)','V. cava inferior (son bölüm)']);   // orta hat damarları bir kez çizilir, iki yana hizmet eder
+/* iki uca birden boşalan venöz arklar; başlangıcı kalbe yakın çizilen venler (TERS; damar yolları artık hep akım yönünde çizildiği için boş); belirgin yönü olmayan ağ */
+const ARK=new Set(['Dorsal venöz ağ','Arcus venosus dorsalis pedis']), TERS=new Set(), AG=new Set(['Rete patellare']), ORTA=new Set(['Aorta abdominalis (son bölüm)','V. cava inferior (son bölüm)']);   // orta hat damarları bir kez çizilir, iki yana hizmet eder
 const Y=[]; const ek=(p,d,i,kat)=>{ const {c,nq}=egri(d), L=c.getLength()*1000; c.arcLengthDivisions=kat==='sinir'?200:Math.max(200,nq*12); c.updateArcLengths(); const n=Math.max(40,Math.ceil(L/2)), q=[]; for(let k=0;k<=n;k++) q.push(c.getPointAt(k/n)); Y.push({p,i,kat,L,q,n,a:Infinity,b:Infinity}); };
 DOSYA.damar.forEach(f=>{ const M=window[f.toUpperCase().replace('-','_')]; M.damar.forEach(p=>ek(p,p.p,0,p.id.startsWith('vn-')?'ven':'arter')); });
 DOSYA.sinir.forEach(f=>{ const M=window[f.toUpperCase().replace('-','_')]; M.sinir.forEach(p=>(p.pc||[p.p]).forEach((d,i)=>ek(p,d,i,'sinir'))); });
