@@ -231,7 +231,7 @@ function applyLayers(){
     matAyar(m,kom?.42:fade&&!sel?.16:u.dusuk&&!sel?.4:1); m.renderOrder=mt.transparent?3:1; });
   ACC.group.visible=!!LAY.aksesuar&&LAY.govde&&!sb&&!yl&&!TK.gizle.has('_kafa')&&!TK.perde.has('_kafa'); boneAyar(LAY.opacity,LAY.kesit!=='yok');
   showFootprints(SELX.k,SELX.side,LAY.tutunma&&!!SELX.k&&!LHH.active);
-  kesitUygula(); ciz(true); if(window.katmanEsle) katmanEsle(); if(typeof modelIste==='function') modelIste(); COCUK.esle();
+  kesitUygula(); ciz(true); if(window.katmanEsle) katmanEsle(); if(typeof modelIste==='function') modelIste(); COCUK.esle(); if(typeof HRKA!=='undefined'&&HRK.acik) HRK.yumusak();
 }
 let kesitVar=false;
 function kesitUygula(){ const on=LAY.kesit!=='yok'; if(!on&&!kesitVar) return;
@@ -328,13 +328,13 @@ let sonKonum=new THREE.Vector3(1e9,0,0), golgeSira=0;
 function loop(now){
   requestAnimationFrame(loop); const g=saatTik(now); controls.dampingFactor=yum(.09);
   camTik(saat); kurTik(saat); incelTik(); fareTik(); strikeTick(saat); fxTick(saat); vurguTik();
-  if(LH.active&&lhTik()) ciz(true);
+  if(LH.active&&lhTik()) ciz(true); if(typeof HRKA!=='undefined'&&HRKA.oyn) HRK.tik();
   if(Math.abs(kay.x-kay.hx)+Math.abs(kay.y-kay.hy)>.4){ const y=yum(.16); kay.x+=(kay.hx-kay.x)*y; kay.y+=(kay.hy-kay.y)*y; uygulaKay(); ciz(); }
   controls.update();
   if(kirli<=0){ sureler.length=0; if(sevOnce){ sevOnce=0; sev--; }   // deneme yarıda kaldı: süreler yalnız aynı hareketin içinde karşılaştırılır
     if(!kal||saat-sonHareket<160) return; kaliteKoy(0); kirli=1; golgeKirli=true; }
   kirli--; const doner=sonKonum.distanceToSquared(camera.position)>1e-9;
-  if(doner||kur||strike||fx&&fx.p<1||LH.tw&&!LH.tw.bitti){ if(saat-sonHareket<250) sevOlc(g); sonHareket=saat; kaliteKoy(sev); }
+  if(doner||kur||strike||fx&&fx.p<1||LH.tw&&!LH.tw.bitti||typeof HRKA!=='undefined'&&HRKA.oyn){ if(saat-sonHareket<250) sevOlc(g); sonHareket=saat; kaliteKoy(sev); }
   if(doner){ sonKonum.copy(camera.position); golgeKirli=true; if(LAY.kesit!=='yok') kesitUygula(); }
   const ga=SEVIYE[kal].g; if(golgeKirli&&(ga===1||kirli===0||++golgeSira%ga===0)){ isikTik(); renderer.shadowMap.needsUpdate=true; golgeKirli=false; }
   if(zemin) zemin.material.opacity=Math.max(0,Math.min(1,(camera.position.y+1.2)*1.2));
