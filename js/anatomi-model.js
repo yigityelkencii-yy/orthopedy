@@ -11,7 +11,7 @@ function modelAc(p){
   for(let t=0;t<I.length;t+=3) for(let j=0;j<3;j++){ const i=I[t+j]; if(i<=g) continue; const l=[I[t],I[t+1],I[t+2]].filter(x=>x<=g);
     for(let e=0;e<3;e++) Q[i*3+e]=D[e*p.nv+i]+(l.length?Math.floor(l.reduce((s,x)=>s+Q[x*3+e],0)/l.length+.5):g>=0?Q[g*3+e]:0); g=i; }
   for(let i=0;i<P.length;i++) P[i]=Q[i]*p.ad+p.mn[i%3];
-  const bit=k=>b[o+(k>>3)]>>(7-(k&7))&1, kas=i=>bit(i), ten=i=>bit(p.nv+i); return {I,P,kas,ten,nv:p.nv}; }
+  const bit=k=>b[o+(k>>3)]>>(7-(k&7))&1, kas=i=>bit(i), ten=i=>bit(p.nv+i); return {I,P,kas,ten,nv:p.nv,b,o}; }
 /* lif yönü: lifler yapışma yerinin gerisindeki bir noktadan (uc) yelpaze gibi açılır; x enine, y boyuna, z kas–tendon sınırına uzaklık (mm) */
 function modelLif(p,m){
   const {P,nv}=m, F=new Float32Array(nv*3), V=(a,i)=>[a[i],a[i+1],a[i+2]], T=[],K=[]; let c=[0,0,0];

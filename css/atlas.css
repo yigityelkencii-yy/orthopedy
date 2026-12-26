@@ -322,3 +322,11 @@ dialog h2{font-size:22px;font-weight:700;margin-bottom:8px}dialog textarea{heigh
 @media (max-width:319px){#ust{padding-left:10px;padding-right:10px;column-gap:4px}#ad{font-size:11.5px}.ub{padding:0 5px;font-size:13px}#arac{font-size:12.5px;padding:3px}#arac .bg{margin-right:1px;padding-right:1px}#arac button{padding:0 4px}}
 /* parmakla kullanılan geniş ekranlar (tablet, yatay telefon): düğmeler parmağa göre */
 @media (pointer:coarse){.sec button,.cip,.dg,.dg.k,.tk-is .dg,.tk-b.dg,.tk-kapat{min-height:40px}.oynat .anah,.dzust .anah{min-height:40px}#arac button{height:40px}.sn .sec button{min-height:44px}}
+
+/* erişkin / çocuk seçimi ve çocuk sayfası */
+#yasSec{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--ortu-derin);z-index:3;display:none}#yasSec button{color:var(--ortu-yazi)}#yasSec button[aria-pressed=true]{background:var(--kagit);color:var(--mor-koyu)}
+[data-sayfa=kapali] #yasSec,[data-sayfa=acik] #yasSec{display:inline-flex}[data-sayfa=acik] #yasSec{left:calc((100% - var(--sayfa))/2)}body.tipli #yasSec{display:none!important}
+.lej{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px;font-size:14.5px}.lej li{display:flex;align-items:center;gap:10px}.lej i{width:16px;height:16px;border-radius:4px;flex:none}
+.risser{background:var(--yuzey);border-radius:10px;padding:14px 18px;margin:18px 0}.risser .bas{margin:0 0 6px}.risser .bl{margin:4px 0}.risser .sec{background:var(--kagit)}.risser input{width:100%;accent-color:var(--mor);margin:0}.rno{display:flex;justify-content:space-between;padding:0 4px;font-size:13.5px;font-weight:600}.risser p{margin:8px 0}
+.cb{font-size:15px;font-weight:600;margin:16px 0 4px}.msec{margin:10px 0 4px}
+@media (max-width:860px) and (min-height:521px),(max-width:559px){[data-sayfa=acik] #yasSec{left:50%}#yasSec{top:8px}}

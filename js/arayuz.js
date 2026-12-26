@@ -24,7 +24,7 @@ function uygula(){
   else if(t==='dizin') Object.assign(D,{sayfa:'dizin',bolge:null,yapi:null,kayit:null});
   else if(Object.hasOwn(EK.sayfa,t)) Object.assign(D,{sayfa:t,bolge:null,yapi:null,kayit:null,ek:h.slice(1)});
   else { Object.assign(D,{sayfa:'ev',bolge:null,yapi:null,kayit:null}); adresYok=!!t; }
-  const eks=EK.sayfa[D.sayfa];
+  const eks=EK.sayfa[D.sayfa]; if(t==='cocuk') YAS='cocuk'; if(window.yasDurumu) yasDurumu();
   if(!tik) { D.etiket=null; if(D.taraf[0]==='V') D.taraf='R'; }
   document.body.dataset.sayfa=D.sayfa==='ev'?'kapali':D.sayfa==='dizin'?'genis':eks&&eks.duzen||'acik';
   sayfa.dataset.boy=D.sayfa==='kayit'?'tam':'yarim';
@@ -71,6 +71,9 @@ function yapiListe(ks){ const u=el('ul','yl'); ks.forEach(k=>{ const n=yapiSayis
 const bolum=(ad,n)=>{ const h=el('h2','bl',ad); if(n!=null) h.append(el('i','',n)); return h; };
 function tarafSec(){ const g=el('div','sec'); g.setAttribute('role','group'); g.setAttribute('aria-label','Taraf'); [['R','Sağ'],['L','Sol']].forEach(([t,x])=>{ const b=el('button','',x); b.type='button'; b.setAttribute('aria-pressed',D.taraf===t); b.onclick=()=>{ D.taraf=t; D.etiket=null; D.kirik=null; ciz_(); sahneEsle(); }; g.append(b); }); return g; }
 
+/* öbür iskelette duran kayıtlar */
+function yasNot(n){ if(!n) return; const c=YAS==='cocuk'; govde.append(dg((c?'Erişkin':'Çocuk')+' bölümünde '+n+' kayıt daha var',()=>yasKoy(c?'eriskin':'cocuk'))); }
+
 /* ---------- bölge sayfası ---------- */
 function bolgeCiz(){
   const b=BOLGE[D.bolge]; sayfaBasi([['İskelet','#/'],[b.ad]]);
@@ -81,10 +84,10 @@ function bolgeCiz(){
     bol.forEach(([ad,f])=>{ const l=hep.filter(k=>!gor.has(k)&&f(k)); l.forEach(k=>gor.add(k)); if(!l.length) return; const say=l.filter(k=>!SID[k].ust||!l.includes(SID[k].ust)), d=el('details','yum'), s=el('summary','bl'); d.open=bol!==T&&l.length<13; s.append(ad,el('i','',l.filter(k=>SID[k].katman!=='kompleks').length)); d.append(s);
       say.sort((x,y)=>(SID[y].katman==='kompleks')-(SID[x].katman==='kompleks')).forEach(k=>{ const alt=l.filter(x=>x!==k&&anc(x).includes(k)); if(alt.length||bol!==T){ d.append(yapiListe([k])); if(alt.length){ const w=yapiListe(alt); w.classList.add('alt'); d.append(w); } } }); if(bol===T) d.append(yapiListe(say.filter(k=>!l.some(x=>x!==k&&anc(x).includes(k))))); govde.append(d); }); }
   yaklasimCiz(b);
-  const hepsi=KAYIT.filter(o=>o.bolgeler.includes(b.id));
+  const hepsi=KAYIT.filter(o=>o.bolgeler.includes(b.id)&&yasUygun(o)), oteki=KAYIT.filter(o=>o.bolgeler.includes(b.id)&&!yasUygun(o)).length;
   const f=el('input','suz'); f.type='search'; f.placeholder=b.ad+' kayıtlarında süz'; f.setAttribute('aria-label',f.placeholder);
   const L=el('div','kl'); const doldur=()=>{ L.textContent=''; const t=sade(f.value).split(' ').filter(Boolean); const l=hepsi.filter(o=>t.every(w=>(' '+[o.a1,...o.a2,o.a3].join(' ')).includes(' '+w))).sort((x,y)=>(uyari(x)?1:0)-(uyari(y)?1:0)||x.ad.localeCompare(y.ad,'tr')); l.forEach(o=>L.append(satir(o,o.yapilar.find(k=>BOLGE_OF[k]===b.id)))); if(!l.length) L.append(el('p','bos','Bu sözcükle eşleşen kayıt yok. Üstteki aramayı kullanırsanız tüm bölgelere bakılır.')); };
-  f.oninput=doldur; doldur(); govde.append(bolum('Bu bölgenin tüm sınıflamaları',hepsi.length),f,L);
+  f.oninput=doldur; doldur(); govde.append(bolum(YAS==='cocuk'?'Bu bölgenin çocuk sınıflamaları':'Bu bölgenin tüm sınıflamaları',hepsi.length),f,L); yasNot(oteki);
 }
 
 /* kas ve sinir modeli olan bölgelerde: modelde ne görünsün */
@@ -104,10 +107,11 @@ function yapiCiz(){
   if(D.etiket&&!S&&sade(D.etiket)!==sade(info.name)){ const p=el('p','vurulan'); p.append(el('b','',D.etiket),el('span','','seçili')); govde.append(p); }
   if(S) govde.append(anatomi(k),yapiAraci(k,S)); if(b&&b.tek) yaklasimCiz(b);
   const kend=ITEMS.filter(e=>e.region===k).sort((a,b)=>a.t-b.t);
-  yapiKayitlari(k).forEach(g=>{
+  yapiKayitlari(k,true).forEach(g=>{
     if(g.t==='komsu') return;
     govde.append(bolum(g.ad,g.l.length)); if(!g.l.length) govde.append(el('p','bos',g.bos)); const L=el('div','kl'); g.l.forEach(o=>L.append(satir(o,k))); govde.append(L); });
-  const kom=komsuYapilar(k), kg=yapiKayitlari(k).find(g=>g.t==='komsu');
+  yasNot(yapiKayitlari(k).flatMap(g=>g.l).filter(o=>!yasUygun(o)).length);
+  const kom=komsuYapilar(k), kg=yapiKayitlari(k,true).find(g=>g.t==='komsu');
   if(kom.length||kg){ const d=el('details','yum'), s=el('summary','bl'); s.append('İlişkili yumuşak dokular',el('i','',kom.length)); d.append(s,el('p','acik','Bu kayıtlar seçilen kemiğin kendi sınıflamaları değildir; kemiğe tutunan veya komşu yumuşak dokuları değerlendirir.'),yapiListe(kom)); if(kg){ const L=el('div','kl'); kg.l.forEach(o=>L.append(satir(o,k))); d.append(L); } govde.append(d); }
   govde.append(bolum('Notlarınız',kend.length||null)); kend.forEach(e=>govde.append(duzenle===e.id?notForm(e):notKart(e)));
   if(duzenle==='yeni') govde.append(notForm(null)); else govde.append(dg('Not ekle',()=>{ duzenle='yeni'; ciz_(); const t=$('fTitle'); t.focus(); t.scrollIntoView({block:'center'}); }));
@@ -140,6 +144,7 @@ function kayitCiz(){
   sayfaBasi([['İskelet','#/'],...(k==='genel'?[['Genel',YAPI('genel')]]:[...bolgeYol(b),[RINFO[k].name,YAPI(k)]])]);
   const m=el('article','oku'); m.append(el('h1','',o.ad));
   const t=el('p','kunye'); t.append(el('span','',o.cins)); if(o.durum[0]&&!taslakMi(o)) t.append(el('span','im '+({ok:'yesil',warn:'sari',bad:'kirmizi'}[o.durum[1]]||''),o.tur==='rec'?'İçerik: '+o.durum[0]:o.durum[0][0].toLocaleUpperCase('tr')+o.durum[0].slice(1)));
+  if(COCUK_ID.yalniz.has(o.id)){ const c=bag(/^risser/.test(o.id)?'#/cocuk/risser':'#/cocuk','im',/^risser/.test(o.id)?'3B’de göster':'Çocuk bölümü'); t.append(c); }
   if(o.cls&&o.cls.guncel) t.append(el('span','im','Güncellendi '+o.cls.guncel)); m.append(t);
   if(o.tur==='rec') recOku(m,o,k); else clsOku(m,o);
   if(o.yapilar.length>1||o.yapilar[0]!==k){ m.append(el('h2','','İlgili yapılar')); const p=el('div','cips'); o.yapilar.forEach(x=>{ const a=bag(YAPI(x),'cip',RINFO[x].name); a.onmouseenter=()=>setHover(x,null); a.onmouseleave=()=>setHover(null,null); p.append(a); }); m.append(p); }
@@ -341,7 +346,7 @@ canvas.addEventListener('pointerup',e=>{
   const h=pick(e); if(!h||h.object.userData.ctx) return; ipucuGizle(); $('tip').hidden=true; const o=h.object, u=o.userData, off=camera.position.clone().sub(controls.target);
   D.taraf=u.side==='M'?'R':u.side; D.etiket=u.label; D.kirik=null; D.tiklama=true; hover={k:null,side:null};
   const wp=h.point.clone(), yakin=Math.min(off.length(),Math.max(.42,o.geometry.boundingSphere.radius*(dar()?7.5:5.2)));
-  if(u.soft){ D.tiklama=false; git(YAPI(u.k)); return; }
+  if(u.soft||u.cocuk){ D.tiklama=false; D.etiket=null; git(YAPI(u.k)); if(u.cocuk) note(u.label+'.'); return; }
   audioReady(); git(YAPI(u.k)); if(D.sayfa!=='yapi') return;
   const b=kutu([o]).getCenter(new THREE.Vector3()).lerp(wp,.45); flyTo(b,b.clone().addScaledVector(off.normalize(),yakin)); startStrike(o,root.worldToLocal(wp),off,yakin);
 });

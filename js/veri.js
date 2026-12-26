@@ -269,7 +269,9 @@ const taslakMi=o=>/^taslak/.test(o.durum[0]||'');
 const uyari=o=>{ const [t,c]=o.durum; if(!t||c==='ok') return null; if(/^yalnız ad/.test(t)) return 'Yalnız ad'; if(/^liste/.test(t)) return 'Kısa özet'; if(/^lezyon/.test(t)) return 'Lezyon adı'; return null; };
 
 /* bir yapının kayıtları: [{baslik, liste:[{o|not, }]}] — ilişki türüne göre, özgün sırayla */
-function yapiKayitlari(k){
+/* suz: yalnız açık iskelete (erişkin ya da çocuk) uyan kayıtlar */
+function yapiKayitlari(k,suz){ const l=yapiKayitlari_(k); return suz?l.map(g=>({...g,l:g.l.filter(yasUygun)})).filter(g=>g.l.length||g.bos):l; }
+function yapiKayitlari_(k){
   const S=SID[k], cl=(CLS.m[k]||[]).map(i=>KAYIT_CLS[i]).filter(Boolean), rc=a=>a.map(r=>KAYIT_REC[r.id]);
   if(S){
     const recs=softRecs(k), fam=new Set([k,...desc(k)]);
@@ -281,10 +283,13 @@ function yapiKayitlari(k){
   recsFor2(k).forEach(r=>by[relRec(r,k)].push(KAYIT_REC[r.id])); cl.forEach(o=>by[relEnt({title:o.ad},k)].push(o));
   return ['dogrudan','eklem','komsu'].map(t=>({t,ad:REL[t],l:by[t],bos:t==='dogrudan'?'Bu bölge için henüz doğrudan sınıflandırma eklenmedi.':null})).filter(g=>g.l.length||g.bos);
 }
-const yapiSayisi=k=>yapiKayitlari(k).filter(g=>g.t!=='komsu').reduce((n,g)=>n+g.l.length,0);
+const yapiSayisi=k=>yapiKayitlari(k,true).filter(g=>g.t!=='komsu').reduce((n,g)=>n+g.l.length,0);
 function komsuYapilar(k){ if(SID[k]) return []; const s=new Set(); recsFor2(k).filter(r=>relRec(r,k)==='komsu').forEach(r=>r.structure_ids.forEach(x=>{ if(SID[x]&&SID[x].katman!=='kompleks') s.add(x); }));
   A.yapilar.forEach(x=>{ if(x.anatomi&&x.anatomi.kemikler.includes(k)) s.add(x.id); }); return [...s]; }
-BOLGELER.forEach(b=>b.sayi=KAYIT.filter(o=>o.bolgeler.includes(b.id)).length);
+/* çocuk bölümü: yalnız çocukta duran ve iki bölümde de duran kayıtlar. YAS: hangi iskelet açık */
+let YAS='eriskin'; const COCUK_ID={yalniz:new Set([...KAYIT.filter(o=>o.cls&&o.cls.sec==='Pediatri').map(o=>o.id),...A.cocuk.yalniz,...A.cocuk.yalniz_rec.map(r=>KAYIT_REC[r].id)]),iki:new Set(A.cocuk.iki)};
+const yasUygun=o=>YAS==='cocuk'?COCUK_ID.yalniz.has(o.id)||COCUK_ID.iki.has(o.id):!COCUK_ID.yalniz.has(o.id);
+BOLGELER.forEach(b=>Object.defineProperty(b,'sayi',{get:()=>KAYIT.filter(o=>o.bolgeler.includes(b.id)&&yasUygun(o)).length}));
 
 /* ---------- arama ---------- */
 /* aramayı daraltmayan sözcükler; yalnız bunlar yazıldıysa yine aranır */
