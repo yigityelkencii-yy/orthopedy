@@ -56,45 +56,40 @@ function meniscusPath(L,which){
   const arc=ph=>{ const r=ph*Math.PI/180; return onPlane(L,P,P.ra*.93*Math.cos(r),out*P.rm*.93*Math.sin(r)); }, center=onPlane(L,P,0,0), S01=x=>{ x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); };
   let pts=[]; const inward=[], width=[], hgt=[];
   for(let i=0;i<=N;i++){ const s=i/N; pts.push(s<.08?rootA.clone().lerp(arc(ph0),s/.08):s>.9?arc(ph1).lerp(rootP,(s-.9)/.1):arc(ph0+(ph1-ph0)*(s-.08)/.82)); }
-  for(let r=0;r<90;r++) pts=pts.map((p,i)=>i&&i<N?pts[i-1].clone().add(pts[i+1]).multiplyScalar(.25).addScaledVector(p,.5):p);   // boynuz–kök geçişi yumuşak kavis
+  for(let r=0;r<260;r++) pts=pts.map((p,i)=>i&&i<N?pts[i-1].clone().add(pts[i+1]).multiplyScalar(.25).addScaledVector(p,.5):p);   // boynuz–kök geçişi yumuşak kavis
   // taban tibia yüzeyini izler
   const ust=vertsOf(L.T).filter(v=>v.y>L.yT-.02), taban=q=>{ let w=0,y=0; ust.forEach(v=>{ const d=(v.x-q.x)**2+(v.z-q.z)**2; if(d<.000036){ const g=Math.exp(-d/.000006); w+=g; y+=g*v.y; } }); return w>1e-4?y/w:P.y; };
-  for(let i=0;i<=N;i++){
-    const s=i/N, q=pts[Math.min(N,i+1)], o=pts[Math.max(0,i-1)], tng=q.clone().sub(o); tng.y=0; tng.normalize();
-    const d=V3(0,1,0).cross(tng).normalize(); if(d.dot(center.clone().sub(pts[i]))<0&&s>.08&&s<.9||i&&inward[i-1].dot(d)<0) d.negate(); inward.push(d);
-    const u=Math.max(0,Math.min(1,(s-.08)/.82)), g=which==='med'?(u<.5?.0075+.004*u:.0095+.0045*(u-.5)*2):.0095, k=S01(Math.min((s-.01)/.13,(.975-s)/.13)); width.push(.0048+(g-.0048)*k); hgt.push(.0024+.0041*k);
+  /* içe bakan yön gövdede merkeze göre seçilir, köklere doğru komşusunu izler: boynuzda yön ters dönmez */
+  let ic=pts.map((p,i)=>{ const t=pts[Math.min(N,i+1)].clone().sub(pts[Math.max(0,i-1)]); t.y=0; return V3(0,1,0).cross(t.normalize()).normalize(); });
+  { const o=N>>1; if(ic[o].dot(center.clone().sub(pts[o]))<0) ic[o].negate(); for(let i=o+1;i<=N;i++) if(ic[i].dot(ic[i-1])<0) ic[i].negate(); for(let i=o-1;i>=0;i--) if(ic[i].dot(ic[i+1])<0) ic[i].negate(); }
+  for(let r=0;r<40;r++) ic=ic.map((d,i)=>d.clone().multiplyScalar(2).add(ic[Math.max(0,i-1)]).add(ic[Math.min(N,i+1)]).normalize());
+  for(let i=0;i<=N;i++){ const s=i/N, uc=Math.min(1,Math.min(s,1-s)/.03), y=.45+.55*Math.sqrt(1-(1-uc)*(1-uc)); inward.push(ic[i]);
+    const u=Math.max(0,Math.min(1,(s-.08)/.82)), g=which==='med'?(u<.5?.0075+.004*u:.0095+.0045*(u-.5)*2):.0095, k=S01(Math.min((s-.01)/.13,(.975-s)/.13)), w=.0048+(g-.0048)*k; width.push(w*y); hgt.push((.0024+.0041*k)*y); pts[i].addScaledVector(ic[i],w*(1-y)/2);   // kök uçları yuvarlanır
   }
   let yy=pts.map((p,i)=>Math.max(taban(p),taban(p.clone().addScaledVector(inward[i],width[i]*.5)))); for(let r=0;r<40;r++) yy=yy.map((y,i)=>(yy[Math.max(0,i-1)]+2*y+yy[Math.min(N,i+1)])/4); pts.forEach((p,i)=>p.y=yy[i]);
   // yay uzunluğu
   const cum=[0]; for(let i=1;i<=N;i++) cum.push(cum[i-1]+pts[i].distanceTo(pts[i-1]));
   return {pts,inward,width,hgt,cum,N,which,P,center};
 }
+/* menisküs parçası: üçgen kesit, dış kenarı kapsüle doğru hafif bombeli. s0–s1 boyunca, r0–r1 eninde (0 dış, 1 iç kenar).
+   Komşu halkalar da hesaba katılarak gölgelenir: bölümlerin ek yeri görünmez; kesik uçlar keskin kalır */
 function wedgeGeom(path,s0,s1,r0=0,r1=1,shift=0,lift=0){
-  const {pts,inward,width,hgt,N}=path, i0=Math.round(s0*N), i1=Math.max(i0+1,Math.round(s1*N));
-  const R=6, pos=[], col=[], rad=[], idx=[];
-  const sec=[];
-  for(let i=i0;i<=i1;i++){
-    const h=hgt[i];
-    const O=pts[i].clone().addScaledVector(inward[i],shift); O.y+=.0006+lift;
-    const ring=[];
-    for(let k=0;k<=R;k++){ const f=r0+(r1-r0)*k/R; const P=O.clone().addScaledVector(inward[i],width[i]*f); const top=P.clone(); top.y+=h*(1-f)+.0004;
-      ring.push(pos.length/3); pos.push(top.x,top.y,top.z); rad.push(f); }
-    for(let k=0;k<=R;k++){ const f=r0+(r1-r0)*k/R; const P=O.clone().addScaledVector(inward[i],width[i]*f);
-      pos.push(P.x,P.y,P.z); rad.push(f); }
-    sec.push(ring[0]);
-  }
-  const per=(R+1)*2;
-  for(let j=0;j<sec.length-1;j++){ const a=sec[j], b=sec[j+1];
-    for(let k=0;k<R;k++){ idx.push(a+k,b+k,a+k+1, a+k+1,b+k,b+k+1); const A_=a+R+1+k,B_=b+R+1+k; idx.push(A_,A_+1,B_, A_+1,B_+1,B_); }
-    idx.push(a,a+R+1,b, b,a+R+1,b+R+1);                // dış duvar
-    idx.push(a+R,b+R,a+2*R+1, b+R,b+2*R+1,a+2*R+1);    // iç kenar
-  }
-  const capA=sec[0], capB=sec[sec.length-1];
-  for(let k=0;k<R;k++){ idx.push(capA+k,capA+k+1,capA+R+1+k, capA+k+1,capA+R+2+k,capA+R+1+k); idx.push(capB+k,capB+R+1+k,capB+k+1, capB+k+1,capB+R+1+k,capB+R+2+k); }
-  for(let i=0;i<pos.length/3;i++) col.push(1,1,1);
-  const lif=[]; for(let j=0;j<sec.length;j++){ const i=i0+j; for(let k=0;k<per;k++) lif.push(rad[j*per+k]*width[i]*1000+(k>R?14:0),path.cum[i]*1000,-99); }
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); g.setAttribute('lif',new THREE.Float32BufferAttribute(lif,3));
-  g.setIndex(idx); g.computeVertexNormals(); g.computeBoundingSphere(); g.userData.rad=rad; return g;
+  const {pts,inward,width,hgt,N}=path, i0=Math.round(s0*N), i1=Math.max(i0+1,Math.round(s1*N)), a=Math.max(0,i0-1), b=Math.min(N,i1+1), UST=9, DUV=5, ALT=5, M=UST+DUV+ALT+2;
+  const P=[],F=[],rad=[],T=[],I=[], O=V3(0,0,0);
+  for(let i=a;i<=b;i++){ const h=hgt[i], yuk=f=>h*Math.pow(1-f,.94)*(1-.09*Math.pow(1-f,8))+.0004; O.copy(pts[i]).addScaledVector(inward[i],shift); O.y+=.0006+lift;
+    const ek=(f,y,dis)=>{ P.push(O.x+inward[i].x*(width[i]*f-dis),O.y+y,O.z+inward[i].z*(width[i]*f-dis)); rad.push(f); F.push((P.length/3-1)%M/M*24,path.cum[i]*1000,-99); };
+    for(let k=0;k<=UST;k++){ const f=r1+(r0-r1)*k/UST; ek(f,yuk(f),0); }
+    for(let k=1;k<=DUV;k++){ const v=1-k/(DUV+1); ek(r0,yuk(r0)*v,r0?0:Math.sin(Math.PI*v)*h*.12); }
+    for(let k=0;k<=ALT;k++) ek(r0+(r1-r0)*k/ALT,0,0); }
+  for(let i=a;i<b;i++) for(let k=0;k<M;k++){ const p=(i-a)*M+k, q=(i-a)*M+(k+1)%M, u=[p,p+M,q,q,p+M,q+M]; T.push(...u); if(i>=i0&&i<i1) I.push(...u); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setIndex(T); g.computeVertexNormals(); const n=Array.from(g.attributes.normal.array);
+  /* uç kapakları: ayrı köşeler, düz normal */
+  [[i0,1],[i1,-1]].forEach(([i,yon])=>{ const o=(i-a)*M, j=P.length/3, t=pts[Math.min(N,i+1)].clone().sub(pts[Math.max(0,i-1)]).normalize().multiplyScalar(-yon), K=V3(0,0,0); for(let k=0;k<M;k++){ const x=(o+k)*3; P.push(P[x],P[x+1],P[x+2]); K.add(V3(P[x],P[x+1],P[x+2])); rad.push(rad[o+k]); F.push(F[x],F[x+1],-99); n.push(t.x,t.y,t.z); }
+    K.multiplyScalar(1/M); P.push(K.x,K.y,K.z); rad.push((r0+r1)/2); F.push(12,path.cum[i]*1000,-99); n.push(t.x,t.y,t.z); for(let k=0;k<M;k++){ const x=j+k, y=j+(k+1)%M; if(yon<0) I.push(j+M,x,y); else I.push(j+M,y,x); } });
+  /* sarım normalle aynı yöne baksın (iki dizde ve iki yanda yol yönü değişir) */
+  { if(n[((i0-a)*M+4)*3+1]<0){ for(let k=0;k<(i1-i0)*M*6;k+=3){ const x=I[k+1]; I[k+1]=I[k+2]; I[k+2]=x; } for(let k=0;k<(b-a+1)*M*3;k++) n[k]=-n[k]; } else for(let k=(i1-i0)*M*6;k<I.length;k+=3){ const x=I[k+1]; I[k+1]=I[k+2]; I[k+2]=x; } }
+  g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(P.length).fill(1),3)); g.setAttribute('lif',new THREE.Float32BufferAttribute(F,3));
+  g.setIndex(I); g.computeBoundingSphere(); g.userData.rad=rad; return g;
 }
 const MENI={};   // side+which -> {path, segs:{segId:mesh}}
 const vp=a=>V3(a[0],a[1],a[2]), yapis=(ara,p)=>{ const q=ara(p.x,p.y,p.z); return q?vp(q.p):p; };

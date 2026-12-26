@@ -21,6 +21,7 @@ function modelLif(p,m){
   return F; }
 function modelKas(p){
   const m=modelAc(p), g=new THREE.BufferGeometry(); g.setAttribute('lif',new THREE.BufferAttribute(modelLif(p,m),3)); g.setAttribute('position',new THREE.BufferAttribute(m.P.map(x=>x*.001),3)); g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(m.nv*3).fill(1),3)); g.setIndex(new THREE.BufferAttribute(m.I,1)); g.computeVertexNormals(); g.computeBoundingSphere();
+  { const N=g.attributes.normal, Y=new Float32Array(m.nv*2), n=p.n; for(let i=0;i<m.nv;i++){ let h=0,c=0; for(let e=0;e<3;e++) h+=(m.P[i*3+e]-p.uc[e])*n[e]; c=N.getX(i)*n[0]+N.getY(i)*n[1]+N.getZ(i)*n[2]; Y[i*2]=h; Y[i*2+1]=1-Math.abs(c); } g.setAttribute('lifYan',new THREE.BufferAttribute(Y,2)); }   // kasın yan yüzü: yelpaze düzlemine dik uzaklık (mm) ve yüzün düzlemden sapması
   return addSoft(new THREE.Mesh(g,dokuMat('kas')),p.id,p.s,{segName:p.bo||'',dusuk:!!SID[p.id].yuzeyel,model:true}); }
 /* pc: tek kayıtta birden çok çizgi (kökler); tek ağda birleşir */
 function modelSinir(p){

@@ -22,7 +22,7 @@ const PLAK=(()=>{
     ulna:[p('olekranon',[-208,1055.5,51],B(0,.96,-.28),1.3,null,(x,y)=>y>1046),p('ulna-dist',[-239,827,111],[0,-1,0],1.4,null,(x,y)=>y<840)]};
 })();
 const SINIF_K=ad=>/^(femur|tibia|fibula|patella|talus|kalkaneus|navikuler|kuneiform|kuboid|metatars)/.test(ad)?'bacak':/^(humerus|radius|ulna|metakarp|el(prok|orta|dist)|skafoid)/.test(ad)?'kol':'govde';
-/* boyanmış köşenin boya altındaki gölgesi: boya üst üste çarpılmaz */
+/* boyanmış köşenin boya altındaki gölgesi: boya üst üste çarpılmaz. */
 const boyaAlti=v=>{ const o=v[8]/v[6]; if(o<=5&&o>=.5) return [v[6],v[7],v[8]]; const a=v[8]/(o>5?COCUK_RENK.fiz[2]:COCUK_RENK.epifiz[2]); return [a,a,a]; };
 /* ağı f=k yüzeyinden böl; r: iç taraftaki yüzlerin rengi (köşe rengiyle çarpılır) */
 function plakBoya(K,P,yas){
@@ -37,6 +37,7 @@ function plakBoya(K,P,yas){
 /* kemik hazırlanır: tipin kendi fiz() çağrısı en yakın plağın yerini alır, kalan plaklar ilk kesimden önce boyanır */
 COCUK.tkHazirla=(K,yas)=>{
   if(K.cocuk) return K; const kal=(PLAK[K.ad]||[]).slice(); K.cocuk=true;
+  { const g=new Map(); K.ham=K.ham.map(v=>{ let q=g.get(v); if(!q){ const k=kikPay(v); q=v; if(k>0){ q=v.slice(); q[8]+=k; } g.set(v,q); } return q; }); if(K.par.length===1&&!K.par[0].sinir.length) K.par[0].t=K.ham; }   // çocuk kemiğinde erişkin eklem yüzü gösterilmez: epifiz turuncudur
   const bitir=()=>{ while(kal.length){ const P=kal.shift(); plakBoya(K,P,yas); } K.cocukBitti=true; };
   K.fiz=function(P,N,w,kosul,renk){ const l=Math.hypot(...N), n=N.map(v=>v/l);
     if(K.cocukBitti) return TKemik.prototype.fiz.call(this,P,N,w,kosul,renk);

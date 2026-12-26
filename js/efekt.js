@@ -16,7 +16,7 @@ function addFx(mesh,side){ mesh.userData.side=side; root.add(mesh); EFX.meshes.p
 const KARIS=(a,b,k)=>[0,1,2].map(i=>a[i]+(b[i]-a[i])*k), BEYAZ=[1,1,1], KAN=[.80,.24,.19], SARI=[1,.78,.24], TURUNCU=[1,.66,.34];
 function dokuEtki(mesh,sc){
   const u=mesh.userData, G=u.izgara; if(!G||u.es) return; const side=u.side, L=G.L, manset=!!G.tm, et=sc.effect, rnd=rastgele(97+u.k.length*131), renk=u.katman==='kas'?'kas':u.katman;
-  const ciz=(g,o)=>{ const m=addFx(new THREE.Mesh(g,dokuMat(renk)),side); m.material.color.copy(mesh.material.color); m.castShadow=m.receiveShadow=true; if(o) Object.assign(m.userData,o); return m; };
+  const ciz=(g,o)=>{ const m=addFx(new THREE.Mesh(g,dokuMat(renk)),side); m.material.color.copy(COL_TIP[renk]&&!EFX.recolored.some(r=>r[0]===mesh)?hx(COL_TIP[renk]):mesh.material.color); m.castShadow=m.receiveShadow=true; if(o) Object.assign(m.userData,o); return m; };
   EFX.hidden.add(mesh);
   // manşet verisinde t tendonun kendi boyuna göredir (≈ 65 mm); humerus tutunmasından uzaklığa çevrilir
   const t=manset?1-(1-(sc.t==null?.95:sc.t))*65/L:sc.t==null?.5:sc.t;
@@ -53,6 +53,7 @@ function kemikPul(r,merkez,yon,rnd){
 function sAtMmFromEnd(path,mm){ const tot=path.cum[path.N], target=tot-mm/1000; for(let i=0;i<=path.N;i++) if(path.cum[i]>=target) return i/path.N; return 1; }
 function meniscusEffect(o,sc){
   const side=o.segs['govde'].userData.side, path=o.path;
+  if(sc.effect==='zon') Object.values(o.segs).forEach(m=>recolor(m,COL_TIP.menisk));   // zon renkleri açık mavi üstünde seçilir
   if(sc.effect==='zon'){
     Object.values(o.segs).forEach(m=>{ const c=m.geometry.attributes.color, rad=m.geometry.userData.rad;
       for(let i=0;i<c.count;i++){ const f=rad[i], z=f<1/3?1:f<2/3?2:3; if(z===sc.zone) c.setXYZ(i,2.2,.6,.45); else c.setXYZ(i,.85,.85,.85); } c.needsUpdate=true; });
@@ -67,7 +68,7 @@ function meniscusEffect(o,sc){
     b.lookAt(mid.clone().add(d)); b.rotateY(ang||0); addFx(b,side); };
   if(sc.effect==='kismi'){ recolor(o.segs[sc.segment],ORANGE); slab(sCut,0,true); return; }
   Object.values(o.segs).forEach(m=>EFX.hidden.add(m));
-  const base=COL.menisk, g=.012;
+  const base=COL_TIP.menisk, g=.012;
   if(sc.effect==='avulsiyon'){
     mk(wedgeGeom(path,0,.985),base);
     const i=path.N, chip=new THREE.Mesh(new THREE.DodecahedronGeometry(.0035,0),new THREE.MeshStandardMaterial({color:hx(0xe9dfc8)})); chip.position.copy(path.pts[i]); chip.position.y+=.004; addFx(chip,side);
