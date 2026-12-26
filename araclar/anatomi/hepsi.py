@@ -1,7 +1,7 @@
 from kaspis import *
 from multiprocessing import Pool
-L=[ # yapı, bölüm, ağ, üçgen
-('ks-trapezius','üst (inen) lifler','Descending part of trapezius muscle',1100),('ks-trapezius','orta (transvers) lifler','Transverse part of trapezius muscle',800),('ks-trapezius','alt (çıkan) lifler','Ascending part of trapezius muscle',1000),
+L=[ # yapı, bölüm, ağ, üçgen (Z-Anatomy'de trapeziusun Ascending ve Descending adları ters: oksiputtan başlayan ağ Ascending adını taşıyor)
+('ks-trapezius','üst (inen) lifler','Ascending part of trapezius muscle',1100),('ks-trapezius','orta (transvers) lifler','Transverse part of trapezius muscle',800),('ks-trapezius','alt (çıkan) lifler','Descending part of trapezius muscle',1000),
 ('ks-latissimus-dorsi','','Latissimus dorsi muscle',1900),('ks-levator-skapula','','Levator scapulae',800),('ks-romboid-minor','','Rhomboid minor muscle',500),('ks-romboid-major','','Rhomboid major muscle',800),
 ('ks-teres-major','','Teres major muscle',900),('ks-pektoralis-major','klavikular baş','Clavicular head of pectoralis major muscle',850),('ks-pektoralis-major','sternokostal baş','Sternocostal head of pectoralis major muscle',1400),('ks-pektoralis-major','abdominal bölüm','(Abdominal part of pectoralis major muscle)',600),
 ('ks-pektoralis-minor','','Pectoralis minor muscle',1000),('ks-serratus-anterior','','Serratus anterior muscle',2600),('ks-subklavius','','Subclavius muscle',500),('ks-korakobrakialis','','Coracobrachialis muscle',800),
