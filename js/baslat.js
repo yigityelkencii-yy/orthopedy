@@ -3,6 +3,8 @@
 /* ---------- başlat: arayüz hemen, iskelet arkadan ---------- */
 store.all().then(a=>{ depoHazir=true; ITEMS=a.filter(o=>o&&RINFO[o.region]); if(ITEMS.length||!store.persistent()) ciz_(); });
 note(''); uygula();
+/* sayfa doğrudan açıldıysa ilk çizim, kas hareketi ve çalışma dosyaları gelmeden yapılır; "Kasılınca" ve "çalış" bölümleri için bir kez daha çizilir */
+if(ekHazir) addEventListener('DOMContentLoaded',()=>{ if(D.sayfa==='yapi'||D.sayfa==='bolge') ciz_(); });
 const yukleJS=u=>new Promise((ok,hata)=>{ const s=document.createElement('script'); s.src=u; s.onload=ok; s.onerror=()=>hata(new Error(u+' okunamadı')); document.head.append(s); });
 /* kurulum adımları arasında tarayıcıya sıra verilir: yüklenirken arama ve sayfalar takılmaz */
 const nefes=()=>new Promise(r=>setTimeout(r,0));
