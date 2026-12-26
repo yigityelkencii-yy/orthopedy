@@ -1,0 +1,10 @@
+{
+ "aciklama": "Hız sınırları. Değerler 26 Aralık 2026 ölçümünün biraz üstüdür (.claude/hiz.md). Sınırı yükseltmek için nedenini hiz.md'ye yazın.",
+ "kiyasMs": 20,
+ "ad": {"yavas":"Yavaş telefon (işlemci 4 kat yavaş, 10 Mbit)","orta":"Orta telefon (2 kat yavaş, 30 Mbit)","masa":"Bilgisayar"},
+ "olcu": {"ilkGorunumKB":["İlk görüntüye kadar inen","KB"],"acilisKB":["Açılışta inen","KB"],"ilkGorunumMs":["İlk görüntü","ms"],"acilisDonmaMs":["Açılışta en uzun duraklama","ms"],"acilisBellekMB":["Açılışta bellek","MB"],"durgunKare":["Dururken çizilen kare","kare"],
+  "evKareMs":["Ana sayfayı döndürürken kare","ms"],"evCizim":["Ana sayfada çizim sayısı","çizim"],"evBinUcgen":["Ana sayfada üçgen","bin"],"bolgeDonmaMs":["Bölge açılırken en uzun duraklama","ms"],
+  "katmanDonmaMs":["Bütün katmanlar açılırken en uzun duraklama","ms"],"katmanKareMs":["Bütün katmanlarla döndürürken kare","ms"],"katmanCizim":["Bütün katmanlarla çizim sayısı","çizim"],"katmanBinUcgen":["Bütün katmanlarla üçgen","bin"],"katmanBellekMB":["Bütün katmanlarla bellek","MB"],
+  "akimKareMs":["Akım ve ileti sürerken kare","ms"],"hareketDonmaMs":["Kas hareketi başlarken en uzun duraklama","ms"],"hareketKareMs":["Kas hareketi sürerken kare","ms"]},
+ "sinir": {"yavas":{},"orta":{},"masa":{}}
+}
