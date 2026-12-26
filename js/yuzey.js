@@ -49,7 +49,7 @@ const GOLGE_RENK=hx(0x6d4426).multiplyScalar(.5), GK3='vec3('+[GOLGE_RENK.r*1.1,
 const GOLGE_OKU=`float ao_=clamp((vColor.r-${(GOLGE_RENK.r*1.1).toFixed(5)})/${(1-GOLGE_RENK.r*1.1).toFixed(5)},0.,1.), kik_=0.; vec3 kb_=mix(${GK3},vec3(1.),ao_), tnt=vec3(1.);
     if(abs(vColor.g/kb_.g-1.)>.05){ ao_=clamp((max(vColor.r,max(vColor.g,vColor.b))-.084)/.916,0.,1.); tnt=vColor/mix(${GK3},vec3(1.),ao_); } else kik_=clamp((kb_.b-vColor.b)/3.,0.,1.);`;
 /* gömülü gölgeyi k oranında hafiflet; kıkırdak payı aynı kalır (v: köşe, renk 6–8. sayılar) */
-const kikPay=v=>Math.max(0,GOLGE_RENK.b+(1-GOLGE_RENK.b)*(v[6]-GOLGE_RENK.r*1.1)/(1-GOLGE_RENK.r*1.1)-v[8]);
+const kikPay=v=>Math.abs((v[7]-GOLGE_RENK.g)/(1-GOLGE_RENK.g)-(v[6]-GOLGE_RENK.r*1.1)/(1-GOLGE_RENK.r*1.1))>.03?0:Math.max(0,GOLGE_RENK.b+(1-GOLGE_RENK.b)*(v[6]-GOLGE_RENK.r*1.1)/(1-GOLGE_RENK.r*1.1)-v[8]);
 function golgeAcik(v,k){ const pay=kikPay(v); v[6]=1-(1-v[6])*k; v[7]=1-(1-v[7])*k; v[8]=1-(1-v[8]-pay)*k-pay; }
 const kipAd=()=>HAFIF?'-h':'';
 const GOLGE_ISIK=`{ vec3 aR=pow(vec3(ao_),vec3(.92,1.06,1.16)); reflectedLight.indirectDiffuse*=aR; reflectedLight.indirectSpecular*=ao_*ao_; float dk=mix(1.,ao_,.45); reflectedLight.directDiffuse*=dk; reflectedLight.directSpecular*=smoothstep(.15,.8,ao_); if(vKes>.5){ reflectedLight.indirectSpecular*=.15; reflectedLight.directSpecular*=.4; reflectedLight.indirectDiffuse*=.82; } }`;
