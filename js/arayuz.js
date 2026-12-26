@@ -347,7 +347,7 @@ canvas.addEventListener('pointerup',e=>{
   if(!bas) return; const m=Math.hypot(e.clientX-bas.x,e.clientY-bas.y); bas=null; if(m>6){ ipucuGizle(); return; } if(e.button!==0||!hazirMi||LH.active||ekSayfa().kilit) return;
   const h=pick(e); if(!h||h.object.userData.ctx) return; ipucuGizle(); $('tip').hidden=true; const o=h.object, u=o.userData, off=camera.position.clone().sub(controls.target);
   D.taraf=u.side==='M'?'R':u.side; D.etiket=u.label; D.kirik=null; D.tiklama=true; hover={k:null,side:null};
-  const wp=h.point.clone(), yakin=Math.min(off.length(),Math.max(.42,o.geometry.boundingSphere.radius*(dar()?7.5:5.2)));
+  const wp=h.point.clone(), yakin=Math.min(off.length(),Math.max(.42,(o.geometry.attributes.position.kure||o.geometry.boundingSphere).radius*(dar()?7.5:5.2)));
   if(u.soft||u.cocuk){ D.tiklama=false; D.etiket=null; git(YAPI(u.k)); if(u.cocuk) note(u.label+'.'); return; }
   audioReady(); git(YAPI(u.k)); if(D.sayfa!=='yapi') return;
   const b=kutu([o]).getCenter(new THREE.Vector3()).lerp(wp,.45); flyTo(b,b.clone().addScaledVector(off.normalize(),yakin)); startStrike(o,root.worldToLocal(wp),off,yakin);
