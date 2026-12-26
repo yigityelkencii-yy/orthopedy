@@ -25,10 +25,11 @@ def palmarisbrevis(y):
 def tkl(y):
     # transvers karpal ligament: skafoid tüberkülü ve trapezium çıkıntısından pisiform ve hamatum çengeline; tendonların ve median sinirin volarında gerilir (şematik)
     b=lambda n:np.asarray(BN[n+'.'+y][0],float); vol=lambda v:v[np.argsort(-v[:,2])[:6]].mean(0); sk,tr,pi,ha=vol(b('Scaphoid bone')),vol(b('Trapezium bone')),vol(b('Pisiform bone')),vol(b('Hamate bone')); s=-1 if y=='r' else 1
-    pi=pi+[s*2.5,1.5,-1.5]; ha=ha+[0,-2.,0]; tr=tr+[0,-5.,0]; med=np.array(json.load(open(os.environ.get('ONK',os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'onkol'))+f'/sinir_{y.upper()}.json'))['N. medianus'][0])+[0,0,1.6]
+    # ulnar kenar pisiformun radial yüzüne ve hamatum çengeline: ulnar sinir ligamentin volarında kalır (Guyon kanalı)
+    pb=b('Pisiform bone'); pi=np.array([(pb[:,0].min() if s<0 else pb[:,0].max())+s*.1,807.,127.6]); ha=ha+[0,-1.6,.2]; tr=tr+[0,-5.,0]; med=np.array(json.load(open(os.environ.get('ONK','/home/claude/is/onkol')+f'/sinir_{y.upper()}.json'))['N. medianus'][0])+[0,0,1.6]
     H=[np.asarray(K[n+'.'+y][0],float) for n in('Humero-ulnar head of flexor digitorum superficialis','Flexor digitorum profundus','Flexor pollicis longus')]; H=np.concatenate(H+[med]); H=H[(H[:,1]>785)&(H[:,1]<835)]; m,n=9,15; G=np.zeros((n,m,3))
     for i,q in enumerate(np.linspace(0,1,n)):
-        for j,p in enumerate(np.linspace(0,1,m)): G[i,j]=(sk*(1-p)+tr*p)*(1-q)+(pi*(1-p)+ha*p)*q+[0,0,4*np.sin(np.pi*q)*1.1]
+        for j,p in enumerate(np.linspace(0,1,m)): G[i,j]=(sk*(1-p)+tr*p)*(1-q)+(pi*(1-p)+ha*p)*q+[0,0,4.4*np.sin(np.pi*min(1,q*1.08))]
     z0=G[:,:,2].copy(); z=ust(G,H,2.6,.5,4); q=np.linspace(0,1,n)[:,None]; w=np.clip(np.minimum(q,1-q)/.14,0,1); G[:,:,2]=z0*(1-w)+z*w; V,F=levha(G,1.5); return V,F,np.ones(len(F),int),['Kas','Ligament']
 for y in 'rl': K['PB.'+y]=palmarisbrevis(y); K['TKL.'+y]=tkl(y)
 def topla(ns,y):

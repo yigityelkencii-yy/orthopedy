@@ -19,6 +19,8 @@ Sıra: `cek.py <Startup.blend>`, `sinir.py`, `sinir.py L`, `hepsi.py`, `yaz.py`.
 Kemikler tek tek oturtulur, kaslar ve eğriler kemiklerin kaymasını izler (sağda ortanca 1,2 mm, solda 3,9 mm; model iki yanda aynı değil).
 Modelden farklı yapılanlar: bütün sinir yolları yeniden yazıldı (siyatik tuber ile trokanter majör arasına, kuadratus femorisin arkasına alındı; obturatorun ön ve arka dalı kas aralarına; yüzeyel peroneal lateral malleolün 12 cm üstünde öne; femoral, obturator ve lateral femoral kutanöz ayrı köklerden; safenin infrapatellar dalı eklem çizgisinin altından öne). Popliteus başlangıcı LKB origosunun ön-distaline kaydırıldı. Modelde yalnız 1. lumbrikal var; 2.–4. ondan türetildi. Vastusların patella altındaki bölümü tendon sayıldı. Modelde olmayan: psoas minör, artikularis genus.
 
+Sıra: `sinir.py`, `sinir.py L`, **`guyon.py`** (ulnar sinirin son bölümünü transvers karpal ligamentin volarına, pisiformun radialine koyar), `yaz.py`. Ardından el sinirleri yeniden üretilir. Denetim: `el/guyondenet.py`.
+
 ## El (`el/`)
 Çıktı: `veri/el-anatomi.js` (el içi kasları, transvers karpal ligament, el sinirleri). Üst klasördeki araçları ve `onkol/sinir_R.json`, `sinir_L.json` dosyalarını kullanır (dallar önkol sinirlerinin ucundan başlar).
 Sıra: `cek.py <Startup.blend>`, `hepsi.py`, `sinir.py`, `sinir.py L`, `yaz.py`. `kesit.py cikti.png düzey… [L] [sinir_R.json]` yatay kesit çizer.
