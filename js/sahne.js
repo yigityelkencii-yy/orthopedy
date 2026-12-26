@@ -22,7 +22,7 @@ const root=new THREE.Group(); scene.add(root);
 const rootBase=new THREE.Vector3();
 const BONE=0xe8dcc0, VURGU=hx(0x6a35e0);
 const parts=[], ctxMeshes=[], byRegion={};
-const COCUK={m:[],k:new Set(),g:null,acik:()=>false,esle(){},tik:()=>false};   // çocuk iskeleti: js/cocuk.js
+const COCUK={m:[],k:new Set(),g:null,bicim:0,acik:()=>false,esle(){},tik:()=>false,bicimKoy(){},incelen:()=>false,onEsle(){}};   // çocuk iskeleti: js/cocuk.js
 
 /* kemik malzemesi: köşe gölgesi (AO) + ince gözenek dokusu + işaret kalemi moru vurgu.
    kes özniteliği kırık yüzeylerini ayırır: 1 korteks kesiti, 2 süngerimsi kemik, 3 medüller kanal */
@@ -160,7 +160,7 @@ function camTik(now){
 function uzaklik(genislik,yukseklik){ const t=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)), b=bosAlan(); return Math.max(yukseklik/2/(t*b.h/H),genislik/2/(t*b.w/H)); }
 const VIEWS={on:[0,0,1],arka:[0,0,-1],sag:[-1,0,0],sol:[1,0,0]};
 let bakis='on';
-function setView(name){ const b=dar()?.62:1.02, d=uzaklik(b,1.8), t=new THREE.Vector3(0,.0,0); bakis=name; flyTo(t,t.clone().addScaledVector(new THREE.Vector3(...VIEWS[name]),d)); }
+function setView(name){ const b=dar()?.62:1.02, k=COCUK.boy?COCUK.boy():1, d=uzaklik(b,1.8)*(.4+.6*k), t=new THREE.Vector3(0,-(1-k)*.62,0); bakis=name; flyTo(t,t.clone().addScaledVector(new THREE.Vector3(...VIEWS[name]),d)); }
 /* yapı başına en öğretici bakış yönü (sağ taraf için; sol tarafta x aynalanır). −x = sağ lateral */
 const YON={klavikula:[-.1,.3,1],skapula:[-.3,.12,-1],'proksimal-humerus':[-.4,.12,1],'humerus-saft':[-.35,.02,1],'distal-humerus':[-.1,.02,1],'radius-basi':[-.6,.1,1],olekranon:[-.45,.12,-1],
  'radius-saft':[-.35,0,1],'ulna-saft':[.2,0,1],'distal-radius':[-.1,0,1],'distal-ulna':[.1,0,1],skafoid:[-.1,0,1],karpal:[0,0,1],metakarp:[0,0,1],'el-falanks':[0,0,1],
@@ -204,7 +204,7 @@ const BACAK=new Set(['diz','kruris','ayak']), KALCA=new Set(['pelvis',...BACAK])
 const BACAK_K=new Set(['femur-basi','femur-boynu','intertrokanterik','subtrokanterik',...kemikOf([...BACAK])]), KOL_K=new Set(['proksimal-humerus',...kemikOf(['humerus','onkol','el'])]);
 const cekilen=u=>(BACAK.has(sahneBolge)&&u.side===(D.taraf==='L'?'R':'L')&&BACAK_K.has(u.k))||(KALCA.has(sahneBolge)&&KOL_K.has(u.k));
 function applyLayers(){
-  const karsi_=SELX.side==='L'?'R':'L', yl=TK.yalniz;
+  COCUK.onEsle(); const karsi_=SELX.side==='L'?'R':'L', yl=TK.yalniz;
   const sb=SELX.mode==='izole'?selBones():null, fade=SELX.mode==='saydam'&&SELX.k&&SID[SELX.k];
   const ck=COCUK.acik(); boneParts().forEach(m=>{ const u=m.userData; let vis=LAY.kemik&&!(ck&&COCUK.k.has(u.k)), op=LAY.opacity;
     if(sb){ vis=vis&&sb.has(u.k)&&u.side===SELX.side; op=Math.min(op,.6); }
@@ -283,8 +283,8 @@ function incelTik(){ // açılış bitince, kare başına birkaç milisaniye
   if(!incelen){ if(kur||yumusakSuren||!document.body.classList.contains('hazir')) return; incelen=[...boneParts(),...ctxMeshes.filter(m=>!m.userData.ana&&(!kaba||m.userData.k==='_kafa'))]; }
   if(!incelen.length&&!incelIs||camTween||strike||fx||LH.active||bas||kal||saat-sonHareket<120) return; const t0=performance.now(), sure=kaba?4:6; let yeni=false;
   while(performance.now()-t0<sure){
-    if(!incelIs){ if(!incelen.length) break; const m=incelen.shift(), g=m.geometry; incelIs={m,g,i:inceltAdim(g,kaba?1:2,Math.cos((kaba?12:m.userData.ctx?11:7)*Math.PI/180),m.userData.ctx?.0022:.0011)}; }
-    const r=incelIs.i.next(); if(!r.done) continue; const {m,g}=incelIs; m.geometry=r.value; m.userData.kabaG=g; m.raycast=kabaRay; incelIs=null; yeni=true; }
+    if(!incelIs){ if(!incelen.length) break; const m=incelen.shift(), g=m.userData.asil?m.userData.asil.g:m.geometry; incelIs={m,g,i:inceltAdim(g,kaba?1:2,Math.cos((kaba?12:m.userData.ctx?11:7)*Math.PI/180),m.userData.ctx?.0022:.0011)}; }
+    const r=incelIs.i.next(); if(!r.done) continue; const {m,g}=incelIs; if(!COCUK.incelen(m,r.value,g)){ m.geometry=r.value; m.userData.kabaG=g; } m.raycast=kabaRay; incelIs=null; yeni=true; }
   const son=!incelen.length&&!incelIs; if(yeni) ciz(son); if(son) isit();
 }
 /* ilk vuruşta takılma olmasın: kırık parçası, çekiç ve kırıntı gölgelendiricileri boşta derlenir */

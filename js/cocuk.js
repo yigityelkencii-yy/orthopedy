@@ -2,13 +2,14 @@
    Çocuk iskeleti erişkin kemiklerin büyüme plaklarından ayrılmış hâlidir; erişkin iskelet ve kayıt adresleri değişmez.
    Tip çizimleri (js/tip-*.js) erişkin kemikte çalışır: bir tip açıkken erişkin iskelet geri gelir. */
 'use strict';
-const COCUK_RENK={kemik:[1,1,1],epifiz:[1.02,.84,.64],fiz:[.36,.72,1.12],risser:[1.02,.84,.64]};
+/* kemik rengine çarpan: epifiz turuncu, büyüme plağı ve kıkırdak mavi */
+const COCUK_RENK={kemik:[1,1.01,1.06],epifiz:[1.08,.60,.24],fiz:[.05,.36,1.35],risser:[1.08,.60,.24]};
 const COCUK_ANA={humerus:'humerus-saft',radius:'radius-saft',ulna:'ulna-saft',femur:'femur-saft',tibia:'tibia-saft',fibula:'fibula',pelvis:'pelvis',iskiopubis:'pelvis',kalkaneus:'kalkaneus',skapula:'skapula'};
 let cocukIs=null, COCUK_YAS=12; const RISSER={surum:'ABD',evre:0};
 /* evre → kemikleşen pay (öne/dışa bakan uçtan arkaya) ve kaynaşma payı (arkadan başlar) */
 const RISSER_PAY={ABD:[[0,0],[.2,0],[.45,0],[.7,0],[1,0],[1,1]],'Fransız':[[0,0],[.28,0],[.6,0],[1,0],[1,.45],[1,1]]};
 const RISSER_AD={ABD:['Kemikleşme yok','Krestin %25’inden azı','%25–50','%50–75','%75’ten fazlası','Kaynaşma'],'Fransız':['Kemikleşme yok','Krestin üçte birinden azı','Üçte bir ile üçte iki arası','Üçte ikiden fazlası','Kaynaşma başlamış','Tam kaynaşma']};
-COCUK.acik=()=>YAS==='cocuk'&&!!COCUK.hazir&&!TK.acik&&!LH.active&&['ev','bolge','yapi','kayit','cocuk'].includes(D.sayfa);
+COCUK.acik=()=>YAS==='cocuk'&&!!COCUK.hazir&&!TK.acik&&!LH.active&&!EFX.meshes.length&&['ev','bolge','yapi','kayit','cocuk'].includes(D.sayfa);
 function cocukAg(p){
   const m=modelAc(p), g=new THREE.BufferGeometry(), C=new Float32Array(p.nv*3), r=COCUK_RENK[p.t], ao=new Float32Array(p.nv); let sp=null;
   for(let i=0;i<p.nv;i++){ const x=m.b[m.o+(i>>1)], a=(i&1?x&15:x>>4)/15, t=Math.pow(Math.min(1,a*1.12),1.25); ao[i]=.5+.5*t; }
@@ -32,15 +33,18 @@ function yasBoya(){ const K=COCUK_RENK, a6=COCUK_YAS===6, kik=new Set(A.cocuk.ki
     c.needsUpdate=true; u.label=hum?'Distal humerus epifizi: kapitellum kemikleşmiş, troklea ve lateral epikondil kıkırdak':u.ad+(B[u.kod]?', belirme '+ikiYas(B[u.kod])+' yaş':'')+(tum?', kıkırdak':''); });
   if(a6) RISSER.evre=0; risserKoy(); }
 /* applyLayers sonunda çağrılır */
+COCUK.onEsle=()=>COCUK.bicimKoy(COCUK.acik()?COCUK_YAS:0);
 COCUK.esle=()=>{ const on=COCUK.acik(); if(COCUK.g){ COCUK.g.visible=on&&LAY.kemik; if(on) COCUK.m.forEach(m=>{ const op=Math.min(LAY.opacity,SELX.mode==='saydam'&&SELX.k?.3:1); matAyar(m,op); }); }
-  document.body.classList.toggle('cocuk',YAS==='cocuk'); if(YAS==='cocuk'&&webgl&&!COCUK.hazir&&!cocukIs&&hazirMi){ note('Çocuk iskeleti yükleniyor.'); cocukYukle().then(()=>{ note(''); applyLayers(); }).catch(()=>note('Çocuk iskeleti yüklenemedi. İnternet bağlantınızı denetleyip sayfayı yenileyin.')); } };
+  document.body.classList.toggle('cocuk',YAS==='cocuk'); if(YAS==='cocuk'&&webgl&&!COCUK.hazir&&!cocukIs&&hazirMi){ note('Çocuk iskeleti yükleniyor.'); cocukYukle().then(()=>{ note(''); applyLayers(); yenidenBak(); }).catch(()=>note('Çocuk iskeleti yüklenemedi. İnternet bağlantınızı denetleyip sayfayı yenileyin.')); } };
 COCUK.tik=y=>{ if(!COCUK.hazir||!COCUK.g.visible) return false; let devam=false; const bl=hover.k&&hover.k[0]==='@'?BOLGE[hover.k.slice(1)]:null, var_=(u,k)=>u.k===k||!COCUK.esas.has(k)&&u.r.includes(k);
   COCUK.m.forEach(m=>{ const u=m.userData, v=m.material.userData.uV, h=bl?bl.k.includes(u.k):hover.k&&var_(u,hover.k)&&(!hover.side||hover.side===u.side), s=sel.k&&var_(u,sel.k)&&(!sel.side||sel.side===u.side), t=u.tur==='fiz'?0:h?.55:s?.4:0, d=t-v.value; if(Math.abs(d)>.004){ v.value+=d*y; devam=true; } else v.value=t; }); return devam; };
 
 /* ---------- seçim düğmesi ve sayfa ---------- */
-const yasSec=el('div','sec'); yasSec.id='yasSec'; yasSec.setAttribute('role','group'); yasSec.setAttribute('aria-label','İskelet'); [['eriskin','Erişkin'],['cocuk','Çocuk']].forEach(([y,ad])=>{ const b=el('button','',ad); b.type='button'; b.dataset.yas=y; b.onclick=()=>yasKoy(y); yasSec.append(b); }); sahneEl.append(yasSec);
-function yasDurum(){ [...yasSec.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.yas===YAS)); document.body.classList.toggle('cocuk',YAS==='cocuk'); }
-function yasKoy(y){ if(y==='cocuk'){ if(D.sayfa==='ev'||D.sayfa==='cocuk') return git('#/cocuk'); YAS=y; } else { YAS='eriskin'; if(D.sayfa==='cocuk') return git('#/'); } yasDurum(); ciz_(); applyLayers(); }
+const yasSec=el('div','sec'); yasSec.id='yasSec'; yasSec.setAttribute('role','group'); yasSec.setAttribute('aria-label','İskelet'); [['eriskin','Erişkin'],['cocuk','Çocuk']].forEach(([y,ad])=>{ const b=el('button','',ad); b.type='button'; b.dataset.yas=y; b.onclick=()=>yasKoy(y); yasSec.append(b); }); sahneEl.append(yasSec); const yasEt=el('p'); yasEt.id='yasEt'; sahneEl.append(yasEt);
+function yasDurum(){ [...yasSec.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.yas===YAS)); document.body.classList.toggle('cocuk',YAS==='cocuk'); yasEt.textContent='Çocuk iskeleti, '+(COCUK_YAS===6?'6':'12–13')+' yaş, şematik'; }
+function yasKoy(y){ if(y==='cocuk'){ if(D.sayfa==='ev'||D.sayfa==='cocuk') return git('#/cocuk'); YAS=y; } else { YAS='eriskin'; if(D.sayfa==='cocuk') return git('#/'); } yasDurum(); ciz_(); applyLayers(); yenidenBak(); }
+/* iki iskelette aynı kemik başka yerde durur: odak yeniden kurulur */
+function yenidenBak(){ if(!hazirMi) return; sahneSon=''; sahneEsle(); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); }
 function risserSec(){
   const w=el('section','risser'), ust=el('div','bas'), ic=el('div'); ic.append(el('h2','bl','Risser')); const sv=el('div','sec'); sv.setAttribute('role','group'); sv.setAttribute('aria-label','Sürüm'); Object.keys(RISSER_PAY).forEach(x=>{ const b=el('button','',x); b.type='button'; b.onclick=()=>{ RISSER.surum=x; koy(); }; sv.append(b); }); ust.append(ic,sv);
   const r=el('input'); r.type='range'; r.min=0; r.max=5; r.step=1; r.value=RISSER.evre; r.setAttribute('aria-label','Risser evresi'); const no=el('div','rno'); for(let i=0;i<6;i++) no.append(el('span','',i)); const p=el('p','','');
@@ -48,10 +52,10 @@ function risserSec(){
   r.oninput=koy; koy(); w.append(ust,r,no,p); const a=bag('#/kayit/risser-evrelemesi-abd-ve-fransiz-surumleri','','Risser kaydını aç'), q=el('p','acik','Kemikleşme krestin dış ucundan içe ilerler. '); q.append(a); w.append(q,dg('Pelvise yaklaş',()=>pelvisOdak())); return w; }
 function pelvisOdak(){ odakla(byRegion.pelvis,[-.25,.35,1],null,1.15); }
 function cocukCiz(){
-  const yeni=D.ek[0]==='6'?6:12; if(yeni!==COCUK_YAS){ COCUK_YAS=yeni; if(COCUK.hazir) yasBoya(); }
+  const yeni=D.ek[0]==='6'?6:12; if(yeni!==COCUK_YAS){ COCUK_YAS=yeni; if(COCUK.hazir) yasBoya(); } yasDurum();
   sayfaBasi([['İskelet','#/'],['Çocuk']]); const bas=el('div','bas'), ic=el('div'); ic.append(el('h1','','Çocuk iskeleti'),el('p','lat',(COCUK_YAS===6?'6':'12–13')+' yaş, şematik')); const ys=el('div','sec'); ys.setAttribute('role','group'); ys.setAttribute('aria-label','Yaş'); [[6,'6 yaş','#/cocuk/6'],[12,'12–13 yaş','#/cocuk']].forEach(([y,ad,h])=>{ const b=el('button','',ad); b.type='button'; b.setAttribute('aria-pressed',COCUK_YAS===y); b.onclick=()=>git(h); ys.append(b); }); bas.append(ic,ys); govde.append(bas);
-  const g=el('ul','lej'); [['#e8dcc0','Kemik'],['#ecc697','Epifiz ve apofiz (ikincil kemikleşme merkezi)'],['#7cb8dc','Büyüme plağı ve kıkırdak']].forEach(([r,x])=>{ const li=el('li'), i=el('i'); i.style.background=r; li.append(i,x); g.append(li); });
-  govde.append(g,el('p','acik','Erişkin iskeletten uyarlandı: boy, oran ve açılar erişkininkidir, gerçek çocuk ölçüsü değildir. Büyüme plaklarının yeri ve kalınlığı şematiktir. Omurga, patella, karpal ve tarsal kemikler erişkin hâliyle durur.'),COCUK_YAS===6?el('p','acik',A.cocuk.not6):risserSec());
+  const g=el('ul','lej'); [['#e8dcc0','Kemik'],['#eda95f','Epifiz ve apofiz (ikincil kemikleşme merkezi)'],['#3f8ee0','Büyüme plağı ve kıkırdak']].forEach(([r,x])=>{ const li=el('li'), i=el('i'); i.style.background=r; li.append(i,x); g.append(li); });
+  govde.append(g,el('p','acik','Kemikler erişkin iskeletten, oranlar çocuk ölçülerinden: '+(COCUK_YAS===6?'6 yaşta boy 116 cm, femur 28,1 cm, tibia 22,1 cm':'12–13 yaşta boy ortalama 153 cm, femur 41,1 cm, tibia 32,6 cm')+' (erkek ortalaması; 18 yaşta 176, 47,2 ve 37,3 cm). Tachdjian Şekil 1.3 ve 1.5, Tablo 20.1 ve 20.2. Kemik genişlikleri, kafa ve yüz oranı yaklaşıktır; omurga, patella, karpal ve tarsal kemiklerin biçimi erişkindir; açılar ve plakların kalınlığı şematiktir, ölçüm için kullanılmaz.'),COCUK_YAS===6?el('p','acik',A.cocuk.not6):risserSec());
   const l=KAYIT.filter(o=>COCUK_ID.yalniz.has(o.id)||COCUK_ID.iki.has(o.id)), y=new Set(); govde.append(bolum('Çocuk sınıflamaları',l.length));
   [{id:'genel',ad:'Bütün kemikler'},...BOLGELER.filter(b=>b.id!=='genel')].forEach(b=>{ const q=l.filter(o=>!y.has(o)&&o.bolgeler.includes(b.id)); if(!q.length) return; q.forEach(o=>y.add(o)); govde.append(el('h3','cb',b.ad)); const L=el('div','kl'); q.sort((a,c)=>a.ad.localeCompare(c.ad,'tr')).forEach(o=>L.append(satir(o))); govde.append(L); });
   govde.append(bolum('Kemikleşme merkezleri: belirme ve kapanma')); A.cocuk.yas.forEach(([ad,r])=>{ const d=el('details','yum'), s=el('summary','bl'); s.append(ad,el('i','',r.length)); const w=el('div','tw zengin'), t=el('table'), h=el('tr'); ['Merkez','Belirme','Kapanma'].forEach(x=>h.append(el('th','',x))); const th=el('thead'); th.append(h); const tb=el('tbody'); r.forEach(q=>{ const tr=el('tr'); q.forEach(x=>tr.append(el('td','',x))); tb.append(tr); }); t.append(th,tb); w.append(t); d.append(s,w); govde.append(d); });

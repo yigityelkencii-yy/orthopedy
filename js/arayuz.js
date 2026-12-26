@@ -313,7 +313,7 @@ function etiketKur(){
   ciz();
 }
 const _v=new THREE.Vector3(); const capaOn={};
-function capaNokta(k,side){ const key=k+side; if(!capaOn[key]){ const ms=taraflilar(k,side); if(!ms.length) return null; capaOn[key]=kutu(ms).getCenter(new THREE.Vector3()); if(k==='pelvis'){ const b=kutu([ms[0]]); capaOn[key].set(b.min.x*.35+b.max.x*.65*(ms[0].userData.side==='L'?1:.4),b.max.y-.035,capaOn[key].z); if(ms[0].userData.side==='R') capaOn[key].x=b.min.x*.7+b.max.x*.3; } } return capaOn[key]; }
+function capaNokta(k,side){ const key=k+side+COCUK.bicim; if(!capaOn[key]){ const ms=taraflilar(k,side); if(!ms.length) return null; capaOn[key]=kutu(ms).getCenter(new THREE.Vector3()); if(k==='pelvis'){ const b=kutu([ms[0]]); capaOn[key].set(b.min.x*.35+b.max.x*.65*(ms[0].userData.side==='L'?1:.4),b.max.y-.035,capaOn[key].z); if(ms[0].userData.side==='R') capaOn[key].x=b.min.x*.7+b.max.x*.3; } } return capaOn[key]; }
 /* kılavuz ucu kemiğin arkasında mı: öyleyse çizgi kesikli gösterilir */
 const _isin=new THREE.Raycaster();
 function ortulu(p){ const o=camera.position, d=p.clone().sub(o), u=d.length(); _isin.set(o,d.normalize()); _isin.near=0; _isin.far=u-.004; return _isin.intersectObjects([...LH.frags.map(f=>f.mesh),...LH.foot],false).length>0; }
