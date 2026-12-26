@@ -5,7 +5,7 @@
 .cl-b span{flex:1;min-width:0}.cl-ilr{display:block;position:relative;height:4px;margin-top:7px;border-radius:2px;background:var(--cizgi);overflow:hidden}.cl-b .cl-ilr i{position:absolute;inset:0 auto 0 0;height:auto;margin:0;border:0;border-radius:2px;background:#b9a6e6}.cl-b .cl-ilr i+i{background:var(--yesil)}.cl-b [aria-pressed=true] .cl-ilr i::after{content:none}.cl-b [aria-pressed=true] .cl-ilr{background:#fff}
 .cl-son{margin:18px 0 20px}.cl-son .dg{margin-top:10px;border-color:var(--cizgi);color:var(--soluk)}
 .cl .sn-q .im{white-space:normal}.cl>.ozel{margin:0 0 14px}.cl .sn-r .acik{margin-top:8px}.cl-kart{padding-top:4px}.cl-kart h2{outline:0}.cl-renk{margin:2px 0 8px}.cl-renk:empty{display:none}
-.cl-git{margin:0 0 6px}
+.cl-git{margin:0 0 12px}
 #calisBtn{position:absolute;right:20px;top:62px;z-index:3;display:none;align-items:center;min-height:42px;padding:0 18px;border-radius:9px;background:var(--mor);color:#fff;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 4px 14px rgb(4 30 30/.3)}#calisBtn:hover{background:var(--mor-koyu)}
 [data-sayfa=kapali] #calisBtn{display:inline-flex}
 body.calis-soru #yasSec,body.calis-soru #katBtn{display:none!important}

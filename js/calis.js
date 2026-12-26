@@ -97,7 +97,7 @@
     const s=S&&S.soru, j=++sira; if(!s||!hazirMi) return; if(!onceki) onceki={LAY:{...LAY,bolge:{...LAY.bolge}},taraf:D.taraf}; s.hazir=false; s.yon=null; ortuSil(); note(''); const o=s.o, sor=/^(bul|ad)$/.test(s.bic), t0=performance.now();
     const cocukBekle=cocukMu()&&!COCUK.hazir; perde(true,cocukBekle?'Çocuk iskeleti yükleniyor':'Hazırlanıyor'); katman(o); const gerek=()=>cocukMu()?COCUK.hazir:!goster(o)||[...sahnede.goster].every(k=>!modelYapi(k)||(byRegion[k]||[]).length)||agi(o).length>0&&performance.now()-t0>4000;
     const adim=()=>{ if(j!==sira||!S||S.soru!==s||D.sayfa!=='calis') return;
-      if(!gerek()){ const g=performance.now()-t0; if(g>600) perde(true,cocukMu()?'Çocuk iskeleti yükleniyor':'Kas ve sinir modeli yükleniyor'); if(g<30000) return setTimeout(adim,120);
+      if(!gerek()){ const g=performance.now()-t0; if(g>600) perde(true,cocukMu()?'Çocuk iskeleti yükleniyor':'Kas ve sinir modeli yükleniyor'); const dustu=g>400&&(cocukMu()?!cocukIs:modelGerek().some(b=>!PAKET[b].is)); if(g<30000&&!dustu) return setTimeout(adim,120);
         note('Model yüklenemedi. İnternet bağlantınızı denetleyin.'); if(sor){ sira++; perde(false); S.soru=null; S.kirik=(S.kirik||0)+1; S.kuyruk=S.kuyruk.filter(x=>x.tur!==o.tur||!/^(bul|ad)$/.test(x.bic[0])); if(!s.tekrar) S.no--; if(siradaki()) return soruAc(); return bitir(); } }
       try{ if(cocukMu()||goster(o)) applyLayers(); cerceve(o,s); if(camTween){ camTween.ms=0; } camHist.length=0; }catch(e){ console.error(o.id+' gösterilemedi',e); }
       hazirla(s); if(s.gizli.size&&sor) note((s.gizli.size>1?s.gizli.size+' yüzeyel kas':'Bir yüzeyel kas')+' gizlendi.'); };

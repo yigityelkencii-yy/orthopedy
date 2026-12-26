@@ -126,7 +126,7 @@ const CALIS_HAVUZ=(()=>{
   /* adlandırma seçenekleri: aynı türden, aynı ya da komşu bölgeden adlar */
   function adSec(o){ let l; const d=adi(o);
     if(o.tur==='kas'||o.tur==='sinir') return sec3(o.k,d,(o.tur==='kas'?KAS:SINIR.filter(k=>!pleksus(k))).filter(k=>k!==o.k&&SID[k].ust!==o.k&&SID[o.k].ust!==k).map(k=>({t:ad(k),k})));
-    if(o.tur==='nokta') l=nokta.filter(n=>n!==o.n).map(n=>[n.ad,n.k===o.k?0:SAHNE_OF[n.k]===SAHNE_OF[o.k]?1:3]);
+    if(o.tur==='nokta') l=nokta.filter(n=>n!==o.n).map(n=>[n.ad,n.k===o.k?0:SAHNE_OF[n.k]===SAHNE_OF[o.k]?1:uzuv(n.k)===uzuv(o.k)?2:5]);
     else if(o.tur==='kemik') l=eriskin().filter(x=>x.tur==='kemik'&&x.bic[0]==='ad'&&x.id!==o.id&&!benzer(x.k,o.k)).map(x=>[x.etiket,x.k===o.k?0:x.b[0]===o.b[0]?1:SAHNE_OF[x.k]===SAHNE_OF[o.k]?2:5]);
     else l=cocuk().filter(x=>x.tur==='plak'&&x.bic[0]==='ad'&&x.id!==o.id&&x.cins===o.cins).map(x=>[x.etiket,(x.k===o.k?0:x.b[0]===o.b[0]?1:SAHNE_OF[x.k]===SAHNE_OF[o.k]?2:uzuv(x.k)===uzuv(o.k)?3:6)+(/^meta/.test(x.k)&&!/^meta/.test(o.k)?4:0)]);
     const g=new Set([d]), y=karis(l).sort((a,b)=>a[1]-b[1]).map(x=>x[0]).filter(x=>!g.has(x)&&g.add(x)).slice(0,6); return y.length<3?null:karis(karis(y).slice(0,3).concat(d)); }
