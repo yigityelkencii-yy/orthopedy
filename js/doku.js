@@ -17,8 +17,8 @@ function dokuShader(sh){
     diffuseColor.rgb*=1.+mix(.26,.7,lkm)*(lf-.55)*lyk;`)
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=roughness*mix(1.,1.18,lkm);')
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-    { float h=lf*mix(.00016,.00034,lkm)*lyk; vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx); float dt=dot(sx,r1)*(gl_FrontFacing?1.:-1.);
-      vec3 gr=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2); normal=normalize(abs(dt)*normal-gr); }`)
+    { float h=lf*mix(.00016,.00034,lkm)*lyk; vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),ra=cross(sy,normal),rb=cross(normal,sx); float dt=dot(sx,ra)*(gl_FrontFacing?1.:-1.);
+      vec3 gr=sign(dt)*(dFdx(h)*ra+dFdy(h)*rb); normal=normalize(abs(dt)*normal-gr); }`)
    .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
     totalEmissiveRadiance+=diffuseColor.rgb*.05+uVR*uSec*(.05+.95*pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),2.2));`);
 }
