@@ -135,7 +135,8 @@ function kopukUclar(G,t,bos,rnd){
     return birlestir(izgaraGeom(G,{nt,ns,sil:(a,s)=>i?a<U[su(s)]:a>U[su(s)],boya:(a,s)=>{ const k=Math.exp(-Math.abs(a-U[su(s)])*G.L/2.4)*.85; return [1+(kan[0]-1)*k,1+(kan[1]-1)*k,1+(kan[2]-1)*k]; }}),sacakGeom(G,u,rnd,.0032)); });
 }
 
-/* ---------- pişmiş kas–tendon ızgaraları (veri/kaslar.js, mm) ---------- */
-const KASLAR=(window.KASLAR||[]).map(k=>{ const h=atob(k.b64), n=k.nt*k.ns*3, dv=new Uint8Array(h.length); for(let i=0;i<h.length;i++) dv[i]=h.charCodeAt(i); const q=new Uint16Array(dv.buffer), oku=o=>{ const f=new Float32Array(n); for(let i=0;i<n;i++) f[i]=(q[o+i]/65535*k.ext+k.min[i%3])*.001; return f; };
+/* ---------- pişmiş kas–tendon ızgaraları (veri/kaslar.js, mm); bağ ve kaslar kurulmadan önce yüklenir ---------- */
+let KASLAR=[]; const kaslarAl=()=>KASLAR.length?Promise.resolve():yukleJS('veri/kaslar.js').then(()=>{ KASLAR=window.KASLAR.map(kasIzgara); window.KASLAR=null; });
+const kasIzgara=k=>{ const h=atob(k.b64), n=k.nt*k.ns*3, dv=new Uint8Array(h.length); for(let i=0;i<h.length;i++) dv[i]=h.charCodeAt(i); const q=new Uint16Array(dv.buffer), oku=o=>{ const f=new Float32Array(n); for(let i=0;i<n;i++) f[i]=(q[o+i]/65535*k.ext+k.min[i%3])*.001; return f; };
   const G={id:k.id,s:k.s,bolum:k.bolum,nt:k.nt,ns:k.ns,U:oku(0),A:oku(n),tm:k.tm}; let L=0; const j=G.ns>>1; for(let i=1;i<G.nt;i++) L+=Math.hypot(...[0,1,2].map(e=>G.U[(i*G.ns+j)*3+e]-G.U[((i-1)*G.ns+j)*3+e])); G.L=L*1000;
-  let W=0; for(let i=0;i<G.nt;i++){ let w=0; for(let c=1;c<G.ns;c++) w+=Math.hypot(...[0,1,2].map(e=>G.U[(i*G.ns+c)*3+e]-G.U[(i*G.ns+c-1)*3+e])); W=Math.max(W,w); } G.W=Math.min(46,W*1000); return G; });
+  let W=0; for(let i=0;i<G.nt;i++){ let w=0; for(let c=1;c<G.ns;c++) w+=Math.hypot(...[0,1,2].map(e=>G.U[(i*G.ns+c)*3+e]-G.U[(i*G.ns+c-1)*3+e])); W=Math.max(W,w); } G.W=Math.min(46,W*1000); return G; };

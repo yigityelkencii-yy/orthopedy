@@ -13,6 +13,7 @@ let acildi=false, hazirMi=false, adresYok=false, yumusakSuren=false, bekTik, duz
 
 /* ---------- yönlendirme ---------- */
 function uygula(){
+  if(!ekHazir&&!evMi()){ note('Yükleniyor.'); return void ekIste().then(()=>{ note(''); uygula(); },()=>{}); }   // js/ekler.js
   const h=decodeURIComponent(location.hash.replace(/^#\/?/,'')).split('/'), onceki=D.sayfa+D.yapi+D.bolge+D.kayit; duzenle=null; adresYok=false; aramaKapat(); menuKapat(); katKapat(); const gp=$('gorsel'); if(gp&&gp.open) gp.close();
   const [t,a,b,c,no]=h, tik=D.tiklama, ekOnce=EK.sayfa[D.sayfa]; D.tiklama=false; D.tip=null; D.ek=[]; if(ekOnce&&ekOnce.kapat) ekOnce.kapat(t);
   if(LH.active&&t!=='lauge-hansen') LH.close();
@@ -469,11 +470,11 @@ const kurAdim=async(l,ara)=>{ for(const [a,f] of l){ try{ f(); }catch(e){ consol
 /* bağ ve kaslar ana sayfada görünmez: iskelet belirdikten sonra kurulur. Bu sırada başka sayfa açılırsa ara verilmeden bitirilir, sahne sonra eşlenir */
 async function yumusakKur(l){
   const ara=()=>new Promise(r=>setTimeout(r,hazirMi?60:0)); while(hazirMi&&!document.body.classList.contains('hazir')) await ara();
-  await kurAdim(l,ara); yumusakSuren=false; if(hazirMi) return applyLayers();
+  await ekIste().catch(()=>{}); await kaslarAl().catch(e=>console.error(e)); await kurAdim(l,ara); yumusakSuren=false; if(hazirMi) return applyLayers();
   hazirMi=true; sahneEsle(bekTik); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); tipAc(); adresNot(); }
 (webgl?iskeletAl():Promise.reject(new Error('tarayıcı WebGL desteklemiyor'))).then(async({D:isk,ao})=>{
   decode(isk,ao); await nefes(); await kurAdim([['Omurga',splitSpine]]);
-  const yumusak=buildKnee().map(f=>['Yumuşak doku',f]); yumusakSuren=D.sayfa==='ev'; if(!yumusakSuren) await kurAdim(yumusak);
+  const yumusak=buildKnee().map(f=>['Yumuşak doku',f]); yumusakSuren=D.sayfa==='ev'; if(!yumusakSuren){ await kaslarAl().catch(e=>console.error(e)); await kurAdim(yumusak); }
   await kurAdim([['Kıkırdak',kikirdakKur],['Dişler',disleriKur],['Kondiller',kondilleriKur],['Bone',buildCap]]);
   hazirMi=!yumusakSuren||D.sayfa==='ev'; resize(true); const t=new THREE.Vector3(); controls.target.copy(t); camera.position.set(-.35,.12,1).normalize().multiplyScalar(uzaklik(dar()?.62:1.02,1.8)*1.34); $('yukle').remove();
   sahneEsle(); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); tipAc(); adresNot(); if(D.sayfa==='ev'&&!reduce) kurulus(); else document.body.classList.add('hazir'); requestAnimationFrame(loop); if(yumusakSuren) yumusakKur(yumusak);
