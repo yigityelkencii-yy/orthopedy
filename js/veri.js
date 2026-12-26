@@ -164,7 +164,7 @@ const KALDIRILAN=new Set([
   'AO Spine–DGOU osteoporotik kırık (OF) sınıflaması',
   'AO Spine torakolomber yaralanma sınıflaması (2013) ve TL AOSIS',
   'AO Magerl torakolomber sınıflaması (1994, tarihsel)',
-  /* kullanıcının listeden seçtikleri, 26 Aralık 2026 (51 kayıt). Kaynak listeleri dizinden kalkar; künyeler KAYNAK ile kayıt sayfalarında görünmeye devam eder */
+  /* kullanıcının listeden seçtikleri, 26 Aralık 2026 (49 kayıt). Kaynak listeleri dizinden kalkar; künyeler KAYNAK ile kayıt sayfalarında görünmeye devam eder */
   'Goss süperior omuz süspansuar kompleksi (SSSC) – çift yaralanma / yüzen omuz',
   'Miller',
   'Modifiye Neer Craig distal klavikula kırıkları',
@@ -174,8 +174,6 @@ const KALDIRILAN=new Set([
   'Boileau proksimal humerus kırık sekelleri',
   'UCS – Birleşik periprostetik kırık sınıflaması',
   'Neer–Horwitz pediatrik proksimal humerus fizis kırıkları',
-  'Gustilo–Anderson açık kırık sınıflaması (Gustilo–Mendoza tip III alt grupları)',
-  'Gartland',
   'Koronoid için güncel yayın izleme notu',
   'O’Driscoll: güvenilirlik ve klinik kanıt',
   'Biyani distal ulna kırıkları (distal radius kırığına eşlik eden)',

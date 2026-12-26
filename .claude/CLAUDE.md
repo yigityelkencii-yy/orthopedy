@@ -44,6 +44,7 @@ Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğru
 
 ## Bekleyenler
 - AO kayıtları: kullanıcı AO adını taşıyan 17 kaydın (AO/OTA, AO Spine, AO Magerl, OTA açık kırık) siteden kalkmasını istedi. Yayında. Başlıklar `KALDIRILAN` listesinde (`js/veri.js`); satırı silmek kaydı geri getirir. Metinler `veri/` içinde kalır, çünkü adresler ve bölge eşlemesi sıra numarasına bağlı. Yeni AO kaydı ekleme önerme.
+- Kaldırılan 49 kayıt (26 Aralık 2026) aynı `KALDIRILAN` listesindedir; kullanıcı istemeden geri getirme, yeniden önerme.
 - Geliştirme planı `.claude/plan.md` içinde (işler ve uzmanla yapılacaklar). Kullanıcı bir işi seçince oradan başla; seçmediğini kendiliğinden yapma.
 - Uzmana gösterilecek: arama eş anlamlıları (`ARA_ES`, `js/veri.js`; yalnız aramada kullanılır, ekranda yazmaz).
 - Uzmanın metin notları: kullanıcı getirecek. Önceki 302 maddelik karşılaştırmanın ayrıntısı `claude/blissful-goodall-tnw5em` dalında, `devir/` içinde (`DEVAM.md`den başla). 12'si uygulandı: 01-13, 02-17, 07-5, 08-7, 08-15, 09-3, 10-15, 10-17, 11-6, 12-25, 13-4, 13-14. Kalanları kendiliğinden uygulama. `devir/` klasörünü `main`e alma.
@@ -54,6 +55,7 @@ Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğru
 - Kaynak doğrulaması (2026-12-26, kullanıcı "88 kaynağı doğrula" dedi): 58 kayıt doğrulandı (`"d"` alanı, `durumOf`), 30'u bekliyor; nedenleri `.claude/taslaklar.md` içinde. Kullanıcı "ekle ve dene" dedi: Topliss, Ahlbäck ve Kfuri–Schatzker tip III metinleri düzeltildi. Biyani tip 2–3 önerisi bekliyor (tek ikincil kaynak; önce Biyani 1995 tam metni). "Taslak" yazısı ekranda gösterilmez. Sınavdan çıkarma önerisine "Şimdilik kalsın" dedi.
 
 ## Yapılan işler (yeni olan üstte, her iş tek satır)
+- 2026-12-26: Kullanıcının listeden seçtiği 49 kayıt `KALDIRILAN` ile siteden kalktı (269 → 220 kayıt, metinler `veri/` içinde); seçtiği 51'den Gartland ve Gustilo–Anderson'ı geri istedi. Kaynak listesi sayfaları da kalktı, künyeler kayıt sayfalarında duruyor. Yayında. jsdom ile denendi, gerçek telefonda denenmedi.
 - 2026-12-26: Kitaplarla karşılaştırmanın 26 maddesi (kullanıcı: "Hepsini uygula") `claude/anatomi-atlasi` dalında uygulandı: 19 metin düzeltmesi, 6 yeni çocuk sınıflaması, omuz–el bileği arası 37 kas ve pleksustan bileğe sinirler, cerrahi yaklaşımlar, Çocuk bölümü (12–13 ve 6 yaş şematik iskelet, Risser). Yayında (kullanıcı: "Siteye yayımla"). Gerçek tarayıcı ve telefonda denenmedi; jsdom ile 269 kayıt, 582 tip ve 134 yapı sayfası açıldı.
 - 2026-12-26: Topliss, Ahlbäck (yeni künye E130) ve Kfuri–Schatzker tip III metni düzeltildi; Kfuri tip III 3B örnekleri A, P ve A+P oldu. Gerçek tarayıcıda denenmedi (ortamda yok); jsdom ile 263 kayıt sayfası, arama ve 3B hesap hatasız. Yayında.
 - 2026-12-26: 88 kaydın kaynağı denetlendi; 104 künyeye PubMed bağlantısı ve 58 kayda "Kaynağı doğrulandı" işareti eklendi. Yayında.
