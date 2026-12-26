@@ -297,6 +297,13 @@ function incelTik(){ // açılış bitince, kare başına birkaç milisaniye
     const r=incelIs.i.next(); if(!r.done) continue; const {m,g}=incelIs; if(!COCUK.incelen(m,r.value,g)){ m.geometry=r.value; m.userData.kabaG=g; } m.raycast=kabaRay; incelIs=null; yeni=true; }
   const son=!incelen.length&&!incelIs; if(yeni) ciz(son); if(son) isit();
 }
+/* inceltilmiş kemiğin özgün ağı da bellektedir. Gölge haritası her zaman, ana görüntü de bir ekran noktası KABA_MM'den genişse özgün ağdan çizilir:
+   incelme yüzeyi en çok birkaç onda bir mm oynatır, o uzaklıkta görünmez. Ağlar yalnız çizim süresince değişir; öteki kod hep ince ağı görür */
+const KABA_MM=.9;
+function kabaCiz(f){ const l=[]; const al=m=>{ const u=m.userData; if(u.kabaG&&m.geometry!==u.kabaG&&m.visible){ l.push(m,m.geometry); m.geometry=u.kabaG; } }; parts.forEach(al); ctxMeshes.forEach(al); try{ f(); }finally{ for(let i=0;i<l.length;i+=2) l[i].geometry=l[i+1]; } }
+const noktaMm=()=>2000*camera.position.distanceTo(controls.target)*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))/(H*tuvalOran);
+function uzaktaKaba(f){ if(noktaMm()>KABA_MM) kabaCiz(f); else f(); }
+if(webgl){ const g=renderer.shadowMap, r=g.render; g.render=(...a)=>kabaCiz(()=>r.apply(g,a)); }
 /* ilk vuruşta takılma olmasın: kırık parçası, çekiç ve kırıntı gölgelendiricileri boşta derlenir */
 let isitan=null;
 function isit(){ if(isitan) return; const kg=kirintiGeo.clone(), kn=kg.attributes.position.count; kg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(kn*3),3)); kg.setAttribute('kes',new THREE.BufferAttribute(new Float32Array(kn),1)); isitan=new THREE.Mesh(kg,kemikMat({cift:true})); const k=new THREE.InstancedMesh(kirintiGeo,kirintiMat,1), g=new THREE.Group(); g.add(isitan,k); root.add(g); try{ renderer.compile(scene,camera); }catch(e){} root.remove(g); }
@@ -338,5 +345,5 @@ function loop(now){
   if(doner){ sonKonum.copy(camera.position); golgeKirli=true; if(LAY.kesit!=='yok') kesitUygula(); }
   const ga=SEVIYE[kal].g; if(golgeKirli&&(ga===1||kirli===0||++golgeSira%ga===0)){ isikTik(); renderer.shadowMap.needsUpdate=true; golgeKirli=false; }
   if(zemin) zemin.material.opacity=Math.max(0,Math.min(1,(camera.position.y+1.2)*1.2));
-  if(window.ikiliCizim) ikiliCizim(); else renderer.render(scene,camera); if(window.etiketCiz) etiketCiz();   // ikiliCizim: js/karsilastir.js
+  if(window.ikiliCizim) ikiliCizim(); else uzaktaKaba(()=>renderer.render(scene,camera)); if(window.etiketCiz) etiketCiz();   // ikiliCizim: js/karsilastir.js
 }
