@@ -1,6 +1,7 @@
 # Kırık Sınıflandırma İskeleti: proje hafızası
 
-Canlı site: https://yigityelkencii-yy.github.io/orthopedy/
+**Nihai site (paylaşılan): https://dryemreyelkenci.github.io/** (depo `dryemreyelkenci/dryemreyelkenci.github.io`)
+Beta sitesi (yalnız deneme): https://yigityelkencii-yy.github.io/orthopedy/ (bu depo)
 Ortopedi kırık sınıflamalarının Türkçe, 3B iskelet üzerinden gezilen atlası. Kullanıcı her yeni iş için ayrı sohbet açar; süreklilik bu dosyayla sağlanır. Eski sohbetleri göremezsin, burada yazmayan bir şeyi hatırlıyormuş gibi yapma.
 
 ## Kullanıcıyla çalışma
@@ -17,6 +18,13 @@ Ortopedi kırık sınıflamalarının Türkçe, 3B iskelet üzerinden gezilen at
 4. Telefonda ana sayfadaki bölge şeridinin biçimi için kullanıcı "Böyle kalsın" dedi; değiştirme. Bölge adı olarak "Kol" sözcüğü kullanılmaz (kullanıcı isteği); bölgeler `BOLGELER`de (`js/veri.js`) kemik ve segment adlarıyla durur.
 5. `sw.js` dosyasını silme (internetsiz kullanım). Bozulursa `KAPALI=true` yapılıp yayımlanır.
 6. Depo herkese açık: gizli bilgi, e-posta, anahtar yazma.
+
+## Beta ve nihai yayın (kullanıcı kuralı, 26 Aralık 2026)
+Kullanıcı: beta denemeleri `yigityelkencii-yy` tarafında yapılır, nihai sonuç her zaman `dryemreyelkenci` tarafında paylaşılır. Proje nerede yürütülürse yürütülsün geçerlidir.
+1. Değişiklik önce bu depoya gider ve beta adresinde denenir. Kullanıcıya nihai link olarak beta adresini verme.
+2. Beta sonucu onaylanınca site dosyaları nihai depoya kopyalanır. `.claude/`, `.github/` ve `.DS_Store` kopyalanmaz; oradaki `.nojekyll` kalır (yayın `main` dalından kendiliğinden olur).
+3. Kopyada `index.html` içindeki `og:url` ve `og:image` adresleri `https://dryemreyelkenci.github.io/` olur. Nihai sitede "yigit" adı hiç geçmemeli: göndermeden önce `grep -rniE 'yigit|yiğit' .` boş çıkmalı.
+4. Nihai depoda doğrudan değişiklik yapma; iki kopya ayrışır.
 
 ## Site nasıl kurulu
 Derlemesiz HTML, CSS ve JS; three.js r128 depoda (`lib/`). `main`e gönderilen her şey kendiliğinden yayımlanır; yalnız nokta ile başlayan klasörler (bu klasör gibi) siteye çıkmaz. Yeni js dosyası `index.html`e eklenir ve bütün js dosyaları tek ortak kapsamı paylaşır: yeni ad çakışmamalı.
@@ -62,6 +70,7 @@ Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğru
 - 2026-12-26: El: 11 el içi kası, transvers karpal ligament, 4 sinir kaydı (dijital, tenar motor, ulnar derin), 5 cerrahi yaklaşım. Yayında değil.
 - 2026-12-26: Çocuk kırık tipleri çocuk kemiğinde (Salter–Harris, Gartland, lateral kondil, radius boynu, Meyers–McKeever, Ogden, Tillaux–triplan, Delbet; Çocuk seçiliyken Bado ve Milch). Kırık tanımları değişmedi. Yayında değil, gerçek tarayıcıda denenmedi.
 - 2026-12-26: Alt ekstremite: 51 kas, lumbosakral pleksus ve 19 dal kaydı, 21 cerrahi yaklaşım; çocuk iskeleti çocuk oranlarında ve renklerinde. `claude/alt-ekstremite` dalında, yayında değil. Gerçek tarayıcı ve telefonda denenmedi.
+- 2026-12-26: Site `dryemreyelkenci.github.io` adresinde de yayımlandı (nihai adres); bu depo beta oldu. Ana sayfa ve Schatzker tip II canlı adreste gerçek tarayıcıda açıldı; internetsiz kullanım yeni adreste doğrulanmadı.
 - 2026-12-26: Kullanıcının listeden seçtiği 49 kayıt `KALDIRILAN` ile siteden kalktı (269 → 220 kayıt, metinler `veri/` içinde); seçtiği 51'den Gartland ve Gustilo–Anderson'ı geri istedi. Kaynak listesi sayfaları da kalktı, künyeler kayıt sayfalarında duruyor. Yayında. jsdom ile denendi, gerçek telefonda denenmedi.
 - 2026-12-26: Kitaplarla karşılaştırmanın 26 maddesi (kullanıcı: "Hepsini uygula") `claude/anatomi-atlasi` dalında uygulandı: 19 metin düzeltmesi, 6 yeni çocuk sınıflaması, omuz–el bileği arası 37 kas ve pleksustan bileğe sinirler, cerrahi yaklaşımlar, Çocuk bölümü (12–13 ve 6 yaş şematik iskelet, Risser). Yayında (kullanıcı: "Siteye yayımla"). Gerçek tarayıcı ve telefonda denenmedi; jsdom ile 269 kayıt, 582 tip ve 134 yapı sayfası açıldı.
 - 2026-12-26: Topliss, Ahlbäck (yeni künye E130) ve Kfuri–Schatzker tip III metni düzeltildi; Kfuri tip III 3B örnekleri A, P ve A+P oldu. Gerçek tarayıcıda denenmedi (ortamda yok); jsdom ile 263 kayıt sayfası, arama ve 3B hesap hatasız. Yayında.
