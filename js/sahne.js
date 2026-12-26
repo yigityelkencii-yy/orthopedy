@@ -268,6 +268,7 @@ function pick(ev){
 
 /* ---------- yüzey inceltme: eğri yerlerdeki uzun kenarlar köşe normallerine uyan yayla bölünür (PN üçgenleri).
    Özgün köşeler yerinde kalır; seçim ve işaret noktaları özgün ağdan (kabaG) okunur ---------- */
+/* bir kerede inceltme; yalnız .claude/denemeler/iz.js kullanır */
 function incelt(...a){ const i=inceltAdim(...a); let r; do r=i.next(); while(!r.done); return r.value; }
 function* inceltAdim(g,tur,cosA,enAz){   // ara ara durur: büyük ağ birkaç kareye bölünür
   const p0=g.attributes.position,n0=g.attributes.normal,c0=g.attributes.color, P=Array.from(p0.array), C=Array.from(c0.array), N=[]; let ix=Array.from(g.index.array), n=p0.count;

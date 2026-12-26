@@ -219,7 +219,6 @@ function splitSpine(){
 /* ---- anatomik bağlar, rotator manşet, tutunma alanları ---- */
 const LIG={};                    // side -> id -> {o:{p,bone,tag},i:{...},pts,w0,w1,th,mesh}
 const EMBED={toplam:0,icerde:0,ayrinti:[]};
-function normalsOf(mesh){ const n=mesh.geometry.attributes.normal, out=[]; for(let i=0;i<n.count;i++) out.push(V3(n.getX(i),n.getY(i),n.getZ(i)).normalize()); return out; }
 /* örneklenmiş kemik nokta bulutu: en yakın yüzey noktası + normal */
 function cloud(meshes,step){ const P=[],N=[]; meshes.filter(Boolean).forEach(m=>{ const p=m.geometry.attributes.position, n=m.geometry.attributes.normal;
     for(let i=0;i<p.count;i+=step||1){ P.push(V3(p.getX(i),p.getY(i),p.getZ(i))); N.push(V3(n.getX(i),n.getY(i),n.getZ(i)).normalize()); } }); return {P,N}; }

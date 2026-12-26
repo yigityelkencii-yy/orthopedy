@@ -1,0 +1,50 @@
+/* Kişisel notlar ve içerik durumu penceresi (bakım görünümü). */
+'use strict';
+/* ---------- kişisel notlar ---------- */
+function notKart(e){ const c=el('article','not'); c.append(el('h3','',e.title)); if(e.body) c.append(el('p','',e.body)); if(e.img){ const i=el('img'); i.src=e.img; i.alt=e.title+' görseli'; c.append(i); }
+  const s=dg('Sil',()=>{ if(!s.dataset.sure){ s.dataset.sure=1; s.textContent='Silmeyi onayla'; return; } store.del(e.id); ITEMS=ITEMS.filter(x=>x.id!==e.id); ciz_(); },'sil'); const r=el('div','satir'); r.append(dg('Düzenle',()=>{ duzenle=e.id; ciz_(); $('fTitle').focus(); }),s); c.append(r); return c; }
+function notForm(e){
+  const f=el('form','form'); let img=e?e.img||'':''; const al=(ad,x)=>{ const l=el('label','',ad); l.append(x); f.append(l); return x; };
+  const t=al('Not veya sınıflama adı',el('input')); t.type='text'; t.id='fTitle'; t.required=true; t.value=e?e.title:''; t.placeholder='ör. Garden, Neer, Schatzker'; const b=al('Tipler ve açıklama',el('textarea')); b.value=e?e.body||'':''; b.placeholder='Tip I: …\nTip II: …'; const fi=al('Görsel (isteğe bağlı)',el('input')); fi.type='file'; fi.accept='image/*';
+  const pv=el('img'); pv.alt='Seçilen görsel'; pv.hidden=!img; if(img) pv.src=img; const rm=dg('Görseli kaldır',()=>{ img=''; pv.hidden=rm.hidden=true; fi.value=''; }); rm.hidden=!img;
+  fi.onchange=()=>{ const d=fi.files[0]; if(d) shrink(d).then(u=>{ img=u; pv.src=u; pv.hidden=rm.hidden=false; }).catch(()=>{ fi.setCustomValidity('Bu görsel açılamadı. JPEG veya PNG seçin.'); fi.reportValidity(); fi.setCustomValidity(''); }); };
+  const s=dg('Kaydet',null,'ana'); s.type='submit'; const r=el('div','satir'); r.append(s,dg('Vazgeç',()=>{ duzenle=null; ciz_(); }),rm); f.append(pv,r);
+  f.onsubmit=ev=>{ ev.preventDefault(); if(!t.value.trim()) return; const o=e?{...e}:{id:'u'+Date.now()+Math.random().toString(36).slice(2,7),region:D.yapi,t:Date.now()}; o.title=t.value.trim(); o.body=b.value.trim(); o.img=img; store.put(o).then(ok=>{ if(!ok) note('Not bu cihaza kaydedilemedi: tarayıcının deposu dolu ya da kapalı. Sayfa kapanınca kaybolur.'); }); const i=ITEMS.findIndex(x=>x.id===o.id); if(i>=0) ITEMS[i]=o; else ITEMS.push(o); duzenle=null; ciz_(); }; return f; }
+function shrink(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onerror=rej; r.onload=()=>{ const im=new Image(); im.onerror=rej; im.onload=()=>{ const s=Math.min(1,1500/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*s); c.height=Math.round(im.height*s); const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',.86)); }; im.src=r.result; }; r.readAsDataURL(file); }); }
+const bak=$('bak'), msg=t=>$('bakMsg').textContent=t;
+document.querySelector('[data-is=yedek]').onclick=()=>{ menuKapat(); $('bakText').value=JSON.stringify({surum:1,kayitlar:ITEMS}); msg(ITEMS.length+' not hazır.'); bak.showModal(); };
+$('bakClose').onclick=()=>bak.close();
+$('bakCopy').onclick=()=>{ const t=$('bakText'); const el_=()=>{ t.select(); msg('Otomatik kopyalanamadı. Metin seçildi; Ctrl+C (Mac: ⌘C) ile kopyalayın.'); }; if(!navigator.clipboard) return el_(); navigator.clipboard.writeText(t.value).then(()=>msg('Yedek panoya kopyalandı. Bir metin dosyasına yapıştırıp saklayın.'),el_); };
+async function importText(x){ try{ const j=JSON.parse(x), arr=Array.isArray(j)?j:j.kayitlar; if(!Array.isArray(arr)) throw 0; let n=0; for(const o of arr){ if(!o||!RINFO[o.region]||!o.title) continue; const r={id:String(o.id||'u'+Date.now()+n),region:o.region,title:String(o.title),body:String(o.body||''),img:/^data:image\//.test(o.img||'')?String(o.img):'',t:+o.t||Date.now()+n}; await store.put(r); const i=ITEMS.findIndex(y=>y.id===r.id); if(i>=0) ITEMS[i]=r; else ITEMS.push(r); n++; } msg(n+' not içe aktarıldı.'); ciz_(); }catch(e){ msg('Bu metin geçerli bir yedek değil. “Yedeği kopyala” ile alınan metni eksiksiz yapıştırın.'); } }
+$('bakImport').onclick=()=>importText($('bakText').value); $('bakFile').onchange=e=>{ const f=e.target.files[0]; if(f) f.text().then(importText); };
+document.querySelector('[data-is=durum]').onclick=()=>{ menuKapat(); const d=$('durum'); d.innerHTML=durumHTML(); $('durumClose').onclick=()=>d.close(); d.showModal(); d.scrollTop=0; };
+
+/* İçerik durumu penceresi (bakım görünümü) */
+function durumHTML(){
+  const rows=[]; const tot={k:0,y:0,t:0,l:0,b:0};
+  REGIONS.forEach(([g,items])=>items.forEach(([k,name])=>{
+    const L=(CLS.m[k]||[]).map(i=>CLS.e[i]), rc=recsFor(k);
+    const c={k:L.filter(e=>e.kit).length,t:L.filter(e=>e.n&&!e.d).length,l:L.filter(e=>e.sec==='Liste').length,y:rc.length};
+    c.b=L.filter(e=>e.sec==='Liste'&&durumOf(e)[0]==='yalnız ad').length;
+    const meshes=(byRegion[k]||[]), soft=meshes.some(m=>m.userData.soft);
+    const kaynak=c.t+(rc.filter(r=>/bekliyor|okunmadı|belirsiz/.test(r.source_status)).length);
+    const vis=meshes.length?(soft?'şematik ağ':'kemik ağı'):'yok';
+    const eksik=[]; if(!meshes.length) eksik.push('3B nesne yok'); if(soft) eksik.push('gerçek doku ağı yok');
+    rows.push(`<tr><td>${esc(g)}</td><td>${esc(name)}</td><td>${vis}</td><td class="n">${c.k}</td><td class="n">${c.y}</td><td class="n">${c.t}</td><td class="n">${c.l} <small>(${c.b} yalnız ad)</small></td><td class="n">${kaynak}</td><td>${esc(eksik.join(', ')||'—')}</td></tr>`);
+    tot.k+=c.k; tot.y+=c.y; tot.t+=c.t; tot.l+=c.l; tot.b+=c.b;
+  }));
+  const iss=validate();
+  const uniq=a=>[...new Set(a)];
+  const allK=uniq(Object.values(CLS.m).flat()).map(i=>CLS.e[i]);
+  const kalan=allK.filter(e=>e.sec==='Liste'&&!e.lezyon).map(e=>e.t);
+  return `<h2>Atlas durumu (${esc(A.surum)})</h2>
+  <p class="acik">Sayılar bölge eşlemesine göredir; bir kayıt birden çok bölgede sayılabilir. Tekil: kitapçık ${allK.filter(e=>e.kit).length}, kaynağı doğrulanan ${allK.filter(e=>e.d).length}, kaynak doğrulaması bekleyen ${allK.filter(e=>e.n&&!e.d).length}, liste ${allK.filter(e=>e.sec==='Liste').length}, yapılandırılmış kayıt ${REC.length}. Bu oturumda kitapçık eşitlemesi: ${STAT.kitapYeni} yeni bölüm, ${STAT.kitapGuncel} güncellenen bölüm; ${STAT.gizli} mükerrer kayıt gizlendi.</p>
+  <div class="tw"><table><thead><tr><th>Grup</th><th>Bölge / yapı</th><th>3B karşılığı</th><th>Kitapçık</th><th>Yapılandırılmış (kaynaklı)</th><th>Kaynak bekleyen</th><th>Liste</th><th>Kaynak sorunu</th><th>3B eksikleri</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+  <details open><summary>Otomatik kontrol: ${iss.length?iss.length+' sorun':'sorun bulunmadı'}</summary><ul>${iss.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></details>
+  <details open><summary>İçerik bekleyen yalnız-ad kayıtları (${kalan.length})</summary><p class="acik">${esc(kalan.join(' · '))}</p></details>
+  <details><summary>Liste eşlemesi ve düzeltmeler (${LMAP.done} eşlendi)</summary><ul>${CLS.e.filter(e=>e.duzeltme).map(e=>'<li><b>'+esc(e.t)+'</b>: '+esc(e.duzeltme)+'</li>').join('')}</ul></details>
+  <details open><summary>Geliştirme kuyruğu</summary><div class="tw"><table><thead><tr><th>No</th><th>Öncelik grubu</th><th>İş</th><th>Durum</th></tr></thead><tbody>${A.kuyruk.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')}</tbody></table></div></details>
+  <details><summary>Atlas değişiklik kaydı</summary><ul>${A.degisiklik.map(([d,t])=>'<li><b>'+esc(d)+'</b> — '+esc(t)+'</li>').join('')}</ul></details>
+  ${Object.entries(A.ozel).map(([t,h])=>`<details><summary>Kitapçık: ${esc(t)}</summary><div class="zengin">${h}</div></details>`).join('')}
+  <div class="satir"><button class="dg" type="button" id="durumClose">Kapat</button></div>`;
+}

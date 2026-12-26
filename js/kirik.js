@@ -205,7 +205,7 @@ function strikeTick(now){
 }
 /* kısa sentez ses */
 let actx=null;
-function audioReady(){ if(!sound||!kirikAcik) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); }catch(e){} }
+function audioReady(){ if(!sound||!kirikAcik) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state!=='running') actx.resume(); }catch(e){} }
 function crack(){
   if(!sound||!actx) return;
   try{ const sr=actx.sampleRate, len=Math.floor(sr*.18), buf=actx.createBuffer(1,len,sr), d=buf.getChannelData(0), per=Math.floor(sr*(.014+Math.random()*.012));

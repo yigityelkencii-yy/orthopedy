@@ -107,7 +107,6 @@ const CALIS_HAVUZ=(sadeHam=>{
   }
   function noktaAday(n){ const t=tutunan(n), g=new Set([...t.bas,...t.son]); return KAS.filter(k=>!g.has(k)&&!(n.dis||[]).includes(k)&&!n.kem.some(x=>(' '+sade([yer(k,'başlangıç'),yer(k,'sonlanma'),not_(k)].join(' '))).includes(' '+x))).map(k=>({t:ad(k),k})); }
   /* çocuk: ağlar yüklendikten sonra kurulur; parmak falanksları tek tek sorulmaz */
-  const COCUK_AD=m=>m.userData.ad;
   function cocuk(){
     if(COCUK_&&cocukSay===COCUK.m.length) return COCUK_; cocukSay=COCUK.m.length; const L=COCUK_=[], g=new Set();
     COCUK.m.forEach(m=>{ const u=m.userData; if(u.side==='L'||u.tur==='kemik'||/falanks$/.test(u.kod||'')) return; const id=slug(u.ad); if(g.has(id)||!BOLGE_OF[u.k]) return; g.add(id); const o={konu:'kemik',tur:'plak',k:u.k,etiket:u.ad,cins:u.tur==='fiz'?'fiz':'epifiz',kod:u.kod,b:[BOLGE_OF[u.k]]}; L.push({...o,id:'cocuk|bul|'+id,bic:['bul']},{...o,id:'cocuk|ad|'+id,bic:['ad']}); });

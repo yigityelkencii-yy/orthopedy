@@ -97,3 +97,6 @@ body.cocuk[data-sayfa=acik]:not(.tipli) #yasEt{display:block}
 @media (min-width:960px) and (max-height:599px){:root{--dugme:44px;--cubuk:50px}#arac{left:calc(var(--ray-s) + 8px)}#hizli{top:58px}}
 /* dikey tablet: sütunlar masaüstündeki boyda */
 @media (min-width:600px) and (max-width:859px) and (min-height:700px){:root{--ray:84px}.cubuk :is(button,a),[data-sayfa=acik] .cubuk button{font-size:13px}#hizli b{font-size:12px}#ipucu{font-size:14px;max-width:250px}}
+
+/* iPhone, yazısı 16 pikselden küçük kutuya dokununca sayfayı büyütür */
+@media (pointer:coarse){.form input[type=text],.form textarea,dialog textarea,input.suz,.krs-t select,select.krs-s,#har select{font-size:16px}}

@@ -69,13 +69,13 @@ const store = (()=>{
   });
   return {
     async all(){await open; if(!db) return [...mem.values()]; return (await tx('readonly',s=>s.getAll()))||[]},
-    async put(o){await open; mem.set(o.id,o); await tx('readwrite',s=>s.put(o))},
+    /* true: tarayıcıya yazıldı. Depo doluysa ya da kapalıysa false; not o zaman yalnız sayfa açıkken durur */
+    async put(o){await open; mem.set(o.id,o); return (await tx('readwrite',s=>s.put(o)))!=null},
     async del(id){await open; mem.delete(id); await tx('readwrite',s=>s.delete(id))},
     persistent(){return !!db}
   };
 })();
 let depoHazir=false, ITEMS=[];   // user entries {id, region, title, body, img, t}
-const entriesFor = k => [...(CLS.m[k]||[]).map(i=>({title:CLS.e[i].t,sec:CLS.e[i].sec,html:CLS.e[i].html,fixed:true,n:CLS.e[i].n,id:'g'+i})), ...ITEMS.filter(e=>e.region===k).sort((a,b)=>a.t-b.t)];
 
 const A=window.ATLAS;
 const norm=s=>String(s||'').toLocaleLowerCase('tr').replace(/[^a-zçğıöşü0-9]/g,'');
@@ -228,7 +228,6 @@ function relEnt(e,k){ const o=(A.iliski_e||{})[e.title]; return o&&o[k]||'dogrud
 const unitOf=id=>{ const a=anc(id); const top=a.find(x=>SID[x]&&SID[x].katman==='kompleks'); if(!top) return id; const chain=[id,...a]; const i=chain.indexOf(top); return chain[Math.max(0,i-1)]; };
 function softRecs(k){ const fam=new Set([k,...anc(k),...desc(k)]); return REC.filter(r=>r.structure_ids.some(x=>fam.has(x))); }
 function recsFor2(k){ return SID[k]?softRecs(k):REC.filter(r=>r.structure_ids.includes(k)||(r.related_regions||[]).includes(k)); }
-function groupOf(k){ return Object.keys(A.grup||{}).find(g=>A.grup[g].kemik.includes(k)||(SID[k]&&SID[k].grup===A.grup[g].yumusak)); }
 
 /* ---- otomatik kontrol ---- */
 function validate(){

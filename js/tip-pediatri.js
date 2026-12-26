@@ -10,7 +10,6 @@
 
   /* ---------- Salter–Harris: distal tibia örneği ---------- */
   const FT=[-77,80.5,60], FTU=[-77,81.6,60], sh=(f,x)=>({odak:[-77,84,62],yon:[-.12,.12,1],cap:62,gizle:[...AYK,'fibula','malleol/1'],...x,kur:o=>f(o.kemik('tibia').fiz(FT,Y,1.2),o)});
-  const eFiz=(o,p)=>o.etiket('Büyüme plağı',p||[-55,80.5,72],'tibia','epi');
   T['Salter Harris']={not:'Örnek kemik distal tibiadır; aynı beş örüntü bütün uzun kemik fizlerinde kullanılır. '+NOT,tip:{
     I:sh((K,o)=>{ K.kes('ana',FTU,Y,'meta','epi',E).oynat('epi',{t:[2.6,-3,0]}); o.etiket('Yalnız fiz boyunca',[-90,79,78],'tibia','epi'); }),
     II:sh((K,o)=>{ K.kes('ana',FTU,Y,'meta','epi',E).kes('meta',[-87,81.6,60],[-.89,-.456,0],'th','meta',E); const h={t:[-4.4,-1.2,0],eks:Z,aci:-3,mer:[-98,81,60]}; K.oynat('epi',h).oynat('th',h); o.etiket('Thurston–Holland parçası',[-94,90,74],'tibia','th'); o.etiket('Fiz',[-58,79,74],'tibia','epi'); }),
