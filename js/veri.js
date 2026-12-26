@@ -194,7 +194,7 @@ function validate(){
       (t.source_ids||[]).forEach(s=>{ if(!A.kaynaklar[s]) issues.push(r.id+'/'+t.code+': tanımsız kaynak '+s); });
       if(t.scene&&t.scene.structure&&!SID[t.scene.structure]) issues.push(r.id+'/'+t.code+': sahne yapısı tanımsız'); });
   });
-  Object.entries(A.kaynaklar).forEach(([id,S])=>{ if(!S.url&&!S.doi&&!S.pmid) issues.push(id+': bağlantı/DOI/PMID yok'); if(!S.erisim) issues.push(id+': erişim düzeyi yok'); });
+  Object.entries(A.kaynaklar).forEach(([id,S])=>{ if(!S.url&&!S.doi&&!S.pmid&&S.isbn===undefined) issues.push(id+': bağlantı/DOI/PMID yok'); if(!S.erisim) issues.push(id+': erişim düzeyi yok'); });
   Object.entries(CLS.m).forEach(([k,a])=>{ if(!RINFO[k]) issues.push('Bölge eşlemesi tanımsız: '+k); a.forEach(i=>{ if(!CLS.e[i]) issues.push(k+': geçersiz kayıt indeksi '+i); }); });
   Object.entries(A.kitap_bag).forEach(([k,ts])=>ts.forEach(t=>{ if(!(idxByTitle[norm(t)]||[]).length) issues.push('Kitapçık bağlantısı bulunamadı: '+t); }));
   LMAP.unresolved.forEach(x=>issues.push('Liste eşlemesi çözülemedi: '+x));
