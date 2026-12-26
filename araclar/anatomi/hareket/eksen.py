@@ -39,6 +39,53 @@ for i,s in enumerate('RL'):
         bs=np.arange(-42,22,3.); v=[fn(b) for b in bs]; j=[j for j in range(len(bs)-1) if v[j]>0>=v[j+1] or v[j]<=0<v[j+1]]; j=min(j,key=lambda j:abs(bs[j]-(be[-1]))) ; be.append(brentq(fn,bs[j],bs[j+1],xtol=.05))
     o.update(p0=r3(p0),p1=r3(p1),be=[round(float(b),1) for b in be])
 O['diz']=dict(ky=[KY['t'],KY['y']],ir=[IR['t'],IR['y']])
+dik=lambda v,d:yon(np.zeros(3),v-d*(v@d)); bir=lambda v:v/np.linalg.norm(v)
+def ek(k,s,bas): return [m for m in K if m['k']==k and m['s']==s and m['l'].startswith(bas)][0]['P']
+def uzun(p,asagi):
+    c=p.mean(0); w,v=np.linalg.eigh(np.cov((p-c).T)); d=v[:,2]; return c,(d if d@asagi>0 else -d)
+def enli(p,c,d,hangi): # uca yakın kesitin geniş yönü
+    t=(p-c)@d; z=p[t>t.max()-4] if hangi>0 else p[t<t.min()+4]; z=z-np.outer((z-c)@d,d); z=z-z.mean(0); return np.linalg.eigh(np.cov(z.T))[1][:,2]
+def bas_mer(p,d,a): # distal ucun eğrilik merkezi, eksene dik düzlemde
+    t=p@d; q=p[t>t.max()-6]; w=np.cross(a,d); m=np.median(q@a); q=q[np.abs(q@a-m)<np.ptp(q@a)*.36]; Q=np.c_[q@d,q@w]
+    for _ in range(8): x,y,r,e=cem(Q); r_=min(r,9); Q=Q[e<max(np.median(e)*2.5,.35)] if len(Q)>12 else Q
+    r=min(r,8.); x=max(x,t.max()-9.) if r>7.9 else x; return d*x+w*y+a*m
+PRM=['Baş','İşaret','Orta','Yüzük','Serçe']
+for s in 'RL':
+    X=-1 if s=='R' else 1; o=O[s]; lat=np.array([X,0,0.])
+    # klavikula ve skapula: SK eklem (klavikulanın iç ucu), AK eklem, skapula düzleminin normali
+    kl=V('klavikula',s); ic=kl[np.abs(kl[:,0])<np.abs(kl[:,0]).min()+6].mean(0); sk=V('skapula',s); ak=kl[np.abs(kl[:,0])>np.abs(kl[:,0]).max()-5].mean(0); n=np.linalg.eigh(np.cov((sk-sk.mean(0)).T))[1][:,0]; n=n if n[2]>0 else -n
+    o['sk']=r3(ic); o['ak']=r3(ak); o['skn']=r3(n); o['skm']=r3(sk.mean(0)); o['humd']=r3(yon(np.array(o['gh']),np.array(o['dirsek']['c'])))
+    # önkolun dinlenme rotasyonu: ulna başı → distal radius çizgisi ile dirsek ekseni arasındaki açı
+    fd=np.array(o['onkol']['d']); ub=np.array(o['onkol']['u']); r=dik(V('distal-radius',s).mean(0)-ub,fd); e=dik(np.array(o['dirsek']['d'])*X,fd); o['onkol']['sup']=round(float(np.degrees(np.arctan2(np.cross(r,e)@fd*(1 if s=='R' else -1),r@e))),1)
+    # el bileği: radyokarpal merkez (skafoid ve lunatumun proksimal yüzü), kapitat başı
+    rad=V('distal-radius',s); pr=np.vstack([ek('skafoid',s,'Skafoid'),ek('karpal',s,'Lunat')]); q=yakin(pr,rad,4); rc,rr,re_,_=kure_r(q); kp=ek('karpal',s,'Kapitat'); q=yakin(kp,pr,4); kb,kr,ke,_=kure_r(q); ra=dik(rad.mean(0)-ub,fd)
+    vol=np.cross(ra,fd); vol=vol if vol[2]>0 else -vol; o['bilek']=dict(rc=r3(rc),kb=r3(kb),r=r3(ra),v=r3(vol),d=r3(fd)); print(s,'radyokarpal r%.1f e%.2f kapitat r%.1f e%.2f'%(rr,re_,kr,ke),'sup',o['onkol']['sup'])
+    o['parmak']={}
+    for i,ad in enumerate(PRM,1):
+        mk=ek('metakarp',s,f'{i}.'); F=[m for m in K if m['k']=='el-falanks' and m['s']==s and m['l'].startswith(ad)]; ke=[mk]+[[m['P'] for m in F if f' {b} ' in m['l']][0] for b in (['proksimal','distal'] if i==1 else ['proksimal','orta','distal'])]; U=[uzun(p,fd) for p in ke]; o['parmak'][i]=[]
+        for j in range(1,len(ke)):
+            d0,d1=U[j-1][1],U[j][1]; a=enli(ke[j-1],*U[j-1],1) if j>1 else enli(ke[1],*U[1],1); 
+            if i==1 or j==1: a=enli(ke[-2],*U[-2],1)
+            a=dik(a,d0); 
+            if i>1: a=bir(a*(1 if a@lat>0 else -1)+.7*dik(lat,d0)); a=dik(a,d0)
+            v=np.cross(a,d1); hed=np.array([-X*.7,0,.6]) if i==1 else np.array([0,0,1.]); a=a if v@hed>0 else -a
+            c=bas_mer(ke[j-1],d0,a); sg=np.degrees(np.arctan2(np.cross(d0,d1)@a,d0@d1)); o['parmak'][i].append(dict(c=r3(c),a=r3(a),d=r3(d0),sifir=round(float(sg),1)))
+        if i==1: tz=ek('karpal',s,'Trapezium'); q=yakin(mk,tz,4); a=np.array(o['parmak'][1][0]['a']); d0=U[0][1]; ab=dik(np.cross(d0,a),d0); hz=np.cross(ab,d0); ab=ab if hz[2]>0 else -ab; o['kmk']=dict(c=r3((q.mean(0)+yakin(tz,mk,4).mean(0))/2),f=r3(dik(a,d0)),ab=r3(ab),d=r3(d0))
+        if i==5: hm=ek('karpal',s,'Hamat'); q=yakin(mk,hm,4); o['kmk5']=dict(c=r3(q.mean(0)),f=o['parmak'][5][0]['a'],d=r3(U[0][1]))
+    # ayak bileği: malleol uçları ve talus kubbesinden (Miller s. 137); subtalar: 42° yukarı, 16° içe (Miller s. 137)
+    ti=np.vstack([V('distal-tibia',s),V('malleol',s)]); t=V('talus',s); q=yakin(t,ti,4); q=q[q[:,1]>t[:,1].min()+12]; c,d,e,r=eks_fit(q,q.mean(0)-[0,18,0],[1,0,.1*-X]); mm,lm=[V('malleol',s,x) for x in ('Medial malleol','Lateral malleol')]; mu,lu=mm[mm[:,1].argmin()],lm[lm[:,1].argmin()]; d2=yon(mu,lu)*X; print('  ayak bileği uyum ekseni',np.round(d,2),'malleol',np.round(d2,2),'r%.1f e%.2f'%(r,e),np.round(c,1))
+    dd=bir(d+d2); o['abilek']=dict(c=r3(np.array([(mu+lu)[0]/2,c[1]+(((mu+lu)[0]/2-c[0])*dd[1]/dd[0]),c[2]+(((mu+lu)[0]/2-c[0])*dd[2]/dd[0])])),d=r3(dd))
+    a42,a16=np.radians(42),np.radians(16); o['subtalar']=dict(c=r3(np.array([t[:,0].mean(),kalk[:,1].max()-4 if (kalk:=V('kalkaneus',s)) is not None else 0,t[:,2].mean()])),d=r3([-X*np.cos(a42)*np.sin(a16),np.sin(a42),np.cos(a42)*np.cos(a16)]))
+    o['ayakp']={}
+    for i in range(1,6):
+        mt=ek('metatars',s,f'{i}.'); F=[m for m in K if m['k']=='ayak-falanks' and m['s']==s and m['l'].startswith(f'{i}.')]; ke=[mt]+[[m['P'] for m in F if f' {b} ' in m['l']][0] for b in (['proksimal','distal'] if i==1 else ['proksimal','orta','distal'])]; on=np.array([0,-.2,1.]); U=[uzun(p,on) for p in ke]; o['ayakp'][i]=[]
+        for j in range(1,len(ke)):
+            d0=U[j-1][1] if j>1 else U[0][1]; a=dik(np.array([1.,0,0]),dik(np.array([d0[0],0,d0[2]]),np.array([0,1.,0]))); a=a if np.cross(a,[0,0,1.])[1]<0 else -a; c=ke[j][np.argsort((ke[j]-U[j][0])@U[j][1])[:14]].mean(0) if j>1 else (lambda p:p[np.argsort(-(p@U[0][1]))[:40]].mean(0)-U[0][1]*5)(ke[0]); o['ayakp'][i].append(dict(c=r3(c),a=r3(a),d=r3(U[j][1])))
+# omurga: komşu gövdelerin arasındaki disk merkezleri; C1–C2 dens, oksiput–C1 kondil
+SI=['L5','L4','L3','L2','L1']+['T%d'%i for i in range(12,0,-1)]+['C%d'%i for i in range(7,0,-1)]; dsk=[m['P'].mean(0) for m in K if m['k']=='_disk']; dsk.sort(key=lambda p:p[1]); print('disk',len(dsk)); om=O['omurga']={}
+for v,p in zip(SI,dsk): om['V'+v]=r3([0,p[1],p[2]])
+c1=[m for m in K if m['s']=='VC1'][0]['P']; c2=[m for m in K if m['s']=='VC2'][0]['P']; dn=c2[c2[:,1]>c2[:,1].max()-10].mean(0); om['VC1']=r3([0,dn[1]-4,dn[2]]); om['kafa']=r3([0,c1[:,1].max()+22,c1[:,2].mean()+4]); print(om)
 json.dump(O,open('/tmp/eksen.json','w'),indent=1)
-open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../veri/eklem-eksen.js'),'w').write('/* Üretilmiş dosya: araclar/anatomi/hareket/eksen.py. Eklem merkezleri ve eksenleri (mm), kemik ağlarından ölçülür. */\nwindow.EKLEM_EKSEN='+json.dumps(O,separators=(',',':'))+';\n')
-print(json.dumps(O,indent=None))
+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../veri/eklem-eksen.js'),'w').write('/* Üretilmiş dosya: araclar/anatomi/hareket/eksen.py. Eklem merkezleri ve eksenleri (mm), kemik ağlarından ölçülür. */\nwindow.EKLEM_EKSEN='+json.dumps(O,separators=(',',':'),ensure_ascii=False)+';\n')
+for k in ('sk','ak','skn','bilek','kmk','kmk5','abilek','subtalar'): print(k,O['R'][k],O['L'][k])
+for i in range(1,6): print(i,[(x['c'],x['a'],x['sifir']) for x in O['R']['parmak'][i]],'\n   L',[(x['c'],x['a'],x['sifir']) for x in O['L']['parmak'][i]]); print('  ayak',[(x['c'],x['a']) for x in O['R']['ayakp'][i]])
