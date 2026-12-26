@@ -28,6 +28,7 @@ function tkKayma(ms,ad){ const k=l=>{ let a=1e9,b=-1e9; l.forEach(m=>{ const x=m
 /* kapalı ağda yüz alanı vektörlerinin toplamı sıfırdır; kalan, kapanmamış alandır (m²) */
 function acikAlan(t){ let X=0,Y=0,Z=0; for(let i=0;i<t.length;i+=3){ const a=t[i],b=t[i+1],c=t[i+2], p=b[0]-a[0],q=b[1]-a[1],r=b[2]-a[2],x=c[0]-a[0],y=c[1]-a[1],z=c[2]-a[2]; X+=q*z-r*y; Y+=r*x-p*z; Z+=p*y-q*x; } return Math.hypot(X,Y,Z)/2; }
 
+const TK_ONBELLEK=9e5;
 class TKemik{
   constructor(ad,taraf){
     this.ad=ad; this.ms=tkAglar(ad,taraf); this.sol=taraf==='L'; this.kay=this.sol?tkKayma(this.ms,ad):0; this.hareket={}; this.n=0;
@@ -88,9 +89,10 @@ class TKemik{
       if(t.length) y.push({ad:hedef,t,sinir:[...K.sinir,{dis:ic[0].sinir.slice(-duz.length).map(q=>q[1]>0?q[0]:(x,y,z)=>-q[0](x,y,z))}]}); ic.forEach(p=>y.push({ad:yeni,t:p.t,sinir:p.sinir})); });
     this.par=y; return this;
   }
-  /* birden çok tipte ortak olan hazırlık kesimleri (protez yatağı, pencere) taraf başına bir kez hesaplanır */
+  /* birden çok tipte ortak olan hazırlık kesimleri (protez yatağı, pencere) taraf başına bir kez hesaplanır; yalnız son kullanılanlar tutulur (TK_ONBELLEK köşe), yoksa protez kayıtları gezilince bellek yüzlerce MB büyür */
   hazir(ad,fn){ const g=TKemik.onbellek=TKemik.onbellek||new Map(), k=this.ad+this.sol+(this.iz||'')+'|'+ad, kop=l=>l.map(p=>({...p,sinir:p.sinir.slice()})); this.iz=(this.iz||'')+'|'+ad; let h=g.get(k);
-    if(h){ this.ham=h.ham; this.par=kop(h.par); this.n=h.n; this.turler={...h.turler}; return this; } fn(); g.set(k,{ham:this.ham,par:kop(this.par),n:this.n,turler:{...this.turler}}); return this; }
+    if(h){ g.delete(k); g.set(k,h); this.ham=h.ham; this.par=kop(h.par); this.n=h.n; this.turler={...h.turler}; return this; } fn(); g.set(k,{ham:this.ham,par:kop(this.par),n:this.n,turler:{...this.turler}});
+    let t=0; [...g.keys()].reverse().forEach(x=>{ const q=g.get(x); t+=q.ham.length+q.par.reduce((s,p)=>s+p.t.length,0); if(t>TK_ONBELLEK&&x!==k) g.delete(x); }); return this; }
   /* parçayı implant malzemesiyle göster: 'metal' ya da 'poli' (js/tip-protez.js) */
   malzeme(ad,tur){ (this.turler=this.turler||{})[ad]=tur; return this; }
   /* spiral hat: kemik, eksen noktası P'nin çevresinde mm başına k radyan burulur, fn içindeki düz kesimler yapılır, sonra burulma geri alınır.
