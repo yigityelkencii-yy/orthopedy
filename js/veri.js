@@ -163,7 +163,57 @@ const KALDIRILAN=new Set([
   'AO Spine subaksiyel servikal sınıflama (faset ve modifikatörlerle)',
   'AO Spine–DGOU osteoporotik kırık (OF) sınıflaması',
   'AO Spine torakolomber yaralanma sınıflaması (2013) ve TL AOSIS',
-  'AO Magerl torakolomber sınıflaması (1994, tarihsel)'
+  'AO Magerl torakolomber sınıflaması (1994, tarihsel)',
+  /* kullanıcının listeden seçtikleri, 26 Aralık 2026 (49 kayıt). Kaynak listeleri dizinden kalkar; künyeler KAYNAK ile kayıt sayfalarında görünmeye devam eder */
+  'Goss süperior omuz süspansuar kompleksi (SSSC) – çift yaralanma / yüzen omuz',
+  'Miller',
+  'Modifiye Neer Craig distal klavikula kırıkları',
+  'Patte modifikasyonları ve yeni kanıtlar',
+  'Robinson güvenilirlik notu',
+  'Yeni distal klavikula önerisi',
+  'Boileau proksimal humerus kırık sekelleri',
+  'UCS – Birleşik periprostetik kırık sınıflaması',
+  'Neer–Horwitz pediatrik proksimal humerus fizis kırıkları',
+  'Koronoid için güncel yayın izleme notu',
+  'O’Driscoll: güvenilirlik ve klinik kanıt',
+  'Biyani distal ulna kırıkları (distal radius kırığına eşlik eden)',
+  'Frykman: güvenilirlik ve kaynak sınırı',
+  'Geissler artroskopik interkarpal bağ derecelendirmesi',
+  'Hauck ulnar stiloid kaynamaması',
+  'IDEAL distal radius sınıflaması',
+  'Watson SLAC ve SNAC el bileği',
+  'Ranawat nörolojik sınıflaması (romatoid servikal omurga)',
+  'ARCO 2019 revize femur başı osteonekrozu evrelemesi',
+  'ARCO 2021 erken evre osteonekroz sınıflaması',
+  'JIC 2001 revizyonu: femur başı osteonekrozunda yerleşim tipleri',
+  'Aitken proksimal femoral fokal eksiklik sınıflaması',
+  'Billing: güvenilirlik ve sürüm kontrolü',
+  'Calcar femorale: güvenilirlik ve kanıt sınırı',
+  'Catterall güvenilirlik ve tamamlanma sınırı',
+  'Herring güvenilirliği ve modifikasyon kontrolü',
+  'Loder: tanısal doğruluk ve mekanik stabilite sınırı',
+  'Mose: prognostik kanıt ve kayıt standardı',
+  'Salter Thompson güvenilirlik ve kaynak sınırları',
+  'Salter Thompson Perthes sınıflaması',
+  'Southwick: eşik sürümleri ve güvenilirlik',
+  'Stulberg güvenilirlik ve güncel izlem',
+  'Waldenström klinik kullanım ve güvenilirlik',
+  'Waldenström ve Joseph modifiye Perthes evrelemesi',
+  'MESS – Mangled Extremity Severity Score',
+  'Letts–Vincent pediatrik yüzen diz sınıflaması',
+  'DiGioia Rubash ve Chen distal femur kırıkları',
+  'Neer distal femur için tarihsel sınıflama',
+  'Ottawa diz kuralı',
+  'Kfuri–Schatzker revize tibia plato sınıflaması (2018)',
+  'Saupe bipartit patella sınıflaması',
+  'Thaunat ramp lezyonu sınıflaması',
+  'AITFL avulsiyon kırığı tipleri (Park; modifiye Wagstaffe)',
+  'Lauge Hansen',
+  'Berndt–Harty talus osteokondral lezyonları',
+  'Essex–Lopresti kalkaneus kırıkları',
+  'Eklenen sınıflamalar: kaynaklar (E numaraları)',
+  'Kaynaklar (K numaraları)',
+  'Sık karıştırılan isimler'
 ].map(norm));
 Object.keys(CLS.m).forEach(k=>{ CLS.m[k]=CLS.m[k].filter(i=>!KALDIRILAN.has(norm(CLS.e[i].t))); });
 for(let i=REC.length;i--;) if(KALDIRILAN.has(norm(REC[i].name_tr))) REC.splice(i,1);
@@ -287,7 +337,7 @@ const yapiSayisi=k=>yapiKayitlari(k,true).filter(g=>g.t!=='komsu').reduce((n,g)=
 function komsuYapilar(k){ if(SID[k]) return []; const s=new Set(); recsFor2(k).filter(r=>relRec(r,k)==='komsu').forEach(r=>r.structure_ids.forEach(x=>{ if(SID[x]&&SID[x].katman!=='kompleks') s.add(x); }));
   A.yapilar.forEach(x=>{ if(x.anatomi&&x.anatomi.kemikler.includes(k)) s.add(x.id); }); return [...s]; }
 /* çocuk bölümü: yalnız çocukta duran ve iki bölümde de duran kayıtlar. YAS: hangi iskelet açık */
-let YAS='eriskin'; const COCUK_ID={yalniz:new Set([...KAYIT.filter(o=>o.cls&&o.cls.sec==='Pediatri').map(o=>o.id),...A.cocuk.yalniz,...A.cocuk.yalniz_rec.map(r=>KAYIT_REC[r].id)]),iki:new Set(A.cocuk.iki)};
+let YAS='eriskin'; const COCUK_ID={yalniz:new Set([...KAYIT.filter(o=>o.cls&&o.cls.sec==='Pediatri').map(o=>o.id),...A.cocuk.yalniz,...A.cocuk.yalniz_rec.filter(r=>KAYIT_REC[r]).map(r=>KAYIT_REC[r].id)]),iki:new Set(A.cocuk.iki)};
 const yasUygun=o=>YAS==='cocuk'?COCUK_ID.yalniz.has(o.id)||COCUK_ID.iki.has(o.id):!COCUK_ID.yalniz.has(o.id);
 BOLGELER.forEach(b=>Object.defineProperty(b,'sayi',{get:()=>KAYIT.filter(o=>o.bolgeler.includes(b.id)&&yasUygun(o)).length}));
 
