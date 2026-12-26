@@ -1,0 +1,17 @@
+/* Anatomi çalışması (js/calis.js); ortak görünüş css/atlas.css .sn */
+#menu>a{display:block;padding:10px 12px;border-radius:7px;font-weight:550;color:inherit;text-decoration:none}#menu>a:hover{background:var(--yuzey)}
+.cl-sek{align-self:flex-start;margin-bottom:14px}.cl-sek a{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:6px;color:var(--soluk);text-decoration:none}.cl-sek a:hover{color:var(--yazi)}.cl-sek a[aria-current]{background:var(--kagit);color:var(--mor-koyu);box-shadow:0 1px 2px rgb(18 48 47/.18)}
+.cl-cok{gap:3px}
+.cl-b span{flex:1;min-width:0}.cl-ilr{display:block;position:relative;height:4px;margin-top:7px;border-radius:2px;background:var(--cizgi);overflow:hidden}.cl-b .cl-ilr i{position:absolute;inset:0 auto 0 0;height:auto;margin:0;border:0;border-radius:2px;background:#b9a6e6}.cl-b .cl-ilr i+i{background:var(--yesil)}.cl-b [aria-pressed=true] .cl-ilr i::after{content:none}.cl-b [aria-pressed=true] .cl-ilr{background:#fff}
+.cl-son{margin:18px 0 20px}.cl-son .dg{margin-top:10px;border-color:var(--cizgi);color:var(--soluk)}
+.cl .sn-q .im{white-space:normal}.cl>.ozel{margin:0 0 14px}.cl .sn-r .acik{margin-top:8px}.cl-kart{padding-top:4px}.cl-kart h2{outline:0}.cl-renk{margin:2px 0 8px}.cl-renk:empty,.cl .acik:empty{display:none}
+.cl-git{margin:0 0 12px}
+#calisBtn{position:absolute;right:20px;top:62px;z-index:3;display:none;align-items:center;min-height:42px;padding:0 18px;border-radius:9px;background:var(--mor);color:#fff;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 4px 14px rgb(4 30 30/.3)}#calisBtn:hover{background:var(--mor-koyu)}
+[data-sayfa=kapali] #calisBtn{display:inline-flex}
+body.calis-soru #yasSec,body.calis-soru #katBtn{display:none!important}
+@media (max-width:559px),(max-width:859px) and (min-height:521px){
+  #calisBtn{right:12px;top:58px;min-height:44px;padding:0 14px;font-size:14px}
+  .cl-sek a,.cl .sec button{min-height:44px}
+  body.calis-bul #sayfa:not([data-boy=tam]){height:34%}body.calis-bul #tut{visibility:hidden}body.calis-bul #fxnote{bottom:calc(34% + 8px)!important}body.calis-bul #snPerde{inset:0 0 34% 0}
+  .cl-bul h1{font-size:21px}.cl-bul .sn-q{margin-bottom:6px}
+}

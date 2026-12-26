@@ -24,6 +24,7 @@
 <link rel="apple-touch-icon" href="simge/iskelet-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="Kırık İskeleti">
 <link rel="stylesheet" href="css/atlas.css">
+<link rel="stylesheet" href="css/calis.css">
 <link rel="preload" href="veri/iskelet.json" as="fetch" crossorigin fetchpriority="low">
 </head>
 <body>
@@ -38,9 +39,11 @@
   </div>
   <nav id="ustNav" aria-label="Genel">
     <a href="#/dizin" class="ub">Dizin</a>
-    <a href="#/sinav" class="ub">Sınav</a>
+    <a href="#/calis" class="ub">Çalış</a>
     <button class="ub" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Menü</button>
     <div id="menu" hidden>
+      <a href="#/calis">Anatomi çalış</a>
+      <a href="#/sinav">Sınıflama sınavı</a>
       <button type="button" data-is="durum">İçerik durumu ve iş kuyruğu</button>
       <button type="button" data-is="yedek">Notları yedekle veya aktar</button>
       <label class="anah"><input type="checkbox" id="kirikAc" checked><span>Tıklanan kemikte kırık canlandırması</span></label>
@@ -126,6 +129,9 @@
 <script src="js/cocuk.js"></script>
 <script src="js/cocuk-tip.js"></script>
 <script src="js/kip.js"></script>
+<script src="js/calis-nokta.js"></script>
+<script src="js/calis-havuz.js"></script>
+<script src="js/calis.js"></script>
 <script src="js/cevrimdisi.js"></script>
 </body>
 </html>
