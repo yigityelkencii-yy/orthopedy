@@ -57,4 +57,4 @@ function cocukCiz(){
   govde.append(bolum('Kemikleşme merkezleri: belirme ve kapanma')); A.cocuk.yas.forEach(([ad,r])=>{ const d=el('details','yum'), s=el('summary','bl'); s.append(ad,el('i','',r.length)); const w=el('div','tw zengin'), t=el('table'), h=el('tr'); ['Merkez','Belirme','Kapanma'].forEach(x=>h.append(el('th','',x))); const th=el('thead'); th.append(h); const tb=el('tbody'); r.forEach(q=>{ const tr=el('tr'); q.forEach(x=>tr.append(el('td','',x))); tb.append(tr); }); t.append(th,tb); w.append(t); d.append(s,w); govde.append(d); });
   govde.append(el('p','acik',A.cocuk.yas_kaynak)); }
 EK.sayfa.cocuk={baslik:'Çocuk bölümü',duzen:'acik',ciz:cocukCiz,ac(){ ['kas','sinir','tendon','bag','menisk','deltoid'].forEach(x=>LAY[x]=false); applyLayers(); if(D.ek[0]==='risser') pelvisOdak(); else setView('on'); },kapat(){}};
-window.yasDurumu=yasDurum; if(location.hash.startsWith('#/cocuk')) uygula(); else yasDurum();
+window.yasDurumu=yasDurum; if(location.hash.startsWith('#/cocuk')){ note(''); uygula(); } else yasDurum();   // ilk yönlendirme bu sayfayı tanımıyordu: uyarısı silinir
