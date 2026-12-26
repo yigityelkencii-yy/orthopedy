@@ -135,7 +135,8 @@ function bosAlan(){
   else if((dar()||alcak())&&document.body.dataset.sayfa==='kapali') h=Math.max(120,$('arac').offsetTop-4); // ana sayfada çubuk ve bölge şeridi altta yer kaplar
   return {x,y,w,h};
 }
-const dar=()=>innerWidth<560||innerWidth<860&&innerHeight>520;   // css/atlas.css telefon koşulu; yatay telefon masaüstü düzenini kullanır
+/* telefon düzeni mi (css/atlas.css telefon koşulu; yatay telefon masaüstü düzenini kullanır). Yalnız boyut değişince ölçülür: her karede okunursa tarayıcı sayfayı yeniden dizer */
+let darMi; const dar=()=>darMi, darOlc=()=>{ darMi=innerWidth<560||innerWidth<860&&innerHeight>520; }; darOlc(); addEventListener('resize',darOlc,true);
 const alcak=()=>!dar()&&innerHeight<600;   // alçak geniş ekran: ana sayfada etiketler sığmaz, bölgeler telefondaki gibi altta şerittir
 function resize(anlik){
   const r=sahneEl.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height);
