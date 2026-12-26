@@ -466,7 +466,8 @@ const yukleJS=u=>new Promise((ok,hata)=>{ const s=document.createElement('script
 const nefes=()=>new Promise(r=>setTimeout(r,0));
 /* sıkıştırılmış iskelet; açılamazsa (ör. sayfa dosyadan açıldı) kaynağı. Kaynağın yolu bilerek parçalı: sw.js onu da önbelleğe almasın */
 const iskeletAl=()=>(location.protocol==='file:'?Promise.reject():fetch('veri/iskelet.json')).then(r=>{ if(!r.ok) throw new Error('iskelet '+r.status); return r.arrayBuffer(); }).then(iskeletAc).catch(()=>{ const k='veri/'+'iskelet'; return Promise.all([yukleJS(k+'.js'),yukleJS(k+'-golge.js').catch(()=>{})]).then(()=>{ const r={D:window.ISKELET,ao:window.ISKELET_GOLGE}; window.ISKELET=window.ISKELET_GOLGE=null; return r; }); });
-const kurAdim=async(l,ara)=>{ for(const [a,f] of l){ try{ f(); }catch(e){ console.error(a+' kurulamadı',e); } await (ara?ara():nefes()); } };
+/* kurulum adımları: her adımdan sonra tarayıcıya sıra verilir. Adım üreteçse (function*) her yield bir duraktır; duraklar 24 ms'lik iş biriktirir */
+const kurAdim=async(l,ara)=>{ const dur=()=>ara?ara():nefes(); let t=performance.now(); for(const [a,f] of l){ try{ const g=f(); if(g&&g.next) while(!g.next().done) if(performance.now()-t>24){ await dur(); t=performance.now(); } }catch(e){ console.error(a+' kurulamadı',e); } await dur(); t=performance.now(); } };
 /* bağ ve kaslar ana sayfada görünmez: iskelet belirdikten sonra kurulur. Bu sırada başka sayfa açılırsa ara verilmeden bitirilir, sahne sonra eşlenir */
 async function yumusakKur(l){
   const ara=()=>new Promise(r=>setTimeout(r,hazirMi?60:0)); while(hazirMi&&!document.body.classList.contains('hazir')) await ara();

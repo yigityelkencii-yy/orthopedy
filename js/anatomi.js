@@ -111,57 +111,57 @@ function omuzCerceve(S,H){
   const sv=vertsOf(S), hv=vertsOf(H), hT=Math.max(...hv.map(v=>v.y)), HC=cen(hv.filter(v=>v.y>hT-.03)), x=V3(Math.sign(HC.x-cen(sv).x),0,0), y=UP.clone(), z=V3(0,0,1);
   const r=Math.min(...sv.map(v=>v.distanceTo(HC))), GL=cen(sv.filter(v=>v.distanceTo(HC)<r+.008)); return {x,y,z,GL,HC,n:(a,b,d)=>V3(GL.x+x.x*a/1000,GL.y+b/1000,GL.z+d/1000)};
 }
-function omuzTemel(s){
+function* omuzTemel(s){
   const S=meshOf('skapula',s), H=meshOf('proksimal-humerus',s), HS=meshOf('humerus-saft',s), C=meshOf('klavikula',s); if(!S||!H||!C) return;
   const O=omuzCerceve(S,H), {n,HC,GL}=O; SHOULDER[s]={HC,GL,LAT:O.x,ANT:O.z,O};
   const aS=yuzeyArama([S]), aC=yuzeyArama([C]), aH=yuzeyArama([S,H,HS]), aSC=yuzeyArama([S,C]), sk=(...q)=>yapis(aS,n(...q)), kl=(...q)=>yapis(aC,n(...q));
   // biseps uzun başı: supraglenoid tüberkül → humerus başının önü-üstü → iki tüberkül arasındaki oluk
   oturBag(s,'omz-biseps-uzun',[sk(-13,3,3),n(-4,9,6),n(6,13,12),n(15,10.5,20),n(20.5,4,25.5),n(23,-4,26.5),n(24,-14,26),n(25,-24,23.5),n(27,-34,21.5),n(29,-48,20.5),n(31,-64,19.5)],
-    {n:70,ns:9,us:2.1,ara:aH,uc:.05,en:t=>.0062-.0012*Math.min(1,t/.35),kal:()=>.0034,yon:(p,t)=>{ const d=p.clone().sub(HC); if(t>.45) d.addScaledVector(O.y,-d.dot(O.y)); return d.normalize(); }});
+    {n:70,ns:9,us:2.1,ara:aH,uc:.05,en:t=>.0062-.0012*Math.min(1,t/.35),kal:()=>.0034,yon:(p,t)=>{ const d=p.clone().sub(HC); if(t>.45) d.addScaledVector(O.y,-d.dot(O.y)); return d.normalize(); }}); yield;
   // korakoklaviküler bağlar. Klavikulada dış uçtan uzaklık: konoid 42,8–47,2 mm, trapezoid 22,9–25,4 mm (Rios 2007, AJSM 35:811)
   const kon=[[-41,6,1],[-40,8,5],[-37,10,8]].map(q=>sk(...q)), konK=[[-49,15,-4],[-45,14,-4],[-39,17,-3]].map(q=>kl(...q));
-  const ara5=l=>ornekle(l,9); levhaBag(s,'omz-kk-bag',ara5(kon),ara5(konK),.0032,O.x.clone().negate().add(O.z).normalize(),null,{segName:'konoid'});
+  const ara5=l=>ornekle(l,9); levhaBag(s,'omz-kk-bag',ara5(kon),ara5(konK),.0032,O.x.clone().negate().add(O.z).normalize(),null,{segName:'konoid'}); yield;
   const tr=[[-31,13,9],[-28,11.5,14],[-24.5,10,20]].map(q=>sk(...q)), trK=[[-34,18.5,2],[-28,19,5],[-20,20.5,9]].map(q=>kl(...q));
-  levhaBag(s,'omz-kk-bag',ara5(tr),ara5(trK),.003,O.x.clone().add(O.z).normalize(),null,{segName:'trapezoid'});
+  levhaBag(s,'omz-kk-bag',ara5(tr),ara5(trK),.003,O.x.clone().add(O.z).normalize(),null,{segName:'trapezoid'}); yield;
   // akromiyoklaviküler bağın üst bölümü: eklemin üstünden geçer
-  oturBag(s,'omz-ak-bag',[kl(-15,30,2),n(-6,29,2),sk(5,23,2)],{ara:aSC,uc:.25,en:()=>.017,kal:t=>.0026*uclarda(t,.25,.4),yon:()=>O.y});
+  oturBag(s,'omz-ak-bag',[kl(-15,30,2),n(-6,29,2),sk(5,23,2)],{ara:aSC,uc:.25,en:()=>.017,kal:t=>.0026*uclarda(t,.25,.4),yon:()=>O.y}); yield;
   // korakoakromiyal bağ: geniş tabanı korakoidin dış kenarında, dar ucu akromionun ön kenarında (Gray's Anatomy)
-  levhaBag(s,'omz-ka-bag',ara5([[-22,8,15],[-18.5,6,21],[-14.5,3,27]].map(q=>sk(...q))),ara5([[-2,17,11],[3,17,13],[9,18,12]].map(q=>sk(...q))),.0018,O.y.clone().add(O.z).normalize(),aS);
+  levhaBag(s,'omz-ka-bag',ara5([[-22,8,15],[-18.5,6,21],[-14.5,3,27]].map(q=>sk(...q))),ara5([[-2,17,11],[3,17,13],[9,18,12]].map(q=>sk(...q))),.0018,O.y.clone().add(O.z).normalize(),aS); yield;
 }
-/* kurulum adımlarını sırayla verir; js/arayuz.js aralarda tarayıcıya sıra bırakır */
+/* kurulum adımlarını sırayla verir; her adım bir üreteçtir ve yapı bitince durur (yield), js/arayuz.js aralarda tarayıcıya sıra bırakır */
 function buildKnee(){
   const sides=['R','L'].filter(s=>meshOf('distal-femur',s));
   if(!sides.length) return [];
   const mx=sides.map(s=>cen(vertsOf(meshOf('distal-femur',s))).x).reduce((a,b)=>a+b,0)/sides.length;
-  const diz=s=>{
+  const diz=function*(s){
     const L=landmarks(s,mx); if(!L) return; KNEE[s]=L;
     /* n(iç, yukarı, ön): plato merkezine göre mm. Noktalar kemiğin en yakın yüzeyine oturur. */
     const pc=cen(vertsOf(L.T).filter(v=>v.y>L.yT-.014)); pc.y=L.yT; const n=(m,y,a)=>pt(L,pc,a/1000,m/1000,y/1000), TS=meshOf('tibia-saft',s);
     const aF=yuzeyArama([L.F]), aT=yuzeyArama([L.T,TS]), aFi=yuzeyArama([L.Fi]), aP=yuzeyArama([L.P]), aD=yuzeyArama([L.F,L.T,TS,L.Fi]), aO=yuzeyArama([L.F,L.T,TS,L.P,meshOf('femur-saft',s)]);
     // ÖÇB: lateral kondil iç yüzü, arka-üst → eminensin önü; tibiada ön kenardan AP çapın yaklaşık %41'i
-    oturBag(s,'diz-ocb',[yapis(aF,n(-9,16,-15)),n(-3.5,6,-6),yapis(aT,n(2.5,-4,3.5))],{ara:aD,uc:.2,us:2.1,en:t=>.0085+.003*Math.pow(Math.abs(2*t-1),2.5)+.002*t,kal:t=>.0055+.0025*Math.pow(Math.abs(2*t-1),3),yon:(p,t)=>L.M.clone().multiplyScalar(1-t).addScaledVector(L.A,t+.15)});
+    oturBag(s,'diz-ocb',[yapis(aF,n(-9,16,-15)),n(-3.5,6,-6),yapis(aT,n(2.5,-4,3.5))],{ara:aD,uc:.2,us:2.1,en:t=>.0085+.003*Math.pow(Math.abs(2*t-1),2.5)+.002*t,kal:t=>.0055+.0025*Math.pow(Math.abs(2*t-1),3),yon:(p,t)=>L.M.clone().multiplyScalar(1-t).addScaledVector(L.A,t+.15)}); yield;
     // AÇB: medial kondil iç yüzünün önü → posterior interkondiler alan, eklem çizgisinin yaklaşık 1 cm altı
-    oturBag(s,'diz-acb',[yapis(aF,n(9,13,-4)),n(4.5,2,-15),yapis(aT,n(0,-10.5,-24))],{ara:aD,uc:.2,us:2.1,en:t=>.0095+.004*Math.pow(Math.abs(2*t-1),2.5),kal:t=>.0065-.0015*t,yon:(p,t)=>L.M.clone().multiplyScalar(-(1-t)).addScaledVector(L.A,-.3-t)});
+    oturBag(s,'diz-acb',[yapis(aF,n(9,13,-4)),n(4.5,2,-15),yapis(aT,n(0,-10.5,-24))],{ara:aD,uc:.2,us:2.1,en:t=>.0095+.004*Math.pow(Math.abs(2*t-1),2.5),kal:t=>.0065-.0015*t,yon:(p,t)=>L.M.clone().multiplyScalar(-(1-t)).addScaledVector(L.A,-.3-t)}); yield;
     // sMCL: medial epikondilin 3,2 mm üstü ve 4,8 mm arkası → eklem çizgisinin yaklaşık 6 cm altı. Femoral tutunma 11,8 mm, orta bölüm 1,6 kat geniş (Liu 2010, J Orthop Surg Res 5:69)
     const mcl0=yapis(aF,pt(L,L.ME,-.0048,0,.0032)), mcl1=yapis(aT,n(24,-60,-3));
-    oturBag(s,'diz-mkb',[mcl0,n(43,8,-8),n(39,-14,-7),mcl1],{ara:aD,uc:.16,en:t=>.0118*(1+.6*Math.sin(Math.PI*t)),kal:()=>.0024,us:3.2,yon:()=>L.M});
+    oturBag(s,'diz-mkb',[mcl0,n(43,8,-8),n(39,-14,-7),mcl1],{ara:aD,uc:.16,en:t=>.0118*(1+.6*Math.sin(Math.PI*t)),kal:()=>.0024,us:3.2,yon:()=>L.M}); yield;
     // LKB: lateral epikondilin 1,4 mm üstü ve 3,1 mm arkası → fibula başında ön kenarın 8,2 mm arkası, stiloid ucun 28,4 mm altı (LaPrade 2003, AJSM 31:854)
     const fv=vertsOf(L.Fi), st=argmax(fv,v=>v.y), dl=fv.filter(v=>Math.abs(v.y-st.y+.0284)<.003), lcl0=yapis(aF,pt(L,L.LE,-.0031,0,.0014)), lcl1=yapis(aFi,(()=>{ const on=Math.max(...dl.map(L.a)), d=argmax(dl,v=>-L.m(v)-1.5*Math.abs(L.a(v)-on+.0082)); return d; })());
-    oturBag(s,'diz-lkb',[lcl0,pt(L,lcl0.clone().lerp(lcl1,.5),0,-.002,0),lcl1],{ara:aD,uc:.07,us:2.1,ns:9,en:t=>.0046+.0012*Math.pow(Math.abs(2*t-1),6),kal:()=>.003,yon:()=>L.M.clone().negate()});
+    oturBag(s,'diz-lkb',[lcl0,pt(L,lcl0.clone().lerp(lcl1,.5),0,-.002,0),lcl1],{ara:aD,uc:.07,us:2.1,ns:9,en:t=>.0046+.0012*Math.pow(Math.abs(2*t-1),6),kal:()=>.003,yon:()=>L.M.clone().negate()}); yield;
     // patellar tendon: patella alt kutbunun ön yüzü → tuberositas tibia. En 30 → 24 mm, kalınlık 3,4 → 5,1 mm (MR ölçüm çalışmaları)
     const pt0=yapis(aP,pt(L,L.PI,.006,0,.005)), pt1=yapis(aT,pt(L,L.TT,.002,0,-.007));
-    oturBag(s,'diz-patellar-tendon',[pt0,pt(L,pt0.clone().lerp(pt1,.5),.001,0,0),pt1],{ara:aO,uc:.2,ns:15,us:3.2,en:t=>.030-.006*t,kal:t=>(.0034+.0017*t)*uclarda(t,.22,.35),yon:()=>L.A});
+    oturBag(s,'diz-patellar-tendon',[pt0,pt(L,pt0.clone().lerp(pt1,.5),.001,0,0),pt1],{ara:aO,uc:.2,ns:15,us:3.2,en:t=>.030-.006*t,kal:t=>(.0034+.0017*t)*uclarda(t,.22,.35),yon:()=>L.A}); yield;
     // kuadriseps tendonu: patellada geniş, proksimale doğru daralır (kadavra ölçümleri: 44,8 mm → 60 mm yukarıda 18,4 mm)
     const q1=yapis(aP,pt(L,L.PS,.004,0,-.003)), Q=pt(L,q1,.004,.001,.068), quad=Q.distanceTo(q1);
-    oturBag(s,'diz-kuadriseps',[Q,pt(L,Q.clone().lerp(q1,.5),.002,0,0),q1],{ara:aO,uc:.08,ns:17,us:3.2,en:t=>{ const d=(1-t)*quad, y=Math.min(5.999,d/.01), i=y|0, E=[42,40,35,29.2,25.4,21.6,18.4]; return (E[i]+(E[i+1]-E[i])*(y-i))/1000; },kal:t=>.0072*uclarda(t,.16,.35),yon:()=>L.A});
+    oturBag(s,'diz-kuadriseps',[Q,pt(L,Q.clone().lerp(q1,.5),.002,0,0),q1],{ara:aO,uc:.08,ns:17,us:3.2,en:t=>{ const d=(1-t)*quad, y=Math.min(5.999,d/.01), i=y|0, E=[42,40,35,29.2,25.4,21.6,18.4]; return (E[i]+(E[i+1]-E[i])*(y-i))/1000; },kal:t=>.0072*uclarda(t,.16,.35),yon:()=>L.A}); yield;
     // menisküsler
-    [['med','diz-med-menisk'],['lat','diz-lat-menisk']].forEach(([w,id])=>{
+    for(const [w,id] of [['med','diz-med-menisk'],['lat','diz-lat-menisk']]){
       const path=meniscusPath(L,w), segs={};
       A.segmentler.forEach(([sg,nm])=>{ const [s0,s1]=SEG_RANGE[sg];
         const mesh=new THREE.Mesh(wedgeGeom(path,s0,s1),dokuMat('menisk'));
         segs[sg]=addSoft(mesh,id,s,{seg:sg,segName:nm,axis:L.A.clone()}); });
-      MENI[s+w]={path,segs,id};
-    });
+      MENI[s+w]={path,segs,id}; yield;
+    }
   };
   return [...sides.map(s=>()=>diz(s)),...['R','L'].flatMap(s=>[()=>buildShoulder(s),()=>buildAnkle(s,mx)])];
 }
@@ -268,7 +268,7 @@ function showFootprints(k,side,on){
 }
 
 /* ---- ayak bileği: tutunma alanlarına göre yeniden ---- */
-function buildAnkle(s,mx){
+function* buildAnkle(s,mx){
   const T=meshOf('distal-tibia',s), Ts=meshOf('tibia-saft',s), Fi=meshOf('fibula',s), Ta=meshOf('talus',s), Ca=meshOf('kalkaneus',s);
   const MMm=labMesh('malleol',s,'Medial malleol'), LMm=labMesh('malleol',s,'Lateral malleol'), Na=labMesh('orta-ayak',s,'Naviküler');
   if(!T||!Ta||!Ca||!MMm||!LMm||!Na) return;
@@ -316,35 +316,35 @@ function buildAnkle(s,mx){
   const Lg=(id,o,i,spec)=>ligament(s,C,id,o,i,spec);
   const ant=A_, post=A_.clone().negate(), med=M, lat=M.clone().negate(), MM2=[MMm,T];
   // sindesmoz
-  Lg('ayb-aitfl',E(CH,T,.007,'tib'),E(FAi,LMm,.005,'fibD'),{w0:.014,w1:.009,th:.0022,out:ant,bulge:.002});
-  Lg('ayb-dfas',E(CHm,[T,MMm],.004,'tib'),E(FAd,LMm,.003,'fibD'),{w0:.005,w1:.004,th:.0018,out:ant,bulge:.0015});
-  Lg('ayb-pitfl',E(VO,T,.009,'tib'),E(FPi,LMm,.006,'fibD'),{w0:.018,w1:.011,th:.0025,out:post,bulge:.002});
-  Lg('ayb-tl',E(TPm,[MMm,T],.005,'tib'),E(FTl,LMm,.004,'fibD'),{w0:.006,w1:.005,th:.003,out:post,bulge:.001});
+  Lg('ayb-aitfl',E(CH,T,.007,'tib'),E(FAi,LMm,.005,'fibD'),{w0:.014,w1:.009,th:.0022,out:ant,bulge:.002}); yield;
+  Lg('ayb-dfas',E(CHm,[T,MMm],.004,'tib'),E(FAd,LMm,.003,'fibD'),{w0:.005,w1:.004,th:.0018,out:ant,bulge:.0015}); yield;
+  Lg('ayb-pitfl',E(VO,T,.009,'tib'),E(FPi,LMm,.006,'fibD'),{w0:.018,w1:.011,th:.0025,out:post,bulge:.002}); yield;
+  Lg('ayb-tl',E(TPm,[MMm,T],.005,'tib'),E(FTl,LMm,.004,'fibD'),{w0:.006,w1:.005,th:.003,out:post,bulge:.001}); yield;
   // IOL: fibular çentikten fibulanın medial yüzüne, proksimalden distale oblik kısa liflerden levha
   { const tb=[...sik(T),...(Ts?sik(Ts):[])], fb=[...sik(Fi),...sik(LMm)], O=[], I=[]; for(let j=0;j<11;j++){ const y=Ty+.008+.034*j/10, P=tb.filter(v=>Math.abs(v.y-y)<.002&&m(v)<m(cT)-.01&&a(v)<a(cT)-.009&&a(v)>a(cT)-.02), Q=fb.filter(v=>Math.abs(v.y-y+.008)<.002&&a(v)<a(cT)-.013); let b=9,k=null; P.forEach(p=>Q.forEach(q=>{ const d=p.distanceTo(q); if(d<b){ b=d; k=[p,q]; } })); if(k){ O.push(k[0]); I.push(k[1]); } }
     const dz=l=>{ for(let r=0;r<3;r++) l=l.map((p,i)=>i&&i<l.length-1?l[i-1].clone().add(l[i+1]).multiplyScalar(.25).addScaledVector(p,.5):p); return l; }, o=dz(O), i=dz(I), h=o.length>>1; Lg('ayb-iol',E(o[h],T,.003,'tib'),E(i[h],Fi,.003,'fibD'),{w0:.03,w1:.03,th:.0016,out:ant,bulge:0,izgara:levha(o,i,.0016,ant)}); }
   // deltoid — yüzeyel (ön kolikulus), derin (interkolliküler oluk / arka kolikulus)
-  Lg('ayb-dl-tn',E(oTN,MM2,.004,'mm'),E(NDM,Na,.005,'foot'),{w0:.006,w1:.008,th:.0016,out:med,bulge:.003});
-  Lg('ayb-dl-ts',E(oTS,MM2,.004,'mm'),E(SPm,Ca,.005,'foot'),{w0:.007,w1:.009,th:.0018,out:med,bulge:.003});
-  Lg('ayb-dl-tc',E(oTC,MM2,.004,'mm'),E(ST,Ca,.005,'foot'),{w0:.007,w1:.008,th:.0018,out:med,bulge:.003});
-  Lg('ayb-dl-spt',E(oSP,MM2,.004,'mm'),E(TaPMi,Ta,.004,'foot'),{w0:.006,w1:.006,th:.0016,out:med,bulge:.003});
-  Lg('ayb-dl-dat',E(oDA,MM2,.003,'mm'),E(TaMN,Ta,.004,'foot'),{w0:.005,w1:.006,th:.0024,out:med,bulge:.0008});
-  Lg('ayb-dl-dpt',E(oDP,MM2,.004,'mm'),E(TaPM,Ta,.006,'foot'),{w0:.009,w1:.012,th:.0035,out:med,bulge:.0008});
-  Lg('ayb-spring',E(ST,Ca,.005,'foot'),E(NT,Na,.005,'foot'),{w0:.009,w1:.010,th:.0025,out:med.clone().addScaledVector(UP,-.6).normalize(),bulge:.004});
+  Lg('ayb-dl-tn',E(oTN,MM2,.004,'mm'),E(NDM,Na,.005,'foot'),{w0:.006,w1:.008,th:.0016,out:med,bulge:.003}); yield;
+  Lg('ayb-dl-ts',E(oTS,MM2,.004,'mm'),E(SPm,Ca,.005,'foot'),{w0:.007,w1:.009,th:.0018,out:med,bulge:.003}); yield;
+  Lg('ayb-dl-tc',E(oTC,MM2,.004,'mm'),E(ST,Ca,.005,'foot'),{w0:.007,w1:.008,th:.0018,out:med,bulge:.003}); yield;
+  Lg('ayb-dl-spt',E(oSP,MM2,.004,'mm'),E(TaPMi,Ta,.004,'foot'),{w0:.006,w1:.006,th:.0016,out:med,bulge:.003}); yield;
+  Lg('ayb-dl-dat',E(oDA,MM2,.003,'mm'),E(TaMN,Ta,.004,'foot'),{w0:.005,w1:.006,th:.0024,out:med,bulge:.0008}); yield;
+  Lg('ayb-dl-dpt',E(oDP,MM2,.004,'mm'),E(TaPM,Ta,.006,'foot'),{w0:.009,w1:.012,th:.0035,out:med,bulge:.0008}); yield;
+  Lg('ayb-spring',E(ST,Ca,.005,'foot'),E(NT,Na,.005,'foot'),{w0:.009,w1:.010,th:.0025,out:med.clone().addScaledVector(UP,-.6).normalize(),bulge:.004}); yield;
   // lateral kollateral
-  Lg('ayb-atfl',E(LMa,LMm,.004,'fibD'),E(TaLN,Ta,.004,'foot'),{w0:.007,w1:.008,th:.0018,out:lat.clone().add(ant).normalize(),bulge:.002});
-  Lg('ayb-cfl',E(LMt,LMm,.004,'fibD'),E(CFLc,Ca,.005,'foot'),{w0:.005,w1:.005,th:.0022,out:lat,bulge:.003});
-  Lg('ayb-ptfl',E(LMf,LMm,.004,'fibD'),E(TaPLt,Ta,.004,'foot'),{w0:.006,w1:.007,th:.0022,out:post,bulge:.0015});
+  Lg('ayb-atfl',E(LMa,LMm,.004,'fibD'),E(TaLN,Ta,.004,'foot'),{w0:.007,w1:.008,th:.0018,out:lat.clone().add(ant).normalize(),bulge:.002}); yield;
+  Lg('ayb-cfl',E(LMt,LMm,.004,'fibD'),E(CFLc,Ca,.005,'foot'),{w0:.005,w1:.005,th:.0022,out:lat,bulge:.003}); yield;
+  Lg('ayb-ptfl',E(LMf,LMm,.004,'fibD'),E(TaPLt,Ta,.004,'foot'),{w0:.006,w1:.007,th:.0022,out:post,bulge:.0015}); yield;
 };
 
 /* ---- rotator manşet ve deltoid: skapula ve humerus yatağına oturtulmuş kas–tendon birimleri (araclar/kas_pisir.py) ---- */
-function buildShoulder(s){
-  omuzTemel(s); const H=meshOf('proksimal-humerus',s), DEL=['ön lifler','orta lifler','arka lifler'];
-  KASLAR.filter(G=>G.s===s).forEach(G=>{ const del=G.id==='omz-deltoid', manset=!del, ek=manset?{axis:V3(0,1,0)}:{segName:DEL[G.bolum],dusuk:true};
-    const m=addSoft(new THREE.Mesh(izgaraGeom(G,{nt:64,ns:21}),dokuMat('kas')),G.id,s,Object.assign({izgara:G},ek)); if(del) return;
+function* buildShoulder(s){
+  yield* omuzTemel(s); const H=meshOf('proksimal-humerus',s), DEL=['ön lifler','orta lifler','arka lifler'];
+  for(const G of KASLAR.filter(G=>G.s===s)){ yield; const del=G.id==='omz-deltoid', manset=!del, ek=manset?{axis:V3(0,1,0)}:{segName:DEL[G.bolum],dusuk:true};
+    const m=addSoft(new THREE.Mesh(izgaraGeom(G,{nt:64,ns:21}),dokuMat('kas')),G.id,s,Object.assign({izgara:G},ek)); if(del) continue;
     // yalnız tendon katmanı açıkken gövdesiz tendon görünür
     const t0=Math.min(...G.tm)-.02, e=addSoft(new THREE.Mesh(izgaraGeom(G,{t0,nt:30,ns:21}),dokuMat('kas')),G.id,s,{izgara:G,katman:'tendon',segName:'tendon',es:m});
     (byRegion['omz-rotator-manset']=byRegion['omz-rotator-manset']||[]).push(m,e);
     const uc=[0,.34,.67,1].map(q=>{ const o=izgaraNokta(G,.999,q,[]); return V3((o[0]+o[3])/2,(o[1]+o[4])/2,(o[2]+o[5])/2); });
-    (LIG[s]=LIG[s]||{})[G.id]={i:{p:uc[1].clone().lerp(uc[2],.5),bone:H,iz:[0,1,2].map(j=>[uc[j],uc[j+1],.0034])}}; });
+    (LIG[s]=LIG[s]||{})[G.id]={i:{p:uc[1].clone().lerp(uc[2],.5),bone:H,iz:[0,1,2].map(j=>[uc[j],uc[j+1],.0034])}}; }
 }
