@@ -37,14 +37,18 @@ const grupOf=(H,b)=>{ for(let x=b;x;x=ata[x]) if(H.oynarS.has(x)) return x; retu
 /* grubun yakındaki kemik noktaları */
 function grupNokta(H,g){ const k=H.id+g; if(H.gn[k]) return H.gn[k]; const l=[]; if(g==='*'){ const y=new Set(); H.kol.forEach(K=>{ let x=ata[K[1]]; for(let i=0;x&&i<4;i++,x=ata[x]) y.add(x); }); (H.yakin||[]).forEach(b=>y.add(b)); Object.keys(agac).forEach(b=>{ if(y.has(b)||y.has(ata[b])&&!H.oynarS.has(b)&&grupOf(H,b)==='*') l.push(ornekler(b)); }); }
   else Object.keys(agac).forEach(b=>{ if(grupOf(H,b)===g) l.push(ornekler(b)); });
-  const n=l.reduce((s,a)=>s+a.length,0), o=new Float32Array(n); let i=0; l.forEach(a=>{ o.set(a,i); i+=a.length; }); return H.gn[k]=o; }
-function enYakin2(P,x,y,z){ let d=1e9; for(let i=0;i<P.length;i+=3){ const a=P[i]-x,b=P[i+1]-y,c=P[i+2]-z,e=a*a+b*b+c*c; if(e<d) d=e; } return d; }
+  const n=l.reduce((s,a)=>s+a.length,0), o=new Float32Array(n); let i=0; l.forEach(a=>{ o.set(a,i); i+=a.length; }); return H.gn[k]=boydan(o); }
+/* noktalar y'ye göre sıralı: aynı yükseklikten iki yana gidilir, yalnız y farkı bulunan uzaklığı aşınca durulur (sonuç bütün noktalara bakmakla aynı) */
+function boydan(P){ const n=P.length/3, s=Uint32Array.from({length:n},(_,i)=>i).sort((a,b)=>P[a*3+1]-P[b*3+1]), o=new Float32Array(P.length); for(let i=0;i<n;i++) for(let e=0;e<3;e++) o[i*3+e]=P[s[i]*3+e]; return o; }
+function enYakin2(P,x,y,z){ const L=P.length; let d=1e9, a=0, b=L/3; while(a<b){ const m=(a+b)>>1; if(P[m*3+1]<y) a=m+1; else b=m; }
+  for(let i=a*3;i<L;i+=3){ const v=P[i+1]-y, k=v*v; if(k>=d) break; const u=P[i]-x,w=P[i+2]-z,e=u*u+k+w*w; if(e<d) d=e; }
+  for(let i=a*3-3;i>=0;i-=3){ const v=P[i+1]-y, k=v*v; if(k>=d) break; const u=P[i]-x,w=P[i+2]-z,e=u*u+k+w*w; if(e<d) d=e; } return d; }
 
 /* ---------- ağ hazırlığı ---------- */
 const kume=(u)=>{ const g=GK[(SID[u.k]||{}).grup]; return ['omuz','humerus','onkol','el'].includes(g)?'ust':['kalca','uyluk','diz','bacak','ayak','ayakkas'].includes(g)?'alt':'govde'; };
 function komsular(I,n){ const K=Array.from({length:n},()=>new Set()); for(let i=0;i<I.length;i+=3){ const a=I[i],b=I[i+1],c=I[i+2]; K[a].add(b).add(c); K[b].add(a).add(c); K[c].add(a).add(b); } return K.map(s=>Int32Array.from(s)); }
 /* aynı yerdeki köşeler (boru dikişi, uç kapağı) tek köşe sayılır */
-function kaynak(P,n){ const M=new Map(), r=new Int32Array(n); for(let i=0;i<n;i++){ const k=Math.round(P[i*3]*2e5)+','+Math.round(P[i*3+1]*2e5)+','+Math.round(P[i*3+2]*2e5), j=M.get(k); if(j==null){ M.set(k,i); r[i]=i; } else r[i]=j; } return r; }
+function kaynak(P,n){ const M=new Map(), r=new Int32Array(n); for(let i=0;i<n;i++){ const k=Math.round(P[i*3]*2e5)*4194304+Math.round(P[i*3+1]*2e5), z=Math.round(P[i*3+2]*2e5); let m=M.get(k); if(!m) M.set(k,m=new Map()); const j=m.get(z); if(j==null){ m.set(z,i); r[i]=i; } else r[i]=j; } return r; }
 function asilAl(m){ const g=m.geometry, a=g.attributes.position; if(a.asil) return a.asil; return a.asil={P:a.array.slice(),N:g.attributes.normal.array.slice(),n:a.count}; }
 /* birlik: tek kasın ayrı ağları (gastroknemius başları ile Aşil gibi) birlikte hesaplanır; kopuk parçalar en yakın köşelerinden bağlanır */
 function birlikAl(m){ const a=m.geometry.attributes.position; if(a.birlik) return a.birlik; const u=m.userData, K=HRK.kas[u.k], ek=K&&K.birlik||[]; let ms=[m]; const seg=K&&K.parca||(()=>true);
@@ -54,7 +58,10 @@ function birlikAl(m){ const a=m.geometry.attributes.position; if(a.birlik) retur
   W.kay=kaynak(W.P,n); const km=()=>komsular(I.map(i=>W.kay[i]),n); if(K) W.kom=bagla(km(),W); else Object.defineProperty(W,'kom',{get(){ return W.km||(W.km=km()); }}); ms.forEach(x=>{ if(ms.length===1||!ek.length||x===m||HRK.kas[x.userData.k]===K) x.geometry.attributes.position.birlik=W; }); a.birlik=W; return W; }
 function bagla(kom,W){ const {P,kay,n}=W, c=new Int32Array(n).fill(-1), L=[]; for(let i=0;i<n;i++){ if(kay[i]!==i||c[i]>=0) continue; const y=[i], id=L.length; c[i]=id; for(let q=0;q<y.length;q++) kom[y[q]].forEach(j=>{ if(c[j]<0){ c[j]=id; y.push(j); } }); L.push(y); }
   W.ada=c; W.adaS=L.length; for(let i=0;i<n;i++) if(kay[i]!==i) c[i]=c[kay[i]]; if(L.length<2||W.ayri) return kom; const ana=L.map((l,i)=>i).sort((a,b)=>L[b].length-L[a].length), K=kom.map(x=>Array.from(x)), bag=new Set([ana[0]]); const kalan=ana.slice(1);
-  while(kalan.length){ let en=null; kalan.forEach(k=>L[k].forEach(i=>bag.forEach(b=>L[b].forEach(j=>{ const d=(P[i*3]-P[j*3])**2+(P[i*3+1]-P[j*3+1])**2+(P[i*3+2]-P[j*3+2])**2; if(!en||d<en[0]) en=[d,i,j,k]; })))); const k=en[3], es=Math.max(9e-6,en[0]*1.5); L[k].forEach(i=>bag.forEach(b=>L[b].forEach(j=>{ if((P[i*3]-P[j*3])**2+(P[i*3+1]-P[j*3+1])**2+(P[i*3+2]-P[j*3+2])**2<=es&&K[i].length<16&&K[j].length<16){ K[i].push(j); K[j].push(i); } }))); bag.add(k); kalan.splice(kalan.indexOf(k),1); } return K.map(x=>Int32Array.from(x)); }
+  /* her parçanın bağlanmış parçalara en yakın köşe çifti saklanır; yeni parça bağlanınca yalnız ona bakılır. en[k]=[uzaklık², i sırası, i, j] */
+  const en=[], bak=(k,b)=>{ const A=L[k], B=L[b]; let e=en[k]||[1e9,0,0,0], d=e[0], q=e[1], I=e[2], J=e[3]; for(let u=0;u<A.length;u++){ const i=A[u], x=P[i*3], y=P[i*3+1], z=P[i*3+2]; for(let v=0;v<B.length;v++){ const j=B[v]*3, dx=x-P[j], D0=dx*dx; if(D0>d) continue; const dy=y-P[j+1], dz=z-P[j+2], D_=D0+dy*dy+dz*dz; if(D_<d||D_===d&&u<q){ d=D_; q=u; I=i; J=B[v]; } } } en[k]=[d,q,I,J]; };
+  kalan.forEach(k=>bak(k,ana[0]));
+  while(kalan.length){ const k=kalan.reduce((a,b)=>en[b][0]<en[a][0]?b:a), es=Math.max(9e-6,en[k][0]*1.5); for(const i of L[k]){ const x=P[i*3], y=P[i*3+1], z=P[i*3+2]; bag.forEach(b=>{ const B=L[b]; for(let v=0;v<B.length;v++){ const j=B[v], dx=x-P[j*3], D0=dx*dx; if(D0>es) continue; const dy=y-P[j*3+1], dz=z-P[j*3+2]; if(D0+dy*dy+dz*dz<=es&&K[i].length<16&&K[j].length<16){ K[i].push(j); K[j].push(i); } } }); } bag.add(k); kalan.splice(kalan.indexOf(k),1); kalan.forEach(x=>bak(x,k)); } return K.map(x=>Int32Array.from(x)); }
 /* köşelerin dağılımı H'ye göre saklanır: {kati: grup} ya da {b,s,...} */
 function hazirla(m,H){
   const u=m.userData, W=birlikAl(m), on=W.on; if(on[H.id]) return on[H.id];
