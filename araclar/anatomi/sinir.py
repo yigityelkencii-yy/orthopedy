@@ -132,10 +132,10 @@ if __name__=='__main__' and Y_=='R':
     e=son('Lateral kord')
     ek('sn-muskulokutanoz','N. musculocutaneus',[e,(-140,1291,86),(-148,1274,83),(-157,1262,81),(-167,1249,82),(-180,1230,82)]+[tuple(p) for p in z('Musculocutaneous nerve')[1:]],1.6,gir=('Coracobrach','Brachialis'))
     M=[(-140,1294,88),(-141,1282,85),(-143,1270,83),(-148,1255,81),(-153,1240,79),(-159,1225,77),(-166,1210,76),(-172,1195,75)]
-    m=[tuple(p) for p in z('Median nerve') if p[1]<1170 and p[1]>1010]
+    m=[tuple(p) for p in z('Median nerve') if p[1]<1170 and p[1]>1060]
     ek('sn-medianus','N. medianus',M+m,2.); 
     ek('sn-medianus','Median sinirin lateral kökü',[e,(-136,1303,88),SN['N. medianus'][0][0]],1.5); f=son('Medial kord'); ek('sn-medianus','Median sinirin medial kökü',[f,(-134,1298,90),SN['N. medianus'][0][0]],1.4)
-    u=[tuple(p) for p in z('Ulnar nerve') if p[1]<1140 and p[1]>990]
+    u=[tuple(p) for p in z('Ulnar nerve') if p[1]<1140 and p[1]>1036]
     ek('sn-ulnaris','N. ulnaris',[f,(-134,1284,80),(-139,1268,77),(-146,1250,75),(-155,1226,72),(-165,1196,68),(-171,1165,65)]+u,1.8)
     c=[tuple(p) for p in z('Medial antebrachial cutaneous nerve')[4:]]
     ek('sn-antebrakiyal-medial','N. cutaneus antebrachii medialis',[(-121,1301,80),(-129,1286,84),(-136,1262,88),(-150,1232,86),(-164,1203,84)]+c,.9,ebe='Medial kord')

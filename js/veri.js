@@ -207,9 +207,9 @@ const BOLGELER=[
  {id:'proksimal-humerus',ad:'Proksimal humerus',k:['proksimal-humerus'],kol:'sol',capa:'proksimal-humerus'},
  {id:'humerus-saft',ad:'Humerus şaftı',k:['humerus-saft'],yum:'humerus',ekYum:['ks-korakobrakialis','omz-deltoid','sn-radial','sn-muskulokutanoz','sn-medianus','sn-ulnaris','sn-brakiyal-medial','sn-antebrakiyal-medial'],kol:'sol',capa:'humerus-saft'},
  {id:'distal-humerus',ad:'Distal humerus',k:['distal-humerus'],kol:'sol',capa:'distal-humerus'},
- {id:'dirsek',ad:'Dirsek',k:['radius-basi','olekranon'],kol:'sol',capa:'radius-basi'},
- {id:'onkol',ad:'Önkol',k:['radius-saft','ulna-saft'],kol:'sol',capa:'radius-saft'},
- {id:'el-bilegi',ad:'El bileği',k:['distal-radius','distal-ulna','skafoid','karpal'],kol:'sol',capa:'distal-radius'},
+ {id:'dirsek',ad:'Dirsek',k:['radius-basi','olekranon'],mod:['onkol','humerus'],ekYum:['ks-brakialis','ks-biseps-uzun','ks-biseps-kisa','ks-triseps-uzun','ks-triseps-lateral','ks-triseps-medial','ks-ankoneus','ks-supinator','ks-pronator-teres','ks-brakioradialis','ks-ekrl','ks-ekrb','ks-edk','ks-eku','ks-fkr','ks-palmaris-longus','ks-fku','ks-fds','sn-medianus','sn-ulnaris','sn-radial','sn-ain','sn-pin','sn-muskulokutanoz','sn-antebrakiyal-medial'],kol:'sol',capa:'radius-basi'},
+ {id:'onkol',ad:'Önkol',k:['radius-saft','ulna-saft'],yum:'onkol',ekYum:['sn-medianus','sn-ulnaris','sn-radial','sn-muskulokutanoz','sn-antebrakiyal-medial'],kol:'sol',capa:'radius-saft'},
+ {id:'el-bilegi',ad:'El bileği',k:['distal-radius','distal-ulna','skafoid','karpal'],mod:['onkol'],ekYum:['ks-fkr','ks-palmaris-longus','ks-fku','ks-fds','ks-fdp','ks-fpl','ks-pronator-kuadratus','ks-brakioradialis','ks-ekrl','ks-ekrb','ks-eku','ks-edk','ks-edm','ks-apl','ks-epb','ks-epl','ks-ei','sn-medianus','sn-ulnaris','sn-radial','sn-ain','sn-pin'],kol:'sol',capa:'distal-radius'},
  {id:'metakarp',ad:'Metakarplar',k:['metakarp'],kol:'sol',capa:'metakarp'},
  {id:'el-falanks',ad:'El falanksları',k:['el-falanks'],kol:'sol',capa:'el-falanks'},
  {id:'omurga',ad:'Omurga',k:['ust-servikal','subaksiyel-servikal','torakal','lomber'],kol:'sag',capa:'torakal'},
@@ -229,9 +229,9 @@ const BOLGELER=[
 const ESKI_BOLGE={'kol-dirsek':'dirsek',el:'el-bilegi','pelvis-kalca':'pelvis','uyluk-diz':'diz',bacak:'kruris',ayak:'ayak-bilegi'};
 /* 3B sahne komşuluğu: hangi kemiklerin çekileceği ve komşu etiketleri buradan gelir; ekranda yazmaz, bölge adlarından bağımsızdır */
 const SAHNE_B={omuz:['klavikula','skapula','proksimal-humerus'],humerus:['humerus-saft','distal-humerus','radius-basi','olekranon'],onkol:['radius-saft','ulna-saft'],el:['distal-radius','distal-ulna','skafoid','karpal','metakarp','el-falanks'],omurga:['ust-servikal','subaksiyel-servikal','torakal','lomber'],pelvis:['pelvis','sakrum','asetabulum','femur-basi','femur-boynu','intertrokanterik','subtrokanterik'],diz:['femur-saft','distal-femur','patella','tibia-plato'],kruris:['tibia-saft','fibula'],ayak:['distal-tibia','malleol','talus','kalkaneus','orta-ayak','metatars','ayak-falanks'],genel:['genel']};
-const GK={'Omuz kasları':'omuz','Brakiyal pleksus ve dalları':'omuz','Humerus çevresi kasları':'humerus','Diz yumuşak doku (şematik)':'diz','Omuz yumuşak doku (şematik)':'omuz','Ayak bileği bağları (şematik)':'ayak'};
+const GK={'Omuz kasları':'omuz','Brakiyal pleksus ve dalları':'omuz','Humerus çevresi kasları':'humerus','Önkol kasları':'onkol','Önkol sinirleri':'onkol','Diz yumuşak doku (şematik)':'diz','Omuz yumuşak doku (şematik)':'omuz','Ayak bileği bağları (şematik)':'ayak'};
 /* kas ve sinir modelinden gelen yapılar (js/anatomi-model.js) */
-const MODEL_G=new Set(['Omuz kasları','Humerus çevresi kasları','Brakiyal pleksus ve dalları']), modelYapi=k=>!!SID[k]&&MODEL_G.has(SID[k].grup);
+const MODEL_G=new Set(['Omuz kasları','Humerus çevresi kasları','Brakiyal pleksus ve dalları','Önkol kasları','Önkol sinirleri']), modelYapi=k=>!!SID[k]&&MODEL_G.has(SID[k].grup);
 const BOLGE={}, BOLGE_OF={};
 BOLGELER.forEach(b=>{ BOLGE[b.id]=b; b.yumusak=b.yum?A.yapilar.filter(s=>GK[s.grup]===b.yum).map(s=>s.id):[]; b.ekYum=(b.ekYum||[]).filter(k=>SID[k]); b.tek=b.k.length===1&&!b.yumusak.length; [...b.k,...b.yumusak].forEach(k=>BOLGE_OF[k]=b.id); });
 const SAHNE_OF={}; Object.entries(SAHNE_B).forEach(([s,l])=>l.forEach(k=>SAHNE_OF[k]=s)); A.yapilar.forEach(y=>{ if(GK[y.grup]) SAHNE_OF[y.id]=GK[y.grup]; });

@@ -181,11 +181,11 @@ function odakla(ms,yon,side,pay){
   const sag=new THREE.Vector3(0,1,0).cross(d).normalize(), ust=d.clone().cross(sag); const iz=v=>Math.abs(v.x)*s.x+Math.abs(v.y)*s.y+Math.abs(v.z)*s.z;
   const p=pay||1.55; flyTo(c,c.clone().addScaledVector(d,Math.max(.2,uzaklik(iz(sag)*p+.03,iz(ust)*p+.03)+iz(d)/2)));
 }
-function focusRegion(k,side){ odakla(taraflilar(k,side||'R'),YON[k],side,['radius-saft','ulna-saft','humerus-saft','femur-saft','tibia-saft','fibula','torakal'].includes(k)?1.25:SID[k]?{omuz:1.3,humerus:1.25,diz:1.75}[GK[SID[k].grup]]||2:1.75); }
+function focusRegion(k,side){ odakla(taraflilar(k,side||'R'),YON[k],side,['radius-saft','ulna-saft','humerus-saft','femur-saft','tibia-saft','fibula','torakal'].includes(k)?1.25:SID[k]?{omuz:1.3,humerus:1.25,onkol:1.2,diz:1.75}[GK[SID[k].grup]]||2:1.75); }
 function focusBolge(id,side){ const b=BOLGE[id]; if(!b||id==='genel') return setView('on'); odakla(b.k.flatMap(k=>id==='pelvis'?byRegion[k]:taraflilar(k,side||'R')),YON_BOLGE[id],side,1.22); }
 
 /* ---------- katmanlar ve seçim ---------- */
-const LAY={kemik:true,kas:false,tendon:false,bag:false,menisk:false,sinir:false,deltoid:false,bolge:{diz:false,omuz:false,humerus:false,ayak:false},govde:true,aksesuar:true,tutunma:true,opacity:1,kesit:'yok'};
+const LAY={kemik:true,kas:false,tendon:false,bag:false,menisk:false,sinir:false,deltoid:false,bolge:{diz:false,omuz:false,humerus:false,onkol:false,ayak:false},govde:true,aksesuar:true,tutunma:true,opacity:1,kesit:'yok'};
 const SELX={k:null,side:null,mode:'yok'};      // mode: yok | saydam | izole
 const LHH={active:false,hidden:new Set()};
 const boneParts=()=>parts.filter(m=>!m.userData.soft);
@@ -214,7 +214,7 @@ function applyLayers(){
   const gh=!GOGUS_KAS.has(SELX.k)&&(GOVDE_ACAN.has(sahneBolge)||fade)||sb;
   ctxMeshes.forEach(m=>{ const u=m.userData; u.hop=sb||TK.gizle.has(u.k)||TK.gizle.has(m)||yl&&!yl.has(u.k)&&!yl.has(m)||!(u.kem?LAY.kemik:LAY.govde)?0:(gh||TK.soluk.has('_gogus'))&&(u.k==='_gogus'||!gh&&u.k==='_disk')?.13:Math.min(u.kem&&fade?.3:1,LAY.opacity); if(TK.perde.has(m)) u.hop=Math.min(u.hop,TK.perde.get(m)); });
   SOFT.forEach(m=>{ const u=m.userData, S=SID[u.k]||{}, g=GK[S.grup], sel=matchSel(u);
-    let vis=!!LAY[u.katman]&&(!g||LAY.bolge[g])&&(!S.yuzeyel||LAY.deltoid);
+    let vis=!!LAY[u.katman]&&(u.bg?u.bg.some(x=>LAY.bolge[x]):!g||LAY.bolge[g])&&(!S.yuzeyel||LAY.deltoid);
     if(sb) vis=sel; else if(sel) vis=true;
     if(EFX.hidden.has(m)||LHH.active||TK.gizle.has(u.k)||u.es&&(u.es.visible||EFX.hidden.has(u.es))) vis=false;
     m.visible=vis; const mt=m.material; if(mt.userData.uSec) mt.userData.uSec.value=sel?.4:0;

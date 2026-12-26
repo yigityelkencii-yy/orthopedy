@@ -1,6 +1,6 @@
 # kas.json + sinir_R/L.json -> depo/veri/omuz-anatomi.js
 import json,numpy as np
-from ort import K,R
+from ort import K
 P=json.load(open('kas.json'))
 I={('ks-trapezius','üst (inen) lifler'):((-150,1358,55),60),('ks-trapezius','orta (transvers) lifler'):((-130,1360,35),200),('ks-trapezius','alt (çıkan) lifler'):((-90,1345,15),40),('ks-latissimus-dorsi',''):((-172,1262,80),40),('ks-levator-skapula',''):((-78,1335,12),300),('ks-romboid-minor',''):((-75,1335,8),400),('ks-romboid-major',''):((-70,1260,-5),400),('ks-teres-major',''):((-170,1270,80),200),('ks-pektoralis-major','klavikular baş'):((-185,1262,84),30),('ks-pektoralis-major','sternokostal baş'):((-185,1262,84),30),('ks-pektoralis-major','abdominal bölüm'):((-185,1262,84),60),('ks-pektoralis-minor',''):((-131,1335,95),25),('ks-serratus-anterior',''):((-65,1270,-5),120),('ks-subklavius',''):((-95,1345,88),300),('ks-korakobrakialis',''):((-132,1333,97),250),('ks-biseps-kisa',''):((-132,1333,97),400),('ks-biseps-uzun',''):((-170,1330,95),400),('ks-brakialis',''):((-205,1040,75),300),('ks-triseps-uzun',''):((-215,1050,35),400),('ks-triseps-lateral',''):((-215,1050,35),400),('ks-triseps-medial',''):((-215,1050,35),400)}
 AD=dict()
@@ -17,4 +17,4 @@ def sin_(y):
 N=sin_('R')+sin_('L')
 b='/* Omuz ve humerus çevresi kasları ile brakiyal pleksus (sağ ve sol). Üreten: araclar/anatomi/ (oku: araclar/anatomi/OKU.md).\n   Kas ağları Z-Anatomy modelinden (https://www.z-anatomy.com, CC BY-SA 4.0) alındı; iskelete oturtuldu, sadeleştirildi. Bu dosya da CC BY-SA 4.0 ile paylaşılır.\n   Sinir yolları Z-Anatomy eğrileri başlangıç alınarak kitaplardaki seyre göre yeniden çizildi; kemik ve kasların dışında tutulan yaklaşık yollardır. */\n'
 t=b+'window.OMUZ_ANATOMI='+json.dumps({'kas':P,'sinir':N},ensure_ascii=False,separators=(',',':'))+';\n'
-open(R+'veri/omuz-anatomi.js','w').write(t); print(len(t),len(P),len(N))
+open('/home/claude/orthopedy/veri/omuz-anatomi.js','w').write(t); print(len(t),len(P),len(N))

@@ -1,8 +1,7 @@
-/* Kas ve sinir modeli: omuz ile humerus çevresi. Ağlar veri/omuz-anatomi.js'te durur ve ilk gerektiğinde yüklenir.
+/* Kas ve sinir modeli: omuz, humerus çevresi ve önkol. Ağlar veri/omuz-anatomi.js ve veri/onkol-anatomi.js'te durur, ilk gerektiğinde yüklenir.
    Üretici: araclar/anatomi/. Kaslar Z-Anatomy (CC BY-SA 4.0), sinirler kitaplardaki seyre göre çizilmiş yaklaşık yollardır. */
 'use strict';
 COL.sinir=0xf0c020;
-let modelIs=null, modelVar=false;
 function modelAc(p){
   const h=atob(p.b), b=new Uint8Array(h.length); for(let i=0;i<h.length;i++) b[i]=h.charCodeAt(i); let o=0;
   const al=()=>{ let x=0,k=0,c; do{ c=b[o++]; x|=(c&127)<<k; k+=7; }while(c&128); return x&1?-((x+1)>>1):x>>1; };
@@ -29,12 +28,15 @@ function modelSinir(p){
   for(let i=0;i<k;i++){ F[i*3]=(i%9)/8*p.r*6.283; F[i*3+1]=((i/9)|0)/n*L; F[i*3+2]=-99; } { const P=g.attributes.position; [[0,0],[n,1]].forEach(([r,t])=>{ const o=c.getPointAt(t); for(let j=0;j<9;j++) P.setXYZ(r*9+j,o.x,o.y,o.z); }); }   /* uçlar kapalı */
   g.setAttribute('lif',new THREE.BufferAttribute(F,3)); g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(k*3).fill(1),3)); g.computeBoundingSphere();
   const ad=SID[p.id].name_tr, m=addSoft(new THREE.Mesh(g,dokuMat('sinir')),p.id,p.s,{model:true,bolumAd:p.ad,orta:c.getPoint(.5)}); m.userData.label=p.ad||ad; return m; }
-/* dosya ilk istekte yüklenir; sayfa dosyadan açıldığında da çalışsın diye script olarak */
-function modelYukle(){ return modelIs||(modelIs=yukleJS('veri/omuz-anatomi.js').then(async()=>{ const M=window.OMUZ_ANATOMI; window.OMUZ_ANATOMI=null; let i=0; for(const p of M.kas){ modelKas(p); if(!(++i%6)) await nefes(); } M.sinir.forEach(modelSinir); modelVar=true; Object.keys(capaOn).forEach(k=>delete capaOn[k]); }).catch(e=>{ modelIs=null; throw e; })); }
-const modelGerek=()=>D.yapi&&modelYapi(D.yapi)||LAY.bolge.omuz&&(LAY.kas||LAY.sinir)||LAY.bolge.humerus&&(LAY.kas||LAY.sinir);
+/* dosyalar ilk istekte yüklenir; sayfa dosyadan açıldığında da çalışsın diye script olarak. Önkol, dirseği geçen sinirler ve kaslar için omuz dosyasını da ister */
+const PAKET={omuz:{yol:'veri/omuz-anatomi.js',ad:'OMUZ_ANATOMI'},onkol:{yol:'veri/onkol-anatomi.js',ad:'ONKOL_ANATOMI'}}, DIRSEK_GECEN=new Set(['sn-medianus','sn-radial','sn-ulnaris','sn-muskulokutanoz','sn-antebrakiyal-medial']);
+function paketYukle(b){ const q=PAKET[b]; return q.is||(q.is=yukleJS(q.yol).then(async()=>{ const M=window[q.ad]; window[q.ad]=null; let i=0; for(const p of M.kas){ modelKas(p); if(!(++i%6)) await nefes(); }
+  M.sinir.forEach(p=>modelSinir(p).userData.bg=b==='onkol'?['onkol']:['omuz','humerus',...(DIRSEK_GECEN.has(p.id)?['onkol']:[])]); q.var=true; Object.keys(capaOn).forEach(k=>delete capaOn[k]); }).catch(e=>{ q.is=null; throw e; })); }
+const modelGerek=()=>{ const y=D.yapi&&modelYapi(D.yapi)?D.yapi:null, g=y&&GK[SID[y].grup], a=LAY.kas||LAY.sinir, l=[]; if(g==='omuz'||g==='humerus'||a&&(LAY.bolge.omuz||LAY.bolge.humerus||LAY.bolge.onkol)) l.push('omuz'); if(g==='onkol'||y&&DIRSEK_GECEN.has(y)||a&&LAY.bolge.onkol) l.push('onkol'); return l; };
 /* sayfa ya da katman istediğinde çağrılır; yüklenince sahne o anki sayfaya göre yeniden eşlenir */
-function modelIste(){ if(!webgl||modelVar||modelIs||!hazirMi||!modelGerek()) return; note('Kas ve sinir modeli yükleniyor.');
-  modelYukle().then(()=>{ note(''); if(!hazirMi||EK.sayfa[D.sayfa]||TK.acik) return applyLayers(); if(D.yapi&&modelYapi(D.yapi)) sahneSon=''; sahneEsle(); etiketKur(); }).catch(()=>note('Kas ve sinir modeli yüklenemedi. İnternet bağlantınızı denetleyip sayfayı yenileyin.')); }
+function modelIste(){ if(!webgl||!hazirMi) return; const l=modelGerek().filter(b=>!PAKET[b].is); if(!l.length) return; note('Kas ve sinir modeli yükleniyor.');
+  Promise.all(l.map(paketYukle)).then(()=>{ note(''); if(!hazirMi||EK.sayfa[D.sayfa]||TK.acik) return applyLayers(); if(D.yapi&&modelYapi(D.yapi)) sahneSon=''; sahneEsle(); etiketKur(); }).catch(()=>note('Kas ve sinir modeli yüklenemedi. İnternet bağlantınızı denetleyip sayfayı yenileyin.')); }
 Object.assign(YON,{'ks-trapezius':[.1,.15,-1],'ks-latissimus-dorsi':[-.35,0,-1],'ks-levator-skapula':[-.3,.1,-1],'ks-romboid-minor':[0,.05,-1],'ks-romboid-major':[0,.05,-1],'ks-teres-major':[-.3,0,-1],'ks-pektoralis-major':[-.15,0,1],'ks-pektoralis-minor':[-.2,.1,1],'ks-serratus-anterior':[-1,0,.45],'ks-subklavius':[-.1,-.35,1],'ks-korakobrakialis':[.1,0,1],'ks-biseps-kisa':[-.1,0,1],'ks-biseps-uzun':[-.2,0,1],'ks-brakialis':[-.2,0,1],'ks-triseps-uzun':[-.2,0,-1],'ks-triseps-lateral':[-.6,0,-1],'ks-triseps-medial':[.1,0,-1],
+ 'ks-pronator-teres':[.2,0,1],'ks-fkr':[.25,0,1],'ks-palmaris-longus':[.3,0,1],'ks-fku':[1,0,.35],'ks-fds':[.25,0,1],'ks-fdp':[.6,0,1],'ks-fpl':[-.1,0,1],'ks-pronator-kuadratus':[.05,0,1],'ks-brakioradialis':[-.8,0,1],'ks-ekrl':[-1,0,.1],'ks-ekrb':[-1,0,-.35],'ks-edk':[-.4,0,-1],'ks-edm':[-.1,0,-1],'ks-eku':[.2,0,-1],'ks-ankoneus':[-.3,0,-1],'ks-supinator':[-1,0,.1],'ks-apl':[-.35,0,-1],'ks-epb':[-.3,0,-1],'ks-epl':[-.1,0,-1],'ks-ei':[0,0,-1],'sn-ain':[.1,0,1],'sn-pin':[-.6,0,-1],
  'sn-pleksus':[-.2,.25,1],'sn-aksiller':[-.6,.05,-1],'sn-supraskapular':[-.15,.4,-1],'sn-muskulokutanoz':[.05,0,1],'sn-radial':[-.6,0,-1],'sn-medianus':[.25,0,1],'sn-ulnaris':[.6,0,.6],'sn-pektoral-lateral':[-.1,.05,1],'sn-pektoral-medial':[-.1,.05,1],'sn-subskapular-ust':[.2,.1,1],'sn-subskapular-alt':[.2,.1,1],'sn-torakodorsal':[.3,0,1],'sn-torasikus-longus':[-1,.05,.4],'sn-dorsal-skapular':[0,.1,-1],'sn-subklavius':[-.1,.2,1],'sn-aksesorius':[-.2,.1,-1],'sn-brakiyal-medial':[.5,0,1],'sn-antebrakiyal-medial':[.5,0,1]});
 A.yapilar.forEach(y=>{ if(y.katman==='sinir'||/^ks-(subklavius|korako|triseps-medial|brakialis)/.test(y.id)) IC.add(y.id); });

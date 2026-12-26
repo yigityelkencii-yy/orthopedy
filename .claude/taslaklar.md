@@ -16,7 +16,7 @@
 ## Distal humerus (5)
 - [x] Holstein–Lewis kırığı
 - [x] Jupiter–Mehne distal humerus kırıkları
-- [ ] Milch kondil kırıkları (erişkin ve pediatrik) — kısmen: Tip I = Salter–Harris IV, tip II = Salter–Harris II eşlemesi açılan kaynaklarda yok.
+- [x] Milch kondil kırıkları (erişkin ve pediatrik) — kısmen: Tip I = Salter–Harris IV, tip II = Salter–Harris II eşlemesi açılan kaynaklarda yok. — 2026-12-26: açık nokta kitapla kapandı (Miller s. 830)
 - [x] Riseborough–Radin interkondiler (T/Y) kırıkları
 - [x] Pediatrik lateral kondil: Jakob, Weiss ve Song
 
@@ -41,7 +41,7 @@
 - [x] Herbert (Herbert–Fisher) skafoid kırıkları
 - [x] Russe skafoid kırık hattı yönü
 - [x] Mayo skafoid kırık lokalizasyonu
-- [ ] Watson SLAC ve SNAC el bileği — kaynaklar çelişiyor: SLAC I–IV uyuyor. SNAC II: atlas “I + skafokapitat”, PMC3658680 “proksimal radioskafoid”; midkarpal tutulum III’te.
+- [x] Watson SLAC ve SNAC el bileği — kaynaklar çelişiyor: SLAC I–IV uyuyor. SNAC II: atlas “I + skafokapitat”, PMC3658680 “proksimal radioskafoid”; midkarpal tutulum III’te. — 2026-12-26: açık nokta kitapla kapandı (Miller s. 585)
 - [x] Herzberg perilunat çıkıkları (radyolojik)
 - [x] Geissler artroskopik interkarpal bağ derecelendirmesi
 - [x] Mayo karpal instabilite sınıflaması (CID, CIND, CIC, CIA)
@@ -49,13 +49,13 @@
 - [x] Campanacci dev hücreli tümör radyolojik evrelemesi
 
 ## Metakarplar (2)
-- [ ] Gedda Bennett kırığı ve Rolando kırığı — kısmen: Ekstraartiküler satırdaki Winterstein ve ~30° sınırını açık bir kaynakta göremedim.
+- [x] Gedda Bennett kırığı ve Rolando kırığı — kısmen: Ekstraartiküler satırdaki Winterstein ve ~30° sınırını açık bir kaynakta göremedim. — 2026-12-26: açık nokta kitapla kapandı (Miller s. 590 (~30°; "Winterstein" adı yok))
 - [ ] Stener lezyonu (başparmak MKF ulnar kollateral bağ) — kısmen: Özgün makale PubMed’de çıkmadı; künye yalnız PMC2654954’ün kaynakçasından teyit edildi. Eşikler uyuyor.
 
 ## El falanksları (5)
 - [x] Wehbé–Schneider kemik mallet kırıkları
 - [ ] Doyle mallet parmak sınıflaması — kısmen: Tanımlar uyuyor. Kitap bölümünün baskısı teyit edilemedi: atlas 3. baskı, PMC5344866 2. baskı 1993 diyor.
-- [ ] Leddy–Packer FDP avülsiyonu (jersey finger) — kısmen: Tipler uyuyor. Tip I süresi atlasta 7–10 gün, özgün özette 7 gün. Vinkula ayrıntıları ve tip II için 6 hafta görülmedi. IV ve V için künye eksik.
+- [x] Leddy–Packer FDP avülsiyonu (jersey finger) — kısmen: Tipler uyuyor. Tip I süresi atlasta 7–10 gün, özgün özette 7 gün. Vinkula ayrıntıları ve tip II için 6 hafta görülmedi. IV ve V için künye eksik. — 2026-12-26: açık nokta kitapla kapandı (Miller s. 596; Netter s. 189)
 - [x] PIF dorsal kırıklı çıkıkları (Kiefhaber–Stern / Hastings)
 - [x] Weiss–Hastings proksimal falanks unikondiler kırıkları
 
@@ -69,7 +69,7 @@
 ## Pelvis ve asetabulum (5)
 - [x] Rommens–Hofmann FFP (pelvis frajilite kırıkları)
 - [ ] Roy-Camille transvers üst sakrum kırıkları (Strange-Vognsen modifikasyonu) — kaynaklar çelişiyor: Bu makale atlasla uyuyor; Washington Üniv. sayfası yer değiştirme yönlerini ters veriyor. Sitede çelişki notu zaten var.
-- [ ] Thompson–Epstein posterior kalça çıkığı — kısmen: Tipler uyuyor ama hakemli açık bir kaynakta tablo bulamadım.
+- [x] Thompson–Epstein posterior kalça çıkığı — kısmen: Tipler uyuyor ama hakemli açık bir kaynakta tablo bulamadım. — 2026-12-26: açık nokta kitapla kapandı (Netter s. 254)
 - [x] Crowe ve Hartofilakidis erişkin kalça displazisi
 - [ ] Tönnis kalça osteoartriti derecelendirmesi — kısmen: Dereceler uyuyor; özgün künye kitap olduğu için açılamadı.
 
@@ -96,7 +96,7 @@
 - [ ] Kfuri–Schatzker revize tibia plato sınıflaması (2018) — metin 2026-12-26’da kullanıcı onayıyla düzeltildi; “sanal ekvator”un medial noktası teyit edilmedi
 - [ ] Luo üç kolon (BT) tibia plato sınıflaması — kaynaklar çelişiyor: Kolonlar ve gruplar uyuyor. Posteromedial kenar atlasta D noktası; PMC3848575’te D posterior kolonu ikiye bölen noktadır.
 - [x] Meyers–McKeever tibial eminentia (spina) kırıkları
-- [ ] Ogden tibial tüberkül avülsiyonu (modifikasyonlarla) — kaynaklar çelişiyor: I–V uyuyor. Alt tipler: atlas A deplase değil, B deplase/parçalı; iki kaynak A parçalanma yok, B parçalı diyor.
+- [x] Ogden tibial tüberkül avülsiyonu (modifikasyonlarla) — kaynaklar çelişiyor: I–V uyuyor. Alt tipler: atlas A deplase değil, B deplase/parçalı; iki kaynak A parçalanma yok, B parçalı diyor. — 2026-12-26: açık nokta kitapla kapandı (Miller s. 846)
 
 ## Ayak bileği (4)
 - [x] Rüedi–Allgöwer pilon kırıkları
@@ -119,13 +119,13 @@
 ## Metatarslar (3)
 - [x] Lawrence–Botte beşinci metatars proksimal kırıkları
 - [x] Torg beşinci metatars proksimal diyafiz (stres) kırıkları
-- [ ] Turf toe (halluks MTF plantar plak) yaralanmaları — kısmen: Dereceler uyuyor. E112 PubMed’de çıkmadı. Grade II için atlas 1–2 hafta, PMC10587038 2–4 hafta diyor.
+- [x] Turf toe (halluks MTF plantar plak) yaralanmaları — kısmen: Dereceler uyuyor. E112 PubMed’de çıkmadı. Grade II için atlas 1–2 hafta, PMC10587038 2–4 hafta diyor. — 2026-12-26: açık nokta kitapla kapandı (Miller s. 511–512)
 
 ## Ayak falanksları (1)
 - [x] Jahss halluks MTF çıkıkları
 
 ## Genel (4)
 - [x] MESS – Mangled Extremity Severity Score
-- [ ] Seddon ve Sunderland periferik sinir yaralanmaları — kısmen: Dereceler uyuyor. Seddon 1943 (Brain) PubMed’de çıkmadı; Mackinnon 6 için künye yok.
+- [x] Seddon ve Sunderland periferik sinir yaralanmaları — kısmen: Dereceler uyuyor. Seddon 1943 (Brain) PubMed’de çıkmadı; Mackinnon 6 için künye yok. — 2026-12-26: açık nokta kitapla kapandı (Miller s. 617, 654.e9)
 - [x] Enneking (MSTS) kas-iskelet tümörleri cerrahi evrelemesi
 - [ ] Eklenen sınıflamalar: kaynaklar (E numaraları) — 104 künye PubMed'de açıldı; E50, E52, E64, E68, E112, E115, E123 açılamadı; kayıtlarda kullanılmayan 18 künyeye bakılmadı

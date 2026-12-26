@@ -3,3 +3,5 @@ z.pkl
 kas.json
 sinir_*.json
 __pycache__/
+girdi.json
+*.log
