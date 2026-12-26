@@ -20,7 +20,11 @@ kat.querySelectorAll('[data-b]').forEach(c=>c.onchange=()=>{ const b=c.dataset.b
 kat.querySelectorAll('[data-l]').forEach(c=>c.onchange=()=>{ const t=c.dataset.l; LAY[t]=c.checked; if(c.checked&&!Object.keys(DOKU).some(b=>LAY.bolge[b]&&DOKU[b].includes(t))){ const hep=Object.keys(DOKU).filter(x=>DOKU[x].includes(t)), b=hep.filter(x=>(SAHNE_KAT[sahneBolge]||[]).includes(x)); (b.length?b:hep).forEach(x=>LAY.bolge[x]=true); } if(c.dataset.l==='deltoid'&&c.checked){ LAY.kas=true; if(!Object.keys(DOKU).some(x=>LAY.bolge[x]&&DOKU[x].includes('kas'))) (SAHNE_KAT[sahneBolge]||['omuz']).filter(x=>DOKU[x].includes('kas')).forEach(x=>LAY.bolge[x]=true); } applyLayers(); });
 kat.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ LAY.kesit=b.dataset.k; applyLayers(); });
 $('layOp').oninput=e=>{ LAY.opacity=+e.target.value; applyLayers(); };
-window.katmanEsle=()=>{ kat.querySelectorAll('[data-l]').forEach(c=>c.checked=!!LAY[c.dataset.l]); kat.querySelectorAll('[data-b]').forEach(c=>c.checked=!!LAY.bolge[c.dataset.b]); kat.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',LAY.kesit===b.dataset.k)); aracEsle(); };
+const katL=[...kat.querySelectorAll('[data-l]')], katB=[...kat.querySelectorAll('[data-b]')], katK=[...kat.querySelectorAll('[data-k]')];
+/* applyLayers her çağrıldığında gelir: panel kapalıyken yazılmaz, düğmeler bir sonraki karede bir kez güncellenir */
+function katYaz(){ if(kat.hidden) return; katL.forEach(c=>c.checked=!!LAY[c.dataset.l]); katB.forEach(c=>c.checked=!!LAY.bolge[c.dataset.b]); katK.forEach(b=>b.setAttribute('aria-pressed',LAY.kesit===b.dataset.k)); }
+let aracBek=0; const aracSonra=()=>{ aracBek=aracBek||requestAnimationFrame(()=>{ aracBek=0; aracEsle(); }); };
+window.katmanEsle=()=>{ katYaz(); aracSonra(); };
 
 /* ---------- dokular: tek dokunuşla açılır, kapanır ---------- */
 const SISTEM={kemik:['kemik'],kas:['kas','tendon'],bag:['bag','menisk'],sinir:['sinir'],damar:['arter','ven']}, SIS_AD={kas:'kas',bag:'bağ',sinir:'sinir',damar:'damar'}, YUMUSAK=['kas','tendon','bag','menisk','sinir','arter','ven','deltoid'];
@@ -29,12 +33,13 @@ const SIS_SAYFA=new Set(['ev','bolge','yapi','kayit','cocuk','manset']);
 function sisHedef(s){
   const hep=Object.keys(DOKU).filter(x=>SISTEM[s].some(t=>DOKU[x].includes(t))), b=D.bolge&&D.bolge!=='genel'&&BOLGE[D.bolge]; if(!b) return hep;
   const kendi=[b.mod,b.yum].flat().filter(Boolean); return hep.filter(x=>(kendi.length?kendi:SAHNE_KAT[SAHNE_OF[D.yapi||b.k[0]]]||[]).includes(x)); }
-const sisAcik=s=>s==='kemik'?LAY.kemik:sisHedef(s).some(x=>LAY.bolge[x]&&SISTEM[s].some(t=>LAY[t]&&DOKU[x].includes(t)));
+/* ana sayfada yalnız bütün iskelette açıksa basılı görünür: bölgeden kalan tek parça, dokununca tamamlanır */
+const sisAcik=s=>{ if(s==='kemik') return LAY.kemik; const h=sisHedef(s), f=x=>LAY.bolge[x]&&SISTEM[s].some(t=>LAY[t]&&DOKU[x].includes(t)); return h.length>0&&(D.sayfa==='ev'?h.every(f):h.some(f)); };
 function sisKoy(s,ac){
   if(s==='kemik') LAY.kemik=ac; else if(!ac){ SISTEM[s].forEach(t=>LAY[t]=false); if(s==='kas') LAY.deltoid=false; }
   else { const h=sisHedef(s); if(!h.length) return note('Bu bölgenin modelinde '+SIS_AD[s]+' yok.');
     if(!h.some(x=>LAY.bolge[x])){ YUMUSAK.forEach(t=>LAY[t]=false); Object.keys(LAY.bolge).forEach(x=>LAY.bolge[x]=false); }   // başka bölgeden kalan katmanlar
-    h.forEach(x=>LAY.bolge[x]=true); SISTEM[s].forEach(t=>LAY[t]=true); }
+    h.forEach(x=>LAY.bolge[x]=true); SISTEM[s].forEach(t=>LAY[t]=true); if(s==='kas') LAY.deltoid=true; }   // yüzeyel kaslar yarı saydamdır, derin kaslar altından görünür
   applyLayers(); }
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>sisKoy(b.dataset.s,!sisAcik(b.dataset.s)));
 
@@ -53,6 +58,7 @@ $('kirikAc').onchange=e=>{ kirikAcik=e.target.checked; if(!kirikAcik) heal(); ar
 document.querySelectorAll('[data-alet]').forEach(b=>b.onclick=()=>{ const ad=ALET_AD[b.dataset.alet]; vurusBirak(); let m;
   if(kirikAcik&&alet===b.dataset.alet){ $('kirikAc').click(); m='Kırma kapalı. Kemiğe dokununca yalnız sayfası açılır.'; }
   else { alet=b.dataset.alet; if(!kirikAcik) $('kirikAc').click(); const A=ALET[alet]; if(A.hazirla&&webgl&&!reduce) A.hazirla(); aracEsle(); m=ad+' seçildi. '+(reduce?'Cihazınızda hareket azaltma açık olduğu için canlandırma oynamaz.':'Bir kemiğe dokunun.'); }
+  b.classList.remove('oyna'); void b.offsetWidth; b.classList.add('oyna');
   note(m); setTimeout(()=>{ if($('fxnote').textContent===m) note(''); },4500); });
 
 /* ---------- açılan paneller ---------- */
@@ -60,12 +66,12 @@ const PANEL=[['menuBtn','menu'],['harBtn','har'],['katBtn','kat']], acKapa=([b,p
 const menuKapat=()=>acKapa(PANEL[0],false), katKapat=()=>PANEL.slice(1).forEach(x=>acKapa(x,false));
 /* açık paneli kapatır, odağı düğmesine verir */
 function acikKapat(){ const x=PANEL.find(([,p])=>!$(p).hidden); if(!x) return false; acKapa(x,false); $(x[0]).focus(); return true; }
-PANEL.forEach(x=>{ const [b,p]=x; $(b).onclick=()=>{ const on=$(p).hidden; PANEL.forEach(y=>acKapa(y,y===x&&on)); if(on&&p==='har') harDoldur(); }; const k=$(p).querySelector('.kapat'); if(k) k.onclick=acikKapat; });
+PANEL.forEach(x=>{ const [b,p]=x; $(b).onclick=()=>{ const on=$(p).hidden; PANEL.forEach(y=>acKapa(y,y===x&&on)); if(on&&p==='har'){ harDoldur(); aracEsle(); } if(on&&p==='kat') katYaz(); }; const k=$(p).querySelector('.kapat'); if(k) k.onclick=acikKapat; });
 addEventListener('pointerdown',e=>{ if(!e.target.closest('#ustNav')) menuKapat(); });
 
-/* düğmelerin basılı ve görünür hâli; sayfa ya da katman değişince çağrılır */
+/* düğmelerin basılı ve görünür hâli; sayfa değişince hemen, katman değişince aracSonra ile. Yalnız değişen yazılır */
+const DUGME=k=>[...document.querySelectorAll('[data-'+k+']')], D_S=DUGME('s'), D_AKIM=DUGME('akim'), D_ALET=DUGME('alet'), basili=(b,on)=>{ on=String(!!on); if(b.getAttribute('aria-pressed')!==on) b.setAttribute('aria-pressed',on); };
 function aracEsle(){
   const sis=webgl&&SIS_SAYFA.has(D.sayfa); $('sistem').hidden=$('harBtn').hidden=!sis; $('hizli').hidden=D.sayfa!=='ev'; document.body.classList.toggle('sisli',sis);
-  if(sis) document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',!!sisAcik(b.dataset.s)));
-  document.querySelectorAll('[data-akim]').forEach(b=>b.setAttribute('aria-pressed',!!akimAcik(b.dataset.akim)));
-  document.querySelectorAll('[data-alet]').forEach(b=>b.setAttribute('aria-pressed',kirikAcik&&alet===b.dataset.alet)); }
+  if(sis) D_S.forEach(b=>basili(b,sisAcik(b.dataset.s))); if(!$('har').hidden) D_AKIM.forEach(b=>basili(b,akimAcik(b.dataset.akim)));
+  D_ALET.forEach(b=>basili(b,kirikAcik&&alet===b.dataset.alet)); }

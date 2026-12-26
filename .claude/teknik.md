@@ -19,13 +19,16 @@
 
 ## Kemik kırma
 - `startStrike` kırığı önceden hesaplar (`kirikKur`), `strikeTick` vuruş anında `fracture` ile gösterir. Yarıda kesmek için hep `vurusBirak()`.
-- Yeni alet: `ALET` tablosuna `{vur,son,sars,sarsSure,kur,ciz,gizle}`; isteğe bağlı `patlat`, `ses`, `hazirla`, `tur`, `sav`, `kirinti`. Adı `ALET_AD`a, düğmesi `index.html` içindeki `#aletler`e. `gizle` her şeyi (ışık, ses, kemik parıltısı) eski hâline döndürmeli.
+- Yeni alet: `ALET` tablosuna `{vur,son,sars,sarsSure,kur,ciz,gizle}`; isteğe bağlı `patlat`, `ses`, `hazirla`, `tur`, `sav`, `kirinti`. Adı `ALET_AD`a, düğmesi `index.html` içindeki `#hizli`ye. `gizle` her şeyi (ışık, ses, kemik parıltısı) eski hâline döndürmeli.
 - Parlama tek seferlik olmalı (ışığa duyarlılık); `reduce` açıkken hiç oynamaz.
 
 ## Ekran düzeni
 - Telefon: `(max-width:559px),(max-width:859px) and (min-height:521px)`; `dar()` ile aynı kalmalı.
 - Yatay telefon: `(min-width:560px) and (max-width:959px) and (max-height:520px)`.
 - Telefonda alt panelin boyu yükseklikle değil kaydırmayla değişir (`panelGec`, `js/arayuz.js`); yay parmağın hızını devralır, bırakınca `cekBirak` tam, yarım ya da kapalı durağı seçer. Dokunmatikte düğmeler en az 40 px.
+
+- Düğmeler `css/arac.css`te: `--ray` yan sütunun eni, `--ray-s` soldaki sütunun sağ kenarı, `--cubuk` alt çubuğun boyu. `body.sisli`: doku düğmeleri görünür (`SIS_SAYFA`). Geniş ekranda sayfa açıkken model sütunun sağına ortalanır (`solPay`, `bos.x`); etiketler `bos.sol`dan başlar.
+- `aracEsle` sayfa değişince hemen, katman değişince `aracSonra` ile bir sonraki karede çalışır; `applyLayers` içinden doğrudan çağırma.
 
 ## İnternetsiz kullanım
 `sw.js`, `index.html`den ulaşılan dosyaları kendisi bulur. Sonradan yüklenen dosya js içinde tam yolla yazılmalı. `js/cevrimdisi.js`, `arayuz.js`ten sonra kalmalı. Yayından sonra ilk açılışta eski sürüm görünebilir; kullanıcıya bir iki kez yenilemesini söyle.

@@ -141,7 +141,7 @@ const dar=()=>innerWidth<560||innerWidth<860&&innerHeight>520;   // css/atlas.cs
 const alcak=()=>!dar()&&innerHeight<600;   // alçak geniş ekran: ana sayfada etiketler sığmaz, bölgeler telefondaki gibi altta şerittir
 function resize(anlik){
   const r=sahneEl.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height);
-  tuvalAyar(W,H); camera.aspect=W/H; bos=bosAlan();
+  tuvalAyar(W,H); camera.aspect=W/H; bos=bosAlan(); bos.sol=solPay();
   kay.hx=(W-bos.w)/2-bos.x; kay.hy=(H-bos.h)/2; if(anlik||reduce){ kay.x=kay.hx; kay.y=kay.hy; }
   olcek={dar:dar(),u:uzaklik(.62,1.8)}; uygulaKay(); ciz();
 }

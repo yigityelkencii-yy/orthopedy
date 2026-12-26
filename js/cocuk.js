@@ -51,8 +51,8 @@ COCUK.tik=y=>{ if(!COCUK.hazir||!COCUK.g.visible) return false; let devam=false;
 const yasSec=el('div','sec'); yasSec.id='yasSec'; yasSec.setAttribute('role','group'); yasSec.setAttribute('aria-label','İskelet'); [['eriskin','Erişkin'],['cocuk','Çocuk']].forEach(([y,ad])=>{ const b=el('button','',ad); b.type='button'; b.dataset.yas=y; b.onclick=()=>yasKoy(y); yasSec.append(b); }); sahneEl.append(yasSec); const yasEt=el('p'); yasEt.id='yasEt'; sahneEl.append(yasEt);
 function yasDurum(){ [...yasSec.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.yas===YAS)); document.body.classList.toggle('cocuk',YAS==='cocuk'); yasEt.textContent='Çocuk iskeleti, '+(COCUK_YAS===6?'6':'12–13')+' yaş, şematik'; }
 function yasKoy(y){ if(y==='cocuk'){ if(D.sayfa==='ev'||D.sayfa==='cocuk') return git('#/cocuk'); YAS=y; } else { YAS='eriskin'; if(D.sayfa==='cocuk') return git('#/'); } yasDurum(); ciz_(); applyLayers(); yenidenBak(); if(document.activeElement===document.body) yasSec.querySelector('[aria-pressed=true]').focus({preventScroll:true}); }
-/* ana sayfada sahnenin köşesinde, öbür sayfalarda panel başlığında durur; çalışma sayfasının kendi seçimi vardır */
-window.yasYer=()=>{ const k=ustB.querySelector('.kapat'); if(k&&D.sayfa!=='calis') k.before(yasSec); else if(D.sayfa==='ev') sahneEl.append(yasSec); };
+/* ana sayfada sahnenin köşesinde, öbür sayfalarda panel başlığında durur; çalışmanın kendi seçimi vardır, Lauge–Hansen ve manşet modeli yalnız erişkindir */
+window.yasYer=()=>{ const k=ustB.querySelector('.kapat'); if(k&&!['calis','lh','manset'].includes(D.sayfa)) k.before(yasSec); else if(D.sayfa==='ev') sahneEl.append(yasSec); };
 /* iki iskelette aynı kemik başka yerde durur: odak yeniden kurulur */
 function yenidenBak(){ if(!hazirMi) return; sahneSon=''; sahneEsle(); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); }
 function risserSec(){
