@@ -128,13 +128,11 @@ canvas.addEventListener('webglcontextrestored',()=>{ sonKonum.setScalar(1e9); ci
 
 /* ---------- görüş alanı: sayfa açıkken model boş kalan alana ortalanır ---------- */
 const kay={x:0,y:0,hx:0,hy:0}; let W=1,H=1, bos={x:0,y:0,w:1,h:1};
-/* soldaki doku düğmeleri: sayfa açıkken model onların sağında kalır (css/arac.css) */
-const solPay=()=>{ const s=$('sistem'); return s.offsetWidth?s.offsetLeft+s.offsetWidth:0; };
 function bosAlan(){
   const r=sahneEl.getBoundingClientRect(), a=document.body.dataset.sayfa==='acik';
   let x=0,y=0,w=r.width,h=r.height;
-  if(a){ if(dar()) h=Math.max(120,r.height*.42); else { x=solPay(); w=Math.max(240,r.width-x-$('olcu').offsetWidth); } } // panelin son ölçüsü: geçiş sürerken ölçülen boy ya da en yanıltır
-  else if((dar()||alcak())&&document.body.dataset.sayfa==='kapali') h=Math.max(120,$('arac').offsetTop-4); // ana sayfada çubuk ve bölge şeridi altta yer kaplar
+  if(a){ if(dar()) h=Math.max(120,r.height*.42); else w=Math.max(240,r.width-$('olcu').offsetWidth); } // panelin son ölçüsü: geçiş sürerken ölçülen boy ya da en yanıltır
+  else if((dar()||alcak())&&document.body.dataset.sayfa==='kapali') h=Math.max(120,$('serit').offsetTop-4); // ana sayfada bölge şeridi altta yer kaplar
   return {x,y,w,h};
 }
 /* telefon düzeni mi (css/atlas.css telefon koşulu; yatay telefon masaüstü düzenini kullanır). Yalnız boyut değişince ölçülür: her karede okunursa tarayıcı sayfayı yeniden dizer */
@@ -142,8 +140,8 @@ let darMi; const dar=()=>darMi, darOlc=()=>{ darMi=innerWidth<560||innerWidth<86
 const alcak=()=>!dar()&&innerHeight<600;   // alçak geniş ekran: ana sayfada etiketler sığmaz, bölgeler telefondaki gibi altta şerittir
 function resize(anlik){
   const r=sahneEl.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height);
-  tuvalAyar(W,H); camera.aspect=W/H; bos=bosAlan(); bos.sol=solPay();
-  kay.hx=(W-bos.w)/2-bos.x; kay.hy=(H-bos.h)/2; if(anlik||reduce){ kay.x=kay.hx; kay.y=kay.hy; }
+  tuvalAyar(W,H); camera.aspect=W/H; bos=bosAlan();
+  kay.hx=(W-bos.w)/2; kay.hy=(H-bos.h)/2; if(anlik||reduce){ kay.x=kay.hx; kay.y=kay.hy; }
   olcek={dar:dar(),u:uzaklik(.62,1.8)}; uygulaKay(); ciz();
 }
 let olcek=null;

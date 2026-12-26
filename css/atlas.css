@@ -8,7 +8,7 @@
   --kagit:#fbfdfc; --yuzey:#eef4f3; --cizgi:#d3dfdd; --yazi:#12302f; --soluk:#4d6765;
   --mor:#5b35b5; --mor-koyu:#45258f; --mor-acik:#ece6fa; --kemik:#efe5cc;
   --kirmizi:#a82a1b; --sari:#7a5200; --yesil:#17644a;
-  --ust:60px; --sayfa:clamp(440px,44vw,720px); --egri:cubic-bezier(.22,.8,.24,1);
+  --ust:60px; --sayfa:clamp(440px,44vw,720px); --egri:cubic-bezier(.22,.8,.24,1); --cubuk:52px;
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
@@ -51,7 +51,7 @@ mark{background:none;color:var(--mor);text-decoration:underline;text-decoration-
 .anah i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgb(18 48 47/.3)}
 
 /* sahne */
-#alan{position:relative;height:calc(100% - var(--ust));overflow:hidden}
+#alan{position:relative;height:calc(100% - var(--ust) - var(--cubuk));overflow:hidden}
 #sahne{position:absolute;inset:0;background:#1b5654;overflow:hidden}
 /* ışık lekesi panel açılınca sola kayar; katman geniş tutulup taşınır, her karede yeniden boyanmaz. Sahnenin %62'si genişlikte, merkezi %50 → %28 */
 #sahne::before{content:"";position:absolute;inset:0 -22% 0 0;background:radial-gradient(ellipse 50.8197% 78% at 40.9836% 44%,#4f9790 0,#2f7470 46%,#1b5654 100%);transition:transform .5s}
@@ -180,7 +180,7 @@ dialog h2{font-size:22px;font-weight:700;margin-bottom:8px}dialog textarea{heigh
 
 @media (max-width:1180px){.lhtip{grid-template-columns:1fr 1fr}}
 @container (max-width:460px){.ozel{grid-template-columns:1fr}.ozel dd,.ozel dt:not(:first-of-type)+dd{padding-top:0;border:0}.ozel dt{padding-bottom:2px}}
-/* telefon ve dikey tablet. Koşul js/sahne.js dar() ile aynı olmalı; panelin %58'i ve #arac'ın yeri bosAlan() içinde kullanılır */
+/* telefon ve dikey tablet. Koşul js/sahne.js dar() ile aynı olmalı; panelin %58'i ve #serit'in yeri bosAlan() içinde kullanılır */
 @media (max-width:559px),(max-width:859px) and (min-height:521px){
   :root{--ust:104px;--alt:max(12px,env(safe-area-inset-bottom))}
   #ad{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-height:44px}.tk-ust{flex-wrap:wrap}
@@ -260,7 +260,7 @@ dialog h2{font-size:22px;font-weight:700;margin-bottom:8px}dialog textarea{heigh
 .krs-not{position:absolute;z-index:1;left:50%;top:10px;transform:translateX(-50%);padding:2px 8px;border-radius:6px;background:rgb(12 54 54/.78);font-size:13px;line-height:18px;color:var(--ortu-yazi);white-space:nowrap}
 .krs-y{position:relative;flex:1 1 0;min-width:0}.krs-y+.krs-y{border-left:1px solid rgb(255 255 255/.3)}
 .krs-ad{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);padding:4px 11px;border-radius:7px;background:rgb(12 54 54/.78);text-align:center;line-height:1.3;text-wrap:balance}.krs-ad b{display:block;font-size:19px;font-weight:700}.krs-ad span{font-size:14px;color:var(--ortu-yazi)}
-.krs-sy{position:absolute;left:14px;right:14px;bottom:76px;text-align:center}
+.krs-sy{position:absolute;left:14px;right:14px;bottom:16px;text-align:center}
 .krs-s{pointer-events:auto;width:100%;max-width:300px;height:40px;padding:0 10px;border:1px solid #8fa8a5;border-radius:8px;background:var(--kagit);color:var(--yazi);font-weight:600;font-size:14px;text-overflow:ellipsis}
 .krs-t{width:100%;table-layout:fixed;border-collapse:collapse;font-size:16px;line-height:1.5}
 .krs-t th{text-align:left;font-weight:650;padding:0 14px 9px 0;border-bottom:2px solid var(--yazi);vertical-align:bottom}.krs-t td{padding:10px 14px 10px 0;border-bottom:1px solid var(--cizgi);vertical-align:top;overflow-wrap:anywhere}
@@ -279,11 +279,11 @@ dialog h2{font-size:22px;font-weight:700;margin-bottom:8px}dialog textarea{heigh
 @media (min-width:560px) and (max-width:959px) and (max-height:520px){#gorsel{width:min(620px,94vw);padding:16px 22px}#gorsel .gr{display:inline-grid;margin:10px 18px 0 0}#gorsel .anah{margin-top:4px}#gorsel .satir{margin-top:6px}#gorsel [role=status]{margin-top:8px}}
 /* çevrimdışı kullanım ve yeni sürüm satırı (js/cevrimdisi.js) */
 .cev{padding:8px 12px;font-size:14px;line-height:1.4;color:var(--soluk)}
-#yeniSurum{position:fixed;left:20px;bottom:calc(var(--cubuk) + 28px);z-index:5;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);background:var(--ortu-derin);color:var(--ortu-yazi);border-radius:9px;padding:6px 6px 6px 14px;font-size:14px;line-height:1.35;box-shadow:0 6px 24px rgb(4 30 30/.4)}
+#yeniSurum{position:fixed;left:20px;bottom:calc(var(--cubuk) + 14px);z-index:5;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);background:var(--ortu-derin);color:var(--ortu-yazi);border-radius:9px;padding:6px 6px 6px 14px;font-size:14px;line-height:1.35;box-shadow:0 6px 24px rgb(4 30 30/.4)}
 #yeniSurum span{flex:1;min-width:0}#yeniSurum .dg{flex:none;padding:0 12px}#yeniSurum .dg:not(.ana){background:none;border-color:transparent;color:inherit}#yeniSurum .dg:not(.ana):hover{border-color:currentColor}
-[data-sayfa=genis] #yeniSurum{bottom:20px;z-index:9}body:has(#yeniSurum:not([hidden])) #fxnote{bottom:calc(var(--cubuk) + 92px)}
+[data-sayfa=genis] #yeniSurum{bottom:20px;z-index:9}body:has(#yeniSurum:not([hidden])) #fxnote{bottom:76px}
 @media (max-width:559px),(max-width:859px) and (min-height:521px){
-  #yeniSurum{left:12px;right:12px;bottom:calc(var(--alt) + var(--cubuk) + 68px)}#yeniSurum .dg{min-height:44px}
+  #yeniSurum{left:12px;right:12px;bottom:calc(var(--cubuk) + 68px)}#yeniSurum .dg{min-height:44px}
   [data-sayfa=acik] #yeniSurum,[data-sayfa=genis] #yeniSurum{bottom:var(--alt);z-index:8}
 }
 @media (min-width:560px) and (max-width:959px) and (max-height:520px){

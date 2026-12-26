@@ -1,5 +1,6 @@
-/* Sahnenin düğmeleri: soldaki dokular (#sistem), alttaki görünüm çubuğu (#arac), ana sayfadaki kırma aletleri ve girişler (#hizli),
-   Hareket (#har) ve Ayrıntı (#kat) panelleri, menü. İşaretleme index.html'de, görünüş css/arac.css'te. js/arayuz.js'ten önce yüklenir. */
+/* Ekranın altındaki tek çubuk (#arac): dokular, bakış ve ilerleme, hareket ve ayrıntı panelleri (#har, #kat), ana sayfada kırma aletleri ve girişler.
+   Çubuk sahnenin üstüne binmez, #alan onun kadar kısalır. Dar ekranda bakış ve ilerleme Bakış düğmesiyle açılır.
+   İşaretleme index.html'de, görünüş css/arac.css'te. js/arayuz.js'ten önce yüklenir. */
 'use strict';
 /* ---------- görünüm çubuğu ---------- */
 function note(t){ const n=$('fxnote'); n.textContent=t; n.hidden=!t; }
@@ -12,6 +13,17 @@ function bakisKur(){
 }
 $('geriBtn').onclick=()=>{ const h=camHist.pop(); if(h) flyTo(h.t,h.p,0,true); };
 $('normalBtn').onclick=()=>{ const T=D.sayfa==='kayit'&&TK.acik; if(!T){ heal(); clearEffects(); } Object.assign(LAY,{kemik:true,kas:false,bag:false,menisk:false,tendon:false,sinir:false,arter:false,ven:false,deltoid:false,opacity:1,kesit:'yok',aksesuar:true,tutunma:true,govde:true}); Object.keys(LAY.bolge).forEach(b=>LAY.bolge[b]=false); SELX.mode='yok'; $('layOp').value=1; if(T){ applyLayers(); tkOdak(T,SELX.side); return; } sahneSon=''; D.etiket=null; if(LH.active){ LH.odak(); applyLayers(); } else { sahneEsle(); if(ekSayfa().ac) ekSayfa().ac(); } };
+
+/* oklar görüntüyü ekran düzleminde ilerletir, artı ve eksi yakınlaştırır; basılı tutunca sürer. Süren kamera hareketinin varacağı yerden devam eder */
+const ILERI=.16, SINIR_=[.75,1.05,.6];
+function kameraAdim(x,y,k){
+  if(!hazirMi) return; ipucuGizle(); const t=(camTween?camTween.toT:controls.target).clone(), of=camTween?new THREE.Vector3().setFromSpherical(camTween.e):camera.position.clone().sub(controls.target);
+  if(k) of.setLength(Math.max(controls.minDistance,Math.min(controls.maxDistance,of.length()*k)));
+  else { const u=of.length()*2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*bos.h/H*ILERI, F=of.clone().normalize(), X=new THREE.Vector3(0,1,0).cross(F).normalize(), Y=F.clone().cross(X); t.addScaledVector(X,x*u).addScaledVector(Y,y*u); ['x','y','z'].forEach((e,i)=>t[e]=Math.max(-SINIR_[i],Math.min(SINIR_[i],t[e]))); }
+  flyTo(t,t.clone().add(of),200,true); }
+document.querySelectorAll('[data-git],[data-yak]').forEach(b=>{ const [x,y]=(b.dataset.git||'0,0').split(',').map(Number), adim=()=>kameraAdim(x,y,+b.dataset.yak||0); let sur=0, basti=false; const birak=()=>{ clearInterval(sur); sur=0; };
+  b.addEventListener('pointerdown',e=>{ if(e.button) return; basti=true; adim(); birak(); sur=setInterval(adim,170); }); ['pointerup','pointerleave','pointercancel'].forEach(o=>b.addEventListener(o,birak)); addEventListener('blur',birak);
+  b.addEventListener('contextmenu',e=>e.preventDefault()); b.onclick=()=>{ if(basti) basti=false; else adim(); }; });   // klavyeyle basınca yalnız click gelir
 
 /* ---------- ayrıntı paneli: tek tek katmanlar ---------- */
 const kat=$('kat');
@@ -62,16 +74,18 @@ document.querySelectorAll('[data-alet]').forEach(b=>b.onclick=()=>{ const ad=ALE
   note(m); setTimeout(()=>{ if($('fxnote').textContent===m) note(''); },4500); });
 
 /* ---------- açılan paneller ---------- */
-const PANEL=[['menuBtn','menu'],['harBtn','har'],['katBtn','kat']], acKapa=([b,p],on)=>{ $(p).hidden=!on; $(b).setAttribute('aria-expanded',on); };
+const PANEL=[['menuBtn','menu'],['harBtn','har'],['katBtn','kat'],['bakisBtn','bakis']], panelAcik=p=>p==='bakis'?$(p).classList.contains('ac'):!$(p).hidden, acKapa=([b,p],on)=>{ if(p==='bakis') $(p).classList.toggle('ac',on); else $(p).hidden=!on; $(b).setAttribute('aria-expanded',on); };
 const menuKapat=()=>acKapa(PANEL[0],false), katKapat=()=>PANEL.slice(1).forEach(x=>acKapa(x,false));
 /* açık paneli kapatır, odağı düğmesine verir */
-function acikKapat(){ const x=PANEL.find(([,p])=>!$(p).hidden); if(!x) return false; acKapa(x,false); $(x[0]).focus(); return true; }
-PANEL.forEach(x=>{ const [b,p]=x; $(b).onclick=()=>{ const on=$(p).hidden; PANEL.forEach(y=>acKapa(y,y===x&&on)); if(on&&p==='har'){ harDoldur(); aracEsle(); } if(on&&p==='kat') katYaz(); }; const k=$(p).querySelector('.kapat'); if(k) k.onclick=acikKapat; });
+function acikKapat(){ const x=PANEL.find(([,p])=>panelAcik(p)); if(!x) return false; acKapa(x,false); $(x[0]).focus(); return true; }
+/* geniş ekranda panel kendi düğmesinin üstünde açılır, bilgi sayfasının altına girmez */
+function panelYer(b,p){ if(dar()){ p.style.left=''; return; } const r=b.getBoundingClientRect(), en=p.offsetWidth, son=(document.body.dataset.sayfa==='acik'?innerWidth-$('olcu').offsetWidth:innerWidth)-en-10; p.style.left=Math.max(10,Math.min(son,r.left+r.width/2-en/2))+'px'; }
+PANEL.forEach(x=>{ const [b,p]=x; $(b).onclick=()=>{ const on=!panelAcik(p); PANEL.forEach(y=>acKapa(y,y===x&&on)); if(on&&p==='har'){ harDoldur(); aracEsle(); } if(on&&p==='kat') katYaz(); if(on&&(p==='kat'||p==='har')) panelYer($(b),$(p)); }; const k=$(p).querySelector('.kapat'); if(k) k.onclick=acikKapat; });
 addEventListener('pointerdown',e=>{ if(!e.target.closest('#ustNav')) menuKapat(); });
 
 /* düğmelerin basılı ve görünür hâli; sayfa değişince hemen, katman değişince aracSonra ile. Yalnız değişen yazılır */
 const DUGME=k=>[...document.querySelectorAll('[data-'+k+']')], D_S=DUGME('s'), D_AKIM=DUGME('akim'), D_ALET=DUGME('alet'), basili=(b,on)=>{ on=String(!!on); if(b.getAttribute('aria-pressed')!==on) b.setAttribute('aria-pressed',on); };
 function aracEsle(){
-  const sis=webgl&&SIS_SAYFA.has(D.sayfa); $('sistem').hidden=$('harBtn').hidden=!sis; $('hizli').hidden=D.sayfa!=='ev'; document.body.classList.toggle('sisli',sis);
+  const sis=webgl&&SIS_SAYFA.has(D.sayfa); $('sistem').hidden=$('harBtn').hidden=!sis; $('kir').hidden=$('giris').hidden=D.sayfa!=='ev';
   if(sis) D_S.forEach(b=>basili(b,sisAcik(b.dataset.s))); if(!$('har').hidden) D_AKIM.forEach(b=>basili(b,akimAcik(b.dataset.akim)));
   D_ALET.forEach(b=>basili(b,kirikAcik&&alet===b.dataset.alet)); }

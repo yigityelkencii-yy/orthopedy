@@ -1,4 +1,4 @@
-/* Kırma aletleri: çekicin yanında şimşek (yildirim) ve el bombası (patlama). Seçim ana sayfadaki #hizli düğmelerinde (js/arac.js).
+/* Kırma aletleri: çekicin yanında şimşek (yildirim) ve el bombası (patlama). Seçim ana sayfadaki #kir düğmelerinde (js/arac.js).
    Yalnız vuruşun görünüşü değişir; kırık türleri, metinler ve tip gösterimleri aynıdır. Kurulum ilk seçimde yapılır, kullanmayana yük olmaz.
    Parlama tek seferdir ve yalnız vuruş çevresindedir (ışığa duyarlılık); hareket azaltma açıksa hiç oynamaz. */
 'use strict';

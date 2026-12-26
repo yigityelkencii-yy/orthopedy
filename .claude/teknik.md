@@ -19,7 +19,7 @@
 
 ## Kemik kırma
 - `startStrike` kırığı önceden hesaplar (`kirikKur`), `strikeTick` vuruş anında `fracture` ile gösterir. Yarıda kesmek için hep `vurusBirak()`.
-- Yeni alet: `ALET` tablosuna `{vur,son,sars,sarsSure,kur,ciz,gizle}`; isteğe bağlı `patlat`, `ses`, `hazirla`, `tur`, `sav`, `kirinti`. Adı `ALET_AD`a, düğmesi `index.html` içindeki `#hizli`ye. `gizle` her şeyi (ışık, ses, kemik parıltısı) eski hâline döndürmeli.
+- Yeni alet: `ALET` tablosuna `{vur,son,sars,sarsSure,kur,ciz,gizle}`; isteğe bağlı `patlat`, `ses`, `hazirla`, `tur`, `sav`, `kirinti`. Adı `ALET_AD`a, düğmesi `index.html` içindeki `#kir` grubuna. `gizle` her şeyi (ışık, ses, kemik parıltısı) eski hâline döndürmeli.
 - Parlama tek seferlik olmalı (ışığa duyarlılık); `reduce` açıkken hiç oynamaz.
 
 ## Ekran düzeni
@@ -27,7 +27,7 @@
 - Yatay telefon: `(min-width:560px) and (max-width:959px) and (max-height:520px)`.
 - Telefonda alt panelin boyu yükseklikle değil kaydırmayla değişir (`panelGec`, `js/etkilesim.js`); yay parmağın hızını devralır, bırakınca `cekBirak` tam, yarım ya da kapalı durağı seçer. Dokunmatikte düğmeler en az 40 px.
 
-- Düğmeler `css/arac.css`te: `--ray` yan sütunun eni, `--ray-s` soldaki sütunun sağ kenarı, `--cubuk` alt çubuğun boyu. `body.sisli`: doku düğmeleri görünür (`SIS_SAYFA`). Geniş ekranda sayfa açıkken model sütunun sağına ortalanır (`solPay`, `bos.x`); etiketler `bos.sol`dan başlar.
+- Düğmeler tek çubukta, ekranın altında (`#arac`, `css/arac.css`). Çubuk sahnenin üstüne binmez: `--cubuk` boyudur, `#alan` o kadar kısalır; sahne hesabı çubuğu bilmez. Dar ekranda `#bakis` (bakış yönleri ve `.kum` ekran kumandası) Bakış düğmesiyle açılır. Kumanda ve artı/eksi: `kameraAdim(x,y,k)`, basılı tutunca sürer, kaydırma `SINIR_` ile sınırlı.
 - `aracEsle` sayfa değişince hemen, katman değişince `aracSonra` ile bir sonraki karede çalışır; `applyLayers` içinden doğrudan çağırma.
 
 ## İnternetsiz kullanım
@@ -54,6 +54,6 @@ Playwright ve Chromium hazır kurulu. Önce depo kökünde: `python3 -I -m http.
 | Hız sınırları (yayından önce zorunlu) | `node olcut.mjs yavas`, `orta`, `masa`; ayrıntı `.claude/hiz.md` |
 | 3B şekiller aynı kaldı mı | değişiklikten önce ve sonra `node iz.js 8766 0 4 K/iz-once-0.json` … (dört parça; sonrakiler `iz-sonra-0.json`), sonra `python3 -I kiyas.py K` |
 
-Beklenen durumlar, hata değildir: `etk.js sahne` içinde "önceki konum" zaman aşımı (düğme dar ekranda bilerek gizli); `ac.js` içinde "Terrible triad 0/1"; `yer.js` içinde `#arac × #sayfa` çakışması ve 28 px `#tut` (dokunma alanı daha geniş).
+Beklenen durumlar, hata değildir: `etk.js sahne` içinde "önceki konum" zaman aşımı (düğme dar ekranda bilerek gizli); `ac.js` içinde "Terrible triad 0/1"; `yer.js` içinde 28 px `#tut` (dokunma alanı daha geniş).
 
 Buradaki tarayıcı grafik kartı olmadan çizer: ölçülen süreler yalnız önce/sonra karşılaştırması içindir. Canlı site bu ortamın ağından açılmayabilir; yayını `gh api repos/yigityelkencii-yy/orthopedy/actions/runs` ile doğrula.

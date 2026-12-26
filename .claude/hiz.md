@@ -47,3 +47,5 @@ Resim kıyası bunu neden yakalamadı: iki sürüm yalnız birbirine benziyor mu
 3. `Hafif/Ayrıntılı` değişince bütün gölgelendiriciler yeniden derlenir.
 4. `.claude/shots` 9,8 MB eski ekran görüntüsü; siteye çıkmaz, silinebilir (kullanıcıya sorulmadı).
 Yapı yetmez olursa: ilk açılış 3 MB'ı ya da bütün katmanlar 3000 çizimi geçerse derleme adımı ve bölge bölge model yükleme konuşulur.
+
+26 Aralık, `claude/dugmeler-alt`: eski ve yeni sürüm ikişer kez ölçüldü; ilk görüntüdeki 90–200 ms fark, art arda sekiz açılışta yinelenmedi (ortanca 607 / 600 ms). Akım karesi 41 ve 30 ms, eskisi 37 ms: ölçüm oynaklığı.
