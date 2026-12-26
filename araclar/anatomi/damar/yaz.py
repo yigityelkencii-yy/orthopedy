@@ -31,11 +31,28 @@ def bolge(o,y):          # o düzeyde damarın hangi katmanlarda görüneceği
     if k=='vn-safena-magna': return [KA,UY] if y>700 else [UY] if y>470 else [UY,BA] if y>380 else [BA] if y>150 else [BA,AY]
     if k in('dm-tibialis-anterior','dm-tibialis-posterior','dm-peroneal','vn-bacak-derin','vn-safena-parva'): return [BA] if y>150 else [BA,AY]
     return [AY]
+BAG={'V. iliaca externa':'V. iliaca communis','V. poplitea':'V. femoralis'}     # sonu bağlantı olarak yazılmamış venler
+def akim(KY,ONCE):       # noktaları akım yönüne dizer; o['a']: ilk noktanın akım koordinatı (mm). Arterde kalpten uzaklık, vende kalbe kalan yolun eksilisi: ikisinde de akım yönünde artar, dallarda süreklidir
+    for a,o in KY.items():
+        ven=o['kayit'][:3]=='vn-'; o['p']=np.array(o['p'],float)
+        if ven and o['ebe'] and (not o['uc'] or o['ad'] in('Arcus venosus dorsalis pedis','Dorsal venöz ağ')): o['p']=o['p'][::-1]; o['r']=o['r'][::-1]; o['bag']=o['ebe']
+        else: o['bag']=(o['uc'] or BAG.get(o['ad'])) if ven else o['ebe']
+        o['L']=np.r_[0,np.cumsum(np.linalg.norm(np.diff(o['p'],axis=0),axis=1))]
+    H={**ONCE,**KY}
+    def bul(o):
+        if 'a' not in o:
+            ven=o['kayit'][:3]=='vn-'; b=H.get(o['bag']); o['a']=0. if not ven else -o['L'][-1]
+            if o['ad']=='Rete patellare': b=min((q for q in KY.values() if q['kayit']=='dm-genikuler' and q is not o),key=lambda q:np.linalg.norm(q['p'][-1]-o['p'][0])); o['a']=bul(b)+b['L'][-1]
+            elif b: u=o['p'][-1 if ven else 0]; t=bul(b)+b['L'][np.linalg.norm(b['p']-u,axis=1).argmin()]; o['a']=t-o['L'][-1] if ven else t
+        return o['a']
+    for o in KY.values(): bul(o)
 for d in('ust','alt'):
+    ONCE={}
     D=[]; KOM={}
     for Y in'RL':
         J=json.load(open(f'{IS}/{d}_{Y}s.json')); KY={}
-        for o in J: KY[o['ad'] if o['ad'] not in KY else o['kayit']+'|'+o['ad']]=o['kayit']
+        for o in J: KY[o['ad'] if o['ad'] not in KY else o['kayit']+'|'+o['ad']]=o
+        akim(KY,ONCE); ONCE=KY; KY={k:o['kayit'] for k,o in KY.items()}
         for o in J:
             for e in(o['ebe'],o['uc']):
                 e=KY.get(e)
@@ -47,7 +64,7 @@ for d in('ust','alt'):
                 else: b.append([round(float(a),2),g])
             for i in range(len(b)-1): b[i][0]=round((b[i][0]+t[1]/2),2)
             b[-1][0]=1
-            e=dict(id=o['kayit'],s=Y,ad=o['ad'],r=[round(x,2) for x in o['r']],p=np.r_[Q[:1],np.diff(Q,axis=0)].ravel().tolist())
+            e=dict(id=o['kayit'],s=Y,ad=o['ad'],a=round(o['a']),r=[round(x,2) for x in o['r']],p=np.r_[Q[:1],np.diff(Q,axis=0)].ravel().tolist())
             if len(b)==1: e['bg']=b[0][1]
             else: e['bl']=b
             D.append(e)
