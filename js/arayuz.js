@@ -76,13 +76,24 @@ function bolgeCiz(){
   const b=BOLGE[D.bolge]; sayfaBasi([['İskelet','#/'],[b.ad]]);
   const bas=el('div','bas'); const ic=el('div'); ic.append(el('h1','',b.ad)); bas.append(ic); if(D.bolge!=='omurga') bas.append(tarafSec()); govde.append(bas);
   govde.append(bolum('Kemikler'),yapiListe(b.k));
-  if(b.yumusak.length){ const say=b.yumusak.filter(k=>!SID[k].ust||!b.yumusak.includes(SID[k].ust)); const d=el('details','yum'); d.open=b.yumusak.length<13; const s=el('summary','bl'); s.append('Bağ, kas, tendon ve menisküs',el('i','',b.yumusak.length)); d.append(s);
-    say.sort((x,y)=>(SID[y].katman==='kompleks')-(SID[x].katman==='kompleks')).forEach(k=>{ const alt=b.yumusak.filter(x=>x!==k&&anc(x).includes(k)); d.append(yapiListe([k])); if(alt.length){ const w=yapiListe(alt); w.classList.add('alt'); d.append(w); } }); govde.append(d); }
+  if(b.yumusak.length){ const hep=[...b.yumusak,...b.ekYum], T=[['Kaslar',k=>SID[k].katman==='kas'||k==='omz-rotator-manset'],['Sinirler',k=>SID[k].katman==='sinir'],['Bağ ve tendonlar',()=>true]], gor=new Set(), bol=hep.some(k=>SID[k].katman==='sinir')?T:[['Bağ, kas, tendon ve menisküs',()=>true]];
+    if(bol===T) govde.append(modelSec(b));
+    bol.forEach(([ad,f])=>{ const l=hep.filter(k=>!gor.has(k)&&f(k)); l.forEach(k=>gor.add(k)); if(!l.length) return; const say=l.filter(k=>!SID[k].ust||!l.includes(SID[k].ust)), d=el('details','yum'), s=el('summary','bl'); d.open=bol!==T&&l.length<13; s.append(ad,el('i','',l.filter(k=>SID[k].katman!=='kompleks').length)); d.append(s);
+      say.sort((x,y)=>(SID[y].katman==='kompleks')-(SID[x].katman==='kompleks')).forEach(k=>{ const alt=l.filter(x=>x!==k&&anc(x).includes(k)); if(alt.length||bol!==T){ d.append(yapiListe([k])); if(alt.length){ const w=yapiListe(alt); w.classList.add('alt'); d.append(w); } } }); if(bol===T) d.append(yapiListe(say.filter(k=>!l.some(x=>x!==k&&anc(x).includes(k))))); govde.append(d); }); }
+  yaklasimCiz(b);
   const hepsi=KAYIT.filter(o=>o.bolgeler.includes(b.id));
   const f=el('input','suz'); f.type='search'; f.placeholder=b.ad+' kayıtlarında süz'; f.setAttribute('aria-label',f.placeholder);
   const L=el('div','kl'); const doldur=()=>{ L.textContent=''; const t=sade(f.value).split(' ').filter(Boolean); const l=hepsi.filter(o=>t.every(w=>(' '+[o.a1,...o.a2,o.a3].join(' ')).includes(' '+w))).sort((x,y)=>(uyari(x)?1:0)-(uyari(y)?1:0)||x.ad.localeCompare(y.ad,'tr')); l.forEach(o=>L.append(satir(o,o.yapilar.find(k=>BOLGE_OF[k]===b.id)))); if(!l.length) L.append(el('p','bos','Bu sözcükle eşleşen kayıt yok. Üstteki aramayı kullanırsanız tüm bölgelere bakılır.')); };
   f.oninput=doldur; doldur(); govde.append(bolum('Bu bölgenin tüm sınıflamaları',hepsi.length),f,L);
 }
+
+/* kas ve sinir modeli olan bölgelerde: modelde ne görünsün */
+function modelSec(b){ const g=el('div','sec msec'), G=b.yum, acik=x=>LAY.bolge[G]&&LAY[x]; g.setAttribute('role','group'); g.setAttribute('aria-label','Modelde göster');
+  const l=[['Kaslar',()=>acik('kas'),v=>LAY.kas=LAY.tendon=v],['Yüzeyel kaslar',()=>acik('kas')&&LAY.deltoid,v=>{ LAY.deltoid=v; if(v) LAY.kas=true; }],['Sinirler',()=>acik('sinir'),v=>LAY.sinir=v]];
+  const esle=()=>[...g.children].forEach((c,i)=>c.setAttribute('aria-pressed',!!l[i][1]()));
+  l.forEach(([ad,on,koy])=>{ const c=el('button','',ad); c.type='button'; c.onclick=()=>{ const v=!on(); if(v&&!LAY.bolge[G]){ LAY.bolge[G]=true; ['kas','tendon','bag','sinir','menisk'].forEach(x=>LAY[x]=false); LAY.deltoid=false; } koy(v); applyLayers(); esle(); }; g.append(c); }); esle(); return g; }
+function yaklasimCiz(b){ const l=(A.yaklasim||{})[b.id]; if(!l) return; const d=el('details','yum'), s=el('summary','bl'); s.append('Cerrahi yaklaşımlar',el('i','',l.length)); d.append(s);
+  l.forEach(([ad,plan,sinir,kay])=>{ const q=el('dl','ozel'); [['İnternervöz plan',plan],['Risk altındaki sinir',sinir],['Kaynak',kay]].forEach(([a,x])=>q.append(el('dt','',a),el('dd','',x))); d.append(el('h3','',ad),q); }); govde.append(d); }
 
 /* ---------- yapı sayfası ---------- */
 function yapiCiz(){
@@ -91,7 +102,7 @@ function yapiCiz(){
   const bas=el('div','bas'), ic=el('div'); ic.append(el('h1','',info.name),el('p','lat',info.lat.replace(' · şematik geometri',''))); bas.append(ic);
   if(k!=='genel'&&D.bolge!=='omurga'&&k!=='sakrum') bas.append(tarafSec()); govde.append(bas);
   if(D.etiket&&!S&&sade(D.etiket)!==sade(info.name)){ const p=el('p','vurulan'); p.append(el('b','',D.etiket),el('span','','seçili')); govde.append(p); }
-  if(S) govde.append(anatomi(k),yapiAraci(k,S));
+  if(S) govde.append(anatomi(k),yapiAraci(k,S)); if(b&&b.tek) yaklasimCiz(b);
   const kend=ITEMS.filter(e=>e.region===k).sort((a,b)=>a.t-b.t);
   yapiKayitlari(k).forEach(g=>{
     if(g.t==='komsu') return;
@@ -111,10 +122,10 @@ function anatomi(k){
   if(!an){ box.append(el('p','',(S.not_||'')+' Ayrıntılı tutunma verisi bu yapı için henüz girilmedi.')); box.append(el('p','acik','Geometri eğitim amaçlı şematik yerleşimdir; tutunma noktaları kemik ağından yaklaşık olarak türetilmiştir.')); return box; }
   if(S.not_) box.append(el('p','',S.not_));
   const dl=el('dl','ozel'), tr=(a,b)=>{ if(!b) return; const d=el('dd'); d.append(b); dl.append(el('dt','',a),d); };
-  tr('Kompleks',an.kompleks+(S.ust&&SID[S.ust]?' (üst: '+SID[S.ust].name_tr+')':''));
-  an.tutunma.forEach(([rol,kemik,yer])=>{ const f=document.createDocumentFragment(), sw=el('span','renk'); sw.style.background='#'+FOOTCOL[rol].toString(16).padStart(6,'0'); f.append(sw,kemik+': '+yer); tr(rol==='başlangıç'?'Başlangıç':'Sonlanma',f); });
-  tr('Seyir, yön',an.seyir); tr('Boyut',an.boyut); tr('Adlandırma farkları',an.adlandirma); tr('Doğrulama bekleyen',an.eksik); box.append(dl);
-  const d=el('details','kay'); d.append(el('summary','','Anatomi kaynakları ('+an.kaynak.length+')'),kaynakListe(an.kaynak,false)); box.append(d,el('p','acik','Şematik model: tutunma noktaları kemik ağından kaynaklardaki tanıma göre seçilmiştir; birebir anatomik rekonstrüksiyon değildir.')); return box;
+  tr('Kompleks',an.kompleks&&an.kompleks+(S.ust&&SID[S.ust]?' (üst: '+SID[S.ust].name_tr+')':'')); tr('Kökler',an.kok);
+  an.tutunma.forEach(([rol,kemik,yer])=>{ const f=document.createDocumentFragment(), sw=el('span','renk'); sw.style.background='#'+FOOTCOL[rol].toString(16).padStart(6,'0'); if(kemik) f.append(sw); f.append((kemik?kemik+': ':'')+yer); tr(rol==='başlangıç'?'Başlangıç':'Sonlanma',f); });
+  tr('İnnervasyon',an.innervasyon); tr('İşlev',an.islev); tr('Seyir, yön',an.seyir); if(an.dallar){ const u=el('ul'); an.dallar.forEach(([a,b])=>{ const li=el('li'); li.append(el('b','',a+': '),b); u.append(li); }); tr('Dallar',u); } tr('Motor',an.motor); tr('Duyu',an.duyu); tr('Risk',an.risk); tr('Boyut',an.boyut); tr(an.sayfa?'Kaynak farkı':'Adlandırma farkları',an.adlandirma); tr('Kitap sayfaları',an.sayfa); tr('Doğrulama bekleyen',an.eksik); box.append(dl);
+  const d=el('details','kay'); d.append(el('summary','','Anatomi kaynakları ('+an.kaynak.length+')'),kaynakListe(an.kaynak,false)); box.append(d,el('p','acik',modelYapi(k)?S.katman==='sinir'?'Sinir yolu kitaplardaki seyre göre çizildi; kalınlığı ve yeri yaklaşıktır, cerrahi ölçü için kullanılmaz.':'Kas ağı Z-Anatomy modelinden alınıp iskelete oturtuldu (CC BY-SA 4.0); hacim ve sınırlar yaklaşıktır.':'Şematik model: tutunma noktaları kemik ağından kaynaklardaki tanıma göre seçilmiştir; birebir anatomik rekonstrüksiyon değildir.')); return box;
 }
 function yapiAraci(k,S){
   const w=el('div','yarac'), g=el('div','sec'); g.setAttribute('role','group'); g.setAttribute('aria-label','Çevre dokular');
@@ -293,7 +304,7 @@ function etiketKur(){
   if(D.sayfa==='lh'){ if(LH.active&&!LH.normal) A.lh[LH.type].evreler.forEach(e=>{ if(e.no>LH.stage) return; ek('lh'+e.no,e.no+'. '+(e.alt.find(x=>x.id===LH.alts[e.no])||e.alt[0]).ad,null,()=>{ LH.play=false; lhGo(e.no); },()=>LH.capa(e.no),null,e.no===LH.stage); }); ciz(); return; }
   if(TK.acik&&(D.sayfa==='kayit'||ekSayfa().etiketli&&ekSayfa().etiketli())){ TK.etiket.forEach((e,i)=>ek('tk'+i,e.ad,null,null,e.capa)); ciz(); return; }
   if(D.sayfa==='ev'){ BOLGELER.forEach(b=>b.capa&&ek('@'+b.id,b.ad,b.sayi,BLG(b.id),b.capa,b.kol)); const a=bag(BLG('genel'),'et genel'); a.append(el('span','','Bölgeye özgü olmayanlar'),el('i','',BOLGE.genel.sayi)); etEl.append(a); }
-  else { const b=BOLGE[D.bolge]; if(!b||b.id==='genel') return; const S=D.yapi&&SID[D.yapi]; const l=S?b.yumusak.filter(k=>!['kompleks','tabaka'].includes(SID[k].katman)&&(k===D.yapi||SID[k].ust===S.ust||(S.katman==='kompleks'||S.katman==='tabaka')&&anc(k).includes(D.yapi))):D.yapi?SAHNE_B[SAHNE_OF[D.yapi]]:b.k; l.forEach(k=>ek(k,RINFO[k].name.replace(/ \((ön|yüzeyel|derin|konoid|kalk)[^)]*\)/,''),null,YAPI(k),k,null,k===D.yapi)); }
+  else { const b=BOLGE[D.bolge]; if(!b||b.id==='genel') return; const S=D.yapi&&SID[D.yapi]; const l=S?b.yumusak.filter(k=>!['kompleks','tabaka'].includes(SID[k].katman)&&(k===D.yapi||SID[k].ust===S.ust&&!modelYapi(k)&&!modelYapi(D.yapi)||(S.katman==='kompleks'||S.katman==='tabaka')&&anc(k).includes(D.yapi))):D.yapi?SAHNE_B[SAHNE_OF[D.yapi]]:b.k; if(S&&S.katman==='sinir') (byRegion[D.yapi]||[]).filter(m=>m.userData.side===(D.taraf==='L'?'L':'R')&&/kökü$|trunkus$|kord$|dalı?$/.test(m.userData.bolumAd||'')).forEach(m=>ek('b'+m.id,m.userData.bolumAd,null,null,()=>m.userData.orta.clone().add(rootBase))); l.filter(k=>k!=='sn-pleksus').forEach(k=>ek(k,RINFO[k].name.replace(/ \((ön|yüzeyel|derin|konoid|kalk)[^)]*\)/,''),null,YAPI(k),k,null,k===D.yapi)); }
   ciz();
 }
 const _v=new THREE.Vector3(); const capaOn={};
@@ -358,21 +369,21 @@ function bakisKur(){
   document.body.classList.toggle('tipli',D.sayfa==='kayit'&&!!TK.acik); $('normalBtn').title=D.sayfa==='kayit'&&TK.acik?'Görünüşü başa alır; kırık açık kalır':'';
 }
 $('geriBtn').onclick=()=>{ const h=camHist.pop(); if(h) flyTo(h.t,h.p,0,true); };
-$('normalBtn').onclick=()=>{ const T=D.sayfa==='kayit'&&TK.acik; if(!T){ heal(); clearEffects(); } Object.assign(LAY,{kemik:true,kas:false,bag:false,menisk:false,tendon:false,deltoid:false,opacity:1,kesit:'yok',aksesuar:true,tutunma:true,govde:true}); LAY.bolge={diz:false,omuz:false,ayak:false}; SELX.mode='yok'; $('layOp').value=1; if(T){ applyLayers(); tkOdak(T,SELX.side); return; } sahneSon=''; D.etiket=null; if(LH.active){ LH.odak(); applyLayers(); } else { sahneEsle(); if(ekSayfa().ac) ekSayfa().ac(); } };
+$('normalBtn').onclick=()=>{ const T=D.sayfa==='kayit'&&TK.acik; if(!T){ heal(); clearEffects(); } Object.assign(LAY,{kemik:true,kas:false,bag:false,menisk:false,tendon:false,sinir:false,deltoid:false,opacity:1,kesit:'yok',aksesuar:true,tutunma:true,govde:true}); LAY.bolge={diz:false,omuz:false,humerus:false,ayak:false}; SELX.mode='yok'; $('layOp').value=1; if(T){ applyLayers(); tkOdak(T,SELX.side); return; } sahneSon=''; D.etiket=null; if(LH.active){ LH.odak(); applyLayers(); } else { sahneEsle(); if(ekSayfa().ac) ekSayfa().ac(); } };
 const kat=$('kat');
 kat.innerHTML=`<fieldset><legend>Yumuşak dokuyu göster</legend>
-<label class="anah"><input type="checkbox" data-b="omuz"><span>Omuz</span></label><label class="anah"><input type="checkbox" data-b="diz"><span>Diz</span></label><label class="anah"><input type="checkbox" data-b="ayak"><span>Ayak bileği</span></label></fieldset>
+<label class="anah"><input type="checkbox" data-b="omuz"><span>Omuz</span></label><label class="anah"><input type="checkbox" data-b="humerus"><span>Humerus çevresi</span></label><label class="anah"><input type="checkbox" data-b="diz"><span>Diz</span></label><label class="anah"><input type="checkbox" data-b="ayak"><span>Ayak bileği</span></label></fieldset>
 <fieldset><legend>Doku türü</legend>
-<label class="anah"><input type="checkbox" data-l="bag"><span><i style="background:#a3c6d8"></i>Bağlar</span></label><label class="anah"><input type="checkbox" data-l="tendon"><span><i style="background:#e2dccd"></i>Tendonlar</span></label><label class="anah"><input type="checkbox" data-l="kas"><span><i style="background:#7c2a22"></i>Kas gövdeleri</span></label><label class="anah"><input type="checkbox" data-l="deltoid"><span>Deltoid (yarı saydam)</span></label><label class="anah"><input type="checkbox" data-l="menisk"><span><i style="background:#a6d6cf"></i>Menisküsler</span></label>
+<label class="anah"><input type="checkbox" data-l="bag"><span><i style="background:#a3c6d8"></i>Bağlar</span></label><label class="anah"><input type="checkbox" data-l="tendon"><span><i style="background:#e2dccd"></i>Tendonlar</span></label><label class="anah"><input type="checkbox" data-l="kas"><span><i style="background:#7c2a22"></i>Kas gövdeleri</span></label><label class="anah"><input type="checkbox" data-l="deltoid"><span>Yüzeyel kaslar (yarı saydam)</span></label><label class="anah"><input type="checkbox" data-l="sinir"><span><i style="background:#f0c020"></i>Sinirler</span></label><label class="anah"><input type="checkbox" data-l="menisk"><span><i style="background:#a6d6cf"></i>Menisküsler</span></label>
 <label class="anah"><input type="checkbox" data-l="tutunma"><span><i style="background:#1f9d63"></i><i style="background:#2f6fe0"></i>Seçili yapının tutunma alanları</span></label></fieldset>
 <fieldset><legend>İskelet</legend>
 <label class="anah"><input type="checkbox" data-l="kemik"><span>Kemikler</span></label><label class="anah"><input type="checkbox" data-l="govde"><span>Kafatası ve göğüs kafesi</span></label><label class="anah"><input type="checkbox" data-l="aksesuar"><span>Bone</span></label>
 <label class="kay">Kemik opaklığı<input type="range" id="layOp" min="0.12" max="1" step="0.02" value="1"></label>
 <div class="kay" role="group" aria-label="Kesit"><span>Kesit</span><div class="sec"><button type="button" data-k="yok">Kapalı</button><button type="button" data-k="sagittal">Sagittal</button><button type="button" data-k="koronal">Koronal</button></div></div></fieldset>
 <p class="acik">Yumuşak dokular, kıkırdaklar, diskler ve dişler şematiktir; gerçek anatomik tarama değildir.</p><a class="dg" href="#/lauge-hansen/SER">Lauge–Hansen 3B modeli</a>`;
-const DOKU={omuz:['kas','tendon','bag'],diz:['bag','menisk','tendon'],ayak:['bag']};
-kat.querySelectorAll('[data-b]').forEach(c=>c.onchange=()=>{ const b=c.dataset.b; LAY.bolge[b]=c.checked; if(c.checked){ DOKU[b].forEach(x=>LAY[x]=true); if(b==='omuz') sahneBolge='omuz'; } applyLayers(); });
-kat.querySelectorAll('[data-l]').forEach(c=>c.onchange=()=>{ const t=c.dataset.l; LAY[t]=c.checked; if(c.checked&&!Object.keys(DOKU).some(b=>LAY.bolge[b]&&DOKU[b].includes(t))){ const b={omuz:'omuz',diz:'diz',ayak:'ayak'}[sahneBolge]; Object.keys(DOKU).filter(x=>DOKU[x].includes(t)&&(!b||x===b||!DOKU[b].includes(t))).forEach(x=>LAY.bolge[x]=true); } if(c.dataset.l==='deltoid'&&c.checked) LAY.kas=LAY.bolge.omuz=true; applyLayers(); });
+const DOKU={omuz:['kas','tendon','bag','sinir'],humerus:['kas','sinir'],diz:['bag','menisk','tendon'],ayak:['bag']};
+kat.querySelectorAll('[data-b]').forEach(c=>c.onchange=()=>{ const b=c.dataset.b; LAY.bolge[b]=c.checked; if(c.checked){ DOKU[b].forEach(x=>LAY[x]=true); if(b==='omuz'||b==='humerus') sahneBolge=b; } applyLayers(); });
+kat.querySelectorAll('[data-l]').forEach(c=>c.onchange=()=>{ const t=c.dataset.l; LAY[t]=c.checked; if(c.checked&&!Object.keys(DOKU).some(b=>LAY.bolge[b]&&DOKU[b].includes(t))){ const b={omuz:'omuz',humerus:'humerus',diz:'diz',ayak:'ayak'}[sahneBolge]; Object.keys(DOKU).filter(x=>DOKU[x].includes(t)&&(!b||x===b||!DOKU[b].includes(t))).forEach(x=>LAY.bolge[x]=true); } if(c.dataset.l==='deltoid'&&c.checked){ LAY.kas=true; if(!LAY.bolge.humerus) LAY.bolge.omuz=true; } applyLayers(); });
 kat.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ LAY.kesit=b.dataset.k; applyLayers(); });
 $('layOp').oninput=e=>{ LAY.opacity=+e.target.value; applyLayers(); };
 window.katmanEsle=()=>{ kat.querySelectorAll('[data-l]').forEach(c=>c.checked=!!LAY[c.dataset.l]); kat.querySelectorAll('[data-b]').forEach(c=>c.checked=!!LAY.bolge[c.dataset.b]); kat.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',LAY.kesit===b.dataset.k)); };
