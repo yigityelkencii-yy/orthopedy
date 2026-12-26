@@ -1,6 +1,6 @@
 /* Çocuk bölümü: "Erişkin | Çocuk" seçimi, 12–13 ve 6 yaş şematik iskelet (veri/cocuk-iskelet.js) ve Risser kaydırıcısı.
    Çocuk iskeleti erişkin kemiklerin büyüme plaklarından ayrılmış hâlidir; erişkin iskelet ve kayıt adresleri değişmez.
-   Tip çizimleri (js/tip-*.js) erişkin kemikte çalışır: bir tip açıkken erişkin iskelet geri gelir. */
+   Erişkin tip çizimleri açıkken erişkin iskelet geri gelir; çocuk tipleri çocuk kemiğinde çizilir (js/cocuk-tip.js). */
 'use strict';
 /* kemik rengine çarpan: epifiz turuncu, büyüme plağı ve kıkırdak mavi */
 const COCUK_RENK={kemik:[1,1.01,1.06],epifiz:[1.08,.60,.24],fiz:[.05,.36,1.35],risser:[1.08,.60,.24]};
@@ -9,15 +9,20 @@ let cocukIs=null, COCUK_YAS=12; const RISSER={surum:'ABD',evre:0};
 /* evre → kemikleşen pay (öne/dışa bakan uçtan arkaya) ve kaynaşma payı (arkadan başlar) */
 const RISSER_PAY={ABD:[[0,0],[.2,0],[.45,0],[.7,0],[1,0],[1,1]],'Fransız':[[0,0],[.28,0],[.6,0],[1,0],[1,.45],[1,1]]};
 const RISSER_AD={ABD:['Kemikleşme yok','Krestin %25’inden azı','%25–50','%50–75','%75’ten fazlası','Kaynaşma'],'Fransız':['Kemikleşme yok','Krestin üçte birinden azı','Üçte bir ile üçte iki arası','Üçte ikiden fazlası','Kaynaşma başlamış','Tam kaynaşma']};
-COCUK.acik=()=>YAS==='cocuk'&&!!COCUK.hazir&&!TK.acik&&!LH.active&&!EFX.meshes.length&&['ev','bolge','yapi','kayit','cocuk'].includes(D.sayfa);
+COCUK.tipte=()=>TK.acik?COCUK.tipYas(TK.acik):COCUK.zorla;   // açık tip çocuk kemiğinde çizildiyse yaşı
+COCUK.acik=()=>!!COCUK.tipte()&&!!COCUK.hazir||YAS==='cocuk'&&!!COCUK.hazir&&!TK.acik&&!LH.active&&!EFX.meshes.length&&['ev','bolge','yapi','kayit','cocuk'].includes(D.sayfa);
 function cocukAg(p){
-  const m=modelAc(p), g=new THREE.BufferGeometry(), C=new Float32Array(p.nv*3), r=COCUK_RENK[p.t], ao=new Float32Array(p.nv); let sp=null;
+  const m=modelAc(p), g=new THREE.BufferGeometry(), C=new Float32Array(p.nv*3), r=COCUK_RENK[p.t]; let sp=null, ao=new Float32Array(p.nv);
   for(let i=0;i<p.nv;i++){ const x=m.b[m.o+(i>>1)], a=(i&1?x&15:x>>4)/15, t=Math.pow(Math.min(1,a*1.12),1.25); ao[i]=.5+.5*t; }
   if(p.t==='risser'||p.kod==='iliak-krest') sp=m.b.slice(m.o+((p.nv+1)>>1),m.o+((p.nv+1)>>1)+p.nv);
   for(let i=0;i<p.nv;i++) for(let e=0;e<3;e++) C[i*3+e]=ao[i]*r[e];
   g.setAttribute('position',new THREE.BufferAttribute(m.P.map(x=>x*.001),3)); g.setAttribute('color',new THREE.BufferAttribute(C,3)); g.setIndex(new THREE.BufferAttribute(m.I,1)); g.computeVertexNormals(); g.computeBoundingSphere(); g.computeBoundingBox();
+  let kc=null; if(p.kod==='humerus-dist'){ /* 6 yaşta iki renk: sınırdaki üçgenler bölünür */
+    const c=g.attributes.color; for(let i=0;i<p.nv;i++) c.setXYZ(i,ao[i],ao[i],ao[i]); const b=kapBol(corba(g)), M=new Map(), V=[], ix=[]; kc=[]; [[b.A.t,1],[b.B.t,0]].forEach(([l,k])=>l.forEach(v=>{ let e=M.get(v); if(e&&e[k]==null||!e){ e=e||[]; e[k]=V.length; V.push(v); kc.push(k); M.set(v,e); } ix.push(e[k]); }));
+    const al=(o,n)=>{ const a=new Float32Array(V.length*n); V.forEach((v,i)=>{ for(let e=0;e<n;e++) a[i*n+e]=v[o+e]; }); return a; }; ao=al(6,1); const C2=new Float32Array(V.length*3); V.forEach((v,i)=>{ for(let e=0;e<3;e++) C2[i*3+e]=v[6]*r[e]; });
+    g.setAttribute('position',new THREE.BufferAttribute(al(0,3),3)); g.setAttribute('normal',new THREE.BufferAttribute(al(3,3),3)); g.setAttribute('color',new THREE.BufferAttribute(C2,3)); g.setIndex(ix); }
   const kap=A.cocuk.kapanis[p.kod], q=new THREE.Mesh(g,kemikMat()); q.castShadow=q.receiveShadow=true;
-  q.userData={k:p.k||COCUK_ANA[p.kem],r:p.r,side:p.s,label:p.isim+(p.t==='fiz'&&kap?', kapanış '+ikiYas(kap)+' yaş':''),ad:p.isim,cocuk:true,tur:p.t,kod:p.kod,ao,sp,axis:V3(0,1,0)}; COCUK.g.add(q); COCUK.m.push(q); p.r.forEach(k=>COCUK.k.add(k)); }
+  q.userData={k:p.k||COCUK_ANA[p.kem],kem:p.kem,r:p.r,side:p.s,label:p.isim+(p.t==='fiz'&&kap?', kapanış '+ikiYas(kap)+' yaş':''),ad:p.isim,cocuk:true,tur:p.t,kod:p.kod,ao,sp,kc,axis:V3(0,1,0)}; COCUK.g.add(q); COCUK.m.push(q); p.r.forEach(k=>COCUK.k.add(k)); }
 function cocukYukle(){ return cocukIs||(cocukIs=yukleJS('veri/cocuk-iskelet.js').then(async()=>{ const L=window.COCUK_ISKELET; window.COCUK_ISKELET=null; const g=COCUK.g=new THREE.Group(); g.visible=false; let i=0; for(const p of L){ cocukAg(p); if(!(++i%24)) await nefes(); } root.add(g); COCUK.esas=new Set(COCUK.m.map(m=>m.userData.k)); risserKoy(); if(COCUK_YAS===6) yasBoya(); COCUK.hazir=true; }).catch(e=>{ cocukIs=null; if(COCUK.g) root.remove(COCUK.g); COCUK.g=null; COCUK.m.length=0; throw e; })); }
 /* kemikleşmemiş bölüm mavi, kemikleşen bölüm kemik merkezi renginde; Risser 1'den önce triradiat kıkırdak kapanır */
 function risserKoy(){
@@ -26,16 +31,19 @@ function risserKoy(){
     for(let i=0;i<u.ao.length;i++){ let r; if(u.kod==='triradiat') r=RISSER.evre>0?K.kemik:K.fiz; else { const s=u.sp[i]/255, kaynak=kay_>0&&s>=1-kay_; r=kaynak?K.kemik:u.tur==='risser'&&s<=pay&&pay>0?K.risser:K.fiz; } c.setXYZ(i,u.ao[i]*r[0],u.ao[i]*r[1],u.ao[i]*r[2]); }
     c.needsUpdate=true; if(u.kod==='triradiat') u.label=u.ad+(RISSER.evre>0?', kapalı':', açık'); }); ciz(true); }
 /* 6 yaş: biçim aynı kalır, yalnız hangi merkezin kemikleştiği değişir. Distal humerusta yalnız kapitellum çekirdeği boyanır */
-const KAPITELLUM=[230,1053,67,10.5], ikiYas=t=>t.includes(' / ')?'erkekte '+t.replace(' / ',', kızda '):t;
-function yasBoya(){ const K=COCUK_RENK, a6=COCUK_YAS===6, kik=new Set(A.cocuk.kikirdak6), B=A.cocuk.belirme;
-  COCUK.m.forEach(m=>{ const u=m.userData; if(u.tur!=='epifiz') return; const c=m.geometry.attributes.color, P=m.geometry.attributes.position, hum=a6&&u.kod==='humerus-dist', tum=a6&&kik.has(u.kod);
-    for(let i=0;i<u.ao.length;i++){ const d=Math.hypot(Math.abs(P.getX(i))*1000-KAPITELLUM[0],P.getY(i)*1000-KAPITELLUM[1],P.getZ(i)*1000-KAPITELLUM[2])-KAPITELLUM[3], t=tum?1:hum?Math.min(1,Math.max(0,d/3+.5)):0; c.setXYZ(i,...[0,1,2].map(e=>u.ao[i]*(K.epifiz[e]*(1-t)+K.fiz[e]*t))); }
+/* kapitellum çekirdeği: merkez (|x|,y,z), kürenin yarıçapı; öne ve aşağı bakan yüzle, içte kapitellotroklear olukla sınırlı. Ağ sınırdan bölünür */
+const KAPITELLUM=[230,1055,65,15], kapF=(x,y,z)=>{ const a=Math.abs(x)*1000-KAPITELLUM[0], b=y*1000-KAPITELLUM[1], c=z*1000-KAPITELLUM[2]; return Math.min(KAPITELLUM[3]-Math.hypot(a,b,c),-.68*b+.73*c-1.5,a+10.5)/1000; };
+const kapBol=t=>kes({t:sikla(t,(x,y,z)=>Math.abs(kapF(x,y,z))<.0025,.0012),s:[]},kapF,new THREE.Vector3(0,-.68,.73));
+const ikiYas=t=>t.includes(' / ')?'erkekte '+t.replace(' / ',', kızda '):t;
+function yasBoya(yas=COCUK_YAS){ COCUK.boya=yas; const K=COCUK_RENK, a6=yas===6, kik=new Set(A.cocuk.kikirdak6), B=A.cocuk.belirme;
+  COCUK.m.forEach(m=>{ const u=m.userData; if(u.tur!=='epifiz') return; const c=m.geometry.attributes.color, hum=a6&&u.kod==='humerus-dist', tum=a6&&kik.has(u.kod);
+    for(let i=0;i<u.ao.length;i++){ const t=tum?1:hum?1-u.kc[i]:0; c.setXYZ(i,...[0,1,2].map(e=>u.ao[i]*(K.epifiz[e]*(1-t)+K.fiz[e]*t))); }
     c.needsUpdate=true; u.label=hum?'Distal humerus epifizi: kapitellum kemikleşmiş, troklea ve lateral epikondil kıkırdak':u.ad+(B[u.kod]?', belirme '+ikiYas(B[u.kod])+' yaş':'')+(tum?', kıkırdak':''); });
-  if(a6) RISSER.evre=0; risserKoy(); }
+  if(a6&&!COCUK.tipte()) RISSER.evre=0; risserKoy(); }
 /* applyLayers sonunda çağrılır */
-COCUK.onEsle=()=>COCUK.bicimKoy(COCUK.acik()?COCUK_YAS:0);
-COCUK.esle=()=>{ const on=COCUK.acik(); if(COCUK.g){ COCUK.g.visible=on&&LAY.kemik; if(on) COCUK.m.forEach(m=>{ const op=Math.min(LAY.opacity,SELX.mode==='saydam'&&SELX.k?.3:1); matAyar(m,op); }); }
-  document.body.classList.toggle('cocuk',YAS==='cocuk'); if(YAS==='cocuk'&&webgl&&!COCUK.hazir&&!cocukIs&&hazirMi){ note('Çocuk iskeleti yükleniyor.'); cocukYukle().then(()=>{ note(''); applyLayers(); yenidenBak(); }).catch(()=>note('Çocuk iskeleti yüklenemedi. İnternet bağlantınızı denetleyip sayfayı yenileyin.')); } };
+COCUK.onEsle=()=>{ const y=COCUK.tipte()||(COCUK.acik()?COCUK_YAS:0); COCUK.bicimKoy(y); if(y&&COCUK.hazir&&(COCUK.boya||12)!==y) yasBoya(y); };
+COCUK.esle=()=>{ const on=COCUK.acik(), ty=COCUK.tipte(); if(COCUK.g){ COCUK.g.visible=on&&LAY.kemik; if(on) COCUK.m.forEach(m=>{ if(ty){ const e=COCUK.esi(m), o=!e||fx&&fx.meshes&&fx.meshes.has(e)?0:e.userData.hopE; m.visible=o>.01; m.renderOrder=o<.999?2:0; return matAyar(m,o); } m.visible=true; m.renderOrder=0; const op=Math.min(LAY.opacity,SELX.mode==='saydam'&&SELX.k?.3:1); matAyar(m,op); }); }
+  document.body.classList.toggle('cocuk',YAS==='cocuk'); if((YAS==='cocuk'||ty)&&webgl&&!COCUK.hazir&&!cocukIs&&hazirMi){ note('Çocuk iskeleti yükleniyor.'); cocukYukle().then(()=>{ note(''); if(fx&&fx.tk) COCUK.tmEkle(fx.tm); applyLayers(); if(!TK.acik) yenidenBak(); else poseFx(fx.p); }).catch(()=>note('Çocuk iskeleti yüklenemedi. İnternet bağlantınızı denetleyip sayfayı yenileyin.')); } };
 COCUK.tik=y=>{ if(!COCUK.hazir||!COCUK.g.visible) return false; let devam=false; const bl=hover.k&&hover.k[0]==='@'?BOLGE[hover.k.slice(1)]:null, var_=(u,k)=>u.k===k||!COCUK.esas.has(k)&&u.r.includes(k);
   COCUK.m.forEach(m=>{ const u=m.userData, v=m.material.userData.uV, h=bl?bl.k.includes(u.k):hover.k&&var_(u,hover.k)&&(!hover.side||hover.side===u.side), s=sel.k&&var_(u,sel.k)&&(!sel.side||sel.side===u.side), t=u.tur==='fiz'?0:h?.55:s?.4:0, d=t-v.value; if(Math.abs(d)>.004){ v.value+=d*y; devam=true; } else v.value=t; }); return devam; };
 

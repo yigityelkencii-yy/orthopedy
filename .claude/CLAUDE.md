@@ -32,7 +32,7 @@ Derlemesiz HTML, CSS ve JS; three.js r128 depoda (`lib/`). `main`e gönderilen h
 | İskelet geometrisi (sıkıştırılmış) | `veri/iskelet.json`, `js/iskelet-ac.js`; üretici `araclar/iskelet_sikistir.js` |
 | Bağ, kas, eklem dokusu | `js/anatomi.js`, `js/doku.js`, `js/efekt.js`, `js/kikirdak.js` |
 | Kas ve sinir modeli; üretici | `js/anatomi-model.js`, `veri/omuz-anatomi.js`, `veri/onkol-anatomi.js`, `veri/kalca-anatomi.js`, `veri/bacak-anatomi.js`; `araclar/anatomi/OKU.md` |
-| Çocuk bölümü ve iskeleti (`#/cocuk`, `#/cocuk/6`) | `js/cocuk.js`, `js/cocuk-oran.js` (yaşa göre oranlar), `veri/cocuk-iskelet.js`; listeler `veri/atlas.js` `cocuk`; `araclar/anatomi/cocuk/OKU.md` |
+| Çocuk bölümü ve iskeleti (`#/cocuk`, `#/cocuk/6`) | `js/cocuk.js`, `js/cocuk-oran.js` (yaşa göre oranlar), `js/cocuk-tip.js` (çocuk kırık tipleri: tanım erişkin koordinatında kalır, plaklar boyanır, sonuç yaşın oranına taşınır; yaş tanımdaki `yas`, ortak sınıflamada `cocukta`), `veri/cocuk-iskelet.js`; listeler `veri/atlas.js` `cocuk`; `araclar/anatomi/cocuk/OKU.md` |
 | Kafatası; Lauge–Hansen modeli | `js/kafa.js`; `js/lauge-hansen.js` |
 | Sınav; karşılaştırma; resim indirme | `js/sinav.js` ve `js/sinav-havuz.js`; `js/karsilastir.js`; `js/gorsel.js` |
 | Görünüm ve ekran boyutları | `css/atlas.css` |
@@ -55,6 +55,7 @@ Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğru
 - Kaynak doğrulaması (2026-12-26, kullanıcı "88 kaynağı doğrula" dedi): 58 kayıt doğrulandı (`"d"` alanı, `durumOf`), 30'u bekliyor; nedenleri `.claude/taslaklar.md` içinde. Kullanıcı "ekle ve dene" dedi: Topliss, Ahlbäck ve Kfuri–Schatzker tip III metinleri düzeltildi. Biyani tip 2–3 önerisi bekliyor (tek ikincil kaynak; önce Biyani 1995 tam metni). "Taslak" yazısı ekranda gösterilmez. Sınavdan çıkarma önerisine "Şimdilik kalsın" dedi.
 
 ## Yapılan işler (yeni olan üstte, her iş tek satır)
+- 2026-12-26: Çocuk kırık tipleri çocuk kemiğinde (Salter–Harris, Gartland, lateral kondil, radius boynu, Meyers–McKeever, Ogden, Tillaux–triplan, Delbet; Çocuk seçiliyken Bado ve Milch). Kırık tanımları değişmedi. Yayında değil, gerçek tarayıcıda denenmedi.
 - 2026-12-26: Alt ekstremite: 51 kas, lumbosakral pleksus ve 19 dal kaydı, 21 cerrahi yaklaşım; çocuk iskeleti çocuk oranlarında ve renklerinde. `claude/alt-ekstremite` dalında, yayında değil. Gerçek tarayıcı ve telefonda denenmedi.
 - 2026-12-26: Kullanıcının listeden seçtiği 49 kayıt `KALDIRILAN` ile siteden kalktı (269 → 220 kayıt, metinler `veri/` içinde); seçtiği 51'den Gartland ve Gustilo–Anderson'ı geri istedi. Kaynak listesi sayfaları da kalktı, künyeler kayıt sayfalarında duruyor. Yayında. jsdom ile denendi, gerçek telefonda denenmedi.
 - 2026-12-26: Kitaplarla karşılaştırmanın 26 maddesi (kullanıcı: "Hepsini uygula") `claude/anatomi-atlasi` dalında uygulandı: 19 metin düzeltmesi, 6 yeni çocuk sınıflaması, omuz–el bileği arası 37 kas ve pleksustan bileğe sinirler, cerrahi yaklaşımlar, Çocuk bölümü (12–13 ve 6 yaş şematik iskelet, Risser). Yayında (kullanıcı: "Siteye yayımla"). Gerçek tarayıcı ve telefonda denenmedi; jsdom ile 269 kayıt, 582 tip ve 134 yapı sayfası açıldı.

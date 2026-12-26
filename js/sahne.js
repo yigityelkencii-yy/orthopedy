@@ -22,7 +22,7 @@ const root=new THREE.Group(); scene.add(root);
 const rootBase=new THREE.Vector3();
 const BONE=0xe8dcc0, VURGU=hx(0x6a35e0);
 const parts=[], ctxMeshes=[], byRegion={};
-const COCUK={m:[],k:new Set(),g:null,bicim:0,acik:()=>false,esle(){},tik:()=>false,bicimKoy(){},incelen:()=>false,onEsle(){}};   // çocuk iskeleti: js/cocuk.js
+const COCUK={m:[],k:new Set(),g:null,bicim:0,acik:()=>false,esle(){},tik:()=>false,bicimKoy(){},incelen:()=>false,onEsle(){},tipYas:()=>0,zorla:0};   // çocuk iskeleti: js/cocuk.js
 
 /* kemik malzemesi: köşe gölgesi (AO) + ince gözenek dokusu + işaret kalemi moru vurgu.
    kes özniteliği kırık yüzeylerini ayırır: 1 korteks kesiti, 2 süngerimsi kemik, 3 medüller kanal */
@@ -208,11 +208,11 @@ const cekilenDoku=(u,g)=>!!u.model&&(BACAK.has(sahneBolge)&&u.side===(D.taraf===
 function applyLayers(){
   COCUK.onEsle(); const karsi_=SELX.side==='L'?'R':'L', yl=TK.yalniz;
   const sb=SELX.mode==='izole'?selBones():null, fade=SELX.mode==='saydam'&&SELX.k&&SID[SELX.k];
-  const ck=COCUK.acik(); boneParts().forEach(m=>{ const u=m.userData; let vis=LAY.kemik&&!(ck&&COCUK.k.has(u.k)), op=LAY.opacity;
+  const ck=COCUK.acik(); boneParts().forEach(m=>{ const u=m.userData; let vis=LAY.kemik, op=LAY.opacity;
     if(sb){ vis=vis&&sb.has(u.k)&&u.side===SELX.side; op=Math.min(op,.6); }
     if(fade) op=Math.min(op,.3);
     if(TK.soluk.has('*'+u.k)||(TK.soluk.has(u.k)||TK.soluk.has(m))&&u.side!==(SELX.side==='L'?'R':'L')) op=Math.min(op,.2);
-    u.hop=vis&&!u.lhHide&&!cekilen(u)&&!TK.gizle.has('*'+u.k)&&!(yl&&(u.side===karsi_||!yl.has(u.k)&&!yl.has(m)))&&!((TK.gizle.has(u.k)||TK.gizle.has(m))&&u.side!==(SELX.side==='L'?'R':'L'))&&!(TK.acik&&TK.acik.karsi&&u.side===(SELX.side==='L'?'R':'L')&&(KOL_K.has(u.k)||TK.acik.karsi>1&&(u.k==='skapula'||u.k==='klavikula')))?op:0; if(u.lhHide){ m.material.opacity=0; m.visible=false; } if(TK.perde.has(m)) u.hop=Math.min(u.hop,TK.perde.get(m)); });
+    u.hop=vis&&!u.lhHide&&!cekilen(u)&&!TK.gizle.has('*'+u.k)&&!(yl&&(u.side===karsi_||!yl.has(u.k)&&!yl.has(m)))&&!((TK.gizle.has(u.k)||TK.gizle.has(m))&&u.side!==(SELX.side==='L'?'R':'L'))&&!(TK.acik&&TK.acik.karsi&&u.side===(SELX.side==='L'?'R':'L')&&(KOL_K.has(u.k)||TK.acik.karsi>1&&(u.k==='skapula'||u.k==='klavikula')))?op:0; if(u.lhHide){ m.material.opacity=0; m.visible=false; } if(TK.perde.has(m)) u.hop=Math.min(u.hop,TK.perde.get(m)); u.hopE=u.hop; if(ck&&COCUK.k.has(u.k)) u.hop=0; });   // hopE: çocuk iskeleti açıkken yerine geçen parçanın izlediği değer
   const gh=!GOGUS_KAS.has(SELX.k)&&(GOVDE_ACAN.has(sahneBolge)||fade)||sb;
   ctxMeshes.forEach(m=>{ const u=m.userData; u.hop=sb||TK.gizle.has(u.k)||TK.gizle.has(m)||yl&&!yl.has(u.k)&&!yl.has(m)||!(u.kem?LAY.kemik:LAY.govde)?0:(gh||TK.soluk.has('_gogus'))&&(u.k==='_gogus'||!gh&&u.k==='_disk')?.13:Math.min(u.kem&&fade?.3:1,LAY.opacity); if(TK.perde.has(m)) u.hop=Math.min(u.hop,TK.perde.get(m)); });
   SOFT.forEach(m=>{ const u=m.userData, S=SID[u.k]||{}, g=GK[S.grup], sel=matchSel(u);
@@ -246,7 +246,7 @@ const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
 function pick(ev){
   const r=canvas.getBoundingClientRect(); ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);
   ray.setFromCamera(ndc,camera);
-  let hits=ray.intersectObjects([...parts,...ctxMeshes].filter(m=>m.visible&&(m.userData.soft||m.userData.hop!==0)&&(!m.userData.ctx||m.material.opacity>.9)).concat(COCUK.g&&COCUK.g.visible?COCUK.m:[]),false);
+  let hits=ray.intersectObjects([...parts,...ctxMeshes].filter(m=>m.visible&&(m.userData.soft||m.userData.hop!==0)&&(!m.userData.ctx||m.material.opacity>.9)).concat(COCUK.g&&COCUK.g.visible?COCUK.m.filter(m=>m.visible):[]),false);
   if(LAY.kesit!=='yok') hits=hits.filter(h=>h.object.userData.soft||clipPlane.distanceToPoint(h.point)>=0);
   if(!hits.length) return null;
   const silik=h=>h.object.material.transparent&&h.object.material.opacity<.45;
