@@ -117,6 +117,7 @@ function kalinlik(m){ const A=asilAl(m); if(A.kal) return A.kal; const P=A.P,N=A
 
 /* ---------- kare: duruşa göre ağları taşı ---------- */
 const KT={}; function tablo(H,kol){ const k=String(kol); if(KT[k]&&KT[k].no===H.no) return KT[k].T; const n=kol.length-1, T=KT[k]?KT[k].T:new Float64Array((n*AD+1)*12), o=birim(); for(let e=0;e<n;e++) for(let i=0;i<=AD;i++){ if(i===AD&&e<n-1) continue; arasi(H.P[kol[e]],H.P[kol[e+1]],H.payM[kol[e+1]],i/AD,o); yazM(o,T,(e*AD+i)*12); } KT[k]={no:H.no,T}; return T; }
+const GENIS=new THREE.Sphere(new V(0,.9,0),3); /* hareket sürerken dokunma sınırı dinlenme biçimine göre kalmasın */
 const M=new Float64Array(12); function oku(T,s,son){ let x=s*AD; if(x<0) x=0; if(x>son) x=son; const i=Math.min(son-1,x|0), f=x-i, a=i*12; for(let e=0;e<12;e++) M[e]=T[a+e]+(T[a+12+e]-T[a+e])*f; }
 function katiKoy(m,P){ m.quaternion.copy(P.q); m.position.copy(P.t); }
 /* bükülen eklemin iç yanındaki kas kirişe çekilir: halka ancak eksenden uzaklaşıyorsa komşularının ortasına kayar (kemiğe doğru değil) */
@@ -128,7 +129,7 @@ function sar(g,o){ if(!o.sr){ const y=C1.slice(); C1.set(o.C); o.sr=new Float64A
 const S1=new Float64Array(NH), L1=new Float64Array(NH), L0=new Float64Array(NH), C1=new Float64Array(NH*3);
 function agKoy(m,H){
   const o=hazirla(m,H), g=m.geometry, a=g.attributes.position; if(!H.agK.has(m)) H.agK.add(m); m.frustumCulled=false;
-  if(o.kati){ if(a.oynak){ geriYaz(m); } katiKoy(m,H.P[o.kati]); return; } m.position.set(0,0,0); m.quaternion.set(0,0,0,1); if(a.hrkNo===H.no) return; a.hrkNo=H.no; a.oynak=true;
+  if(o.kati){ if(a.oynak){ geriYaz(m); } katiKoy(m,H.P[o.kati]); return; } m.position.set(0,0,0); m.quaternion.set(0,0,0,1); if(a.hrkNo===H.no) return; a.hrkNo=H.no; if(!a.oynak){ a.oynak=true; if(!g.boundingSphere) g.computeBoundingSphere(); a.kure=g.boundingSphere; g.boundingSphere=GENIS; }
   const A=a.asil,P=A.P,N=A.N,Y=a.array,Z=g.attributes.normal.array, nb=Z instanceof Float32Array?1:127, T=o.kol.map(k=>tablo(H,k)), sn=o.kol.map(k=>(k.length-1)*AD), {S,B}=o, n=A.n, W=a.birlik, of=W.of[W.ms.findIndex(x=>x.geometry.attributes.position===a)];
   const kas=!!o.r, sarK=kas&&H.gov&&o.kol.length===1&&o.kol[0][0]==='*'&&/^hum/.test(o.kol[0][o.kol[0].length-1]), ger=sarK||kas&&H.ger&&!o.ara; let kal=null, hu=0, fu=0;
   if(kas){ let ot=0,om=0,oa=0; o.hl.forEach(hl=>{ if(!hl) return; const {C,Sh,Kr,yer,kb}=hl, t0=T[o.B[hl.orta]], s0=sn[o.B[hl.orta]]; let ten=0,kar=0,top=0;
@@ -157,7 +158,7 @@ function yumusat(m,o,W,of,n,Y,Z,bk){ const kay=W.kay, kom=W.kom; let L=(o.yumL||
   const I=m.geometry.index.array; Z.fill(0); for(let i=0;i<n;i++){ const k=kay[of+i]-of; if(k!==i&&k>=0){ Y[i*3]=Y[k*3]; Y[i*3+1]=Y[k*3+1]; Y[i*3+2]=Y[k*3+2]; } }
   for(let t=0;t<I.length;t+=3){ const a=I[t]*3,b=I[t+1]*3,c=I[t+2]*3, ux=Y[b]-Y[a],uy=Y[b+1]-Y[a+1],uz=Y[b+2]-Y[a+2],vx=Y[c]-Y[a],vy=Y[c+1]-Y[a+1],vz=Y[c+2]-Y[a+2], nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx; [I[t],I[t+1],I[t+2]].forEach(e=>{ let k=kay[of+e]-of; if(k<0||k>=n) k=e; Z[k*3]+=nx*1e6; Z[k*3+1]+=ny*1e6; Z[k*3+2]+=nz*1e6; }); }
   for(let i=0;i<n;i++){ let k=kay[of+i]-of; if(k<0||k>=n) k=i; if(k===i){ const l=Math.hypot(Z[i*3],Z[i*3+1],Z[i*3+2])||1; Z[i*3]/=l; Z[i*3+1]/=l; Z[i*3+2]/=l; } else { Z[i*3]=Z[k*3]; Z[i*3+1]=Z[k*3+1]; Z[i*3+2]=Z[k*3+2]; } } }
-function geriYaz(m){ const a=m.geometry.attributes.position; if(!a.oynak) return; a.array.set(a.asil.P); m.geometry.attributes.normal.array.set(a.asil.N); a.needsUpdate=true; m.geometry.attributes.normal.needsUpdate=true; a.oynak=false; a.hrkNo=-1; }
+function geriYaz(m){ const a=m.geometry.attributes.position; if(!a.oynak) return; a.array.set(a.asil.P); m.geometry.attributes.normal.array.set(a.asil.N); a.needsUpdate=true; m.geometry.attributes.normal.needsUpdate=true; a.oynak=false; a.hrkNo=-1; m.geometry.boundingSphere=a.kure; }
 
 /* ---------- dışa açılan ---------- */
 let no=0;
