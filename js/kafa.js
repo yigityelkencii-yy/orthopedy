@@ -100,7 +100,8 @@ function buildCap(){
   { const o=G[NU].reduce((a,b)=>a+b)/Y; G[NU].fill(o); }
   for(let k=0;k<6;k++){ const q=G.map(s=>s.slice()); for(let j=0;j<NU;j++) for(let i=0;i<NA;i++){ const a=(i+NA-1)%NA,b=(i+1)%NA; G[j][i]=Math.max(q[j][i]-.0004,(q[j][i]*2+q[j][a]+q[j][b]+q[Math.max(0,j-1)][i]+q[j+1][i])/6); G[j][NA]=G[j][0]; } }
   const taban=(i,t)=>{ const x=Math.max(0,Math.min(NU,t*NU)), j=Math.min(NU-1,Math.floor(x)); return G[j][i]+(G[j+1][i]-G[j][i])*(x-j); };
-  const kon=(i,el,ek)=>{ const az=-Math.PI+2*Math.PI*i/NA, e0=kenarEl(az), t=Math.max(0,(el-e0)/(Math.PI/2-e0)), ust=Math.max(0,el-e0-SERIT), ar=Math.pow((1-Math.cos(az))/2,3);
+  const kon=(i,el,ek)=>{ const az=-Math.PI+2*Math.PI*i/NA, e0=kenarEl(az), t=Math.max(0,(el-e0)/(Math.PI/2-e0)), ust=Math.max(0,el-e0-SERIT), tp=THREE.MathUtils.smoothstep(t,.4,1), ar=Math.pow((1-Math.cos(az))/2,3)*(1-tp)+.125*tp;   // tepede kabarıklık her yönde aynı: basamak kalmaz
+   
     const bol=.0055*Math.sin(Math.min(1,ust/.9)*Math.PI*.62)*(.45+.55*ar)*Math.cos(Math.max(0,t-.6)*1.6), buz=.0011*ar*Math.sin(az*34)*Math.exp(-ust*5)*Math.min(1,ust*14);
     return [c.clone().addScaledVector(yon(az,el),taban(i,t)+ek+bol+buz),az,el-e0]; };
   const kes=[[0,.0002],[-.012,.0016],[-.006,.0032],[.02,.0038],[SERIT*.5,.004],[SERIT-.02,.0038],[SERIT,.0032],[SERIT+.012,.0021],[SERIT+.05,.0022]]; const NK=22, son=kes[kes.length-1][0];
