@@ -451,7 +451,7 @@ function durumHTML(){
   const rows=[]; const tot={k:0,y:0,t:0,l:0,b:0};
   REGIONS.forEach(([g,items])=>items.forEach(([k,name])=>{
     const L=(CLS.m[k]||[]).map(i=>CLS.e[i]), rc=recsFor(k);
-    const c={k:L.filter(e=>e.kit).length,t:L.filter(e=>e.n).length,l:L.filter(e=>e.sec==='Liste').length,y:rc.length};
+    const c={k:L.filter(e=>e.kit).length,t:L.filter(e=>e.n&&!e.d).length,l:L.filter(e=>e.sec==='Liste').length,y:rc.length};
     c.b=L.filter(e=>e.sec==='Liste'&&durumOf(e)[0]==='yalnız ad').length;
     const meshes=(byRegion[k]||[]), soft=meshes.some(m=>m.userData.soft);
     const kaynak=c.t+(rc.filter(r=>/bekliyor|okunmadı|belirsiz/.test(r.source_status)).length);
@@ -465,7 +465,7 @@ function durumHTML(){
   const allK=uniq(Object.values(CLS.m).flat()).map(i=>CLS.e[i]);
   const kalan=allK.filter(e=>e.sec==='Liste'&&!e.lezyon).map(e=>e.t);
   return `<h2>Atlas durumu (${esc(A.surum)})</h2>
-  <p class="acik">Sayılar bölge eşlemesine göredir; bir kayıt birden çok bölgede sayılabilir. Tekil: kitapçık ${allK.filter(e=>e.kit).length}, kaynak doğrulaması bekleyen ${allK.filter(e=>e.n).length}, liste ${allK.filter(e=>e.sec==='Liste').length}, yapılandırılmış kayıt ${REC.length}. Bu oturumda kitapçık eşitlemesi: ${STAT.kitapYeni} yeni bölüm, ${STAT.kitapGuncel} güncellenen bölüm; ${STAT.gizli} mükerrer kayıt gizlendi.</p>
+  <p class="acik">Sayılar bölge eşlemesine göredir; bir kayıt birden çok bölgede sayılabilir. Tekil: kitapçık ${allK.filter(e=>e.kit).length}, kaynağı doğrulanan ${allK.filter(e=>e.d).length}, kaynak doğrulaması bekleyen ${allK.filter(e=>e.n&&!e.d).length}, liste ${allK.filter(e=>e.sec==='Liste').length}, yapılandırılmış kayıt ${REC.length}. Bu oturumda kitapçık eşitlemesi: ${STAT.kitapYeni} yeni bölüm, ${STAT.kitapGuncel} güncellenen bölüm; ${STAT.gizli} mükerrer kayıt gizlendi.</p>
   <div class="tw"><table><thead><tr><th>Grup</th><th>Bölge / yapı</th><th>3B karşılığı</th><th>Kitapçık</th><th>Yapılandırılmış (kaynaklı)</th><th>Kaynak bekleyen</th><th>Liste</th><th>Kaynak sorunu</th><th>3B eksikleri</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
   <details open><summary>Otomatik kontrol: ${iss.length?iss.length+' sorun':'sorun bulunmadı'}</summary><ul>${iss.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></details>
   <details open><summary>İçerik bekleyen yalnız-ad kayıtları (${kalan.length})</summary><p class="acik">${esc(kalan.join(' · '))}</p></details>

@@ -106,6 +106,7 @@ Object.keys(A.yerine).forEach(t=>{
 });
 function durumOf(e){
   if(e.kit) return e.yeni?['kitapçık · yeni bölüm','ok']:['kitapçık','ok'];
+  if(e.d) return ['kaynağı doğrulandı','ok']; // n + d: künye ve tip tanımları kaynakta teyit edildi (d = tarih)
   if(e.n) return ['taslak · kaynak doğrulaması bekliyor','warn'];
   if(e.sec==='Liste'){ if(e.lezyon) return ['lezyon adı · sınıflama değil','info']; const L=String(e.html||'').replace(/<[^>]+>/g,'').trim().length; return L>160?['liste · kısa özet','warn']:['yalnız ad · içerik bekliyor','bad']; }
   return ['',''];
