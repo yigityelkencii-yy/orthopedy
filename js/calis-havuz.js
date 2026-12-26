@@ -3,8 +3,10 @@
    Kural: kayıtta kaynak farkı, birden çok sinir ya da ortak yer varsa çoktan seçmeli sorulmaz, bilgi kartı olarak kalır.
    Kalem: {id, konu, tur, bic:[bul|ad|sec|kart], b:[bölge], …}. id kalıcıdır, ilerleme ona yazılır. */
 'use strict';
-const CALIS_HAVUZ=(()=>{
+const CALIS_HAVUZ=(sadeHam=>{
   const bol=b=>BOLGE[b]&&b!=='genel';
+  /* aynı metin havuz kurulurken binlerce kez çözülür: sonuç ilk seferinde saklanır (dönen dizi ve kümeler değiştirilmez) */
+  const sakla=f=>{ const m=new Map(); return s=>{ let r=m.get(s); if(r===undefined) m.set(s,r=f(s)); return r; }; }, sade=sakla(sadeHam);
 
   /* ---------- metin → anahtar kökler ---------- */
   const DUR=new Set('n nn sinir sinirin siniri sinirler dal dali dallari dalin ilk bolum bolumu bolumun yuzu yuzun yuz yani yaninin kenar kenari kenarlari ust ustu ustunun alt alti on onu arka arkasi arkada orta ortasi ic dis yarisi ucte bir biri iki uc dort dortte ve ya da ile bazen ait bas basi basin basinin tabani taban tabanlari cikinti cikintisi cikintilari proksimal distal uzun kisa medial mediali medialden medialinde lateral laterali anterior posterior superior inferior majus minus major minor derin yuzeyel plantar dorsal palmar radial ulnar oblik transvers aracılığıyla araciligiyla uzerinden uzeri uzerinde yok gore yaklasik ayrica yalniz bolgesi cevresi bant cizgi cizgisi hizasi tarafi parca kompartman cilt'.split(' '));
@@ -13,10 +15,10 @@ const CALIS_HAVUZ=(()=>{
   const YANLI=/^(epikond|kondil|suprakond|dudag|malleol|kuneiform|sesamoid)/, NOLU=/^(metakar|metatar|falank|parmak|kosta)/;
   const YAN=w=>/^medial/.test(w)?'m':/^lateral/.test(w)?'l':null, DUZEY=w=>/^proksimal/.test(w)?'p':/^orta/.test(w)?'o':/^distal/.test(w)?'d':null;
   const genis=s=>String(s||'').replace(/(\d+)\s*\.?\s*[–-]\s*(\d+)\s*\./g,(m,a,b)=>+b>+a&&b-a<12?Array.from({length:b-a+1},(_,i)=>(+a+i)+'.').join(' ')+' ':m);
-  function kokler(metin){ // [{k:kök, yan, no:Set, duz}]
+  const kokler=sakla(metin=>{ // [{k:kök, yan, no:Set, duz}]
     const o=[]; genis(metin).split(/[;,()]| ve | ya da |\. /).forEach(par=>{ const w=sade(par).split(' ').filter(Boolean), no=new Set(w.filter(x=>/^\d+$/.test(x)).map(Number)), yan=new Set(w.map(YAN).filter(Boolean)), duz=new Set(w.map(DUZEY).filter(Boolean)); if(w.some(x=>/^basparmak|^halluks/.test(x))) no.add(1);
       w.forEach(x=>{ if(DUR.has(x)||/^\d+$/.test(x)||x.length<2) return; const e=KOK.find(q=>q[0].test(x)), k=e?e[1]:x.slice(0,6); o.push({k,yan:YANLI.test(x)?yan:null,no:NOLU.test(x)||NOLU.test(k)?no:null,duz:/^falank/.test(x)?duz:null}); }); });
-    return o; }
+    return o; });
   const ayri=(a,b)=>a&&b&&a.size&&b.size&&![...a].some(x=>b.has(x));
   /* yalnız kemik adıyla anlatılan yer (“humerus orta bölümü”), aynı kemikteki adlı bir yeri de kapsayabilir: ikisi birbirinin yanlışı sayılmaz */
   const KEMIK=new Set(['humerus','radius','ulna','femur','tibia','fibula','skapula','ilium','iskium','pubis','sakrum','kalkaneus','klavi']), YERI=[[/^deltoi|^tuberkul|^intert|^spiral|^epikon|^suprako|^fasete?/,'humerus'],[/^olekra|^koronoi/,'ulna'],[/^korako|^akromi|^spina|^supragl|^infragl|^supras|^infras|^subska/,'skapula'],[/^trokan|^intertr|^linea|^adduk|^epikon|^suprako|^pektine|^glutea/,'femur'],[/^gerdy|^anseri|^soleal/,'tibia']];
@@ -29,7 +31,7 @@ const CALIS_HAVUZ=(()=>{
   /* kas adı taşıyan sinirler ve uyluğun deri dalları, adlarında geçen büyük sinirle karışmasın */
   const SOZ=[[/obturator(ius)? internus|internal obturator/gi,'obtint'],[/[qk]uadratus femoris/gi,'kuadratus'],[/femoral k[uü]tan[oö]z|cutaneus femoris|femoral cutaneous/gi,'cutfem']];
   const soz=s=>SOZ.reduce((a,q)=>a.replace(q[0],q[1]),String(s||''));
-  function sinirAd(s){ const o=[]; soz(s).split(/[;,(]/).forEach(p=>{ const w=sade(p).split(' '), y=new Set(w.map(x=>(SY.find(q=>q[0].test(x))||[])[1]).filter(Boolean)); w.forEach(x=>{ const e=SN.find(q=>q[0].test(x)); if(e&&!/^medialis$/.test(x)) o.push({k:e[1],y}); }); }); return o; }
+  const sinirAd=sakla(s=>{ const o=[]; soz(s).split(/[;,(]/).forEach(p=>{ const w=sade(p).split(' '), y=new Set(w.map(x=>(SY.find(q=>q[0].test(x))||[])[1]).filter(Boolean)); w.forEach(x=>{ const e=SN.find(q=>q[0].test(x)); if(e&&!/^medialis$/.test(x)) o.push({k:e[1],y}); }); }); return o; });
   const snOrtak=(a,b)=>a.some(x=>b.some(z=>x.k===z.k&&!ayri(x.y,z.y)));
 
   /* ---------- kayıtlar ---------- */
@@ -38,25 +40,26 @@ const CALIS_HAVUZ=(()=>{
   const ad=k=>{ const n=SID[k].name_tr, s=n.replace(/ \([^)]*\)/,''); return say[s]>1||/\((ayak|el)\)/.test(n)?n:s; };
   const KAS=A.yapilar.filter(y=>y.katman==='kas'&&y.anatomi).map(y=>y.id), SINIR=A.yapilar.filter(y=>y.katman==='sinir'&&y.anatomi).map(y=>y.id), DAMAR=A.yapilar.filter(y=>(y.katman==='arter'||y.katman==='ven')&&y.anatomi).map(y=>y.id);
   const pleksus=k=>/^plexus/i.test(SID[k].name_original||'');
-  const bolgeleri=k=>BOLGELER.filter(b=>bol(b.id)&&((b.yumusak||[]).includes(k)||(b.ekYum||[]).includes(k)||b.k.includes(k))).map(b=>b.id);
+  const bolgeleri=sakla(k=>BOLGELER.filter(b=>bol(b.id)&&((b.yumusak||[]).includes(k)||(b.ekYum||[]).includes(k)||b.k.includes(k))).map(b=>b.id));
   const UST_=new Set(['omuz','humerus','onkol','el']), uzuv=k=>{ const s=SAHNE_OF[k]; return UST_.has(s)?'ust':s==='omurga'?'omurga':'alt'; };
-  const yer=(k,rol)=>(an(k).tutunma||[]).filter(t=>t[0]===rol).map(t=>(t[1]&&!sade(t[2]).includes(sade(t[1]))?t[1]+': ':'')+t[2]).join('; ');
-  const not_=k=>[SID[k].not_,an(k).seyir,an(k).adlandirma,an(k).boyut,an(k).eksik].filter(var_).join('. ');
+  const yerler=sakla(rol=>sakla(k=>(an(k).tutunma||[]).filter(t=>t[0]===rol).map(t=>(t[1]&&!sade(t[2]).includes(sade(t[1]))?t[1]+': ':'')+t[2]).join('; '))), yer=(k,rol)=>yerler(rol)(k);
+  const not_=sakla(k=>[SID[k].not_,an(k).seyir,an(k).adlandirma,an(k).boyut,an(k).eksik].filter(var_).join('. '));
   /* bir sinirin adı ve yakınları: kendisi, dalı olduğu ve dalı olan sinirler */
   const snKim={}, snEbe={}; SINIR.forEach(k=>snKim[k]=sinirAd(SID[k].name_original).concat(sinirAd(SID[k].name_tr)));
   const govdeAd=k=>sade(SID[k].name_tr.replace(/ \([^)]*\)/,'')).replace(/ ?sinir$/,'');
   SINIR.forEach(k=>snEbe[k]=new Set(pleksus(k)?[]:SINIR.filter(e=>e!==k&&!pleksus(e)&&(/dal/.test(an(k).kok||'')&&snOrtak(sinirAd(an(k).kok),snKim[e])||sade(an(k).seyir).includes(govdeAd(e)+' sinirden ayril')||String(an(e).seyir||'').split(/[.;] /).some(c=>/ayrıl/.test(c)&&sade(c).includes(govdeAd(k)))))));
-  const ata=(k,g=new Set())=>{ snEbe[k].forEach(e=>{ if(!g.has(e)){ g.add(e); ata(e,g); } }); return g; };
+  const ata=sakla(k=>{ const g=new Set(), gez=x=>snEbe[x].forEach(e=>{ if(!g.has(e)){ g.add(e); gez(e); } }); gez(k); return g; });
   const akraba=(a,b)=>a===b||ata(a).has(b)||ata(b).has(a);
-  const sinirleri=s=>{ const q=sinirAd(s); return SINIR.filter(k=>!pleksus(k)&&snOrtak(q,snKim[k])); };   // metinde adı geçen sinir kayıtları
+  const sinirleri=sakla(s=>{ const q=sinirAd(s); return SINIR.filter(k=>!pleksus(k)&&snOrtak(q,snKim[k])); });   // metinde adı geçen sinir kayıtları
   const cakisir=(s1,s2)=>{ if(snOrtak(sinirAd(s1),sinirAd(s2))) return true; const a=sinirleri(s1), b=sinirleri(s2); return a.some(x=>b.some(y=>akraba(x,y))); };
-  const tekSinir=k=>{ const s=an(k).innervasyon||''; return var_(s)&&!/;|\d\.|bazen|biri| bölüm n|dalları/.test(s)&&sinirAd(s).length>0&&!sinirAd(an(k).adlandirma).length&&s.length<48; };
+  const tekSinir=sakla(k=>{ const s=an(k).innervasyon||''; return var_(s)&&!/;|\d\.|bazen|biri| bölüm n|dalları/.test(s)&&sinirAd(s).length>0&&!sinirAd(an(k).adlandirma).length&&s.length<48; });
 
   /* ---------- seçenek seçimi: aynı grup, aynı bölge, aynı uzuv önce ---------- */
   const rast=n=>Math.floor(Math.random()*n), karis=l=>{ l=l.slice(); for(let i=l.length;i>1;){ const j=rast(i--); [l[i],l[j]]=[l[j],l[i]]; } return l; };
   const yakin=(k,x)=>(SID[k].grup===SID[x].grup?0:bolgeleri(k).some(b=>bolgeleri(x).includes(b))?1:uzuv(k)===uzuv(x)?2:4);
   /* aday: [{t:metin, k:kaynak yapı}] → en yakınlardan 3 yanlış */
   function enYakin(k,dogru,aday,en=9){ const g=new Set([sade(dogru)]), l=[]; karis(aday).map(a=>({...a,u:yakin(k,a.k)+Math.min(1.5,Math.abs(a.t.length-dogru.length)/45)})).sort((a,b)=>a.u-b.u).forEach(a=>{ const s=sade(a.t); if(!g.has(s)){ g.add(s); l.push(a.t); } }); return l.slice(0,en); }
+  const yeter=(dogru,aday)=>{ const g=new Set([sade(dogru)]); for(const a of aday) if(g.add(sade(a.t)).size>3) return true; return false; };   // en az üç ayrı yanlış seçenek var mı
   function sec3(k,dogru,aday){ const l=enYakin(k,dogru,aday); return l.length<3?null:karis(karis(l).slice(0,3).concat(dogru)); }
 
   const alan={ // çoktan seçmeli: (k) → [aday] ya da null
@@ -94,9 +97,9 @@ const CALIS_HAVUZ=(()=>{
     kemik.forEach((u,id)=>{ const o={konu:'kemik',tur:'kemik',k:u.k,etiket:u.label,b:[BOLGE_OF[u.k]]}; ek({...o,id:'bul|'+id,bic:['bul']}); ek({...o,id:'ad|'+id,bic:['ad']}); });
     nokta.forEach(n=>{ const o={konu:'kemik',tur:'nokta',n,k:n.k,b:[BOLGE_OF[n.k]]}, t=tutunan(n); ek({...o,id:'bul|nokta/'+n.id,bic:['bul']}); ek({...o,id:'ad|nokta/'+n.id,bic:['ad']}); if(t.bas.length||t.son.length){ const q={...o,alan:'tutunan',id:'bilgi|nokta/'+n.id+'|tutunan',bic:['kart']}; if(noktaAday(n).length>2) q.bic.unshift('sec'); ek(q); } });
     KAS.forEach(k=>{ const o={konu:'kas',tur:'kas',k,b:bolgeleri(k)}, a=an(k); ek({...o,id:'bul|'+k,bic:['bul']}); ek({...o,id:'ad|'+k,bic:['ad']});
-      [['sinir',a.innervasyon],['bas',yer(k,'başlangıç')],['son',yer(k,'sonlanma')],['islev',a.islev],['cift',1]].forEach(([f,v])=>{ if(!var_(v)) return; const bic=f==='cift'?[]:['kart']; if(alan[f]){ const q=alan[f](k), d=f==='cift'?ad(k):v; if(q&&sec3(k,d,q)) bic.unshift('sec'); } if(bic.length) ek({...o,alan:f,id:'bilgi|'+k+'|'+f,bic}); }); });
+      [['sinir',a.innervasyon],['bas',yer(k,'başlangıç')],['son',yer(k,'sonlanma')],['islev',a.islev],['cift',1]].forEach(([f,v])=>{ if(!var_(v)) return; const bic=f==='cift'?[]:['kart']; if(alan[f]){ const q=alan[f](k), d=f==='cift'?ad(k):v; if(q&&yeter(d,q)) bic.unshift('sec'); } if(bic.length) ek({...o,alan:f,id:'bilgi|'+k+'|'+f,bic}); }); });
     SINIR.forEach(k=>{ const o={konu:'sinir',tur:'sinir',k,b:bolgeleri(k)}, a=an(k); if(!pleksus(k)){ ek({...o,id:'bul|'+k,bic:['bul']}); ek({...o,id:'ad|'+k,bic:['ad']}); }
-      [['kok',a.kok],['seyir',a.seyir],['motor',a.motor],['duyu',a.duyu],['risk',a.risk],['uyar',uyarilan(k).length]].forEach(([f,v])=>{ if(!v||f!=='uyar'&&!var_(v)) return; if((f==='motor'||f==='duyu')&&/^yok\.?$/i.test(String(v).trim())) return; const bic=f==='uyar'?[]:['kart']; if(alan[f]){ const q=alan[f](k), d=f==='uyar'?ad(uyarilan(k)[0]):v; if(q&&sec3(k,d,q)) bic.unshift('sec'); } if(bic.length) ek({...o,alan:f,id:'bilgi|'+k+'|'+f,bic}); }); });
+      [['kok',a.kok],['seyir',a.seyir],['motor',a.motor],['duyu',a.duyu],['risk',a.risk],['uyar',uyarilan(k).length]].forEach(([f,v])=>{ if(!v||f!=='uyar'&&!var_(v)) return; if((f==='motor'||f==='duyu')&&/^yok\.?$/i.test(String(v).trim())) return; const bic=f==='uyar'?[]:['kart']; if(alan[f]){ const q=alan[f](k), d=f==='uyar'?ad(uyarilan(k)[0]):v; if(q&&yeter(d,q)) bic.unshift('sec'); } if(bic.length) ek({...o,alan:f,id:'bilgi|'+k+'|'+f,bic}); }); });
     /* damarlarda yanlış seçeneğin yanlışlığı kayıttan denetlenemez (aynı yeri birden çok damar besler): bilgi soruları yalnız karttır */
     DAMAR.forEach(k=>{ const o={konu:'damar',tur:'damar',k,b:bolgeleri(k)}; ek({...o,id:'bul|'+k,bic:['bul']}); ek({...o,id:'ad|'+k,bic:['ad']}); ['seyir','dallar','besler','risk'].forEach(f=>{ if(var_(damarD(k,f))) ek({...o,alan:f,id:'bilgi|'+k+'|'+f,bic:['kart']}); }); });
     Object.entries(A.yaklasim||{}).forEach(([b,l])=>{ if(bol(b)) l.forEach(y=>ek({konu:'sinir',tur:'yaklasim',y,b:[b],k:BOLGE[b].k[0],alan:'yaklasim',id:'bilgi|yaklasim/'+b+'/'+slug(y[0])+'|sinir',bic:['kart']})); });
@@ -151,4 +154,4 @@ const CALIS_HAVUZ=(()=>{
     const s=aday&&sec3(o.k,d,aday); return s&&{...q,bas,soru:SORU[o.alan],secenek:s,dogru:d,ipucu};
   }
   return {eriskin,cocuk,kur,ozet,adi,benzer,nokta,karis,alan,KAS,SINIR,DAMAR,ad,yer,noktaAday,snEbe,akraba,enYakin};
-})();
+})(sade);

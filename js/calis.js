@@ -198,8 +198,9 @@
 
   /* ---------- siteye giriş yerleri ---------- */
   const sn=EK.sayfa.sinav, snCiz=sn.ciz; sn.ciz=function(){ snCiz(); const m=govde.querySelector('.sn'); if(m&&!m.querySelector('.sn-q')&&m.querySelector('.sn-b')) m.prepend(sekme('sinav')); };
-  const bolgeSay=b=>H.eriskin().filter(o=>o.b.includes(b)).length;
-  function calisBag(){ const b=D.bolge, k=govde.querySelector('.bas'); if(!k||!webgl||!b||b==='genel'||govde.querySelector('.cl-git')) return; if(cocukMu()||hazirMi&&!bolgeSay(b)) return; const p=el('p','satir cl-git'); p.append(bag('#/calis/bolge/'+b,'dg k',BOLGE[b].ad+' anatomisini çalış')); k.after(p); }
+  /* bölgede soru var mı: her kemiğin “bul” sorusu olduğundan soru havuzu kurulmadan anlaşılır (havuz ilk çalışmada kurulur) */
+  const bolgeVar=b=>BOLGE[b].k.some(k=>BOLGE_OF[k]===b&&(byRegion[k]||[]).length>0)||BOLGE[b].yumusak.concat(BOLGE[b].ekYum).some(k=>SID[k].anatomi);
+  function calisBag(){ const b=D.bolge, k=govde.querySelector('.bas'); if(!k||!webgl||!b||b==='genel'||govde.querySelector('.cl-git')) return; if(cocukMu()||hazirMi&&!bolgeVar(b)) return; const p=el('p','satir cl-git'); p.append(bag('#/calis/bolge/'+b,'dg k',BOLGE[b].ad+' anatomisini çalış')); k.after(p); }
   const bc=bolgeCiz, yc=yapiCiz; bolgeCiz=function(){ bc(); calisBag(); }; yapiCiz=function(){ yc(); calisBag(); };
   const cc=EK.sayfa.cocuk.ciz; EK.sayfa.cocuk.ciz=function(){ cc.call(this); const k=govde.querySelector('.bas'); if(k&&webgl){ const p=el('p','satir cl-git'); p.append(bag('#/calis/cocuk','dg k','Büyüme plaklarını ve yaşları çalış')); k.after(p); } };
   if(webgl) sahneEl.append((()=>{ const a=bag('#/calis','','Anatomi çalış'); a.id='calisBtn'; a.addEventListener('click',()=>{ if(cocukMu()) a.href='#/calis/cocuk'; else a.href='#/calis'; },true); return a; })());
