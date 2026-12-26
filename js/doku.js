@@ -25,8 +25,9 @@ function dokuShader(sh){
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=pz;')
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
     { vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition); bool ya=yan>.5; vec2 s0=dFdx(vLif.xy),s1=dFdy(vLif.xy),h2=vec2(dFdx(vYan.x),dFdy(vYan.x)); vec2 x2=vec2(s0.x,s1.x); if(ya){ s0.x=h2.x; s1.x=h2.y; } vec3 dS=q0*s1.y-q1*s0.y, dT=q1*s0.x-q0*s1.x; float yn=sign(s0.x*s1.y-s1.x*s0.y); dS*=yn; dT*=yn; dS-=dot(dS,normal)*normal; dT-=dot(dT,normal)*normal; float dl=length(dS); lT_=normalize(dT+1e-9); if(dl>1e-9){ vec3 k1=dS/dl; float e1=ya?ey*yan:ex*(1.-yan), e2=ya?ex*(1.-yan):ey*yan; vec2 o2=ya?x2:h2; vec3 yo=q0*o2.x+q1*o2.y; e1+=e2*(dot(k1,yo)<0.?-1.:1.); normal=normalize(normal-k1*e1*egm); } }`)
+   .replace('#include <aomap_fragment>','{ float so=opacity*opacity*mix(1.,.45,lkm); reflectedLight.indirectSpecular*=so; reflectedLight.directSpecular*=mix(so,1.,.4*opacity); }')   // et ve saydam yüzey kas: yansıma alttaki dokuyu soldurmaz
    .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
-    ${HAFIF?'':`{ vec3 V=normalize(vViewPosition),Y=normalize(uIsik+V); float th=dot(lT_,Y), sn=sqrt(max(0.,1.-th*th)), yz=clamp(dot(normal,uIsik)*1.4+.1,0.,1.); totalEmissiveRadiance+=mix(vec3(.20,.19,.165),vec3(.075,.034,.03),lkm)*vColor*(pow(sn,46.)*yz*.8+pow(sn,9.)*yz*.14)*(.55+.9*lx.y); }`}
+    ${HAFIF?'':`{ vec3 V=normalize(vViewPosition),Y=normalize(uIsik+V); float th=dot(lT_,Y), sn=sqrt(max(0.,1.-th*th)), yz=clamp(dot(normal,uIsik)*1.4+.1,0.,1.); totalEmissiveRadiance+=mix(vec3(.20,.19,.165),vec3(.075,.034,.03),lkm)*vColor*(pow(sn,46.)*yz*.8+pow(sn,9.)*yz*.14)*(.55+.9*lx.y)*opacity*opacity; }`}
     totalEmissiveRadiance+=uVR*uSec*(.05+.95*pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),2.2));`);
 }
 function dokuMat(katman,renk){
