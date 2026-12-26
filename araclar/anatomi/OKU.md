@@ -18,3 +18,9 @@ Modelden farklı yapılanlar: arka interosseöz sinir (modelde radiusun içinden
 Sıra: `cek.py <Startup.blend>`, `sinir.py`, `sinir.py L`, `hepsi.py`, `yaz.py`. `kesit.py cikti.png [x|z] [L] a0 a1 b0 b1 düzey… [sinir_R.json]` kas ve sinirleri kesit olarak çizer; sinir yolları bu kesitlerle kitaba göre denetlendi.
 Kemikler tek tek oturtulur, kaslar ve eğriler kemiklerin kaymasını izler (sağda ortanca 1,2 mm, solda 3,9 mm; model iki yanda aynı değil).
 Modelden farklı yapılanlar: bütün sinir yolları yeniden yazıldı (siyatik tuber ile trokanter majör arasına, kuadratus femorisin arkasına alındı; obturatorun ön ve arka dalı kas aralarına; yüzeyel peroneal lateral malleolün 12 cm üstünde öne; femoral, obturator ve lateral femoral kutanöz ayrı köklerden; safenin infrapatellar dalı eklem çizgisinin altından öne). Popliteus başlangıcı LKB origosunun ön-distaline kaydırıldı. Modelde yalnız 1. lumbrikal var; 2.–4. ondan türetildi. Vastusların patella altındaki bölümü tendon sayıldı. Modelde olmayan: psoas minör, artikularis genus.
+
+## El (`el/`)
+Çıktı: `veri/el-anatomi.js` (el içi kasları, transvers karpal ligament, el sinirleri). Üst klasördeki araçları ve `onkol/sinir_R.json`, `sinir_L.json` dosyalarını kullanır (dallar önkol sinirlerinin ucundan başlar).
+Sıra: `cek.py <Startup.blend>`, `hepsi.py`, `sinir.py`, `sinir.py L`, `yaz.py`. `kesit.py cikti.png düzey… [L] [sinir_R.json]` yatay kesit çizer.
+Kemikler tek tek oturtulur (ortanca kayma 1,3 mm). Dijital sinirler modelin eğrileridir, kemik ve tendonlardan kaçırıldı; dorsal olanlar orta falanksta kesildi. Tenar motor dal ve ulnar derin dal kitaba göre yazıldı.
+Modelde olmayan ya da farklı yapılanlar: palmaris brevis ve transvers karpal ligament şematik levhadır; 1. ve 2. palmar interosseöz 3.'den türetildi; modeldeki "fleksör pollisis brevis derin başı" FPL'nin radialinde durduğu için yüzeyel başla birleştirildi (kitapta FPL iki başın arasından geçer), gerçek derin baş çizilmedi.
