@@ -24,3 +24,10 @@ Modelden farklı yapılanlar: bütün sinir yolları yeniden yazıldı (siyatik 
 Sıra: `cek.py <Startup.blend>`, `hepsi.py`, `sinir.py`, `sinir.py L`, `yaz.py`. `kesit.py cikti.png düzey… [L] [sinir_R.json]` yatay kesit çizer.
 Kemikler tek tek oturtulur (ortanca kayma 1,3 mm). Dijital sinirler modelin eğrileridir, kemik ve tendonlardan kaçırıldı; dorsal olanlar orta falanksta kesildi. Tenar motor dal ve ulnar derin dal kitaba göre yazıldı.
 Modelde olmayan ya da farklı yapılanlar: palmaris brevis ve transvers karpal ligament şematik levhadır; 1. ve 2. palmar interosseöz 3.'den türetildi; modeldeki "fleksör pollisis brevis derin başı" FPL'nin radialinde durduğu için yüzeyel başla birleştirildi (kitapta FPL iki başın arasından geçer), gerçek derin baş çizilmedi.
+
+## Boyun, sırt ve gövde duvarı (`omurga/`)
+Çıktı: `veri/omurga-anatomi.js` (boyun ve sırt kasları, omurilik, kökler, interkostal, oksipital, frenik, rekürren laringeal sinirler, sempatik zincir) ve `veri/govde-anatomi.js` (karın duvarı, interkostal kaslar, diyafram). Üst klasördeki araçları ve `alt/sinir_R.json` dosyasını kullanır (lomber ve sakral kökler lumbosakral pleksusun başladığı yere iner).
+Sıra: `cek.py <Startup.blend>`, `hepsi.py`, `sinir.py`, `sinir.py L`, `yaz.py`. `kesit.py cikti.png y|x yarı_en düzey… [L]` kesit çizer.
+Omurlar, kostalar, sternum ve kafa tabanı tek tek oturtulur (ortanca kayma 0,7 mm). Kök düzeyleri foramenlere, interkostal sinirler kosta alt kenarına göre denetlendi.
+Birden çok çizgisi olan sinirler (`pc`) tek ağda birleşir. Omurilik orta hattadır, iki yana da aynı yazılır.
+Modelden farklı yapılanlar: modeldeki "Spinalis capitis" ağı boyu ve tutunmasıyla semispinalis kapitistir, öyle adlandırıldı. İnternal oblik ile linea arcuatanın altındaki transversus aponevrozunun rektusu örten bölümü alındı. Aponevroz sınırı rektusun dış kenarına göre işaretlendi. Büyük ve üçüncü oksipital, frenik, rekürren laringeal sinir, T12 subkostal, kauda ekuina ve lomber sempatik zincir modelde yoktu ya da eksikti, kitaba göre çizildi. Dural kese, multifidusun sakral bölümü ve en içteki interkostal kaslar çizilmedi.

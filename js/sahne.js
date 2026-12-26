@@ -181,11 +181,11 @@ function odakla(ms,yon,side,pay){
   const sag=new THREE.Vector3(0,1,0).cross(d).normalize(), ust=d.clone().cross(sag); const iz=v=>Math.abs(v.x)*s.x+Math.abs(v.y)*s.y+Math.abs(v.z)*s.z;
   const p=pay||1.55; flyTo(c,c.clone().addScaledVector(d,Math.max(.2,uzaklik(iz(sag)*p+.03,iz(ust)*p+.03)+iz(d)/2)));
 }
-function focusRegion(k,side){ odakla(taraflilar(k,side||'R'),YON[k],side,['radius-saft','ulna-saft','humerus-saft','femur-saft','tibia-saft','fibula','torakal'].includes(k)?1.25:SID[k]?{omuz:1.3,humerus:1.25,onkol:1.2,el:1.5,kalca:1.3,uyluk:1.2,bacak:1.2,ayakkas:1.4,diz:1.75}[GK[SID[k].grup]]||2:1.75); }
+function focusRegion(k,side){ odakla(taraflilar(k,side||'R'),YON[k],side,['radius-saft','ulna-saft','humerus-saft','femur-saft','tibia-saft','fibula','torakal'].includes(k)?1.25:SID[k]?{omuz:1.3,humerus:1.25,onkol:1.2,el:1.5,kalca:1.3,uyluk:1.2,bacak:1.2,ayakkas:1.4,diz:1.75,omurga:1.3,govde:1.2}[GK[SID[k].grup]]||2:1.75); }
 function focusBolge(id,side){ const b=BOLGE[id]; if(!b||id==='genel') return setView('on'); odakla(b.k.flatMap(k=>id==='pelvis'?byRegion[k]:taraflilar(k,side||'R')),YON_BOLGE[id],side,1.22); }
 
 /* ---------- katmanlar ve seçim ---------- */
-const LAY={kemik:true,kas:false,tendon:false,bag:false,menisk:false,sinir:false,deltoid:false,bolge:{diz:false,omuz:false,humerus:false,onkol:false,el:false,kalca:false,uyluk:false,bacak:false,ayak:false,ayakkas:false},govde:true,aksesuar:true,tutunma:true,opacity:1,kesit:'yok'};
+const LAY={kemik:true,kas:false,tendon:false,bag:false,menisk:false,sinir:false,deltoid:false,bolge:{diz:false,omuz:false,humerus:false,onkol:false,el:false,kalca:false,uyluk:false,bacak:false,ayak:false,ayakkas:false,omurga:false,govde:false},govde:true,aksesuar:true,tutunma:true,opacity:1,kesit:'yok'};
 const SELX={k:null,side:null,mode:'yok'};      // mode: yok | saydam | izole
 const LHH={active:false,hidden:new Set()};
 const boneParts=()=>parts.filter(m=>!m.userData.soft);
@@ -195,7 +195,7 @@ function selBones(){ const S=SID[SELX.k]; if(!S) return null; const ks=new Set()
   [SELX.k,...desc(SELX.k)].forEach(id=>{ const an=(SID[id]||{}).anatomi; (an&&an.kemikler||[]).forEach(b=>ks.add(b)); });
   if(!ks.size) (SAHNE_B[SAHNE_OF[SELX.k]]||[]).concat(GK[S.grup]==='diz'?['fibula']:[]).forEach(b=>ks.add(b)); return ks; }
 /* göğüs kafesine tutunan kaslar seçiliyken kafes opak kalır */
-const GOGUS_KAS=new Set(['ks-pektoralis-major','ks-pektoralis-minor','ks-serratus-anterior','ks-subklavius','ks-latissimus-dorsi','ks-trapezius']);
+const GOGUS_KAS=new Set(['ks-pektoralis-major','ks-pektoralis-minor','ks-serratus-anterior','ks-subklavius','ks-latissimus-dorsi','ks-trapezius','ks-iliokostalis','ks-serratus-posterior-superior','ks-serratus-posterior-inferior','ks-interkostal-eksterna','ks-interkostal-interna','ks-eksternal-oblik','ks-rektus-abdominis']);
 const GOVDE_ACAN=new Set(['omuz','omurga']);
 function matAyar(m,op){ const mt=m.material; const t=op<.999; mt.transparent=t; mt.opacity=op; mt.depthWrite=op>.6; m.castShadow=op>.6; }
 /* bölgeye bakarken görüşü kapatanlar çekilir: bacakta karşı bacak, kalça ve bacakta kollar */
@@ -204,7 +204,7 @@ const BACAK=new Set(['diz','kruris','ayak']), KALCA=new Set(['pelvis',...BACAK])
 const BACAK_K=new Set(['femur-basi','femur-boynu','intertrokanterik','subtrokanterik',...kemikOf([...BACAK])]), KOL_K=new Set(['proksimal-humerus',...kemikOf(['humerus','onkol','el'])]);
 const cekilen=u=>(BACAK.has(sahneBolge)&&u.side===(D.taraf==='L'?'R':'L')&&BACAK_K.has(u.k))||(KALCA.has(sahneBolge)&&KOL_K.has(u.k));
 /* kemikleri çekilen kol ve bacağın kas ve sinirleri de çekilir */
-const cekilenDoku=(u,g)=>!!u.model&&(BACAK.has(sahneBolge)&&u.side===(D.taraf==='L'?'R':'L')&&!!SAHNE_K[g]||KALCA.has(sahneBolge)&&(g==='humerus'||g==='onkol'||g==='el'));
+const cekilenDoku=(u,g)=>!!u.model&&(BACAK.has(sahneBolge)&&u.side===(D.taraf==='L'?'R':'L')&&!!SAHNE_K[g]&&g!=='govde'||KALCA.has(sahneBolge)&&(g==='humerus'||g==='onkol'||g==='el'));
 function applyLayers(){
   COCUK.onEsle(); const karsi_=SELX.side==='L'?'R':'L', yl=TK.yalniz;
   const sb=SELX.mode==='izole'?selBones():null, fade=SELX.mode==='saydam'&&SELX.k&&SID[SELX.k];
@@ -213,7 +213,7 @@ function applyLayers(){
     if(fade) op=Math.min(op,.3);
     if(TK.soluk.has('*'+u.k)||(TK.soluk.has(u.k)||TK.soluk.has(m))&&u.side!==(SELX.side==='L'?'R':'L')) op=Math.min(op,.2);
     u.hop=vis&&!u.lhHide&&!cekilen(u)&&!TK.gizle.has('*'+u.k)&&!(yl&&(u.side===karsi_||!yl.has(u.k)&&!yl.has(m)))&&!((TK.gizle.has(u.k)||TK.gizle.has(m))&&u.side!==(SELX.side==='L'?'R':'L'))&&!(TK.acik&&TK.acik.karsi&&u.side===(SELX.side==='L'?'R':'L')&&(KOL_K.has(u.k)||TK.acik.karsi>1&&(u.k==='skapula'||u.k==='klavikula')))?op:0; if(u.lhHide){ m.material.opacity=0; m.visible=false; } if(TK.perde.has(m)) u.hop=Math.min(u.hop,TK.perde.get(m)); u.hopE=u.hop; if(ck&&COCUK.k.has(u.k)) u.hop=0; });   // hopE: çocuk iskeleti açıkken yerine geçen parçanın izlediği değer
-  const gh=!GOGUS_KAS.has(SELX.k)&&(GOVDE_ACAN.has(sahneBolge)||fade)||sb;
+  const gh=!GOGUS_KAS.has(SELX.k)&&!(LAY.kas&&LAY.bolge.govde&&!fade)&&(GOVDE_ACAN.has(sahneBolge)||fade)||sb;
   ctxMeshes.forEach(m=>{ const u=m.userData; u.hop=sb||TK.gizle.has(u.k)||TK.gizle.has(m)||yl&&!yl.has(u.k)&&!yl.has(m)||!(u.kem?LAY.kemik:LAY.govde)?0:(gh||TK.soluk.has('_gogus'))&&(u.k==='_gogus'||!gh&&u.k==='_disk')?.13:Math.min(u.kem&&fade?.3:1,LAY.opacity); if(TK.perde.has(m)) u.hop=Math.min(u.hop,TK.perde.get(m)); });
   SOFT.forEach(m=>{ const u=m.userData, S=SID[u.k]||{}, g=GK[S.grup], sel=matchSel(u);
     let vis=!!LAY[u.katman]&&(u.bg?u.bg.some(x=>LAY.bolge[x]):!g||LAY.bolge[g])&&(!S.yuzeyel||LAY.deltoid);
