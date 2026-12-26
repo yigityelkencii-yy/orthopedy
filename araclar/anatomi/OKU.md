@@ -33,3 +33,11 @@ Sıra: `cek.py <Startup.blend>`, `hepsi.py`, `sinir.py`, `sinir.py L`, `yaz.py`.
 Omurlar, kostalar, sternum ve kafa tabanı tek tek oturtulur (ortanca kayma 0,7 mm). Kök düzeyleri foramenlere, interkostal sinirler kosta alt kenarına göre denetlendi.
 Birden çok çizgisi olan sinirler (`pc`) tek ağda birleşir. Omurilik orta hattadır, iki yana da aynı yazılır.
 Modelden farklı yapılanlar: modeldeki "Spinalis capitis" ağı boyu ve tutunmasıyla semispinalis kapitistir, öyle adlandırıldı. İnternal oblik ile linea arcuatanın altındaki transversus aponevrozunun rektusu örten bölümü alındı. Aponevroz sınırı rektusun dış kenarına göre işaretlendi. Büyük ve üçüncü oksipital, frenik, rekürren laringeal sinir, T12 subkostal, kauda ekuina ve lomber sempatik zincir modelde yoktu ya da eksikti, kitaba göre çizildi. Dural kese, multifidusun sakral bölümü ve en içteki interkostal kaslar çizilmedi.
+
+## Ekstremite damarları (`damar/`)
+Çıktı: `veri/ust-damar.js` ve `veri/alt-damar.js` (yollar). Metin `veri/damar-kayit.js` içinde elle yazılıdır (48 kayıt, `dm-` atardamar, `vn-` toplardamar). Çizim, katman ve bakış yönleri `js/damar.js`.
+Sıra: `cek.py <Startup.blend>` (modelin damar eğrilerini alıp atlasın kemiklerine oturtur), sonra `hepsi.sh`: `ust.py` ve `alt.py` (sağ taraf), `sol.py` (sola ayna ve sol sinirlere göre kaydırma), `duz.py` (küçük kıvrımları alır, birbirinin devamı olan damarları tek eğri yapar), `yaz.py` (depo dosyaları). Çalışma klasörü `IS` değişkenidir. `kesit.py` kas, kemik, sinir ve damarları kesit olarak çizer.
+Yol noktaları elle yazılıdır: modelin eğrisi başlangıçtır, komşuluk kitaba göre düzeltildi (çoğu nokta sinire göre verilir). `gir=` girilmesine izin verilen kaslardır.
+Kaslar ince boşluk bırakmadığı için bazı damarlar kas ağına 2–5 mm gömülüdür (femoral ven adduktor magnus ve longusta, popliteal arter soleus başlangıcında, brakiyal arter bisepste). Kalınlıklar yaklaşıktır.
+Paket: `komsu` (birbirine bağlanan kayıtlar, sayfada soluk görünür), `damar` [{id, s, ad, a: ilk noktanın akım koordinatı (mm), r:[baş, son yarıçap], p:[farkla 0,1 mm noktalar], bg:[bölge katmanları] ya da bl:[[0–1 son, katmanlar], …]}].
+Noktalar akım yönündedir (atardamarda kalpten uca, toplardamarda uçtan kalbe). `a` iki türde de akım yönünde artar ve dallarda süreklidir; ağda `akis` köşe özniteliği olur.

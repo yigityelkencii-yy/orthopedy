@@ -40,6 +40,7 @@ Derlemesiz HTML, CSS ve JS; three.js r128 depoda (`lib/`). `main`e gönderilen h
 | İskelet geometrisi (sıkıştırılmış) | `veri/iskelet.json`, `js/iskelet-ac.js`; üretici `araclar/iskelet_sikistir.js` |
 | Bağ, kas, eklem dokusu | `js/anatomi.js`, `js/doku.js`, `js/efekt.js`, `js/kikirdak.js` |
 | Kas ve sinir modeli; üretici | `js/anatomi-model.js`, `veri/omuz-anatomi.js`, `veri/onkol-anatomi.js`, `veri/el-anatomi.js`, `veri/kalca-anatomi.js`, `veri/bacak-anatomi.js`, `veri/omurga-anatomi.js`, `veri/govde-anatomi.js`; `araclar/anatomi/OKU.md` |
+| Ekstremite damarları; üretici | `veri/damar-kayit.js` (metin), `veri/ust-damar.js`, `veri/alt-damar.js` (yollar, elle düzenlenmez), `js/damar.js`; `araclar/anatomi/damar/` |
 | Anatomi çalışması (`#/calis`) | `js/calis.js`, `js/calis-havuz.js` (sorular kayıtlardan çalışma anında üretilir), `js/calis-nokta.js`, `css/calis.css` |
 | Gerçekçi yüzey, hafif kip, eklem kıkırdağı | `js/yuzey.js`, `js/kip.js`, `veri/eklem-yuzu.js`; `araclar/eklem_yuzu/OKU.md` |
 | Çocuk bölümü ve iskeleti (`#/cocuk`, `#/cocuk/6`) | `js/cocuk.js`, `js/cocuk-oran.js` (yaşa göre oranlar), `js/cocuk-tip.js` (çocuk kırık tipleri: tanım erişkin koordinatında kalır, plaklar boyanır, sonuç yaşın oranına taşınır; yaş tanımdaki `yas`, ortak sınıflamada `cocukta`), `veri/cocuk-iskelet.js`; listeler `veri/atlas.js` `cocuk`; `araclar/anatomi/cocuk/OKU.md` |

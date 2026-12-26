@@ -1,5 +1,5 @@
 /* Anatomi çalışmasının soru havuzu. Bütün soru ve yanıtlar sayfa açıkken sitenin kendi kayıtlarından kurulur (A.yapilar, A.yaklasim, A.cocuk, BOLGELER, 3B ağ adları):
-   sonradan eklenen kas ve sinir kendiliğinden girer, kaldırılan çıkar. Burada tıbbi bilgi yoktur; yalnız hangi seçeneğin güvenle “yanlış” sayılabileceği denetlenir.
+   sonradan eklenen kas, sinir ve damar kendiliğinden girer, kaldırılan çıkar. Burada tıbbi bilgi yoktur; yalnız hangi seçeneğin güvenle “yanlış” sayılabileceği denetlenir.
    Kural: kayıtta kaynak farkı, birden çok sinir ya da ortak yer varsa çoktan seçmeli sorulmaz, bilgi kartı olarak kalır.
    Kalem: {id, konu, tur, bic:[bul|ad|sec|kart], b:[bölge], …}. id kalıcıdır, ilerleme ona yazılır. */
 'use strict';
@@ -36,7 +36,7 @@ const CALIS_HAVUZ=(()=>{
   const an=k=>SID[k].anatomi||{}, var_=x=>!!x&&!/^[—–-]?$/.test(String(x).trim());
   const say={}; A.yapilar.forEach(y=>{ const s=y.name_tr.replace(/ \([^)]*\)/,''); say[s]=(say[s]||0)+1; });
   const ad=k=>{ const n=SID[k].name_tr, s=n.replace(/ \([^)]*\)/,''); return say[s]>1||/\((ayak|el)\)/.test(n)?n:s; };
-  const KAS=A.yapilar.filter(y=>y.katman==='kas'&&y.anatomi).map(y=>y.id), SINIR=A.yapilar.filter(y=>y.katman==='sinir'&&y.anatomi).map(y=>y.id);
+  const KAS=A.yapilar.filter(y=>y.katman==='kas'&&y.anatomi).map(y=>y.id), SINIR=A.yapilar.filter(y=>y.katman==='sinir'&&y.anatomi).map(y=>y.id), DAMAR=A.yapilar.filter(y=>(y.katman==='arter'||y.katman==='ven')&&y.anatomi).map(y=>y.id);
   const pleksus=k=>/^plexus/i.test(SID[k].name_original||'');
   const bolgeleri=k=>BOLGELER.filter(b=>bol(b.id)&&((b.yumusak||[]).includes(k)||(b.ekYum||[]).includes(k)||b.k.includes(k))).map(b=>b.id);
   const UST_=new Set(['omuz','humerus','onkol','el']), uzuv=k=>{ const s=SAHNE_OF[k]; return UST_.has(s)?'ust':s==='omurga'?'omurga':'alt'; };
@@ -97,6 +97,8 @@ const CALIS_HAVUZ=(()=>{
       [['sinir',a.innervasyon],['bas',yer(k,'başlangıç')],['son',yer(k,'sonlanma')],['islev',a.islev],['cift',1]].forEach(([f,v])=>{ if(!var_(v)) return; const bic=f==='cift'?[]:['kart']; if(alan[f]){ const q=alan[f](k), d=f==='cift'?ad(k):v; if(q&&sec3(k,d,q)) bic.unshift('sec'); } if(bic.length) ek({...o,alan:f,id:'bilgi|'+k+'|'+f,bic}); }); });
     SINIR.forEach(k=>{ const o={konu:'sinir',tur:'sinir',k,b:bolgeleri(k)}, a=an(k); if(!pleksus(k)){ ek({...o,id:'bul|'+k,bic:['bul']}); ek({...o,id:'ad|'+k,bic:['ad']}); }
       [['kok',a.kok],['seyir',a.seyir],['motor',a.motor],['duyu',a.duyu],['risk',a.risk],['uyar',uyarilan(k).length]].forEach(([f,v])=>{ if(!v||f!=='uyar'&&!var_(v)) return; if((f==='motor'||f==='duyu')&&/^yok\.?$/i.test(String(v).trim())) return; const bic=f==='uyar'?[]:['kart']; if(alan[f]){ const q=alan[f](k), d=f==='uyar'?ad(uyarilan(k)[0]):v; if(q&&sec3(k,d,q)) bic.unshift('sec'); } if(bic.length) ek({...o,alan:f,id:'bilgi|'+k+'|'+f,bic}); }); });
+    /* damarlarda yanlış seçeneğin yanlışlığı kayıttan denetlenemez (aynı yeri birden çok damar besler): bilgi soruları yalnız karttır */
+    DAMAR.forEach(k=>{ const o={konu:'damar',tur:'damar',k,b:bolgeleri(k)}; ek({...o,id:'bul|'+k,bic:['bul']}); ek({...o,id:'ad|'+k,bic:['ad']}); ['seyir','dallar','besler','risk'].forEach(f=>{ if(var_(damarD(k,f))) ek({...o,alan:f,id:'bilgi|'+k+'|'+f,bic:['kart']}); }); });
     Object.entries(A.yaklasim||{}).forEach(([b,l])=>{ if(bol(b)) l.forEach(y=>ek({konu:'sinir',tur:'yaklasim',y,b:[b],k:BOLGE[b].k[0],alan:'yaklasim',id:'bilgi|yaklasim/'+b+'/'+slug(y[0])+'|sinir',bic:['kart']})); });
     return L;
   }
@@ -113,19 +115,23 @@ const CALIS_HAVUZ=(()=>{
   function cocukBolge(gr,mer){ const t=sade(mer), G=sade(gr), l=BOLGELER.filter(b=>bol(b.id)&&G.includes(sade(b.ad).split(' ')[0])); const ozel=[[/tuberkulum|humerus basi/,'proksimal-humerus'],[/kapitell|trokle|epikondil/,'distal-humerus'],[/trokanter|femur basi/,'proksimal-femur'],[/femur distal/,'distal-femur'],[/distal epifiz/,/ayak/.test(G)?'ayak-bilegi':'el-bilegi'],[/fibula proksimal/,'kruris']].find(q=>q[0].test(t)); if(ozel&&BOLGE[ozel[1]]) return [ozel[1]]; return l.length?[l[0].id]:[]; }
 
   /* ---------- soru: kalem + biçim → {bas, soru, secenek, dogru, yanit:[[başlık, metin]]} ---------- */
-  const SORU={sinir:'Siniri hangisidir?',bas:'Başlangıcı neresidir?',son:'Sonlanması neresidir?',islev:'İşlevi nedir?',cift:'Bu kas hangisidir?',kok:'Kökleri hangisidir?',seyir:'Seyri nasıldır?',motor:'Hangi kasları uyarır?',duyu:'Duyu alanı neresidir?',risk:'Nerede risk altındadır?',uyar:'Hangi kası uyarır?',tutunan:'Hangi kas buraya tutunur?',yaklasim:'İnternervöz plan ve risk altındaki sinir nedir?',belirme:'Kemikleşme merkezi kaç yaşında belirir?',kapanma:'Kaç yaşında kapanır?'};
+  const YUM=new Set(['kas','sinir','damar']);
+  const SORU={sinir:'Siniri hangisidir?',bas:'Başlangıcı neresidir?',son:'Sonlanması neresidir?',islev:'İşlevi nedir?',cift:'Bu kas hangisidir?',kok:'Kökleri hangisidir?',seyir:'Seyri nasıldır?',motor:'Hangi kasları uyarır?',duyu:'Duyu alanı neresidir?',risk:'Nerede risk altındadır?',dallar:'Dalları nelerdir?',besler:'Nereyi besler?',uyar:'Hangi kası uyarır?',tutunan:'Hangi kas buraya tutunur?',yaklasim:'İnternervöz plan ve risk altındaki sinir nedir?',belirme:'Kemikleşme merkezi kaç yaşında belirir?',kapanma:'Kaç yaşında kapanır?'};
   const KART={sinir:'Siniri nedir?',kok:'Kökleri nelerdir?',tutunan:'Hangi kaslar buraya tutunur?'};
   const kasOz=k=>[['Başlangıç',yer(k,'başlangıç')],['Sonlanma',yer(k,'sonlanma')],['Sinir',an(k).innervasyon],['İşlev',an(k).islev],['Seyir, yön',an(k).seyir],['Kaynak farkı',an(k).adlandirma],['Kitap sayfaları',an(k).sayfa]];
   const sinirOz=k=>[['Kökler',an(k).kok],['Seyir',an(k).seyir],['Motor',an(k).motor],['Duyu',an(k).duyu],['Risk',an(k).risk],['Kaynak farkı',an(k).adlandirma],['Kitap sayfaları',an(k).sayfa]];
+  function damarD(k,f){ const v=an(k)[f]; return f==='dallar'?(v||[]).map(d=>d[1]?d[0]+': '+d[1]:d[0]).join(' · '):v; }
+  const damarOz=k=>[['Seyir',an(k).seyir],[SID[k].katman==='ven'?'Topladığı dallar':'Dallar',damarD(k,'dallar')],[SID[k].katman==='ven'?'Topladığı yer':'Beslediği yer',an(k).besler],['Risk',an(k).risk],['Kaynak farkı',an(k).adlandirma],['Kitap sayfaları',an(k).sayfa]];
   const noktaOz=n=>{ const t=tutunan(n); return [['Kemik',RINFO[n.k].name],['Buradan başlayan',t.bas.map(ad).join(', ')],['Buraya yapışan',t.son.map(ad).join(', ')]]; };
-  const ozet=o=>(o.tur==='kas'?kasOz(o.k):o.tur==='sinir'?sinirOz(o.k):o.tur==='nokta'?noktaOz(o.n):o.tur==='yaklasim'?[['İnternervöz plan',o.y[1]],['Risk altındaki sinir',o.y[2]],['Kaynak',o.y[3]]]:o.tur==='yas'?[[o.alan==='belirme'?'Belirme':'Kapanma',o.deger],['Kaynak',A.cocuk.yas_kaynak]]:o.tur==='plak'?plakOz(o):[['Bölge',BOLGE[o.b[0]].ad],['Latince',RINFO[o.k].lat.replace(' · şematik geometri','')]]).filter(x=>var_(x[1]));
+  const ozet=o=>(o.tur==='kas'?kasOz(o.k):o.tur==='sinir'?sinirOz(o.k):o.tur==='damar'?damarOz(o.k):o.tur==='nokta'?noktaOz(o.n):o.tur==='yaklasim'?[['İnternervöz plan',o.y[1]],['Risk altındaki sinir',o.y[2]],['Kaynak',o.y[3]]]:o.tur==='yas'?[[o.alan==='belirme'?'Belirme':'Kapanma',o.deger],['Kaynak',A.cocuk.yas_kaynak]]:o.tur==='plak'?plakOz(o):[['Bölge',BOLGE[o.b[0]].ad],['Latince',RINFO[o.k].lat.replace(' · şematik geometri','')]]).filter(x=>var_(x[1]));
   function plakOz(o){ const y=t=>t&&(t.includes(' / ')?'erkekte '+t.replace(' / ',', kızda '):t)+' yaş', c=A.cocuk; return [['Belirme',o.cins==='epifiz'?y((c.belirme||{})[o.kod]):''],['Kapanma',y((c.kapanis||{})[o.kod])]]; }
-  const adi=o=>o.tur==='kas'||o.tur==='sinir'?ad(o.k):o.tur==='nokta'?o.n.ad:o.tur==='yaklasim'?BOLGE[o.b[0]].ad+': '+o.y[0].toLocaleLowerCase('tr')+(/yaklaşım/i.test(o.y[0])?'':' yaklaşım'):o.tur==='yas'?o.mer:o.etiket;
-  const ALAN_AD={sinir:'Sinir',bas:'Başlangıç',son:'Sonlanma',islev:'İşlev',kok:'Kökler',seyir:'Seyir',motor:'Motor',duyu:'Duyu',risk:'Risk'};
-  const deger=o=>({sinir:()=>an(o.k).innervasyon,bas:()=>yer(o.k,'başlangıç'),son:()=>yer(o.k,'sonlanma'),islev:()=>an(o.k).islev})[o.alan]||(()=>an(o.k)[o.alan]);
+  const adi=o=>YUM.has(o.tur)?ad(o.k):o.tur==='nokta'?o.n.ad:o.tur==='yaklasim'?BOLGE[o.b[0]].ad+': '+o.y[0].toLocaleLowerCase('tr')+(/yaklaşım/i.test(o.y[0])?'':' yaklaşım'):o.tur==='yas'?o.mer:o.etiket;
+  const ALAN_AD={sinir:'Sinir',bas:'Başlangıç',son:'Sonlanma',islev:'İşlev',kok:'Kökler',seyir:'Seyir',motor:'Motor',duyu:'Duyu',risk:'Risk',dallar:'Dallar',besler:'Beslediği yer'};
+  const deger=o=>({sinir:()=>an(o.k).innervasyon,bas:()=>yer(o.k,'başlangıç'),son:()=>yer(o.k,'sonlanma'),islev:()=>an(o.k).islev})[o.alan]||(()=>o.tur==='damar'?damarD(o.k,o.alan):an(o.k)[o.alan]);
   /* adlandırma seçenekleri: aynı türden, aynı ya da komşu bölgeden adlar */
   function adSec(o){ let l; const d=adi(o);
     if(o.tur==='kas'||o.tur==='sinir') return sec3(o.k,d,(o.tur==='kas'?KAS:SINIR.filter(k=>!pleksus(k))).filter(k=>k!==o.k&&SID[k].ust!==o.k&&SID[o.k].ust!==k).map(k=>({t:ad(k),k})));
+    if(o.tur==='damar') return sec3(o.k,d,DAMAR.filter(k=>k!==o.k&&SID[k].katman===SID[o.k].katman).map(k=>({t:ad(k),k})));
     if(o.tur==='nokta') l=nokta.filter(n=>n!==o.n).map(n=>[n.ad,n.k===o.k?0:SAHNE_OF[n.k]===SAHNE_OF[o.k]?1:uzuv(n.k)===uzuv(o.k)?2:5]);
     else if(o.tur==='kemik') l=eriskin().filter(x=>x.tur==='kemik'&&x.bic[0]==='ad'&&x.id!==o.id&&!benzer(x.k,o.k)).map(x=>[x.etiket,x.k===o.k?0:x.b[0]===o.b[0]?1:SAHNE_OF[x.k]===SAHNE_OF[o.k]?2:5]);
     else l=cocuk().filter(x=>x.tur==='plak'&&x.bic[0]==='ad'&&x.id!==o.id&&x.cins===o.cins).map(x=>[x.etiket,(x.k===o.k?0:x.b[0]===o.b[0]?1:SAHNE_OF[x.k]===SAHNE_OF[o.k]?2:uzuv(x.k)===uzuv(o.k)?3:6)+(/^meta/.test(x.k)&&!/^meta/.test(o.k)?4:0)]);
@@ -135,8 +141,8 @@ const CALIS_HAVUZ=(()=>{
   function kur(o,bic){
     const q={o,bic,ad:adi(o)};
     if(bic==='bul') return {...q,bas:q.ad,soru:'Modelde bulun ve dokunun.'};
-    if(bic==='ad'){ const s=adSec(o); return s&&{...q,bas:o.tur==='kas'?'İşaretli kas':o.tur==='sinir'?'İşaretli sinir':o.tur==='nokta'?'İşaretli nokta':o.tur==='plak'?(o.cins==='fiz'?'İşaretli büyüme plağı':'İşaretli epifiz ya da apofiz'):'İşaretli kemik',soru:'Adı nedir?',secenek:s,dogru:q.ad}; }
-    if(bic==='kart') return {...q,bas:q.ad,soru:KART[o.alan]||SORU[o.alan],yanit:o.tur==='kas'||o.tur==='sinir'?[[ALAN_AD[o.alan],deger(o)()],...(var_(an(o.k).adlandirma)?[['Kaynak farkı',an(o.k).adlandirma]]:[])]:ozet(o)};
+    if(bic==='ad'){ const s=adSec(o); return s&&{...q,bas:o.tur==='kas'?'İşaretli kas':o.tur==='sinir'?'İşaretli sinir':o.tur==='damar'?SID[o.k].katman==='ven'?'İşaretli toplardamar':'İşaretli atardamar':o.tur==='nokta'?'İşaretli nokta':o.tur==='plak'?(o.cins==='fiz'?'İşaretli büyüme plağı':'İşaretli epifiz ya da apofiz'):'İşaretli kemik',soru:'Adı nedir?',secenek:s,dogru:q.ad}; }
+    if(bic==='kart') return {...q,bas:q.ad,soru:o.tur==='damar'&&SID[o.k].katman==='ven'&&{besler:'Nerenin kanını toplar?',dallar:'Hangi dalları alır?'}[o.alan]||KART[o.alan]||SORU[o.alan],yanit:YUM.has(o.tur)?[[o.tur==='damar'&&SID[o.k].katman==='ven'&&{besler:'Topladığı yer',dallar:'Topladığı dallar'}[o.alan]||ALAN_AD[o.alan],deger(o)()],...(var_(an(o.k).adlandirma)?[['Kaynak farkı',an(o.k).adlandirma]]:[])]:ozet(o)};
     let d, aday, bas=q.ad, ipucu=null;
     if(o.alan==='uyar'){ d=ad(karis(uyarilan(o.k))[0]); aday=alan.uyar(o.k); }
     else if(o.alan==='cift'){ d=ad(o.k); aday=alan.cift(o.k); bas='Hangi kas?'; ipucu=[['Başlangıç',yer(o.k,'başlangıç')],['Sonlanma',yer(o.k,'sonlanma')]]; }
@@ -144,5 +150,5 @@ const CALIS_HAVUZ=(()=>{
     else { d=deger(o)(); aday=alan[o.alan](o.k); }
     const s=aday&&sec3(o.k,d,aday); return s&&{...q,bas,soru:SORU[o.alan],secenek:s,dogru:d,ipucu};
   }
-  return {eriskin,cocuk,kur,ozet,adi,benzer,nokta,karis,alan,KAS,SINIR,ad,yer,noktaAday,snEbe,akraba,enYakin};
+  return {eriskin,cocuk,kur,ozet,adi,benzer,nokta,karis,alan,KAS,SINIR,DAMAR,ad,yer,noktaAday,snEbe,akraba,enYakin};
 })();

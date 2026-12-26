@@ -193,7 +193,7 @@ function focusRegion(k,side){ odakla(taraflilar(k,side||'R'),YON[k],side,['radiu
 function focusBolge(id,side){ const b=BOLGE[id]; if(!b||id==='genel') return setView('on'); odakla(b.k.flatMap(k=>id==='pelvis'?byRegion[k]:taraflilar(k,side||'R')),YON_BOLGE[id],side,1.22); }
 
 /* ---------- katmanlar ve seçim ---------- */
-const LAY={kemik:true,kas:false,tendon:false,bag:false,menisk:false,sinir:false,deltoid:false,bolge:{diz:false,omuz:false,humerus:false,onkol:false,el:false,kalca:false,uyluk:false,bacak:false,ayak:false,ayakkas:false,omurga:false,govde:false},govde:true,aksesuar:true,tutunma:true,opacity:1,kesit:'yok'};
+const LAY={kemik:true,kas:false,tendon:false,bag:false,menisk:false,sinir:false,arter:false,ven:false,deltoid:false,bolge:{diz:false,omuz:false,humerus:false,onkol:false,el:false,kalca:false,uyluk:false,bacak:false,ayak:false,ayakkas:false,omurga:false,govde:false},govde:true,aksesuar:true,tutunma:true,opacity:1,kesit:'yok'};
 const SELX={k:null,side:null,mode:'yok'};      // mode: yok | saydam | izole
 const LHH={active:false,hidden:new Set()};
 const boneParts=()=>parts.filter(m=>!m.userData.soft);
@@ -212,7 +212,7 @@ const BACAK=new Set(['diz','kruris','ayak']), KALCA=new Set(['pelvis',...BACAK])
 const BACAK_K=new Set(['femur-basi','femur-boynu','intertrokanterik','subtrokanterik',...kemikOf([...BACAK])]), KOL_K=new Set(['proksimal-humerus',...kemikOf(['humerus','onkol','el'])]);
 const cekilen=u=>(BACAK.has(sahneBolge)&&u.side===(D.taraf==='L'?'R':'L')&&BACAK_K.has(u.k))||(KALCA.has(sahneBolge)&&KOL_K.has(u.k));
 /* kemikleri çekilen kol ve bacağın kas ve sinirleri de çekilir */
-const cekilenDoku=(u,g)=>!!u.model&&(BACAK.has(sahneBolge)&&u.side===(D.taraf==='L'?'R':'L')&&!!SAHNE_K[g]&&g!=='govde'||KALCA.has(sahneBolge)&&(g==='humerus'||g==='onkol'||g==='el'));
+const cekilenDoku=(u,g)=>!!u.model&&(BACAK.has(sahneBolge)&&u.side===(D.taraf==='L'?'R':'L')&&(!!SAHNE_K[g]||g==='diz')&&g!=='govde'||KALCA.has(sahneBolge)&&(g==='humerus'||g==='onkol'||g==='el'));
 function applyLayers(){
   COCUK.onEsle(); const karsi_=SELX.side==='L'?'R':'L', yl=TK.yalniz;
   const sb=SELX.mode==='izole'?selBones():null, fade=SELX.mode==='saydam'&&SELX.k&&SID[SELX.k];
@@ -223,12 +223,12 @@ function applyLayers(){
     u.hop=vis&&!u.lhHide&&!cekilen(u)&&!TK.gizle.has('*'+u.k)&&!(yl&&(u.side===karsi_||!yl.has(u.k)&&!yl.has(m)))&&!((TK.gizle.has(u.k)||TK.gizle.has(m))&&u.side!==(SELX.side==='L'?'R':'L'))&&!(TK.acik&&TK.acik.karsi&&u.side===(SELX.side==='L'?'R':'L')&&(KOL_K.has(u.k)||TK.acik.karsi>1&&(u.k==='skapula'||u.k==='klavikula')))?op:0; if(u.lhHide){ m.material.opacity=0; m.visible=false; } if(TK.perde.has(m)) u.hop=Math.min(u.hop,TK.perde.get(m)); u.hopE=u.hop; if(ck&&COCUK.k.has(u.k)) u.hop=0; });   // hopE: çocuk iskeleti açıkken yerine geçen parçanın izlediği değer
   const gh=!GOGUS_KAS.has(SELX.k)&&!(LAY.kas&&LAY.bolge.govde&&!fade)&&(GOVDE_ACAN.has(sahneBolge)||fade)||sb;
   ctxMeshes.forEach(m=>{ const u=m.userData; u.hop=sb||TK.gizle.has(u.k)||TK.gizle.has(m)||yl&&!yl.has(u.k)&&!yl.has(m)||!(u.kem?LAY.kemik:LAY.govde)?0:(gh||TK.soluk.has('_gogus'))&&(u.k==='_gogus'||!gh&&u.k==='_disk')?.13:Math.min(u.kem&&fade?.3:1,LAY.opacity); if(TK.perde.has(m)) u.hop=Math.min(u.hop,TK.perde.get(m)); });
-  SOFT.forEach(m=>{ const u=m.userData, S=SID[u.k]||{}, g=GK[S.grup], sel=matchSel(u);
+  SOFT.forEach(m=>{ const u=m.userData, S=SID[u.k]||{}, g=GK[S.grup], sel=matchSel(u), kom=!sel&&damarKomsu(u);
     let vis=!!LAY[u.katman]&&(u.bg?u.bg.some(x=>LAY.bolge[x]):!g||LAY.bolge[g])&&(!S.yuzeyel||LAY.deltoid);
-    if(sb) vis=sel; else if(sel) vis=true; else if(vis&&cekilenDoku(u,g)) vis=false;
+    if(sb) vis=sel; else if(sel||kom) vis=true; else if(vis&&cekilenDoku(u,g)) vis=false;
     if(EFX.hidden.has(m)||LHH.active||TK.gizle.has(u.k)||u.es&&(u.es.visible||EFX.hidden.has(u.es))) vis=false;
     m.visible=vis; const mt=m.material; if(mt.userData.uSec) mt.userData.uSec.value=sel?.4:0;
-    matAyar(m,fade&&!sel?.16:u.dusuk&&!sel?.4:1); m.renderOrder=mt.transparent?3:1; });
+    matAyar(m,kom?.42:fade&&!sel?.16:u.dusuk&&!sel?.4:1); m.renderOrder=mt.transparent?3:1; });
   ACC.group.visible=!!LAY.aksesuar&&LAY.govde&&!sb&&!yl&&!TK.gizle.has('_kafa')&&!TK.perde.has('_kafa'); boneAyar(LAY.opacity,LAY.kesit!=='yok');
   showFootprints(SELX.k,SELX.side,LAY.tutunma&&!!SELX.k&&!LHH.active);
   kesitUygula(); ciz(true); if(window.katmanEsle) katmanEsle(); if(typeof modelIste==='function') modelIste(); COCUK.esle();
