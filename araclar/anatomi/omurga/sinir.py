@@ -46,6 +46,8 @@ if Y_=='R':
     # interkostal sinirler
     sira='First Second Third Fourth Fifth Sixth Seventh Eighth Ninth Tenth Eleventh Twelfth'.split()
     I=[np.array(q) for q in S['Intercostal nerves.r'][0]]; I=[q if q[0,2]<70 and abs(q[0,0]+14)<4 else q[::-1] for q in I]; I.sort(key=lambda q:-q[0,1])
+    I=[q[:max(int(np.argmax(q[:,2]))+1,len(q)-3)] if i<6 else q for i,q in enumerate(I)]   # üst sinirlerin sternuma çengel yapan ucu
+    I=[q[:-1] if i<6 and q[-1,2]<q[:,2].max()-2 else q for i,q in enumerate(I)]; I=[q[:-1] if i<6 and q[-1,2]<q[:,2].max()-2 else q for i,q in enumerate(I)]
     for i,q in enumerate(I): ek('sn-interkostal','T%d interkostal sinir'%(i+1),q,.9 if i else .7,gir=IK)
     r=BN['Twelfth rib.r'][0]; e=[]
     for x in np.arange(-24,r[:,0].min()+6,-12.): w=r[abs(r[:,0]-x)<5]; j=w[np.argmin(w[:,1])]; e.append((j[0],j[1]-1.6,j[2]+1.2))
@@ -86,6 +88,20 @@ else:
     F=ay(SG['N. phrenicus'][0]); F=F[F[:,1]>1366][::4]; ek('sn-frenik','N. phrenicus',[tuple(p) for p in F]+[(32,1352,108),(31,1332,106),(36,1312,104),(52,1288,108),(66,1264,112),(76,1238,116),(80,1214,120),(77,1196,122)],1.1,gir=SK+('Diaphragm',))
     V=ay(SG['N. vagus'][0]); V=V[V[:,1]>1372][::5]; ek('sn-rekurren-laringeal','N. vagus',[tuple(p) for p in V]+[(25,1355,102),(27,1335,97),(28,1316,90),(24,1298,82)],1.2)
     ek('sn-rekurren-laringeal','N. laryngeus recurrens',[(28,1316,90),(26,1303,91),(20,1300,92),(14.5,1308,88),(12,1330,84),(10.5,1355,87),(10,1380,92),(10,1400,97),(12,1410,102)],.9)
+def kirik_al(X,es=32,tur=12):   # kemikten itilirken oluşan keskin kıvrımları açar: kıvrımın çevresindeki noktalar atılıp eğri yeniden geçirilir
+    X=np.asarray(X,float)
+    for q in range(tur):
+        d=np.diff(X,axis=0); d/=np.linalg.norm(d,axis=1)[:,None]+1e-9; a=np.degrees(np.arccos(np.clip((d[1:]*d[:-1]).sum(1),-1,1))); k=np.where(a>es)[0]+1
+        if not len(k): break
+        tut=np.ones(len(X),bool); w=1+q//4
+        for i in k: tut[max(1,i-w):min(len(X)-1,i+w+1)]=0
+        P=X[tut]
+        for _ in range(2): P[1:-1]=.5*P[1:-1]+.25*(P[:-2]+P[2:])
+        X=orn(P)
+    return X
+for k,(X,r,i) in list(SN.items()):
+    Y=kirik_al(X)
+    if len(Y)!=len(X) or abs(Y-X).max()>.01: SN[k]=(Y,r,i); print('kıvrım açıldı',k,denet(Y,GIRDI.get(k,{}).get('gir',()) if Y_=='R' else tuple(G.get(k,{}).get('gir',()))))
 O={k:[np.round(X,2).tolist(),r,i] for k,(X,r,i) in SN.items()}; O.update({k:[[np.round(q,2).tolist() for q in l],r,i] for k,(l,r,i) in COK.items()})
 # kökler kemik içinde mi (kanal ve foramen)
 for ad,(l,r,i) in COK.items():

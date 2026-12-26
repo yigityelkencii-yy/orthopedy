@@ -9,9 +9,12 @@ for p in P:
     ip,k=a,150.
     if p['id'] in OZ: ip,k=OZ[p['id']]; ip=np.array(ip,float)*([1,1,1] if p['s']=='R' else [-1,1,1]); b=C
     u=(ip-b)/np.linalg.norm(ip-b); p['uc']=np.round(ip+u*k,1).tolist(); p['n']=np.round(e[:,0],3).tolist(); p['mn']=np.round(p['mn'],2).tolist()
+ONK=os.environ.get('ONK',os.path.join(os.path.dirname(B),'onkol')); KU={y:[np.array(v[0]) for v in json.load(open(f'{ONK}/sinir_{y}.json')).values()] for y in 'RL'}
 def sin_(y):
     o=[]
     for ad,(X,r,i) in json.load(open(f'sinir_{y}.json')).items():
+        for e in KU[y]:   # önkol sinirinin ucundan başlayan dal birkaç nokta geriden başlasın, ek yeri görünmesin
+            if np.linalg.norm(np.array(X[0])-e[-1])<.5: X=[list(p) for p in e[-4:-1]]+list(X); break
         q=np.round(np.array(X)*10).astype(int); d=np.diff(q,axis=0,prepend=0); o.append({'id':i,'s':y,'ad':'' if ad.startswith('N.') else ad.strip(),'r':r,'bg':['el'],'p':d.ravel().tolist()})
     return o
 N=sin_('R')+sin_('L')
