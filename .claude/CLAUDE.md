@@ -31,8 +31,8 @@ Derlemesiz HTML, CSS ve JS; three.js r128 depoda (`lib/`). `main`e gönderilen h
 | Tipe özgü 3B kırıklar | `js/tip-kirik.js` (motor), `js/tip-<bölge>.js` (tanımlar) |
 | İskelet geometrisi (sıkıştırılmış) | `veri/iskelet.json`, `js/iskelet-ac.js`; üretici `araclar/iskelet_sikistir.js` |
 | Bağ, kas, eklem dokusu | `js/anatomi.js`, `js/doku.js`, `js/efekt.js`, `js/kikirdak.js` |
-| Kas ve sinir modeli; üretici | `js/anatomi-model.js`, `veri/omuz-anatomi.js`, `veri/onkol-anatomi.js`; `araclar/anatomi/OKU.md` |
-| Çocuk bölümü ve iskeleti (`#/cocuk`, `#/cocuk/6`) | `js/cocuk.js`, `veri/cocuk-iskelet.js`; listeler `veri/atlas.js` `cocuk`; `araclar/anatomi/cocuk/OKU.md` |
+| Kas ve sinir modeli; üretici | `js/anatomi-model.js`, `veri/omuz-anatomi.js`, `veri/onkol-anatomi.js`, `veri/kalca-anatomi.js`, `veri/bacak-anatomi.js`; `araclar/anatomi/OKU.md` |
+| Çocuk bölümü ve iskeleti (`#/cocuk`, `#/cocuk/6`) | `js/cocuk.js`, `js/cocuk-oran.js` (yaşa göre oranlar), `veri/cocuk-iskelet.js`; listeler `veri/atlas.js` `cocuk`; `araclar/anatomi/cocuk/OKU.md` |
 | Kafatası; Lauge–Hansen modeli | `js/kafa.js`; `js/lauge-hansen.js` |
 | Sınav; karşılaştırma; resim indirme | `js/sinav.js` ve `js/sinav-havuz.js`; `js/karsilastir.js`; `js/gorsel.js` |
 | Görünüm ve ekran boyutları | `css/atlas.css` |
@@ -50,10 +50,11 @@ Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğru
 - Kitapçık kararları (2026-12-25): kullanıcı 9 maddeyi onayladı: 12-20, 12-23, 12-24, 07-15, 07-16, 07-4, 02-14, 15-1 ve Melone IIA; ayrıca Chauffeur, Die-punch ve Torus kayıtlarını istedi (`veri/atlas.js` `kayitlar`, kimlikleri `R-ELB-…`, kaynakları `EB-…`; 3B şekilleri yok). Yayında. "Kalsın" dedikleri: 14-15 Beavis–Lee IV, 15-6 Sangeorzan 2, Kuwada 3 cm sınırı, Seinsheimer IIIB "spiral"; yeniden önerme. Seçmediği yeni sınıflamaları ekleme.
 - Güncel Word kitapçığı (sitedeki `kitap` bunun eski sürümüdür) depoda değildir ve konmamalı: depo herkese açık, içinde Orthobullets notları var. Yeni işte kullanıcıdan istenir. İçindeki "model testi", "kişisel çalışma", "PDF s." gibi iç notlar siteye alınmaz.
 - iPhone: kullanıcı "her şey normal" dedi (madde, model ve iOS sürümü belirtmedi; PR 2, 3, 4 yayından önceki sürüm). Kodda görülen, telefonda doğrulanmamış iki şüphe: arama ya da kilitten sonra ses susabilir (`audioReady`, `js/kirik.js`, yalnız `suspended` durumuna bakıyor); not alanı 15 px olduğu için Safari yakınlaşabilir (`.form`, `css/atlas.css`).
-- Anatomi atlası: sırada el içi kasları ve parmak sinirleri, sonra pelvis, bacak ve omurga var; kullanıcı yalnız omuz, dirsek ve önkolu onayladı, sonrasını sor. Anatomi kitaplardan (kaynak kimlikleri `KT-…`) gelir, PubMed'de tek tek doğrulama gerekmiyor (kullanıcı sözü). Kitap sayfası ya da resmi depoya konmaz.
+- Anatomi atlası: omuz–el bileği ve kalça–ayak bitti; sırada el, omurga ve gövde var (kullanıcı 2026-12-26: alt ekstremite eksik, düzeltelim; sonra "her şey için uygulamaya başla"). Anatomi kitaplardan (kaynak kimlikleri `KT-…`) gelir, PubMed'de tek tek doğrulama gerekmiyor (kullanıcı sözü). Kitap sayfası ya da resmi depoya konmaz.
 - Kaynak doğrulaması (2026-12-26, kullanıcı "88 kaynağı doğrula" dedi): 58 kayıt doğrulandı (`"d"` alanı, `durumOf`), 30'u bekliyor; nedenleri `.claude/taslaklar.md` içinde. Kullanıcı "ekle ve dene" dedi: Topliss, Ahlbäck ve Kfuri–Schatzker tip III metinleri düzeltildi. Biyani tip 2–3 önerisi bekliyor (tek ikincil kaynak; önce Biyani 1995 tam metni). "Taslak" yazısı ekranda gösterilmez. Sınavdan çıkarma önerisine "Şimdilik kalsın" dedi.
 
 ## Yapılan işler (yeni olan üstte, her iş tek satır)
+- 2026-12-26: Alt ekstremite: 51 kas, lumbosakral pleksus ve 19 dal kaydı, 20 cerrahi yaklaşım; çocuk iskeleti çocuk oranlarında ve renklerinde. `claude/alt-ekstremite` dalında, yayında değil. Gerçek tarayıcı ve telefonda denenmedi.
 - 2026-12-26: Kitaplarla karşılaştırmanın 26 maddesi (kullanıcı: "Hepsini uygula") `claude/anatomi-atlasi` dalında uygulandı: 19 metin düzeltmesi, 6 yeni çocuk sınıflaması, omuz–el bileği arası 37 kas ve pleksustan bileğe sinirler, cerrahi yaklaşımlar, Çocuk bölümü (12–13 ve 6 yaş şematik iskelet, Risser). Yayında (kullanıcı: "Siteye yayımla"). Gerçek tarayıcı ve telefonda denenmedi; jsdom ile 269 kayıt, 582 tip ve 134 yapı sayfası açıldı.
 - 2026-12-26: Topliss, Ahlbäck (yeni künye E130) ve Kfuri–Schatzker tip III metni düzeltildi; Kfuri tip III 3B örnekleri A, P ve A+P oldu. Gerçek tarayıcıda denenmedi (ortamda yok); jsdom ile 263 kayıt sayfası, arama ve 3B hesap hatasız. Yayında.
 - 2026-12-26: 88 kaydın kaynağı denetlendi; 104 künyeye PubMed bağlantısı ve 58 kayda "Kaynağı doğrulandı" işareti eklendi. Yayında.

@@ -213,14 +213,14 @@ const BOLGELER=[
  {id:'metakarp',ad:'Metakarplar',k:['metakarp'],kol:'sol',capa:'metakarp'},
  {id:'el-falanks',ad:'El falanksları',k:['el-falanks'],kol:'sol',capa:'el-falanks'},
  {id:'omurga',ad:'Omurga',k:['ust-servikal','subaksiyel-servikal','torakal','lomber'],kol:'sag',capa:'torakal'},
- {id:'pelvis',ad:'Pelvis ve asetabulum',k:['pelvis','sakrum','asetabulum'],kol:'sag',capa:'pelvis'},
- {id:'proksimal-femur',ad:'Proksimal femur',k:['femur-basi','femur-boynu','intertrokanterik','subtrokanterik'],kol:'sag',capa:'intertrokanterik'},
- {id:'femur-saft',ad:'Femur şaftı',k:['femur-saft'],kol:'sag',capa:'femur-saft'},
+ {id:'pelvis',ad:'Pelvis ve asetabulum',k:['pelvis','sakrum','asetabulum'],yum:'kalca',kol:'sag',capa:'pelvis'},
+ {id:'proksimal-femur',ad:'Proksimal femur',k:['femur-basi','femur-boynu','intertrokanterik','subtrokanterik'],mod:['kalca'],ekYum:['ks-gluteus-maksimus','ks-gluteus-medius','ks-gluteus-minimus','ks-tfl','ks-piriformis','ks-gemellus-superior','ks-obturator-internus','ks-gemellus-inferior','ks-kuadratus-femoris','ks-obturator-eksternus','ks-psoas-major','ks-iliakus','ks-rektus-femoris','ks-sartorius','ks-vastus-lateralis','ks-vastus-medialis','ks-vastus-intermedius','ks-pektineus','ks-adduktor-longus','ks-adduktor-brevis','ks-adduktor-magnus','sn-siyatik','sn-femoral','sn-obturator','sn-lfks','sn-gluteal-superior','sn-gluteal-inferior','sn-femoral-kutanoz-arka'],kol:'sag',capa:'intertrokanterik'},
+ {id:'femur-saft',ad:'Femur şaftı',k:['femur-saft'],yum:'uyluk',ekYum:['ks-tfl','ks-gluteus-maksimus','sn-femoral','sn-safen','sn-obturator','sn-siyatik','sn-lfks','sn-femoral-kutanoz-arka'],kol:'sag',capa:'femur-saft'},
  {id:'distal-femur',ad:'Distal femur',k:['distal-femur'],kol:'sag',capa:'distal-femur'},
- {id:'diz',ad:'Diz',k:['patella','tibia-plato'],yum:'diz',kol:'sag',capa:'tibia-plato'},
- {id:'kruris',ad:'Kruris',k:['tibia-saft','fibula'],kol:'sag',capa:'tibia-saft'},
- {id:'ayak-bilegi',ad:'Ayak bileği',k:['distal-tibia','malleol'],yum:'ayak',kol:'sag',capa:'malleol'},
- {id:'tarsal',ad:'Tarsal kemikler',k:['talus','kalkaneus','orta-ayak'],kol:'sag',capa:'orta-ayak'},
+ {id:'diz',ad:'Diz',k:['patella','tibia-plato'],yum:'diz',mod:['uyluk','bacak'],ekYum:['ks-sartorius','ks-rektus-femoris','ks-vastus-lateralis','ks-vastus-intermedius','ks-vastus-medialis','ks-adduktor-magnus','ks-grasilis','ks-semitendinosus','ks-semimembranosus','ks-biseps-femoris-uzun','ks-biseps-femoris-kisa','ks-tfl','ks-gastroknemius','ks-plantaris','ks-popliteus','ks-soleus','ks-tibialis-anterior','ks-edl','ks-peroneus-longus','sn-siyatik','sn-tibial','sn-peroneal-ortak','sn-peroneal-derin','sn-peroneal-yuzeyel','sn-safen','sn-sural'],kol:'sag',capa:'tibia-plato'},
+ {id:'kruris',ad:'Kruris',k:['tibia-saft','fibula'],yum:'bacak',ekYum:['ks-biseps-femoris-uzun','ks-biseps-femoris-kisa','ks-semitendinosus','ks-grasilis','ks-sartorius'],kol:'sag',capa:'tibia-saft'},
+ {id:'ayak-bilegi',ad:'Ayak bileği',k:['distal-tibia','malleol'],yum:'ayak',mod:['bacak','ayakkas'],ekYum:['ks-tibialis-anterior','ks-ehl','ks-edl','ks-peroneus-tertius','ks-peroneus-longus','ks-peroneus-brevis','ks-gastroknemius','ks-soleus','ks-plantaris','ks-tibialis-posterior','ks-fdl','ks-fhl','sn-tibial','sn-peroneal-derin','sn-peroneal-yuzeyel','sn-sural','sn-safen','sn-plantar-medial','sn-plantar-lateral'],kol:'sag',capa:'malleol'},
+ {id:'tarsal',ad:'Tarsal kemikler',k:['talus','kalkaneus','orta-ayak'],yum:'ayakkas',mod:['ayakkas','bacak'],ekYum:['ks-tibialis-anterior','ks-tibialis-posterior','ks-peroneus-longus','ks-peroneus-brevis','ks-peroneus-tertius','ks-gastroknemius','ks-ehl','ks-edl','ks-fhl','ks-fdl','sn-plantar-medial','sn-plantar-lateral','sn-tibial','sn-peroneal-derin','sn-peroneal-yuzeyel','sn-sural','sn-safen'],kol:'sag',capa:'orta-ayak'},
  {id:'metatars',ad:'Metatarslar',k:['metatars'],kol:'sag',capa:'metatars'},
  {id:'ayak-falanks',ad:'Ayak falanksları',k:['ayak-falanks'],kol:'sag',capa:'ayak-falanks'},
  {id:'genel',ad:'Genel',k:['genel'],aciklama:'Bölgeye özgü olmayan travma sınıflamaları, skorlar ve kaynak listeleri'}
@@ -229,12 +229,12 @@ const BOLGELER=[
 const ESKI_BOLGE={'kol-dirsek':'dirsek',el:'el-bilegi','pelvis-kalca':'pelvis','uyluk-diz':'diz',bacak:'kruris',ayak:'ayak-bilegi'};
 /* 3B sahne komşuluğu: hangi kemiklerin çekileceği ve komşu etiketleri buradan gelir; ekranda yazmaz, bölge adlarından bağımsızdır */
 const SAHNE_B={omuz:['klavikula','skapula','proksimal-humerus'],humerus:['humerus-saft','distal-humerus','radius-basi','olekranon'],onkol:['radius-saft','ulna-saft'],el:['distal-radius','distal-ulna','skafoid','karpal','metakarp','el-falanks'],omurga:['ust-servikal','subaksiyel-servikal','torakal','lomber'],pelvis:['pelvis','sakrum','asetabulum','femur-basi','femur-boynu','intertrokanterik','subtrokanterik'],diz:['femur-saft','distal-femur','patella','tibia-plato'],kruris:['tibia-saft','fibula'],ayak:['distal-tibia','malleol','talus','kalkaneus','orta-ayak','metatars','ayak-falanks'],genel:['genel']};
-const GK={'Omuz kasları':'omuz','Brakiyal pleksus ve dalları':'omuz','Humerus çevresi kasları':'humerus','Önkol kasları':'onkol','Önkol sinirleri':'onkol','Diz yumuşak doku (şematik)':'diz','Omuz yumuşak doku (şematik)':'omuz','Ayak bileği bağları (şematik)':'ayak'};
+const GK={'Omuz kasları':'omuz','Brakiyal pleksus ve dalları':'omuz','Humerus çevresi kasları':'humerus','Önkol kasları':'onkol','Önkol sinirleri':'onkol','Kalça kasları':'kalca','Lumbosakral pleksus ve dalları':'kalca','Uyluk kasları':'uyluk','Bacak kasları':'bacak','Bacak ve ayak sinirleri':'bacak','Ayak kasları':'ayakkas','Diz yumuşak doku (şematik)':'diz','Omuz yumuşak doku (şematik)':'omuz','Ayak bileği bağları (şematik)':'ayak'}, SAHNE_K={kalca:'pelvis',uyluk:'diz',bacak:'kruris',ayakkas:'ayak'};   // SAHNE_K: katman → sahne, adı farklı olanlar
 /* kas ve sinir modelinden gelen yapılar (js/anatomi-model.js) */
-const MODEL_G=new Set(['Omuz kasları','Humerus çevresi kasları','Brakiyal pleksus ve dalları','Önkol kasları','Önkol sinirleri']), modelYapi=k=>!!SID[k]&&MODEL_G.has(SID[k].grup);
+const MODEL_G=new Set(['Omuz kasları','Humerus çevresi kasları','Brakiyal pleksus ve dalları','Önkol kasları','Önkol sinirleri','Kalça kasları','Uyluk kasları','Bacak kasları','Ayak kasları','Lumbosakral pleksus ve dalları','Bacak ve ayak sinirleri']), modelYapi=k=>!!SID[k]&&MODEL_G.has(SID[k].grup);
 const BOLGE={}, BOLGE_OF={};
 BOLGELER.forEach(b=>{ BOLGE[b.id]=b; b.yumusak=b.yum?A.yapilar.filter(s=>GK[s.grup]===b.yum).map(s=>s.id):[]; b.ekYum=(b.ekYum||[]).filter(k=>SID[k]); b.tek=b.k.length===1&&!b.yumusak.length; [...b.k,...b.yumusak].forEach(k=>BOLGE_OF[k]=b.id); });
-const SAHNE_OF={}; Object.entries(SAHNE_B).forEach(([s,l])=>l.forEach(k=>SAHNE_OF[k]=s)); A.yapilar.forEach(y=>{ if(GK[y.grup]) SAHNE_OF[y.id]=GK[y.grup]; });
+const SAHNE_OF={}; Object.entries(SAHNE_B).forEach(([s,l])=>l.forEach(k=>SAHNE_OF[k]=s)); A.yapilar.forEach(y=>{ const g=GK[y.grup]; if(g) SAHNE_OF[y.id]=SAHNE_K[g]||g; });
 
 /* ---------- birleşik kayıt listesi ---------- */
 const KUNYE=/^\[?([KE]\d+)\]?\s+(\S[\s\S]{20,})$/; // “K31 Jensen JS. …” ve “[K94] Rorabeck CH. …” biçimindeki kaynakça satırı
