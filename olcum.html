@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Hız ölçümü</title>
+<!-- Gerçek cihazda hız ölçümü. Siteyi bir çerçevede açar, sahneyi döndürür ve kare aralıklarını ölçer. Hiçbir yere veri göndermez; sonuç yalnız ekranda durur.
+     Siteden bağlantısı yoktur: adresi elle yazılır (…/olcum.html). Sınırlar: .claude/sinirlar.json, notlar: .claude/hiz.md -->
+<style>
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#16302e;background:#f3f6f5}main{max-width:640px;margin:auto;padding:20px 16px 40px}h1{font-size:22px;margin:0 0 8px}p{margin:8px 0}
+button{font:600 16px system-ui,sans-serif;min-height:48px;padding:0 20px;border:0;border-radius:10px;background:#0f5f5a;color:#fff;margin:8px 8px 8px 0}button[hidden]{display:none}
+table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff;border-radius:10px;overflow:hidden}td,th{padding:9px 12px;text-align:left;border-top:1px solid #dbe4e2;vertical-align:top}th{font-weight:600}tr:first-child>*{border-top:0}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}#durum{position:fixed;left:0;right:0;top:0;z-index:2;background:#16302e;color:#fff;padding:10px 16px;text-align:center}[hidden]{display:none!important}
+</style></head><body>
+<main><h1>Hız ölçümü</h1>
+<p>Atlası bu cihazda açar, kendi kendine döndürür ve ne kadar akıcı olduğunu ölçer. Yaklaşık yarım dakika sürer; bu sırada ekrana dokunmayın ve pil tasarrufu kapalı olsun.</p>
+<p>Hiçbir yere bilgi gönderilmez. Sonucu siz kopyalarsınız.</p>
+<button id="basla" type="button">Ölçümü başlat</button><button id="kopya" type="button" hidden>Sonucu kopyala</button><p id="mesaj" role="status"></p><table id="tablo" hidden></table></main>
+<div id="durum" role="status" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), bek=ms=>new Promise(r=>setTimeout(r,ms)); let metin='';
+const orta=l=>{ l=l.slice().sort((a,b)=>a-b); return l[l.length>>1]||0; };
+async function basla(){
+  $('basla').hidden=$('kopya').hidden=true; $('tablo').hidden=true; $('mesaj').textContent=''; const d=$('durum'); d.hidden=false; const say=t=>d.textContent=t; say('Atlas açılıyor…');
+  const f=document.createElement('iframe'), t0=performance.now(); f.src='index.html#/'; document.body.append(f); const S=[]; let w;
+  try{
+    const kos=k=>f.contentWindow.eval(k), bekle=async(k,sn)=>{ const s=performance.now(); for(;;){ let v=false; try{ v=kos(k); }catch(e){} if(v) return performance.now()-t0; if(performance.now()-s>sn*1000) throw new Error('Beklenen adım '+sn+' saniyede bitmedi: '+k); await bek(50); } };
+    S.push(['İskeletin görünmesi',((await bekle("document.body&&typeof hazirMi!=='undefined'&&hazirMi&&!document.getElementById('yukle')",90))/1000).toFixed(1)+' sn']);
+    say('Hazırlanıyor…'); await bekle("ekHazir&&!yumusakSuren&&incelen&&!incelen.length",90); await bek(1500); w=f.contentWindow;
+    /* sahneyi 3 sn döndürür; ardışık karelerin arasını ölçer */
+    const dondur=async(ad,don)=>{ say(ad+' ölçülüyor…'); await bek(900); const A=[]; await new Promise(r=>{ let o=0; const s=performance.now(), k=t=>{ if(o) A.push(t-o); o=t; if(don) kos("camera.position.applyAxisAngle(new THREE.Vector3(0,1,0),.03);controls.update();ciz()"); if(performance.now()-s<3000) w.requestAnimationFrame(k); else r(); }; w.requestAnimationFrame(k); });
+      const m=orta(A), tak=A.filter(x=>x>50).length; S.push([ad,(1000/m).toFixed(0)+' kare/sn'+(tak?', '+tak+' takılma':'')]); };
+    await dondur('Ana sayfa',true);
+    kos("Object.keys(LAY.bolge).forEach(b=>LAY.bolge[b]=true); LAY.kas=LAY.sinir=LAY.arter=LAY.ven=true; applyLayers()"); await bek(1500); await dondur('Kas, sinir ve damarların hepsi açık',true);
+    kos("AKIM.koy(true); AKIM.oynat(true)"); await bek(1200); await dondur('Kan akımı ve sinir iletimi',false); kos("AKIM.koy(false); Object.keys(LAY.bolge).forEach(b=>LAY.bolge[b]=false); LAY.kas=LAY.sinir=LAY.arter=LAY.ven=false; applyLayers(); location.hash='#/yapi/ks-biseps-uzun'");
+    await bekle("document.querySelector('.hrk-s .dg')",20); await bek(1200); kos("document.querySelector('.hrk-s .dg').click()"); await bek(1500); await dondur('Kas hareketi',false); kos("HRKA.kapat()");
+    let gpu=''; try{ gpu=kos("(()=>{ const g=renderer.getContext(), e=g.getExtension('WEBGL_debug_renderer_info'); return e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):''; })()"); }catch(e){}
+    S.push(['Görünüm ayarı',kos("JSON.stringify(localStorage.getItem('gorunum-kip')||'')").replace(/[\\"{}]/g,'').replace(/,/g,', ')||'otomatik'],['Ekran',innerWidth+'×'+innerHeight+' ×'+(devicePixelRatio||1)],['Ekran kartı',gpu||'bilinmiyor'],['Cihaz',navigator.userAgent]);
+  }catch(e){ S.push(['Ölçüm yarıda kaldı',String(e.message||e)]); }
+  f.remove(); d.hidden=true; const T=$('tablo'); T.textContent=''; S.forEach(([a,b])=>{ const r=T.insertRow(), h=document.createElement('th'); h.scope='row'; h.textContent=a; r.append(h); r.insertCell().textContent=b; }); T.hidden=false;
+  metin='Hız ölçümü '+new Date().toLocaleString('tr-TR')+'\n'+S.map(x=>x.join(': ')).join('\n'); $('mesaj').textContent='Bitti. Saniyede 30 kare ve üstü akıcıdır.'; $('kopya').hidden=$('basla').hidden=false; $('basla').textContent='Yeniden ölç'; $('kopya').focus();
+}
+$('basla').onclick=basla;
+$('kopya').onclick=async()=>{ let ok=true; try{ await navigator.clipboard.writeText(metin); }catch(e){ const t=document.createElement('textarea'); t.value=metin; document.body.append(t); t.select(); ok=document.execCommand('copy'); t.remove(); } $('mesaj').textContent=ok?'Kopyalandı.':'Kopyalanamadı; tabloyu ekran görüntüsüyle alabilirsiniz.'; };
+</script></body></html>
