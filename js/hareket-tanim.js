@@ -125,8 +125,8 @@ const kas=(ks,b,s,ey,ek)=>[].concat(ks).forEach(k=>{ HRK.kas[k]=Object.assign({b
 /* omuz ve kol */
 kas('omz-supraspinatus',['skap'],['hum'],[['omuz-ab',0,90,N+'96; '+M+'153']],{not:'Humerus başını glenoide bastırarak eklemi de sabitler ('+N+'96).'}); kas(['omz-infraspinatus','omz-teres-minor'],['skap'],['hum'],[['omuz-dr',50,-50,N+'96; '+M+'153']],{not:'Humerus başını glenoide bastırarak eklemi de sabitler ('+N+'96).'});
 kas('omz-subskapularis',['skap'],['hum'],[['omuz-ir',-45,55,N+'96; '+M+'153'],['omuz-ad',70,0,N+'96']],{not:'Omuzu önden sabitler ('+M+'153).'});
-kas('omz-deltoid',['klav','skap'],['hum'],[['omuz-ab',0,100,N+'96; '+M+'153'],['omuz-f',0,90,'ön lifler: '+HO+'74'],['omuz-e',10,-40,'arka lifler: '+HO+'74']],{parca:PRC});
-const TR=['kafa',...VC,...VT,'gogus']; kas('ks-trapezius',TR,['klav','skap'],[['skap-el',0,28,N+'95'],['skap-re',12,-14,M+'139'],['skap-yr',0,35,'üst ve alt lifler birlikte: '+M+'139']],{parca:PRC});
+kas('omz-deltoid',['klav','skap'],['hum'],[['omuz-ab',0,100,N+'96; '+M+'153'],['omuz-f',0,90,'ön lifler: '+HO+'74'],['omuz-e',10,-40,'arka lifler: '+HO+'74']],{parca:PRC,basSar:u=>/· arka/.test(u.label)});
+const TR=['kafa',...VC,...VT]; kas('ks-trapezius',TR,['klav','skap'],[['skap-el',0,28,N+'95'],['skap-re',12,-14,M+'139'],['skap-yr',0,35,'üst ve alt lifler birlikte: '+M+'139']],{parca:PRC,ucB:.016,sinir:x=>Math.abs(x)<24});
 kas('ks-latissimus-dorsi',['kok',...VL,...VT,'gogus'],['hum'],[['omuz-ad',90,0,N+'95; '+M+'153'],['omuz-e',90,-30,N+'95; '+M+'153'],['omuz-ir',-45,50,N+'95; '+M+'153']]); kas('ks-teres-major',['skap'],['hum'],[['omuz-ad',90,0,N+'96; '+M+'153'],['omuz-ir',-45,50,N+'96; '+M+'153'],['omuz-e',60,-30,M+'153']]);
 kas('ks-pektoralis-major',['klav','gogus'],['hum'],[['omuz-ad',90,0,N+'97; '+M+'153'],['omuz-ir',-45,50,N+'97; '+M+'153'],['omuz-f',0,70,M+'139']],{parca:PRC});
 kas('ks-levator-skapula',VC,['skap'],[['skap-el',0,28,N+'95; '+M+'153']]); kas(['ks-romboid-minor','ks-romboid-major'],[...VC,...VT],['skap'],[['skap-re',14,-14,N+'95; '+M+'153']]);
