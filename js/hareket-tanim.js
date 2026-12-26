@@ -44,7 +44,7 @@ JN.kmkF=kmk((e,a)=>don(e.c,e.f,a)); JN.kmkA=kmk((e,a)=>don(e.c,e.ab,a-KA)); JN.k
 JN.kmk5=s=>{ const e=E[s].kmk5; return {oynar:['mk5'],pay:{mk5:e.c},R:{mk5:26},kume:'ust',J:a=>({mk5:carp(don(e.c,e.f,a),don(e.c,e.d,-isr(s)*a*.6))})}; };
 /* omuz kuşağı: skapula duruşu verilir, klavikula SK eklemde dönerek akromiyoklavikuler ucu izler; skapula klavikulanın ucundan ayrılmaz */
 function kusak(s,S){ const e=E[s], u=U(S,e.ak), a=new V(...e.ak).sub(new V(...e.sk)).normalize(), b=new V(...u).sub(new V(...e.sk)).normalize(), q=new THREE.Quaternion().setFromUnitVectors(a,b), c=new V(...e.sk).multiplyScalar(.001), K={q,t:c.clone().sub(c.clone().applyQuaternion(q))}, w=U(K,e.ak); return {klav:K,skap:carp(don([0,0,0],[1,0,0],0,w.map((x,i)=>x-u[i])),S)}; }
-const omuzP=(s)=>({pay:{klav:E[s].sk,skap:E[s].ak,hum:E[s].gh,ulna:E[s].dirsek.c},R:{klav:260,skap:260,hum:120,ulna:85},kume:'ust',atla:['klav','skap'],yay:.015,yakin:['gogus','VC7','VC5','VC3','VT2','VT5']});
+const omuzP=(s)=>({gov:[0,.095],kolboyu:{g:'hum',c:E[s].gh,d:E[s].humd},pay:{klav:E[s].sk,skap:E[s].ak,hum:E[s].gh,ulna:E[s].dirsek.c},R:{klav:260,skap:260,hum:120,ulna:85},kume:'ust',atla:['klav','skap'],yay:.015,yakin:['gogus','VC7','VC5','VC3','VT2','VT5']});
 /* skapulanın yukarı rotasyonu y (°): klavikula yarısı kadar yükselir */
 const yukari=(s,y)=>{ const e=E[s], i=isr(s), k=don(e.sk,[0,0,1],-i*y*.5), n=don(e.ak,e.skn,-i*y); const u=U(k,e.ak); return kusak(s,carp(don([0,0,0],[1,0,0],0,u.map((x,j)=>x-e.ak[j])),n)); };
 /* kolun kaldırılması: humerus toplam açıyla döner, üçte biri skapuladan gelir (2:1, Netter s. 85; Miller s. 139) */
