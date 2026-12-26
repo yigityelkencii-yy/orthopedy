@@ -96,11 +96,11 @@
   const AL=[[[-96,404,78],[-.74,.42,.52]]], PL=[[[-98,402,59],[-.42,.42,-.8]],[[-75,398,50],[-1,0,0]]], AM=[[[-58,404,80],[.5,.5,.71]]], PMQ=[[[-56,402,54],[.3,.52,-.8]],[[-72,398,50],[1,0,0]]];
   const kad=(l,x)=>plato((K,o)=>{ K.fiz(...EKV,.4,yuz,MAV).fiz(...ORTA,.4,yuz,MAV); l.forEach(([b,ad,t,e,p])=>{ K.blok('ana',ad,b,IP).oynat(ad,{t}); tE(o,e,p,ad); }); if(x&&x.cok) x.cok.forEach(([c,r,ad])=>{ cokuk(K,'ana','c'+ad,c,r,6,0); tE(o,'Çökme',c,'c'+ad); }); },{...US,...x});
   const oAL=[AL,'al',[-5,-1,4],'Anterolateral (a)',[-107,398,84]], oPL=[PL,'pl',[-3,-1,-6],'Posterolateral (p)',[-104,398,53]], oPM=[PMQ,'pm',[3,-2,-6],'Posteromedial (p)',[-54,396,44]], oAM=[AM,'am',[4,-1,5],'Anteromedial (a)',[-48,398,84]];
-  const SC=T['Schatzker'].tip;
-  T['Kfuri–Schatzker revize tibia plato sınıflaması (2018)']={not:'Üstten bakışta mavi çizgiler sanal ekvatoru ve iki kolonun sınırını gösterir. Özgün yayında tip III ekleri de ekvatora göredir (A anterior, P posterior); buradaki IIIA lateral, IIIB santral ayrımı tablodaki tanıma göre çizilmiştir.',tip:{
+  const SC=T['Schatzker'].tip, DIK=[-.06,1,.1];   // DIK: arka kenardaki çökme önden eğik bakışta görünmez
+  T['Kfuri–Schatzker revize tibia plato sınıflaması (2018)']={not:'Üstten bakışta mavi çizgiler sanal ekvatoru ve iki kolonun sınırını gösterir. Tip III ekleri de ekvatora göredir: A anterior, P posterior.',tip:{
     'Tip I':{alt:[{ad:'Anterolateral',...kad([oAL])},{ad:'Posterolateral',...kad([oPL])}]},
     'Tip II':{alt:[{ad:'Anterolateral',...kad([oAL],{cok:[[[-90,398,74],6,'1']]})},{ad:'Posterolateral',...kad([oPL],{cok:[[[-93,398,65],5.5,'1']]})},{ad:'Her ikisi',...kad([oAL,oPL],{cok:[[[-90,398,68],6,'1']]})}]},
-    'Tip III':{alt:[{ad:'IIIA, lateral',...kad([],{cok:[[[-103,398,72],6.5,'1']]})},{ad:'IIIB, santral',...kad([],{cok:[[[-91,398,69],6.5,'1']]})}]},
+    'Tip III':{alt:[{ad:'III A, anterior',...kad([],{cok:[[[-95,398,74],6,'1']],yon:DIK})},{ad:'III P, posterior',...kad([],{cok:[[[-96,398,53.3],4,'1']],yon:DIK})},{ad:'III A+P, her ikisi',...kad([],{cok:[[[-95,398,74],6,'1'],[[-96,398,53.3],4,'2']],yon:DIK})}]},
     'Tip IV':{alt:[{ad:'Posteromedial',...kad([oPM])},{ad:'Anteromedial',...kad([oAM])},{ad:'Tüm medial',...SC.IV}]},
     'Tip V':{alt:[{ad:'İki kondil',...SC.V},{ad:'Örnek: AL ve PM',...kad([oAL,oPM])}]},'Tip VI':SC.VI,
     'Kadran etiketi':kad([[PMQ,'pm',[3,-2,-6],'PM: posteromedial kırık',[-54,396,44]]],{ek:1})}};

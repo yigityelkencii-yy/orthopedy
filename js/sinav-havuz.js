@@ -39,7 +39,7 @@ const SINAV_DIS={
   'Fielding subtrokanterik kırıklar':{hepsi:true,neden:'Tip II ve III’ün mesafeleri kaynaklarda farklıdır.'},
   'Winquist–Hansen femur şaft kominüsyonu':{tip:['III'],neden:'II ile III arasındaki %50 korteks teması sınırı gözle güvenle ayrılmaz.'},
   /* diz, tibia, ayak */
-  'Kfuri–Schatzker revize tibia plato sınıflaması (2018)':{tip:['Tip III','Kadran etiketi'],neden:'IIIA/IIIB harfleri özgün yayında farklı tanımlıdır; kadran etiketi tip değil, ek bilgidir.'},
+  'Kfuri–Schatzker revize tibia plato sınıflaması (2018)':{tip:['Tip III','Kadran etiketi'],neden:'Tip III’ün A/P ekleri yeni düzeltildi, soru olarak seçilmedi; kadran etiketi tip değil, ek bilgidir.'},
   'Bartoníček–Rammelt posterior malleol kırıkları':{tip:['4'],neden:'2 ile 4 arasında yalnız büyüklük farkı vardır ve eşik verilmemiştir.'},
   'AO/OTA distal tibia 43: ana tipler ve morfolojik gruplar':{tip:['43C'],neden:'43C, 43C1–43C3’ün üst başlığıdır; ikisi birden doğru olur.'},
   'Berndt–Harty talus osteokondral lezyonları':{tip:['1'],neden:'Subkondral kompresyon modelde yerinde duran ayrılmış parçaya (3) benzer.'},

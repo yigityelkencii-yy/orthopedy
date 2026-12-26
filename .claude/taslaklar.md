@@ -88,19 +88,19 @@
 ## Distal femur (3)
 - [x] Letenneur Hoffa kırıkları
 - [ ] Dejour troklear displazi — kısmen: A–D tanımları uyuyor ama verilen künye (E79, 1994) bunları tanımlamıyor; 1998 tarihli yayın eklenmeli.
-- [ ] Ahlbäck diz osteoartriti — uyuşmazlık, metin önerisi kullanıcıda: Evre IV ve V eşikleri özgün sınıflamayla örtüşmüyor.
+- [ ] Ahlbäck diz osteoartriti — metin 2026-12-26’da kullanıcı onayıyla düzeltildi; özgün 1980 makalesi okunmadı, evre V subluksasyon ifadesi teyit edilmedi
 
 ## Diz (6)
 - [ ] Patella yüksekliği indeksleri (Insall–Salvati, Caton–Deschamps) — kısmen: Eşikler uyuyor. Modifiye Insall–Salvati ve Blackburne–Peel için künye eksik.
 - [x] Ortiguera–Berry periprostetik patella kırıkları
-- [ ] Kfuri–Schatzker revize tibia plato sınıflaması (2018) — uyuşmazlık, metin önerisi kullanıcıda: Tip III alt tipleri 2018 revizyonuyla örtüşmüyor.
+- [ ] Kfuri–Schatzker revize tibia plato sınıflaması (2018) — metin 2026-12-26’da kullanıcı onayıyla düzeltildi; “sanal ekvator”un medial noktası teyit edilmedi
 - [ ] Luo üç kolon (BT) tibia plato sınıflaması — kaynaklar çelişiyor: Kolonlar ve gruplar uyuyor. Posteromedial kenar atlasta D noktası; PMC3848575’te D posterior kolonu ikiye bölen noktadır.
 - [x] Meyers–McKeever tibial eminentia (spina) kırıkları
 - [ ] Ogden tibial tüberkül avülsiyonu (modifikasyonlarla) — kaynaklar çelişiyor: I–V uyuyor. Alt tipler: atlas A deplase değil, B deplase/parçalı; iki kaynak A parçalanma yok, B parçalı diyor.
 
 ## Ayak bileği (4)
 - [x] Rüedi–Allgöwer pilon kırıkları
-- [ ] Topliss pilon kırık parçaları (BT) — uyuşmazlık, metin önerisi kullanıcıda: İki ailenin yaş ve enerji profili ters yazılmış; altı parçanın ikisi yinelenmiş.
+- [ ] Topliss pilon kırık parçaları (BT) — metin 2026-12-26’da kullanıcı onayıyla düzeltildi; yaş ve enerji bilgisi ikincil kaynaklardan (PMC5367607, PMC4666229), özgün tam metin okunmadı
 - [x] Juvenil Tillaux ve triplan kırıkları
 - [x] Mason–Molloy posterior malleol kırıkları
 
