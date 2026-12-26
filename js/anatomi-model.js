@@ -22,7 +22,7 @@ function modelLif(p,m){
 function modelKas(p){
   const m=modelAc(p), g=new THREE.BufferGeometry(); g.setAttribute('lif',new THREE.BufferAttribute(modelLif(p,m),3)); g.setAttribute('position',new THREE.BufferAttribute(m.P.map(x=>x*.001),3)); g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(m.nv*3).fill(1),3)); g.setIndex(new THREE.BufferAttribute(m.I,1)); g.computeVertexNormals(); g.computeBoundingSphere();
   { const N=g.attributes.normal, Y=new Float32Array(m.nv*2), n=p.n; for(let i=0;i<m.nv;i++){ let h=0,c=0; for(let e=0;e<3;e++) h+=(m.P[i*3+e]-p.uc[e])*n[e]; c=N.getX(i)*n[0]+N.getY(i)*n[1]+N.getZ(i)*n[2]; Y[i*2]=h; Y[i*2+1]=1-Math.abs(c); } g.setAttribute('lifYan',new THREE.BufferAttribute(Y,2)); }   // kasın yan yüzü: yelpaze düzlemine dik uzaklık (mm) ve yüzün düzlemden sapması
-  return addSoft(new THREE.Mesh(g,dokuMat('kas')),p.id,p.s,{segName:p.bo||'',dusuk:!!SID[p.id].yuzeyel,model:true}); }
+  return addSoft(new THREE.Mesh(g,ortakMat('kas',1)),p.id,p.s,{segName:p.bo||'',dusuk:!!SID[p.id].yuzeyel,model:true}); }
 /* pc: tek kayıtta birden çok çizgi (kökler); tek ağda birleşir */
 function modelSinir(p){
   if(p.pc){ const l=p.pc.map(x=>modelBoru(Object.assign({},p,{p:x}))), n=l.reduce((s,a)=>s+a.g.attributes.position.count,0), g=new THREE.BufferGeometry(), I=[]; let o=0;
@@ -36,7 +36,7 @@ function modelBoru(p){
   g.setAttribute('lif',new THREE.BufferAttribute(F,3)); g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(k*3).fill(1),3)); g.computeBoundingSphere();
   return {g,orta:c.getPoint(.5)}; }
 function modelSinirEk(p,g,orta){
-  const ad=SID[p.id].name_tr, m=addSoft(new THREE.Mesh(g,dokuMat('sinir')),p.id,p.s,{model:true,bolumAd:p.ad,orta}); m.userData.label=p.ad||ad; return m; }
+  const ad=SID[p.id].name_tr, m=addSoft(new THREE.Mesh(g,ortakMat('sinir',1)),p.id,p.s,{model:true,bolumAd:p.ad,orta}); m.userData.label=p.ad||ad; return m; }
 /* dosyalar ilk istekte yüklenir; sayfa dosyadan açıldığında da çalışsın diye script olarak. Önkol, dirseği geçen sinirler ve kaslar için omuz dosyasını da ister */
 const PAKET={omuz:{yol:'veri/omuz-anatomi.js',ad:'OMUZ_ANATOMI'},onkol:{yol:'veri/onkol-anatomi.js',ad:'ONKOL_ANATOMI'},el:{yol:'veri/el-anatomi.js',ad:'EL_ANATOMI'},kalca:{yol:'veri/kalca-anatomi.js',ad:'KALCA_ANATOMI'},bacak:{yol:'veri/bacak-anatomi.js',ad:'BACAK_ANATOMI'},omurga:{yol:'veri/omurga-anatomi.js',ad:'OMURGA_ANATOMI'},govde:{yol:'veri/govde-anatomi.js',ad:'GOVDE_ANATOMI'}}, DIRSEK_GECEN=new Set(['sn-medianus','sn-radial','sn-ulnaris','sn-muskulokutanoz','sn-antebrakiyal-medial']);
 function paketYukle(b){ const q=PAKET[b]; return q.is||(q.is=yukleJS(q.yol).then(async()=>{ const M=window[q.ad]; window[q.ad]=null; let i=0; if(M.damar) return damarKur(M,q); for(const p of M.kas){ modelKas(p); if(!(++i%6)) await nefes(); }

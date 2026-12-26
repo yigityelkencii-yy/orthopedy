@@ -9,7 +9,7 @@ const AKIM=(()=>{
   const SIS={arter:[-.38,0],ven:[-.30,0]};
   const RENK={arter:[0x7d0a08,0xff2f1f],ven:[0x0a1246,0x223699],motor:0x49e6ff,duyu:0xff5fe0,otonom:0x7dff8c};
   const u={faz:{value:new THREE.Vector4(0,0,0,0)}}, renk=h=>({value:hx(h)});   // faz: atardamar, toplardamar, sinir (mm, dalga boyuna göre kalan), titreşim saati
-  let acik=false, oynar=false, hiz='normal', say=-1, son=0, birikim=0, yukSay=0, yavas=0; const M=new Map();
+  let acik=false, oynar=false, hiz='normal', say=-1, son=0, birikim=0, yukSay=0, yavas=0; const M=new Map(), Z=new Map();   // M: ağ → {h: ışıma}; Z: değiştirilen malzeme → özgün gölgelendiricisi
   try{ const o=JSON.parse(localStorage.getItem('akim'))||{}; acik=!!o.acik; if(HIZ[o.hiz]) hiz=o.hiz; }catch(e){}
   const yaz=()=>{ try{ localStorage.setItem('akim',JSON.stringify({acik,hiz})); }catch(e){} };
 
@@ -61,10 +61,11 @@ vec2 akG(vec4 k){ return vec2(akM(k.x)*abs(k.z),akS(k.x)*max(k.w,0.)); }\n`;
       float z=.5+.30*sin(vAk.x*.33+ti*2.7)+.09*sin(vAk.x*1.5-ti*1.9), f=abs(fract(vA-z+.5)-.5), t=exp(-f*f*420.)*step(.35,fract(sin(ti*12.9+floor(vAk.x/7.))*437.)); vec3 r=akR(vAk,g)/max(g.x+g.y,.001); float a=clamp(e*(c*c*c*.62+t*.8*smoothstep(0.,.35,c)),0.,.92); r=mix(r,vec3(1.),t*.6); gl_FragColor=vec4(pow(min(r,vec3(1.)),vec3(1./2.2))*a,a); }`}); })());
 
   /* ---------- açma ve kapama: yalnız malzemenin gölgelendiricisi değişir ---------- */
-  function kur(){ say=SOFT.length; SOFT.forEach(m=>{ const kat=m.userData.katman; if(!KAT[kat]||!m.userData.model||M.has(m)) return; oznitelik(m); const mt=m.material, e={o:mt.onBeforeCompile,k:mt.customProgramCacheKey,h:null}; M.set(m,e);
-      mt.onBeforeCompile=KAT[kat]==='damar'?SH[kat]:sinirShader; mt.customProgramCacheKey=()=>'akim-'+kat+kipAd(); mt.needsUpdate=true;
-      if(kat==='sinir'){ const h=e.h=new THREE.Mesh(m.geometry,isimaMat()); h.raycast=()=>{}; h.renderOrder=4; h.castShadow=false; h.frustumCulled=m.frustumCulled; m.add(h); } }); isimaEsle(); }
-  function sok(){ M.forEach((e,m)=>{ const mt=m.material; mt.onBeforeCompile=e.o; mt.customProgramCacheKey=e.k; mt.needsUpdate=true; if(e.h) m.remove(e.h); }); M.clear(); say=-1; }
+  function kur(){ say=SOFT.length; SOFT.forEach(m=>{ const kat=m.userData.katman; if(!KAT[kat]||!m.userData.model||M.has(m)) return; oznitelik(m); const e={h:null}; M.set(m,e);
+      if(kat==='sinir'){ const h=e.h=new THREE.Mesh(m.geometry,isimaMat()); h.raycast=()=>{}; h.renderOrder=4; h.castShadow=false; h.frustumCulled=m.frustumCulled; m.add(h); } }); malzeme(); isimaEsle(); }
+  /* malzemeler ağlar arasında ortaktır (ortakMat, js/doku.js); katman ya da seçim değişince ağ başka malzemeye geçebilir */
+  function malzeme(){ M.forEach((e,m)=>{ const mt=m.material, kat=m.userData.katman; if(Z.has(mt)) return; Z.set(mt,{o:mt.onBeforeCompile,k:mt.customProgramCacheKey}); mt.onBeforeCompile=KAT[kat]==='damar'?SH[kat]:sinirShader; mt.customProgramCacheKey=()=>'akim-'+kat+kipAd(); mt.needsUpdate=true; }); }
+  function sok(){ M.forEach((e,m)=>{ if(e.h) m.remove(e.h); }); M.clear(); Z.forEach((e,mt)=>{ mt.onBeforeCompile=e.o; mt.customProgramCacheKey=e.k; mt.needsUpdate=true; }); Z.clear(); say=-1; }
   let hafifti=null; function isimaEsle(){ hafifti=HAFIF; M.forEach(e=>{ if(e.h) e.h.visible=!HAFIF; }); }
   const SH={arter:damarShader('arter'),ven:damarShader('ven')};
   const gorunen=()=>{ const s=new Set(); M.forEach((e,m)=>{ if(m.visible&&m.material.opacity>.05) s.add(m.userData.katman); }); return s; };
@@ -97,7 +98,7 @@ vec2 akG(vec4 k){ return vec2(akM(k.x)*abs(k.z),akS(k.x)*max(k.w,0.)); }\n`;
   function oynat(a){ oynar=a; son=performance.now(); lejantEsle(); if(a) basla(); }
   function hizKoy(h){ hiz=h; yaz(); lejantEsle(); }
   function koy(a,sessiz){ if(!webgl) return; acik=a; if(!sessiz) yaz(); if(a){ kur(); oynar=!reduce; basla(); } else { oynar=false; sok(); } lejantEsle(); ciz(); }   // hareket azaltma açıksa durgun açılır, Oynat düğmesi yine çalışır
-  { const al=applyLayers; applyLayers=function(){ al(); if(acik){ if(SOFT.length!==say) kur(); lejantEsle(); } }; }
+  { const al=applyLayers; applyLayers=function(){ al(); if(acik){ if(SOFT.length!==say) kur(); else malzeme(); lejantEsle(); } }; }
   { const yc=yapiCiz, dugme=()=>{ const k=D.yapi&&SID[D.yapi]&&KAT[SID[D.yapi].katman], h=k&&govde.querySelector('.bas'); if(!h) return; const b=el('button','dg k ak-ac',k==='damar'?'Akımı göster':'İletiyi göster'); b.type='button'; b.onclick=()=>{ if(!acik) koy(true); oynat(true); }; h.after(b); }; yapiCiz=function(){ yc(); dugme(); }; if(D.sayfa==='yapi') dugme(); }
   if(acik){ const b=setInterval(()=>{ if(typeof hazirMi==='undefined'||!hazirMi||yumusakSuren) return; clearInterval(b); koy(true,true); },300); }
   return {koy,oynat,hizKoy,ilerlet,eksik:[],u,M,SIS,DALGA,get acik(){ return acik; },get oynar(){ return oynar; }};

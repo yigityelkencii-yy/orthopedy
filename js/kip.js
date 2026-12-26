@@ -7,7 +7,7 @@ let kipTur=0;                    // bu açılıştaki kip değişikliği: gidip 
 const kipYaz=()=>{ try{ localStorage.setItem('gorunum-kip',JSON.stringify({secim:KIP.secim,hiz:KIP.hiz})); }catch(e){} };
 function kipKoy(h){
   h=!!h; if(!webgl||h===HAFIF) return; HAFIF=h; isikKur(); implantMat('metal');
-  const g=new Set(), al=m=>[].concat(m.material||[]).forEach(x=>g.add(x)); scene.traverse(al); EFX.meshes.forEach(al); if(isitan) al(isitan); g.forEach(x=>x.needsUpdate=true);
+  const g=new Set(), al=m=>[].concat(m.material||[]).forEach(x=>g.add(x)); scene.traverse(al); EFX.meshes.forEach(al); if(isitan) al(isitan); ORTAK.forEach(m=>g.add(m)); g.forEach(x=>x.needsUpdate=true);
   sureler.length=0; sev=0; sevKilit=false; sevOnce=0; kaliteKoy(0); ciz(true); kipEsle();
 }
 /* bir karenin gerçek süresi: çizimden sonra tek piksel okunur, böylece grafik kartının işi bitmeden dönmez */

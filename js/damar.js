@@ -26,7 +26,7 @@ function damarBoru(p){
 }
 async function damarKur(M,q){
   Object.entries(M.komsu).forEach(([k,l])=>DAMAR_KOMSU[k]=new Set(l)); let i=0;
-  for(const p of M.damar){ const kt=SID[p.id].katman; damarBoru(p).forEach(b=>{ b.akis={tur:kt,bas:p.a,son:p.a+b.L,r:p.r}; const m=addSoft(new THREE.Mesh(b.g,dokuMat(kt)),p.id,p.s,{model:true,bolumAd:p.ad,orta:b.orta,bg:b.bg,akis:b.akis}); m.userData.label=p.ad; }); if(!(++i%24)) await nefes(); }
+  for(const p of M.damar){ const kt=SID[p.id].katman; damarBoru(p).forEach(b=>{ b.akis={tur:kt,bas:p.a,son:p.a+b.L,r:p.r}; const m=addSoft(new THREE.Mesh(b.g,ortakMat(kt,1)),p.id,p.s,{model:true,bolumAd:p.ad,orta:b.orta,bg:b.bg,akis:b.akis}); m.userData.label=p.ad; }); if(!(++i%24)) await nefes(); }
   q.var=true; Object.keys(capaOn).forEach(k=>delete capaOn[k]); }
 /* bakış yönleri sağ taraf içindir */
 Object.assign(YON,{'dm-subklavia':[-.1,.35,1],'dm-supraskapularis':[-.15,.5,-1],'dm-aksillaris':[-.05,.05,1],'dm-torakoakromiyal':[-.2,.1,1],'dm-subskapularis':[.1,-.05,1],'dm-sirkumfleks-humeral':[-.55,.1,1],'dm-brakiyal':[.45,0,1],'dm-profunda-brakii':[-.5,0,-1],

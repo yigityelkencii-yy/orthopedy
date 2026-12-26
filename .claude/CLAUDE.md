@@ -26,6 +26,19 @@ Kullanıcı: beta denemeleri `yigityelkencii-yy` tarafında yapılır, nihai son
 3. Kopyada `index.html` içindeki `og:url` ve `og:image` adresleri `https://dryemreyelkenci.github.io/` olur. Nihai sitede "yigit" adı hiç geçmemeli: göndermeden önce `grep -rniE 'yigit|yiğit' .` boş çıkmalı.
 4. Nihai depoda doğrudan değişiklik yapma; iki kopya ayrışır.
 
+## Hız ve kod düzeni: her işte uygulanır (kullanıcı kuralı, 26 Aralık 2026)
+Kullanıcının sözleri: "siteyi bastan sona analizleyip siteyi optimize etcek uzun bi plan oluştur kodları toparla ve bunu her zaman yapman gerektiğini hafızaya al" · "site karmasıklastıkca sitenin cihazlarda kasma ve gec yüklenme ihtimali artıyo bunun kalıcı çözüm planını oluşturalım" · "hem optimize calısan hem sitenin keyfini bozmayan bi yapı inşaa etmeye çalış" · "gerekmediği sürece hızdan kısma ama gerekirse de acıma bunun ince ayarını her yenilikte gözetecek şekilde git" · "böyle şeylerde sormana gerek yok ama yapmadan da ne yaptığını ve niye yaptığını belirt".
+
+Her yenilikte sırayla:
+1. **Ölç:** başlamadan `node .claude/denemeler/olcut.mjs` (sınırlar `.claude/sinirlar.json`).
+2. **Yap:** yeni özellik kendi dosyasında gelir ve ilk kullanıldığında yüklenir; ilk açılışa en çok bir düğme ekler.
+3. **Yeniden ölç.** Sınır aşıldıysa önce gözün görmediği kayıpsız düzeltmeler (gereksiz iş, tekrar, uzaktaki ayrıntı).
+4. **Yetmezse kıs:** gerektiği kadar, fazlası değil. Sıra: gölge sıklığı → hareket sürerken çözünürlük → ince sinir ve damarın gölgesi ve köşe sayısı → yüzey dokusu ve ışık (Hafif kip) → akımın kare sayısı → aynı anda açık katman. Kırık biçimi, anatomi, tıbbi metin ve kayıt kısılmaz.
+5. **Görüneni değiştiren kısmadan önce haber ver:** sormadan, ama yapmadan önce ne, hangi cihazda, hangi sayı yüzünden; itiraz gelirse geri al. Görünmeyen düzeltmeler raporda sayılır.
+6. **Toparla:** kullanılmayan ve çift kodu kaldır, yorumları güncelle, her konu ayrı commit.
+7. **Karşılaştır ve yaz:** önce/sonra sayıları ve kısmalar (ne, hangi cihaz, önce/sonra, nasıl geri alınır) `.claude/hiz.md` dosyasına. Yayın sorusundan önce ölçüt geçmiş olmalı.
+Hız kadar keyif de ölçüttür: akan kamera, akım, ileti, kas hareketi, çekiç, bomba, şimşek ve ses korunur; yüklenirken boş ekran ya da sıçrama olmaz.
+
 ## Site nasıl kurulu
 Derlemesiz HTML, CSS ve JS; three.js r128 depoda (`lib/`). `main`e gönderilen her şey kendiliğinden yayımlanır; yalnız nokta ile başlayan klasörler (bu klasör gibi) siteye çıkmaz. Yeni js dosyası `index.html`e eklenir ve bütün js dosyaları tek ortak kapsamı paylaşır: yeni ad çakışmamalı.
 

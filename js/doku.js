@@ -35,6 +35,11 @@ function dokuMat(katman,renk){
   m.userData.uSec={value:0}; m.userData.tur=katman; m.onBeforeCompile=dokuShader; m.customProgramCacheKey=()=>'doku'+kipAd(); m.extensions={derivatives:true}; return m;
 }
 
+/* kas, sinir ve damar modeli: yüzlerce ağ aynı görünür. Aynı katman, saydamlık ve seçim durumundakiler tek malzemeyi paylaşır, böylece her çizimde ayarlar yeniden gönderilmez.
+   Bu ağların malzemesi değiştirilmez, başkasıyla değiştirilir */
+const ORTAK=new Map();
+function ortakMat(katman,op,sec){ const k=katman+'|'+op+'|'+!!sec; let m=ORTAK.get(k); if(!m){ ORTAK.set(k,m=dokuMat(katman)); saydamlik(m,op); m.userData.uSec.value=sec?.4:0; } return m; }
+
 /* ---------- ızgara: {nt,ns,U,A (üst ve alt yüz, m), L (lif boyu, mm), W (en, mm), tm (kas–tendon bileşkesi, s başına t)} ---------- */
 function serit(pts,nrm,w,th,o){
   o=o||{}; const nt=pts.length, ns=o.ns||9, us=o.us||2.6, U=new Float32Array(nt*ns*3), A=new Float32Array(nt*ns*3), t=V3(0,0,0), n=V3(0,0,0), b=V3(0,0,0), q=V3(0,0,0); let L=0;

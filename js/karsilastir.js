@@ -88,12 +88,12 @@ const yerine=y=>{ y.fx.kok.visible=false; y.tm.forEach(({m})=>{ m.position.set(0
 /* katmanlar bu tip için nasıl görünürdü: hedef opaklıklar beklemeden okunur, malzemelere dokunulmaz */
 function durumAl(y){
   fx=y.fx; Object.assign(TK,y.tk); if(COCUK.tipYas(TK.acik)&&COCUK.tmEkle(fx.tm)){ poseFx(1); y.tm=yerler(); yerine(y); } applyLayers();   // çocuk iskeleti sonradan yüklendiyse taşınan parçaları eklenir
-  y.l=nesneler().map(m=>{ const u=m.userData, mt=m.material; if(u.soft||u.cocuk) return {v:m.visible,o:mt.opacity,t:mt.transparent,d:mt.depthWrite,c:m.castShadow,r:m.renderOrder,s:mt.userData.uSec&&mt.userData.uSec.value};
+  y.l=nesneler().map(m=>{ const u=m.userData, mt=m.material; if(u.model) return oku(m); if(u.soft||u.cocuk) return {v:m.visible,o:mt.opacity,t:mt.transparent,d:mt.depthWrite,c:m.castShadow,r:m.renderOrder,s:mt.userData.uSec&&mt.userData.uSec.value};
     const o=u.hop==null?1:u.hop, t=o<.999; return {v:o>.01&&!u.lhHide&&!fx.meshes.has(m),o,t,d:o>.6,c:o>.6,r:u.ctx?t?2:0:m.renderOrder}; });
   y.bone=ACC.group.visible; y.cocuk=!!COCUK.g&&COCUK.g.visible; fx=null; tkBitti();
 }
-const oku=m=>{ const t=m.material; return {v:m.visible,o:t.opacity,t:t.transparent,d:t.depthWrite,c:m.castShadow,r:m.renderOrder,s:t.userData.uSec&&t.userData.uSec.value}; };
-const yaz=(N,l)=>N.forEach((m,i)=>{ const x=l[i], t=m.material; m.visible=x.v; m.castShadow=x.c; m.renderOrder=x.r; t.opacity=x.o; t.transparent=x.t; t.depthWrite=x.d; if(x.s!=null) t.userData.uSec.value=x.s; });
+const oku=m=>{ const t=m.material; if(m.userData.model) return {v:m.visible,c:m.castShadow,r:m.renderOrder,mt:t}; return {v:m.visible,o:t.opacity,t:t.transparent,d:t.depthWrite,c:m.castShadow,r:m.renderOrder,s:t.userData.uSec&&t.userData.uSec.value}; };
+const yaz=(N,l)=>N.forEach((m,i)=>{ const x=l[i], t=m.material; m.visible=x.v; m.castShadow=x.c; m.renderOrder=x.r; if(x.mt){ m.material=x.mt; return; } t.opacity=x.o; t.transparent=x.t; t.depthWrite=x.d; if(x.s!=null) t.userData.uSec.value=x.s; });
 const sok=y=>{ if(!y) return; fx=y.fx; healNow(); };
 const imzaAl=()=>JSON.stringify([LAY,SELX.k,SELX.side,SELX.mode,sahneBolge,COCUK.m.length,!!COCUK.hazir]);
 /* eldeki kırıklar yeniden kullanılır (yer değiştirme, tek yarının değişmesi); eksikler sırayla kurulur, arada ekran tazelenir */

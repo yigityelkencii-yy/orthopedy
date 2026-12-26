@@ -206,7 +206,8 @@ function selBones(){ const S=SID[SELX.k]; if(!S) return null; const ks=new Set()
 /* göğüs kafesine tutunan kaslar seçiliyken kafes opak kalır */
 const GOGUS_KAS=new Set(['ks-pektoralis-major','ks-pektoralis-minor','ks-serratus-anterior','ks-subklavius','ks-latissimus-dorsi','ks-trapezius','ks-iliokostalis','ks-serratus-posterior-superior','ks-serratus-posterior-inferior','ks-interkostal-eksterna','ks-interkostal-interna','ks-eksternal-oblik','ks-rektus-abdominis']);
 const GOVDE_ACAN=new Set(['omuz','omurga']);
-function matAyar(m,op){ const mt=m.material; const t=op<.999; mt.transparent=t; mt.opacity=op; mt.depthWrite=op>.6; m.castShadow=op>.6; }
+function saydamlik(mt,op){ mt.transparent=op<.999; mt.opacity=op; mt.depthWrite=op>.6; }
+function matAyar(m,op,sec){ const u=m.userData; if(u.model) m.material=ortakMat(u.katman,op,sec); else { saydamlik(m.material,op); if(sec!=null&&m.material.userData.uSec) m.material.userData.uSec.value=sec?.4:0; } m.castShadow=op>.6; }
 /* bölgeye bakarken görüşü kapatanlar çekilir: bacakta karşı bacak, kalça ve bacakta kollar */
 const kemikOf=ids=>ids.flatMap(i=>SAHNE_B[i]);
 const BACAK=new Set(['diz','kruris','ayak']), KALCA=new Set(['pelvis',...BACAK]);
@@ -228,8 +229,7 @@ function applyLayers(){
     let vis=!!LAY[u.katman]&&(u.bg?u.bg.some(x=>LAY.bolge[x]):!g||LAY.bolge[g])&&(!S.yuzeyel||LAY.deltoid);
     if(sb) vis=sel; else if(sel||kom) vis=true; else if(vis&&cekilenDoku(u,g)) vis=false;
     if(EFX.hidden.has(m)||LHH.active||TK.gizle.has(u.k)||u.es&&(u.es.visible||EFX.hidden.has(u.es))) vis=false;
-    m.visible=vis; const mt=m.material; if(mt.userData.uSec) mt.userData.uSec.value=sel?.4:0;
-    matAyar(m,kom?.42:fade&&!sel?.16:u.dusuk&&!sel?.4:1); m.renderOrder=mt.transparent?3:1; });
+    m.visible=vis; matAyar(m,kom?.42:fade&&!sel?.16:u.dusuk&&!sel?.4:1,sel); m.renderOrder=m.material.transparent?3:1; });
   ACC.group.visible=!!LAY.aksesuar&&LAY.govde&&!sb&&!yl&&!TK.gizle.has('_kafa')&&!TK.perde.has('_kafa'); boneAyar(LAY.opacity,LAY.kesit!=='yok');
   showFootprints(SELX.k,SELX.side,LAY.tutunma&&!!SELX.k&&!LHH.active);
   kesitUygula(); ciz(true); if(window.katmanEsle) katmanEsle(); if(typeof modelIste==='function') modelIste(); COCUK.esle(); if(typeof HRKA!=='undefined'&&HRK.acik) HRK.yumusak();
