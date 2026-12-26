@@ -1,0 +1,37 @@
+# Hız defteri
+
+Ölçüt: `DENEME=<playwright-core ve @sparticuz/chromium kurulu klasör> node .claude/denemeler/olcut.mjs [yavas|orta|masa]`. Sınırlar `.claude/sinirlar.json`. Yayın sorulmadan önce üç düzey de geçmeli.
+Sayılar benzetimdir: işlemci 4 kat yavaşlatılır, ekran kartının süresi ölçülmez. Gerçek telefon için `olcum.html` (siteden bağlantısı yok, veri göndermez): kullanıcı açar, "Sonucu kopyala" ile getirir.
+
+## 26 Aralık 2026: yavaş telefon benzetimi
+| Ölçü | Betadaki 9bb5e20 | claude/hiz |
+|---|---|---|
+| Bölge sayfası ilk açılınca en uzun donma | 19 100 ms | 70 ms |
+| Açılışta en uzun donma | 900 ms | 310 ms |
+| İlk görüntü | 4 260 ms | 3 600 ms |
+| İlk görüntüye kadar inen | 2 501 KB | 2 213 KB |
+| Ana sayfada çizilen üçgen | 1 012 bin | 485 bin |
+| Bütün katmanlar açık, kare | 55 ms | 31 ms |
+| Akım ve ileti, kare | 56 ms | 31 ms |
+| Kas hareketi başlarken donma | 1 535 ms | 593 ms |
+| Bütün kırık tipleri açıldıktan sonra bellek | 603 MB | en çok 195 MB |
+
+## Neler yapıldı (görüneni değiştirmez)
+- Çalışma soruları ancak gerekince ve 13 kat hızlı kurulur (`js/calis-havuz.js`); 1893 soru aynı.
+- Uzaktan bakınca ve gölgede özgün ağ çizilir (`kabaCiz`, `KABA_MM`, `js/sahne.js`). Geri almak: `KABA_MM=0`.
+- Kas, sinir, damar aynı görünümde tek malzemeyi paylaşır (`ortakMat`, `js/doku.js`): ortak malzemenin rengini ya da saydamlığını doğrudan değiştirme.
+- Sinir ve damar borularının düz yerlerinde ara halka çizilmez (`boruSeyrek`); akım ya da hareket açılınca tam ağa geçer (`boruSik`).
+- Kas hareketi hazırlığı üç kat hızlı (`js/hareket.js`); köşeler bit bit aynı.
+- 26 dosya ve omuz kas verisi iskelet göründükten sonra yüklenir (`js/ekler.js`, `kaslarAl`).
+- Bağ kurulumu yapı yapı duraklar (`function*` + `yield`, `kurAdim`).
+- Protez tiplerinin önbelleği sınırlı (`TK_ONBELLEK`).
+
+## Kısmalar (görüneni değiştiren)
+Yok. Telefonda metin kutularının yazısı 16 px oldu (iPhone dokununca sayfayı büyütmesin): `css/arac.css` son satırı.
+
+## Kalanlar, sırayla
+1. Kas hareketi düğmesine ilk basışta yavaş telefonda ~0,6 sn hazırlık (`HRK.secKas`): bölünebilir.
+2. Bütün katmanlar açıkken 1866 çizim: aynı malzemeli borular birleştirilebilir; seçme ve soldurma ağ ağ çalıştığı için dikkat ister.
+3. `Hafif/Ayrıntılı` değişince bütün gölgelendiriciler yeniden derlenir.
+4. `.claude/shots` 9,8 MB eski ekran görüntüsü; siteye çıkmaz, silinebilir (kullanıcıya sorulmadı).
+Yapı yetmez olursa: ilk açılış 3 MB'ı ya da bütün katmanlar 3000 çizimi geçerse derleme adımı ve bölge bölge model yükleme konuşulur.

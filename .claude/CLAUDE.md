@@ -40,12 +40,16 @@ Her yenilikte sırayla:
 Hız kadar keyif de ölçüttür: akan kamera, akım, ileti, kas hareketi, çekiç, bomba, şimşek ve ses korunur; yüklenirken boş ekran ya da sıçrama olmaz.
 
 ## Site nasıl kurulu
-Derlemesiz HTML, CSS ve JS; three.js r128 depoda (`lib/`). `main`e gönderilen her şey kendiliğinden yayımlanır; yalnız nokta ile başlayan klasörler (bu klasör gibi) siteye çıkmaz. Yeni js dosyası `index.html`e eklenir ve bütün js dosyaları tek ortak kapsamı paylaşır: yeni ad çakışmamalı.
+Derlemesiz HTML, CSS ve JS; three.js r128 depoda (`lib/`). `main`e gönderilen her şey kendiliğinden yayımlanır; yalnız nokta ile başlayan klasörler (bu klasör gibi) siteye çıkmaz. İlk görüntüye gerekmeyen yeni js dosyası `js/ekler.js` listesine, gereken `index.html`e eklenir; bütün js dosyaları tek ortak kapsamı paylaşır: yeni ad çakışmamalı.
 
 | İş | Dosya |
 |---|---|
 | Sınıflama metinleri (dokunma) | `veri/siniflamalar.js`, eşi `ek-siniflamalar.js`; ikisi birlikte değişir. **`veri/atlas.js` içindeki `kitap` aynı başlıkta farklıysa ekranda o görünür** (`js/veri.js`): onu da değiştir, yoksa düzeltme görünmez. Birkaçı `js/tip-*.js` içinde |
-| Sayfalar, menü, tıklama, alt panel | `js/arayuz.js` |
+| Sayfalar, tip seçici, dizin, arama | `js/arayuz.js` |
+| Sahne etiketleri, tıklama, dokunma, alt panel | `js/etkilesim.js` |
+| Notlar ve yedek; açılış sırası | `js/notlar.js`; `js/baslat.js` |
+| Sonradan yüklenen dosyaların listesi (yeni özellik buraya) | `js/ekler.js` |
+| Hız ölçütü, sınırlar, defter; gerçek telefonda ölçüm sayfası | `.claude/denemeler/olcut.mjs`, `.claude/sinirlar.json`, `.claude/hiz.md`; `olcum.html` |
 | 3B sahne, kamera, kalite ayarı, döngü | `js/sahne.js` |
 | Tıklanan kemiğin kırılması, çekiç, ses | `js/kirik.js` |
 | Sahnenin düğmeleri (dokular, görünüm, hareket ve ayrıntı panelleri, ana sayfadaki aletler, menü); işaretleme `index.html`, simgeler oradaki `#i-…` | `js/arac.js`, `css/arac.css` |
@@ -84,6 +88,7 @@ Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğru
 - Kaynak doğrulaması (2026-12-26, kullanıcı "88 kaynağı doğrula" dedi): 58 kayıt doğrulandı (`"d"` alanı, `durumOf`), 30'u bekliyor; nedenleri `.claude/taslaklar.md` içinde. Kullanıcı "ekle ve dene" dedi: Topliss, Ahlbäck ve Kfuri–Schatzker tip III metinleri düzeltildi. Biyani tip 2–3 önerisi bekliyor (tek ikincil kaynak; önce Biyani 1995 tam metni). "Taslak" yazısı ekranda gösterilmez. Sınavdan çıkarma önerisine "Şimdilik kalsın" dedi.
 
 ## Yapılan işler (yeni olan üstte, her iş tek satır)
+- 2026-12-26: Bütün site hız ve kod düzeni: ilk bölge sayfasındaki donma, açılış, katmanlar, akım, kas hareketi hızlandı; ölçüt ve sınırlar kuruldu; arayüz dosyası bölündü (`.claude/hiz.md`). Yeni düğmelerle birlikte `claude/hiz` dalında, yayında DEĞİL.
 - 2026-12-26: Düğmeler yenilendi: simge ve sözcük, solda Kemik/Kas/Bağ/Sinir/Damar, altta bakış, Hareket, Ayrıntı, Sıfırla; ana sayfada çekiç, şimşek, el bombası, Lauge–Hansen ve rotator manşet (`#/manset`). Telefonda Katmanlar ile Sıfırla’nın Erişkin/Çocuk seçiminin altında kalması düzeldi. Tıbbi metin değişmedi. `claude/dugmeler` dalında, yayında değil; gerçek telefonda denenmedi.
 - 2026-12-26: Bone siyah ortopedist bonesi oldu (kullanıcı: "siyah bone olsun"): 13 özgün ortopedik alet çizimi, "dryemreyelkenci" yazısı 18° iskeletin soluna kaydı. Tek renk çizgi desen (kullanıcı seçti). Betada yayında (kullanıcı: "Tek renkliyi yayımla", 26 Aralık); son sitede değil. Renkli sürüm istenirse `BD_RENK`: metal #69747c, sap #ad6230, kemik #a3977a. Benzetimde hafif kip, çocuk, saydamlık, kesit ve internetsiz açılışta hatasız; gerçek telefonda denenmedi.
 - 2026-12-26: Grafi örnekleri: Garden, Schatzker, Danis Weber, Neer, Gartland, Salter Harris sayfalarında tipi kullanıcının onayladığı 21 açık lisanslı grafi, "Grafi örnekleri" bölümü ve "Grafiyi göster" düğmesi. Boş: Garden II–IV, Neer 1 parça, Gartland II ve IV, Salter Harris V. Benzetimde hatasız, çevrimdışı açılıyor; gerçek telefonda denenmedi. Betada yayında (kullanıcı onayı); son sitede değil.

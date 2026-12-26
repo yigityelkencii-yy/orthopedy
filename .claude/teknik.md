@@ -15,7 +15,7 @@
 - `araHepsi` (`js/veri.js`): dolgu sözcükler atılır, `ARA_ES` eş anlamlıları eklenir, sonuç yoksa en yakın yazılış denenir.
 
 - İskelet `veri/iskelet.json`dan gelir (kayıpsız sıkıştırılmış, `js/iskelet-ac.js` açar). Kaynağı `veri/iskelet.js` ve `iskelet-golge.js`dir; değişirlerse `node araclar/iskelet_sikistir.js` çalıştır (bire bir aynı değilse yazmaz). Sayfa dosyadan açılınca kaynak okunur.
-- Ana sayfada bağ ve kaslar iskelet göründükten sonra kurulur (`yumusakKur`, `js/arayuz.js`); bitene kadar `yumusakSuren` true. Kemik inceltme o sırada bekler, yoksa bağlar inceltilmiş kemiğe oturur ve şekil değişir. Denemede `hazir` sınıfı yetmez, `!yumusakSuren` da beklenir.
+- Ana sayfada bağ ve kaslar iskelet göründükten sonra kurulur (`yumusakKur`, `js/baslat.js`); bitene kadar `yumusakSuren` true. Kemik inceltme o sırada bekler, yoksa bağlar inceltilmiş kemiğe oturur ve şekil değişir. Denemede `hazir` sınıfı yetmez, `!yumusakSuren` da beklenir.
 
 ## Kemik kırma
 - `startStrike` kırığı önceden hesaplar (`kirikKur`), `strikeTick` vuruş anında `fracture` ile gösterir. Yarıda kesmek için hep `vurusBirak()`.
@@ -25,13 +25,13 @@
 ## Ekran düzeni
 - Telefon: `(max-width:559px),(max-width:859px) and (min-height:521px)`; `dar()` ile aynı kalmalı.
 - Yatay telefon: `(min-width:560px) and (max-width:959px) and (max-height:520px)`.
-- Telefonda alt panelin boyu yükseklikle değil kaydırmayla değişir (`panelGec`, `js/arayuz.js`); yay parmağın hızını devralır, bırakınca `cekBirak` tam, yarım ya da kapalı durağı seçer. Dokunmatikte düğmeler en az 40 px.
+- Telefonda alt panelin boyu yükseklikle değil kaydırmayla değişir (`panelGec`, `js/etkilesim.js`); yay parmağın hızını devralır, bırakınca `cekBirak` tam, yarım ya da kapalı durağı seçer. Dokunmatikte düğmeler en az 40 px.
 
 - Düğmeler `css/arac.css`te: `--ray` yan sütunun eni, `--ray-s` soldaki sütunun sağ kenarı, `--cubuk` alt çubuğun boyu. `body.sisli`: doku düğmeleri görünür (`SIS_SAYFA`). Geniş ekranda sayfa açıkken model sütunun sağına ortalanır (`solPay`, `bos.x`); etiketler `bos.sol`dan başlar.
 - `aracEsle` sayfa değişince hemen, katman değişince `aracSonra` ile bir sonraki karede çalışır; `applyLayers` içinden doğrudan çağırma.
 
 ## İnternetsiz kullanım
-`sw.js`, `index.html`den ulaşılan dosyaları kendisi bulur. Sonradan yüklenen dosya js içinde tam yolla yazılmalı. `js/cevrimdisi.js`, `arayuz.js`ten sonra kalmalı. Yayından sonra ilk açılışta eski sürüm görünebilir; kullanıcıya bir iki kez yenilemesini söyle.
+`sw.js`, `index.html`den ulaşılan dosyaları kendisi bulur. Sonradan yüklenen dosya js içinde tam yolla yazılmalı. `js/cevrimdisi.js`, `js/baslat.js`ten sonra kalmalı. Yayından sonra ilk açılışta eski sürüm görünebilir; kullanıcıya bir iki kez yenilemesini söyle.
 
 ## Denemeler (`.claude/denemeler/`)
 Playwright ve Chromium hazır kurulu. Önce depo kökünde: `python3 -I -m http.server 8766 --bind 127.0.0.1`. Birbirinden bağımsız olanları aynı anda çalıştır. `K` ekran görüntüsü klasörüdür, içinde `alet/` olmalı.
@@ -49,7 +49,7 @@ Playwright ve Chromium hazır kurulu. Önce depo kökünde: `python3 -I -m http.
 | Ekran boyutları (28 boyut, dört parça) | `node yer.js 8766 0 K` … `3` |
 | Telefon alt paneli | `node panel.js 8766` ve `node panel-birak.js 8766 0` … `4` (beş parça; türlü anlarda bırakma) |
 | Panelin hissi (savurma, tutma, çekip kapatma) | `node panel-his.js 8766` |
-| Hız (yavaş telefon benzetimi) | `node hiz.js 8766 yeni` |
+| Hız sınırları (yayından önce zorunlu) | `node olcut.mjs yavas`, `orta`, `masa`; ayrıntı `.claude/hiz.md` |
 | 3B şekiller aynı kaldı mı | değişiklikten önce ve sonra `node iz.js 8766 0 4 K/iz-once-0.json` … (dört parça; sonrakiler `iz-sonra-0.json`), sonra `python3 -I kiyas.py K` |
 
 Beklenen durumlar, hata değildir: `etk.js sahne` içinde "önceki konum" zaman aşımı (düğme dar ekranda bilerek gizli); `ac.js` içinde "Terrible triad 0/1"; `yer.js` içinde `#arac × #sayfa` çakışması ve 28 px `#tut` (dokunma alanı daha geniş).
