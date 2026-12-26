@@ -9,6 +9,6 @@
  "sinir": {
   "yavas":{"ilkGorunumKB":2300,"acilisKB":2600,"ilkGorunumMs":4200,"acilisDonmaMs":450,"acilisBellekMB":60,"durgunKare":2,"evKareMs":17,"evCizim":350,"evBinUcgen":600,"bolgeDonmaMs":250,"katmanDonmaMs":450,"katmanKareMs":45,"katmanCizim":2000,"katmanBinUcgen":1450,"katmanBellekMB":130,"akimKareMs":45,"hareketDonmaMs":850,"hareketKareMs":27},
   "orta":{"ilkGorunumKB":2300,"acilisKB":2600,"ilkGorunumMs":2600,"acilisDonmaMs":350,"acilisBellekMB":60,"durgunKare":2,"evKareMs":11,"evCizim":350,"evBinUcgen":600,"bolgeDonmaMs":150,"katmanDonmaMs":230,"katmanKareMs":24,"katmanCizim":2000,"katmanBinUcgen":1450,"katmanBellekMB":130,"akimKareMs":24,"hareketDonmaMs":450,"hareketKareMs":14},
-  "masa":{"ilkGorunumKB":2300,"acilisKB":2600,"ilkGorunumMs":1900,"acilisDonmaMs":300,"acilisBellekMB":85,"durgunKare":2,"evKareMs":7,"evCizim":450,"evBinUcgen":750,"bolgeDonmaMs":100,"katmanDonmaMs":130,"katmanKareMs":16,"katmanCizim":2700,"katmanBinUcgen":2050,"katmanBellekMB":160,"akimKareMs":14,"hareketDonmaMs":260,"hareketKareMs":8}
+  "masa":{"ilkGorunumKB":2300,"acilisKB":2600,"ilkGorunumMs":2100,"acilisDonmaMs":300,"acilisBellekMB":85,"durgunKare":2,"evKareMs":7,"evCizim":450,"evBinUcgen":750,"bolgeDonmaMs":100,"katmanDonmaMs":130,"katmanKareMs":16,"katmanCizim":2700,"katmanBinUcgen":2050,"katmanBellekMB":160,"akimKareMs":14,"hareketDonmaMs":260,"hareketKareMs":8}
  }
 }
