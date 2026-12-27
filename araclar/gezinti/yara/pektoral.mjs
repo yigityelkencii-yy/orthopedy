@@ -1,7 +1,7 @@
 /* ---------- 16: halter, bench press, pektoralis majör tendon kopması. Bar göğse inerken (eksantrik alt nokta: kol abdüksiyon, ekstansiyon ve dış rotasyonda) tendon humerustaki yapışmasından ayrılır ----------
    Kaynak: Gupton ve Johnson 2019, PMC6378447 (kol yaklaşık 30° ekstansiyonda sternokostal başın alt lifleri en gergin; kopma alttan başlar, yukarı ilerler; en sık tip IIID: yapışma yerinden kopma; mekanizma bildiren yayınlarda %70'ten çoğu bench press ve ağırlık);
    yapışma: intertüberküler oluğun lateral dudağı (Netter) */
-import {D,E,KOSE,RAD,SM,T3,TAB,agi,bir,coz,egri,isin,izgara,kf,kur,nesne,top} from './ortak.mjs'; import {TUT} from './stener.mjs'; import {acModel,bol,modelYaz} from './hamstring.mjs'; import {avucYere} from './radius.mjs'; import {tekYuz} from './manset.mjs';
+import {D,E,KOSE,RAD,SM,T3,agi,bir,coz,egri,isin,kur,nesne,top} from './ortak.mjs'; import {acModel,bol,modelYaz,tekYuz} from './ortak-ag.mjs'; import {TUT,avucYere,yol3} from './ortak-hareket.mjs';
 const FPS=60, SURE=5.2, KOP=1.86, B0=430 /* sehpanın üst yüzü */, KH=B0+119 /* sırtüstü kalça yüksekliği */, KZ=350, ALT=728 /* kopma anında barın yüksekliği */, EM=682 /* emniyet kolu */, OTUR=EM+14, TUTX=405, KOL=655;
 /* göğüs koordinatından (dinlenme) sahneye */ const ZD=y=>KZ-(y-D.ORTA[1]);
 /* ---------- kas ---------- */
@@ -37,7 +37,6 @@ export const poz=ek=>{ const BR={R:2.72,L:3.02} /* ellerin barı bırakması */,
     ...Object.fromEntries(['R','L'].flatMap(s=>[['of'+s,60],['oa'+s,50],['or'+s,-40],['di'+s,60],['pr'+s,60],['ef'+s,-20],['ud'+s,0],...Object.entries({...TUT,q42:96,q52:60,q51:58}).map(([a,x])=>[a+s,egri([[BR[s],x],[BR[s]+.20,AC[a]??x*.12],[BR[s]+.7,AC[a]??x*.12],[BR[s]+1.1,x*(a==='ac'?.9:s==='R'?.42:.22)]])])]))};
   /* el barda: kavrama noktası ve ekseni barla çakışır; avuç ayağa ve yukarı bakar */
   const SN={of:[-80,170],oa:[-20,130],or:[-100,80],di:[6,140],pr:[-85,89],ef:[-70,40],ud:[-22,32]}, AD=['of','oa','or','di','pr','ef','ud'], son={R:0,L:0}, tz={};
-  const yol3=l=>{ const f=[0,1,2].map(e=>egri(l.map(x=>[x[0],x[1][e]]))); return t=>f.map(g=>g(t)); };
   /* bırakınca el önce avucunu bardan ayırır (el sırtı yönünde), sonra barın baş tarafında kalır: sağ kol yana iner, sol el sağ omuzun önüne gider */
   const yolu={R:yol3([[BR.R+.20,[0,0,0]],[BR.R+.46,[0,-22,-62]],[BR.R+.7,[-10,-60,-120]],[BR.R+1.2,[-5,-120,-135]]]),L:yol3([[BR.L+.20,[0,0,0]],[BR.L+.46,[0,-22,-72]],[BR.L+.60,[-20,20,-128]],[BR.L+.82,[-120,130,-160]]])}, yn={R:()=>[1,0,0],L:()=>[-1,0,0]};
   const el=s=>{ const i=s==='R'?-1:1, to=yan(s,TO), td=yan(s,TD), ad=AD.map(a=>a+s), av=new T3.Vector3(...E[s].parmak[3][0].c).sub(new T3.Vector3(...E[s].bilek.kb)).normalize(); let on=null; return (q,t)=>{ const H=top(uc(t,i*TUTX),yolu[s](t)), Y=yn[s](t), b={...q}; ad.forEach(a=>b[a]=on?on[a]:q[a]); const nom=on||{...b};

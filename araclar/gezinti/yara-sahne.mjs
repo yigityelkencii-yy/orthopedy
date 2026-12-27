@@ -1,4 +1,4 @@
-/* Yaralanma sahneleri: her sahne yara/<ad>.mjs içinde kendi dosyasında durur, burası yalnız toplar.
+/* Yaralanma sahneleri: her sahne yara/<ad>.mjs içinde kendi dosyasında durur, burası yalnız toplar (ortak*.mjs yardımcılardır, sahne değil).
    Sahne dosyası üç şey verir:
      sahne(k) → {kemik, kirik, bag, kas, tan}
        kemik: yakın planda görünen bölütler ve üçgen payı (1: atlastaki ayrıntı). kirik: kırık hattının işlenişi. bag: atlasın bağ ızgarası ya da burada kurulan (G).
@@ -10,4 +10,4 @@ import fs from 'fs'; import os from 'os'; import path from 'path'; import {fileU
 const buR=path.dirname(fileURLToPath(import.meta.url)), Y=path.join(buR,'yara');
 export const KOK=path.join(buR,'../..'), GECICI=path.join(os.tmpdir(),'gezinti-yara-'+path.basename(path.resolve(KOK))), SAHNE={}, POZ={}, KIRIK={};
 fs.mkdirSync(GECICI,{recursive:true});
-for(const f of fs.readdirSync(Y).sort()) if(f.endsWith('.mjs')&&f!=='ortak.mjs'){ const ad=f.slice(0,-4), m=await import(pathToFileURL(path.join(Y,f)).href); SAHNE[ad]=m.sahne; POZ[ad]=m.poz; if(m.kirik) KIRIK[ad]=m.kirik; }
+for(const f of fs.readdirSync(Y).sort()) if(f.endsWith('.mjs')&&!f.startsWith('ortak')){ const ad=f.slice(0,-4), m=await import(pathToFileURL(path.join(Y,f)).href); SAHNE[ad]=m.sahne; POZ[ad]=m.poz; if(m.kirik) KIRIK[ad]=m.kirik; }

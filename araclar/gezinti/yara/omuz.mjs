@@ -1,6 +1,6 @@
 /* ---------- 18: hentbol, anterior omuz çıkığı. Atış için geri alınan kol (abdüksiyon, dış rotasyon) savunmacının eliyle geride tutulur, gövde öne giderken daha da geriye zorlanır; humerus başı öne ve aşağıya, korakoidin altına çıkar ----------
    Kaynak: Asker ve Whiteley 2024, Aspetar (kurulum evresinde bloklanan atıcıda ön instabilite); PMC12439206 (abdüksiyon ve dış rotasyonda zorlanma, ön alt labrum ayrılması); McRae (3. baskı). */
-import {D,E,G9,RAD,SM,T3,egri,kf,kur,nesne,top} from './ortak.mjs'; import {avucYere} from './radius.mjs'; import {ortala,yerde} from './atfl.mjs'; import {suz,tekYuz} from './manset.mjs';
+import {D,E,G9,SM,T3,egri,kf,kur,nesne,top} from './ortak.mjs'; import {tekYuz} from './ortak-ag.mjs'; import {avucYere,ortala,suz,yerde} from './ortak-hareket.mjs';
 const TD=.80 /* savunmacının eli değer */, CIK=1.00, SURE=4.4;
 /* atış kolu yalnız açılarla: başın yolu da bu açılardan hesaplanır */
 const KOL={...kf([[0,{ofR:34,oaR:20,orR:10,diR:88}],[.22,{ofR:10,oaR:46,orR:-10,diR:84}],[.50,{ofR:-22,oaR:84,orR:-66,diR:88}],[.74,{ofR:-12,oaR:92,orR:-86,diR:92}],[TD,{ofR:-12,oaR:92,orR:-88,diR:92}],[CIK,{ofR:-26,oaR:94,orR:-108,diR:88}],[1.12,{ofR:-27,oaR:92,orR:-108,diR:84}],[1.45,{ofR:-14,oaR:70,orR:-70,diR:74}],[2.0,{ofR:12,oaR:38,orR:-22,diR:90}],[2.5,{ofR:18,oaR:28,orR:-4,diR:100}],[SURE,{ofR:18,oaR:28,orR:-4,diR:100}]])}, KF=Object.fromEntries(Object.entries(KOL).map(([a,l])=>[a,egri(l)])), kol=t=>Object.fromEntries(Object.entries(KF).map(([a,f])=>[a,f(t)]));
@@ -15,7 +15,6 @@ export const sahne=k=>{ const geri=tekYuz(k,'humR'); return {get kas(){ return g
       kam:[[0,{od:[-100,1000,250],h:2.5,w:2.9,az:80,el:4}],[.60,{od:[-130,1030,230],h:2.4,w:2.5,az:84,el:4}],[.82,{od:[-150,1160,180],h:1.75,w:1.8,az:102,el:6}],[.955,{od:['skapR',[-150,1318,76]],h:.19,w:.18,az:154,el:20}],[1.03,{od:['skapR',[-148,1316,80]],h:.15,w:.145,az:158,el:27}],[1.24,{od:['skapR',[-144,1316,80]],h:.15,w:.145,az:150,el:44}],[1.5,{od:['skapR',[-146,1300,80]],h:.42,w:.4,az:128,el:5}],[2.1,{od:['kok',[-60,1000,330]],h:1.9,w:1.8,az:84,el:5}],[SURE,{h:1.8,w:1.7,az:92,el:6}]],
       gor:[[0,RAKIP(1)],[.835,RAKIP(1)],[.885,RAKIP(0)],[.93,{'n:t':1}],[.94,{'n:t':0}],[1.56,{...RAKIP(0),'n:t':0}],[1.74,RAKIP(1)]],
       oynat:kaymalar(),etiket:[{ad:'Humerus başı',od:['humR',[-160,1322,90]],yan:1},{ad:'Glenoid',od:['skapR',[-145,1318,66]],yan:-1}],cisim:[['t','hentbol']]}}; };
-const yol3=l=>{ const f=[0,1,2].map(e=>egri(l.map(x=>[x[0],x[1][e]]))); return t=>f.map(g=>g(t)); };
 /* adım: ayak ortası [t, z] duraklarında yerde, arada kalkar */
 const adim=(k,s,t0,t1,h)=>{ k['ay'+s+'_y']=(f=>t=>f(t)+(t>t0&&t<t1?h*Math.sin(Math.PI*(t-t0)/(t1-t0))**2:0))(k['ay'+s+'_y']); };
 export const poz=ek=>{ const FPS=60;

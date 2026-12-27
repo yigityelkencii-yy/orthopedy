@@ -1,7 +1,6 @@
 /* ---------- 9: basketbol, şut inişinde savunmacının ayağına basma: ATFL, ardından CFL kopuşu ----------
    Kaynak: Panagiotakis 2017 (dört NBA olgusu, hepsi rakibin ayağına basma): ani inversiyon + iç rotasyon, plantar fleksiyon az; tepe inversiyon değmeden 0,13–0,23 sn sonra. Dubin 2011, PMC3259913: yan bağların en zayıfı ATFL, ilk o kopar */
-import {D,E,G9,RAD,T3,egri,kf,kur,nesne,parca,uc} from './ortak.mjs';
-import {ACIK,SOLUK,boyunda,burk,ortala,yerde} from './atfl.mjs';
+import {D,E,G9,RAD,T3,egri,kf,kur,nesne,parca,uc} from './ortak.mjs'; import {ACIK,SOLUK,boyunda} from './ortak-ag.mjs'; import {burk,ortala,yerde} from './ortak-hareket.mjs';
 const T0=.78, T1=1.34 /* değme */, TA=T1+.085 /* ATFL */, TC=T1+.130 /* CFL */, TR=.98 /* top elden çıkar */;
 export const sahne=k=>({kemik:{tibR:o=>/fibula|malleol/.test(o.k)?.75:/distal/.test(o.k)?.6:.2,talR:.9,kalkR:.5},
     bag:[{id:'ayb-atfl',s:'R',ad:'atfl',G:boyunda(k),ek:{a:'tibR',b:'talR',lif:12,kat:3,tur:'bag',kiris:1,renk:ACIK,kop:{t0:TA,dt:.045,u:.52,du:.14,ra:.12,rb:.14,sac:1.1,dalga:.25,dus:[-1.2,-1.5,1],dusb:[-1.5,-.5,.5]}}},

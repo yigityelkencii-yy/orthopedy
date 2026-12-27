@@ -1,6 +1,6 @@
 /* ---------- 5: ele gelen top, mallet finger (terminal ekstansör tendon kopması) ---------- */
 import fs from 'fs'; import os from 'os'; import path from 'path';
-import {D,E,G9,KOK,RAD,T3,egri,kf,kur,nesne,ucEkstansor} from './ortak.mjs';
+import {D,E,G9,KOK,RAD,T3,egri,kf,kur,nesne,ucEkstansor} from './ortak.mjs'; import {araKare} from './ortak-hareket.mjs';
 export const sahne=k=>({kemik:{p33R:1,p32R:1,p31R:.8,p23R:.7,p22R:.7,p43R:.6,p42R:.6},
     /* belirgin çekilme yok (Bachoura 2017): aralığı DİF'in bükülmesi açar */
     bag:[{ad:'eks',G:()=>ucEkstansor(k,'R',3),ek:{a:'p32R',b:'p33R',b0:.64,b1:.86,lif:9,kat:1,adim:24,tur:'tendon',kop:{t0:1.335,dt:.09,u:.80,du:.05,ra:.05,rb:.10,sac:.8,dalga:.12}}},...[-1,1].map(i=>({ad:i<0?'bantR':'bantU',G:()=>ucEkstansor(k,'R',3,i),ek:{a:'p31R',b:'p32R',b0:.36,b1:.64,lif:4,kat:1,adim:22,tur:'tendon',tohum:977+i}}))],
@@ -17,11 +17,11 @@ export const poz=ek=>{ const sure=3.8; const k={...kf([[0,{kx:0,ky:808,kz:0,pt:1
     elL_x:egri([[0,190],[.8,215],[1.32,215],[1.7,200],[2.3,170],[3.8,165]]),elL_y:egri([[0,1010],[.8,1150],[1.32,1150],[1.7,1110],[2.3,1040],[3.8,1035]]),elL_z:egri([[0,340],[.8,430],[1.32,440],[1.7,380],[2.3,300],[3.8,300]]),elL_w:1,
     prR:egri([[0,30],[.8,80],[1.6,80],[2.3,72],[3.8,72]]),prL:egri([[0,30],[.8,70],[1.6,60],[2.3,20]]),efR:egri([[0,0],[.8,16],[1.32,20],[1.5,-6],[2.3,-10]]),efL:egri([[0,0],[.8,-30],[1.6,-20],[2.3,0]]),acR:egri([[0,.3],[.8,.92],[1.6,.9],[2.3,.75]]),acL:egri([[0,.3],[.8,.9],[1.7,.7],[2.3,-.4]]),
     q21R:egri([[0,0],[.8,12],[1.7,12],[2.3,24]]),q41R:egri([[0,0],[.8,8],[1.7,8],[2.3,26]]),q51R:egri([[0,0],[1.7,0],[2.3,34]]),q33R:egri([[0,0],[1.3167,0],[1.36,66],[1.47,60],[1.7,42],[3.8,40]]),q32R:egri([[0,0],[1.3167,0],[1.37,12],[1.6,4],[3.8,2]]),q31R:egri([[0,0],[1.3167,0],[1.4,-14],[1.7,0]])};
-  const a=kur({sure,fps:60,k,ek}), YR=121, ORT=o=>{ /* oynatıcının ara kare hesabı (Catmull–Rom) */ const n=a.kare.length, x=Math.max(0,Math.min(n-1.001,o*a.fps)), i=x|0, f=x-i, K=[Math.max(0,i-1),i,Math.min(n-1,i+1),Math.min(n-1,i+2)].map(j=>a.kare[j]), r={}; for(const b in K[1]){ const [A,p,q,d]=K.map(k=>k[b]||0), m=(q-A)/2, v=(d-p)/2; r[b]=p+f*(m+f*(3*(q-p)-2*m-v+f*(2*(p-q)+m+v))); } return r; };
+  const a=kur({sure,fps:60,k,ek}), YR=121;
   /* topun değdiği yer gerçek kemik ağındandır: top, doğrultusu boyunca iki elin kemiklerine değene dek yaklaşır */
   const H=JSON.parse(fs.readFileSync(path.join(os.tmpdir(),'gezinti-yara-'+path.basename(path.resolve(KOK)),'ham.json'))), KO={}; for(const o of H.o) if(/^(p\d\d|mk\d|el)[RL]$/.test(o.b)){ const b=Buffer.from(o.P,'base64'), P=new Float32Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)), uc=/^p3[23]R$/.test(o.b)?1:9, l=KO[o.b]=KO[o.b]||[]; for(let i=0;i<P.length;i+=3*uc) l.push([P[i],P[i+1],P[i+2]]); }
-  const elde=(t,sec)=>{ const q=ORT(t), W=D.hesapla(q), l=[]; for(const b in KO) if(!sec||sec.test(b)) for(const x of KO[b]){ const u=D.uyg(W[b],x); l.push([u[0]+q.xx,u[1]+q.xy,u[2]+q.xz,b]); } return l; };
-  const AT=.6, TT=1.3167, TB=1.362, e3=E.R.parmak[3], q0=ORT(TT), W0=D.hesapla(q0), yer=(b,x)=>{ const u=D.uyg(W0[b],x); return new T3.Vector3(u[0]+q0.xx,u[1]+q0.xy,u[2]+q0.xz); }, n=yer('p33R',e3[2].c.map((x,j)=>x+e3[2].d[j])).sub(yer('p33R',e3[2].c)).normalize(), sirt=new T3.Vector3(...e3[2].a).applyQuaternion(W0.p33R.q).cross(n).normalize().negate();
+  const elde=(t,sec)=>{ const q=araKare(a,t), W=D.hesapla(q), l=[]; for(const b in KO) if(!sec||sec.test(b)) for(const x of KO[b]){ const u=D.uyg(W[b],x); l.push([u[0]+q.xx,u[1]+q.xy,u[2]+q.xz,b]); } return l; };
+  const AT=.6, TT=1.3167, TB=1.362, e3=E.R.parmak[3], q0=araKare(a,TT), W0=D.hesapla(q0), yer=(b,x)=>{ const u=D.uyg(W0[b],x); return new T3.Vector3(u[0]+q0.xx,u[1]+q0.xy,u[2]+q0.xz); }, n=yer('p33R',e3[2].c.map((x,j)=>x+e3[2].d[j])).sub(yer('p33R',e3[2].c)).normalize(), sirt=new T3.Vector3(...e3[2].a).applyQuaternion(W0.p33R.q).cross(n).normalize().negate();
   const uc=new T3.Vector3(...elde(TT,/^p33R$/).reduce((m,u)=>{ const d=u[0]*n.x+u[1]*n.y+u[2]*n.z; return d>m[0]?[d,u]:m; },[-1e9])[1].slice(0,3)), y=n.clone().multiplyScalar(Math.cos(10*RAD)).addScaledVector(sirt,Math.sin(10*RAD)); /* eksenden 10° sırt tarafından gelir */
   /* uç + y·s: topun ortası, hiçbir kemik köşesi yarıçaptan yakında kalmayacak en küçük s */
   const degme=t=>{ let s=-60,k=''; for(const u of elde(t,/R$/)){ const d=new T3.Vector3(u[0],u[1],u[2]).sub(uc), b=d.dot(y), c=d.lengthSq()-b*b; if(c<YR*YR){ const x=b+Math.sqrt(YR*YR-c); if(x>s){ s=x; k=u[3]; } } } return [s,k]; };

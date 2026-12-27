@@ -1,12 +1,10 @@
 /* ---------- 10: bilek güreşi, humerus distal 1/3 spiral kırığı. Proksimal içe, distal dışa döner ----------
    Kaynak: Ogawa 2022, PMC10426487 (hepsi spiral, yaklaşık %90'ı distal 1/3 ya da orta–distal bileşke). a kaybeden: ön kolu kendi dışına (−x) zorlanır, omuz iç rotatörleri direnir. */
-import {D,E,KOSE,RAD,SIN,T3,coz,egri,kf,kur} from './ortak.mjs';
+import {D,E,KOSE,RAD,SIN,T3,coz,egri,kf,kur} from './ortak.mjs'; import {butun} from './ortak-ag.mjs';
 const KIR=2.60, MASA=1050, YD=MASA+25, FPS=30;
 /* Distal parça dışa dönerken ön yüzdeki hat distal-medialden proksimal-laterale çıkar (sağ kolda) */
 export const kirik={kemik:'humerus',taraf:'R',kod:`K.burma([-205,1150,61],.052,k=>k.kes('ana',[-205,1150,61],[.94,.33,0],'ust','alt',{kor:3.2,kanal:1,dalga:.9,ince:1.6}));`};
-/* kırılmadan önce kemik bütündür: parçaların dış yüzleri tek ağ olarak kaynar, hat kırılana dek görünmez */
-const butun=k=>{ const K=k.H.kir&&k.H.kir.spiral; if(!K||k.H.o.some(o=>o.b==='humR#tam')) return; const L=[]; for(const p of K.par){ const P=k.f64(p.P,Float32Array),T=k.f64(p.T,Uint8Array); for(let i=0;i<T.length;i+=3) if((T[i]+T[i+1]+T[i+2])/3<5) for(let e=0;e<9;e++) L.push(P[i*3+e]); } const P=Float32Array.from(L), b=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength).toString('base64'); k.H.o.push({k:'humerus',s:'R',b:'humR#tam',P:b(P),I:b(Uint32Array.from({length:P.length/3},(_,i)=>i))}); };
-export const sahne=k=>{ butun(k); return {kemik:{'humR#tam':.12,humR:.2,ulnaR:.4,radR:.35},kirik:{spiral:{oran:.2,kesit:.3}},
+export const sahne=k=>{ butun(k,'spiral','humR','humerus'); return {kemik:{'humR#tam':.12,humR:.2,ulnaR:.4,radR:.35},kirik:{spiral:{oran:.2,kesit:.3}},
     tan:{ad:'Humerus spiral kırığı',spor:'Bilek güreşi',yer:'kordon',yerAd:'İzmir, Kordon',saat:'batim',ya:90,an:2.62,son:4.4,kaynak:[{ad:'Ogawa 2022',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC10426487/'},{ad:"McRae's Orthopaedic Trauma (3. baskı)"}],
       hiz:[[0,1],[1.9,1],[2.42,.32],[2.57,.07],[2.86,.07],[3.15,.35],[3.7,.9],[4.4,1]],
       kam:[[0,{od:[0,1130,0],h:1.75,w:1.75,az:8,el:5}],[1.9,{od:[0,1150,0],h:1.45,w:1.45,az:14,el:5}],[2.45,{od:['humR',[-205,1165,61]],h:.46,w:.42,az:18,el:4}],[2.6,{od:['humR',[-205,1125,61]],h:.21,w:.20,az:8,el:6}],[3.0,{h:.21,w:.20,az:-2,el:8}],[3.3,{od:['humR',[-205,1165,61]],h:.42,w:.38,az:6,el:5}],[3.8,{od:[0,1150,0],h:1.4,w:1.4,az:12,el:6}],[4.4,{h:1.5,w:1.5,az:8,el:6}]],

@@ -1,8 +1,7 @@
 import fs from 'fs'; import path from 'path'; import os from 'os';
 /* ---------- 13: kayak, kayakçı başparmağı (Stener lezyonu): baton elde kalır, başparmak MKF'si zorla açılır; ulnar kollateral bağ falanks tabanından kopar, ucu adduktor aponevrozunun yüzeyine çıkar ----------
    Kaynak: Mahajan ve Rhemrev 2013, PMC3765347 (batonla düşme, zorlu abdüksiyon; çoğu kez distal uç kopar, uç aponevrozun proksimal kenarında takılır); PMC2654954 (bağ metakarp başının ortasından falanksın palmar yanına; aponevroz bağın yüzeyinde; hiperekstansiyon ya da abdüksiyon) */
-import {D,E,KOK,RAD,T3,TAB,X,agi,bir,coz,egri,isin,izgara,kf,kur,sinS,top} from './ortak.mjs'; import {avucYere} from './radius.mjs';
-export const TUT={ac:1,q21:58,q22:102,q23:2,q31:70,q32:104,q33:26,q41:70,q42:104,q43:36,q51:62,q52:88,q53:42,bk:10,ba:15,q11:55,q13:70};
+import {D,E,KOK,RAD,T3,TAB,X,agi,bir,coz,egri,isin,izgara,kf,kur,sinS,top} from './ortak.mjs'; import {TUT,avucYere,yol3} from './ortak-hareket.mjs';
 const TO=[-265.52,754.04,155.03], TD=[-.9744,-.2231,-.0297];
 const TK=1.40, KOP=1.452, BIRAK=1.96;
 const kemik=b=>{ const H=JSON.parse(fs.readFileSync(path.join(os.tmpdir(),'gezinti-yara-'+path.basename(path.resolve(KOK)),'ham.json'))), l=[]; for(const o of H.o) if(o.b===b){ const B=Buffer.from(o.P,'base64'), P=new Float32Array(B.buffer.slice(B.byteOffset,B.byteOffset+B.byteLength)); for(let i=0;i<P.length;i+=3) l.push([P[i],P[i+1],P[i+2]]); } return l; };
@@ -28,7 +27,7 @@ export const poz=ek=>{ const FPS=60, sure=4.0;
     ...kf([[0,{ofR:55,oaR:25,orR:10,diR:60,prR:5,efR:0,ofL:55,oaL:25,orL:10,diL:60,prL:5,efL:0}],[TK,{ofR:15,oaR:40,orR:0,diR:20,prR:70,efR:-70,ofL:50,oaL:40,diL:50}],[1.95,{ofR:15,oaR:40,orR:0,diR:20,prR:70,efR:-70}],[2.6,{ofR:40,oaR:15,orR:30,diR:95,prR:-20,efR:0,ofL:40,oaL:20,orL:10,diL:70}]]),
     ...Object.fromEntries(Object.entries(TUT).flatMap(([a,x])=>[[a+'R',a[0]==='q'?egri(/1$/.test(a) /* önce parmak uçları sapın altından çekilir, sonra el kalkar */?[[BIRAK+.02,x],[2.20,x*.22],[2.5,x*.22],[3,x*.4]]:[[BIRAK-.06,x],[2.06,x*.18],[2.5,x*.22],[3,x*.4]]):x],[a+'L',x]])),
     /* tutan başparmak çözülür, yerde kalan baton onu dışa ve geriye açar */ bkR:egri([[1.22,10],[TK,0],[1.51,-5],[1.56,-5],[1.66,-3]]),baR:egri([[1.20,15],[1.31,28],[TK,15],[1.55,15],[1.66,24]]),q11R:egri([[1.22,55],[1.30,40],[TK,-8],[1.51,-20],[1.56,-20],[1.66,-14]]),q13R:egri([[1.20,70],[1.31,8],[TK,5],[1.66,14]])};
-  const yol3=l=>{ const f=[0,1,2].map(e=>egri(l.map(x=>[x[0],x[1][e]]))); return t=>f.map(g=>g(t)); }, zli=f=>t=>{ const u=f(t); return [u[0],u[1],u[2]+Z(t)]; };
+  const zli=f=>t=>{ const u=f(t); return [u[0],u[1],u[2]+Z(t)]; };
   const PY=53, PX=-590, PZ=-535, sR={}, sL={};
   const R1=zli(yol3([[0,[-330,900,520]],[.35,[-310,870,550]],[.75,[-340,900,510]],[1.1,[-520,740,300]],[TK,[PX,PY,PZ-Z(TK)]]])), R2=yol3([[TK,[PX,PY,PZ]],[1.92,[PX,PY,PZ]],[1.98,[PX,PY+10,PZ]],[2.04,[PX,PY+36,PZ]],[2.14,[PX,PY+72,PZ]],[2.45,[PX+20,170,PZ+20]],[2.75,[-460,450,-250]],[3.15,[-275,560,-110]],[4.6,[-270,565,-110]]]);
   const sag=avucYere('R',{w:()=>1,son:sR,h:t=>t<TK?R1(t):R2(t),uz:yol3([[0,[.1,-.57,.82]],[.75,[.1,-.57,.82]],[1.1,[-.2,-.3,.9]],[TK,[-.5,0,.87]],[2.2,[-.5,0,.87]],[2.9,[.72,.35,.6]]]),av:yol3([[0,[1,.1,0]],[.75,[1,.1,0]],[1.08,[.8,-.6,0]],[TK,[0,-1,0]],[2.2,[0,-1,0]],[2.9,[.25,-.75,-.6]]]),agir:{pr:.12,or:.12,ud:.3,ef:.1,oa:.15,di:.05},sin:{di:[12,145]}},ek);

@@ -1,14 +1,12 @@
 /* ---------- 11: bisiklet, klavikula orta 1/3 kırığı ----------
    Mekanizma: kol yanda, omuz üstüne doğrudan düşme. Medial parça SKM ile yukarı ve arkaya, lateral parça kolun ağırlığıyla aşağı, pektoral çekişle mediale (kısalma): AAFP 2008 (p65). Bisiklet payı: PubMed 23771828.
    Hat ve kayma atlasın Robinson 2B1 tanımıdır (js/tip-omuz.js: P2, KS, sal). Sağ taraf; figür sola gider, düşünce göğsü kameraya döner. */
-import {D,KOSE,RAD,T3,egri,kf,kur,nesne,uc,parca} from './ortak.mjs';
+import {D,KOSE,RAD,egri,kf,kur,nesne,parca,uc} from './ortak.mjs'; import {butun} from './ortak-ag.mjs'; import {surekli,yon} from './ortak-hareket.mjs';
 const FAZ=.30, VUR=1.0 /* ön teker taşa takılır */, DUS=1.66, KIR=1.735 /* omuz yere yeni değdi */, FPS=60, SURE=3.9, HIZ=3700, TUR=.80, P2=[-82,1352.3,105.7], SC=[-14,1344,132];
 export const kirik={kemik:'klavikula',taraf:'R',kod:`K.kes('ana',[-82,1352.3,105.7],[.615,.079,.769],'med','lat',{kor:1.5,ince:1.2});`};
-/* kırılana dek kemik tek ağdır: hat önceden görünmez */
-const butun=k=>{ const K=k.H.kir&&k.H.kir.klavikula; if(!K||k.H.o.some(o=>o.b==='klavR#tam')) return; const L=[]; for(const p of K.par){ const P=k.f64(p.P,Float32Array),T=k.f64(p.T,Uint8Array); for(let i=0;i<T.length;i+=3) if((T[i]+T[i+1]+T[i+2])/3<5) for(let e=0;e<9;e++) L.push(P[i*3+e]); } const P=Float32Array.from(L), b=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength).toString('base64'); k.H.o.push({k:'klavikula',s:'R',b:'klavR#tam',P:b(P),I:b(Uint32Array.from({length:P.length/3},(_,i)=>i))}); };
 /* mer çevresinde katı dönme: p noktası d kadar yer değiştirir (tip-omuz.js sal) */
 const sal=(mer,p,d)=>{ const r=p.map((v,i)=>v-mer[i]), w=[r[1]*d[2]-r[2]*d[1],r[2]*d[0]-r[0]*d[2],r[0]*d[1]-r[1]*d[0]].map(v=>v/(r[0]*r[0]+r[1]*r[1]+r[2]*r[2])), h=Math.hypot(...w); return {eks:w.map(v=>+(v/h).toFixed(4)),aci:+(h/RAD).toFixed(2),mer}; };
-export const sahne=k=>{ butun(k); const an={t0:KIR,dt:.16}; return {kemik:{'klavR#tam':.36,klavR:.4,skapR:.28,humR:.25},kirik:{klavikula:{oran:.38,kesit:.4}},
+export const sahne=k=>{ butun(k,'klavikula','klavR','klavikula'); const an={t0:KIR,dt:.16}; return {kemik:{'klavR#tam':.36,klavR:.4,skapR:.28,humR:.25},kirik:{klavikula:{oran:.38,kesit:.4}},
     tan:{ad:'Klavikula orta 1/3 kırığı',spor:'Bisiklet',yer:'kapadokya',yerAd:'Kapadokya',saat:'batim',ya:-90,an:KIR+.02,son:SURE,kaynak:[{ad:'AAFP 2008, klavikula kırıkları',url:'https://www.aafp.org/pubs/afp/issues/2008/0101/p65.pdf'},{ad:'Spor ve klavikula kırığı, NEISS 2014 (özet)',url:'https://pubmed.ncbi.nlm.nih.gov/23771828/'},{ad:'Konarski 2022',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC9424254'},{ad:"McRae's Orthopaedic Trauma (3. baskı)"}],
       hiz:[[0,.85],[.95,.85],[1.1,.55],[1.4,.5],[1.64,.16],[1.72,.05],[1.92,.06],[2.08,.35],[2.5,.9],[SURE,1]],
       kam:[[0,{od:['kok',[0,900,0]],h:2.5,w:2.5,az:16,el:4}],[1.0,{od:['kok',[0,880,60]],h:2.4,w:2.4,az:14,el:4}],[1.45,{od:['gogus',[0,1150,60]],h:1.7,w:1.6,az:-2,el:6}],[1.64,{od:['klavR',[-82,1352,106]],h:.62,w:.58,az:-6,el:7}],[1.73,{od:['klavR',[-84,1346,104]],h:.25,w:.235,az:-3,el:5}],[1.90,{h:.20,w:.19,az:0,el:5}],[2.05,{od:['klavR',[-84,1346,104]],h:.30,w:.28,az:-2,el:6}],[2.5,{od:['kok',[0,1050,60]],h:1.9,w:1.8,az:-8,el:10}],[SURE,{od:['kok',[0,1040,60]],h:1.85,w:1.95,az:0,el:8}]],
@@ -19,14 +17,11 @@ export const sahne=k=>{ butun(k); const an={t0:KIR,dt:.16}; return {kemik:{'klav
 /* pedal çevirme: betadaki bisiklet sahnesinin sağ bacağı (gezinti/pozlar.js), turun 12 eşit payı: kalça, diz, ayak bileği. Taban pedala değer, içine girmez (aranarak düzeltildi) */
 const PED=[[99.3,119.7,26.1],[103,109.3,13.8],[96.7,92.1,6.9],[85,69.1,-5.8],[69.8,47,-14],[53.1,24.2,-22.1],[49.5,30,-17],[53.1,49.2,-4.8],[60,70.3,4.9],[67.2,93.5,22],[75.4,109,34.9],[88,119.7,34.8]];
 const pedal=(f,e)=>{ const x=((f%1)+1)%1*12, i=x|0, u=x-i, p=j=>PED[(i+j+12)%12][e], a=p(-1),b=p(0),c=p(1),d=p(2); return b+.5*u*(c-a+u*(2*a-5*b+4*c-d+u*(3*(b-c)+d-a))); };
-/* gövdenin yönü: u kaudalden kraniale, l sağdan sola (sahne ekseninde); arada düzgün eğri */
-const yon=K=>{ const F=[1,2].map(j=>[0,1,2].map(e=>egri(K.map(k=>[k[0],k[j][e]])))), son={pr:0}; return t=>{ const V=T3.Vector3, u=new V(...F[0].map(f=>f(t))).normalize(), l=new V(...F[1].map(f=>f(t))); l.addScaledVector(u,-l.dot(u)).normalize(); const q=new T3.Euler().setFromRotationMatrix(new T3.Matrix4().makeBasis(l,u,l.clone().cross(u)),'YZX'), a={pr:q.y/RAD,po:q.z/RAD,pt:q.x/RAD}; return a; }; };
-const surekli=(f,n,ad)=>{ const T=[]; for(let i=0;i<=n;i++){ const a=f(i/FPS); if(i) for(const b of ad){ while(a[b]-T[i-1][b]>180) a[b]-=360; while(a[b]-T[i-1][b]<-180) a[b]+=360; } T.push(a); } return Object.fromEntries(ad.map(b=>[b,t=>T[Math.min(n,Math.round(t*FPS))][b]])); };
 /* gidon tutuşu: parmaklar tutamağı kemiğe değmeden sarar (aranarak bulundu) */
 const TUT=Object.fromEntries(Object.entries({of:55.4,oa:7.4,or:3.1,di:81.4,pr:52,ef:-20,ac:-.72,q21:35,q31:13.5,q41:7.5,q51:13.5,q22:35,q32:19.5,q42:8.2,q52:-2.5,ba:-4}).flatMap(([a,x])=>[[a+'R',x],[a+'L',x]])), BOS=Object.fromEntries(Object.keys(TUT).filter(a=>/^q|^ba/.test(a)).map(a=>[a,0]));
 const NOK=Object.entries(KOSE).flatMap(([b,l])=>l.map(x=>[b,x]));
 export const poz=ek=>{ const c24=Math.cos(24*RAD), s24=Math.sin(24*RAD), n=Math.round(SURE*FPS)+1;
-  const Y=surekli(yon([[0,[0,c24,s24],[1,0,0]],[1.0,[0,c24,s24],[1,0,0]],[1.13,[0,.62,.78],[1,.03,0]],[1.26,[-.04,.16,.98],[.96,.26,0]],[1.44,[-.12,-.42,.90],[.62,.76,.20]],[DUS,[-.18,-.52,.83],[.20,.82,.55]],[1.84,[-.24,-.36,.90],[.12,.90,.40]],[2.1,[-.26,-.10,.95],[-.12,.96,.14]],[2.6,[-.24,0,.97],[-.72,.70,0]],[2.9,[-.24,-.02,.97],[-.78,.62,0]],[SURE,[-.24,-.03,.97],[-.80,.60,0]]]),n,['pr','po','pt']);
+  const Y=surekli(yon([[0,[0,c24,s24],[1,0,0]],[1.0,[0,c24,s24],[1,0,0]],[1.13,[0,.62,.78],[1,.03,0]],[1.26,[-.04,.16,.98],[.96,.26,0]],[1.44,[-.12,-.42,.90],[.62,.76,.20]],[DUS,[-.18,-.52,.83],[.20,.82,.55]],[1.84,[-.24,-.36,.90],[.12,.90,.40]],[2.1,[-.26,-.10,.95],[-.12,.96,.14]],[2.6,[-.24,0,.97],[-.72,.70,0]],[2.9,[-.24,-.02,.97],[-.78,.62,0]],[SURE,[-.24,-.03,.97],[-.80,.60,0]]]),n);
   const bz=t=>-HIZ*Math.max(0,VUR-t), f=t=>FAZ+(Math.min(t,VUR)-VUR)/TUR, k={...Y,
     kx:egri([[0,0],[1.1,0],[1.3,-40],[DUS,-150],[2,-190],[SURE,-190]]),kz:t=>t<VUR?bz(t)-205:egri([[VUR,-205,HIZ],[1.2,420],[1.4,960],[DUS,1500],[1.84,1700],[2.10,1800],[2.6,1850],[SURE,1850]])(t),
     ky:parca([VUR,960],[1.18,egri([[VUR,960,850],[1.18,1130,650]])],[9,uc(1.18,1130,1.66,600)]),

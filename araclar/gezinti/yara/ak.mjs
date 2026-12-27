@@ -2,13 +2,10 @@
    Mekanizma: seoi-nage ile atılan judocu omuz tepesine düşer, kol yandadır (BJSM 2013-092886: omuz tepesine düşme AK ayrılmasının nedeni, seoi-nage omuz için riskli atış). Önce akromiyoklaviküler, sonra korakoklaviküler
    bağlar kopar (PMC5174051); tip III'te korakoklaviküler aralık %25–100 artar (StatPearls NBK493188). Skapula ve kol gövdeye göre aşağı iner, klavikulanın ucu göreli yukarıda kalır.
    a uke (atılan, yaralanan), b tori (atan). İkisi de öne (+z) bakar; sağ taraf kameradadır. */
-import {D,E,KOSE,RAD,T3,coz,egri,kf,kur,sinS} from './ortak.mjs';
+import {D,E,KOSE,T3,coz,egri,kf,kur,sinS} from './ortak.mjs'; import {tekAg} from './ortak-ag.mjs'; import {surekli,yon} from './ortak-hareket.mjs';
 const FPS=60, SURE=3.5, DUS=1.24, K1=DUS+.025 /* AK bağ, önce gerilir */, K2=DUS+.065 /* KK bağlar */, SOL=[.42,.47,.50], KB=[.80,.95,1];
 /* bağın iki yüzü yer değiştirir: atlastaki bu üç ızgaranın sarımı ötekilerin tersidir, düzeltilmezse lifler arkadan boyanır */
 const ters=(id,ad)=>H=>{ const g=H.iz.find(z=>z.id===id&&z.s==='R'&&(!ad||z.ad===ad)); return {nt:g.nt,ns:g.ns,U:g.A,A:g.U}; };
-/* atlasın gövde ve uç ağları ayrı durur, birleşimleri yakın planda kırık gibi çizgi verir: bölütün bütün ağları tek ağ olur (dirsek.mjs de kullanır). Ortak liste öteki sahneler için geri konur:
-   paketleyici kemikten sonra kas listesini okur, geri koyan işlev orada çağrılır */
-export const tekAg=(k,...bl)=>{ const eski=k.H.o.slice(); for(const b of bl){ const l=k.H.o.filter(o=>o.b===b); if(l.length<2) continue; const P=[], I=[], y=(a,T)=>Buffer.from(T.from(a).buffer).toString('base64'); for(const o of l){ const n=P.length/3; for(const x of k.f64(o.P,Float32Array)) P.push(x); for(const i of k.f64(o.I,Uint32Array)) I.push(n+i); } k.H.o=k.H.o.filter(o=>!l.includes(o)); k.H.o.push({...l[0],k:b.slice(0,-1)+'-tek',P:y(P,Float32Array),I:y(I,Uint32Array)}); } return ()=>{ k.H.o=eski; return []; }; };
 export const sahne=k=>{ const geri=tekAg(k,'humR'); return {get kas(){ return geri(); },kemik:{klavR:.55,skapR:.5,humR:.3},
     bag:[{id:'omz-ak-bag',s:'R',ad:'ak',ek:{a:'klavR',b:'skapR',lif:16,adim:16,tur:'bag',renk:KB,kop:{t0:K1,dt:.045,u:.56,du:.10,ra:.12,rb:.08,sac:.8,dus:[0,.5,0]}}},
       {G:ters('omz-kk-bag','konoid'),ad:'konoid',ek:{a:'skapR',b:'klavR',lif:9,kat:2,adim:16,tur:'bag',kiris:1,renk:KB,kop:{t0:K2,dt:.09,u:.52,du:.14,ra:.10,rb:.10,sac:1.2}}},
@@ -20,9 +17,6 @@ export const sahne=k=>{ const geri=tekAg(k,'humR'); return {get kas(){ return ge
       oynat:[{omuz:'R',t0:DUS-.045,dt:.075,egri:1,t:[-2.5,-3.7,0]},{omuz:'R',t0:DUS+.04,dt:.11,egri:1,t:[1.5,-2.2,0]},{b:'klavR',t0:DUS+.04,dt:.11,egri:1,eks:[0,.4,1],aci:-.6,mer:[-14,1344,132]}],
       etiket:[{ad:'Akromiyoklaviküler bağ',od:['bag:ak',.3],yan:1},{ad:'Korakoklaviküler bağ',od:['bag:trapezoid',.4],yan:-1}],
       cisim:[['m','tatami',{yer:{x:0,y:0,z:500}}]]}}; };
-/* gövdenin yönü: u kaudalden kraniale, l sağdan sola; arada düzgün eğri */
-const yon=K=>{ const F=[1,2].map(j=>[0,1,2].map(e=>egri(K.map(k=>[k[0],k[j][e]])))); return t=>{ const V=T3.Vector3, u=new V(...F[0].map(f=>f(t))).normalize(), l=new V(...F[1].map(f=>f(t))); l.addScaledVector(u,-l.dot(u)).normalize(); const q=new T3.Euler().setFromRotationMatrix(new T3.Matrix4().makeBasis(l,u,l.clone().cross(u)),'YZX'); return {pr:q.y/RAD,po:q.z/RAD,pt:q.x/RAD}; }; };
-const surekli=(f,n)=>{ const T=[], ad=['pr','po','pt']; for(let i=0;i<=n;i++){ const a=f(i/FPS); if(i) for(const b of ad){ while(a[b]-T[i-1][b]>180) a[b]-=360; while(a[b]-T[i-1][b]<-180) a[b]+=360; } T.push(a); } return Object.fromEntries(ad.map(b=>[b,t=>T[Math.min(n,Math.round(t*FPS))][b]])); };
 const NOK=Object.entries(KOSE).flatMap(([b,l])=>l.map(x=>[b,x])), al=(K,t)=>K[Math.min(K.length-1,Math.max(0,Math.round(t*FPS)))], yer=(q,b,x,ek)=>D.uyg(D.hesapla(q,ek)[b],x).map((v,e)=>v+[q.xx,q.xy,q.xz][e]);
 /* kemiğin ekseni: üst ve alt ucundaki köşelerin ortası; iki doğru parçası arası en kısa uzaklık */
 const EKS=Object.fromEntries(['R','L'].flatMap(s=>['ulna','rad','hum','el','p21','p31','p41','p32','p22','p51','mk5','mk1'].map(b=>{ const l=[...KOSE[b+s]].sort((a,c)=>c[1]-a[1]), n=Math.max(3,Math.round(l.length*.12)), o=k=>k[0].map((_,e)=>k.reduce((t,x)=>t+x[e],0)/k.length); return [b+s,[o(l.slice(0,n)),o(l.slice(-n))]]; }))), eks=(W,b,k)=>EKS[b].map(x=>new T3.Vector3(...D.uyg(W[b],x).map((v,e)=>v+k[e])));

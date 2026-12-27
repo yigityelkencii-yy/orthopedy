@@ -1,9 +1,8 @@
 /* ---------- 8: boks, boksör eklemi: orta parmak MKF'sinde radial sagital bant yırtılır, ekstansör tendon ulnar yana kayar ----------
    Kaynak: PMC5025579 (künt darbe, kapalı yumruk; yırtık radial bant, ulnara kayan EDC), PMC10976532 (en sık orta parmak), PMC4461641 (radial bant zayıf; bant volar plak ile derin transvers metakarpal bağdan çıkar) */
-import {D,E,RAD,T3,X,agi,bir,egri,isin,izgara,kf,top} from './ortak.mjs';
-import {TOR,YUM,vurus} from './boksor.mjs';
+import {D,E,RAD,X,agi,bir,egri,isin,izgara,kf,top} from './ortak.mjs'; import {TERS} from './ortak-hareket.mjs'; import {TOR,YUM,vurus} from './ortak-boks.mjs';
 /* el bütün sahnede kapalı yumruktur: yumuşak doku bükülü ekleme göre kurulur ve elR ile gider. Tarak kemiği dinlenme yerinde, proksimal falanks elR'ye göre bükülü durur */
-const P3=E.R.parmak[3], C=P3[0].c, A=bir(P3[0].a) /* radiale */, W0=D.hesapla(Object.fromEntries(Object.entries(YUM).map(([a,x])=>[a+'R',x]))), TERS=M=>{ const q=M.q.clone().invert(); return {q,t:M.t.clone().negate().applyQuaternion(q)}; }, MF=D.carp(TERS(W0.elR),W0.p31R);
+const P3=E.R.parmak[3], C=P3[0].c, A=bir(P3[0].a) /* radiale */, W0=D.hesapla(Object.fromEntries(Object.entries(YUM).map(([a,x])=>[a+'R',x]))), MF=D.carp(TERS(W0.elR),W0.p31R);
 const UZ=bir(top(C,E.R.bilek.kb,-1)), DU=bir(top(UZ,A,-UZ.reduce((t,x,i)=>t+x*A[i],0))), N=bir(X(DU,A)) /* sırt */, UL=A.map(x=>-x);
 const nokta=(M,P,i)=>D.uyg(M,[P[i*3],P[i*3+1],P[i*3+2]]), icp=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 /* orta parmağın iki kemiği yumruk duruşunda (elR'nin dinlenme koordinatında) */

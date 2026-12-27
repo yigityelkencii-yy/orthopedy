@@ -1,7 +1,7 @@
 /* ---------- 15: tırmanış, A2 makarası yırtığı. Kapalı tutuşta (PİF 90–100° fleksiyon, DİF hiperekstansiyon) ayak kayınca yük parmaklara biner; yüzük parmağında A2 kopar, tendon proksimal falanksın volar yüzünden uzaklaşır ----------
    Kaynak: Crowley 2012, PMC3371120 (tutuşun açıları, ayağı kayanın parmağına binen ani yük; belirgin kiriş oluşumu ardışık en az iki makara ister); PMC5025579 (en sık orta ve yüzük parmağı); PMC11475384 (A2 16,8–20 mm, proksimal falanksın proksimal ve orta üçte biri);
    PubMed 37351474 (tendon–kemik aralığı: sağlam 0,95 mm, tam kopuk 3,66 mm). Aralık sahnede de bu kadardır: A3 ve A4 sağlam kalır, tendon abartılı kalkmaz */
-import {D,E,G9,RAD,SM,T3,X,agi,bir,coz,egri,isin,izgara,kf,kur,top} from './ortak.mjs'; import {avucYere,elEkseni} from './radius.mjs';
+import {D,E,G9,RAD,SM,T3,X,agi,bir,coz,egri,isin,izgara,kf,kur,top} from './ortak.mjs'; import {TERS,avucYere,cerceve,elEkseni,yol3} from './ortak-hareket.mjs';
 /* ---------- yer: duvar yüzü z = Z0 − tan(EG)·y ---------- */
 const EG=8, Z0=655, DUV=y=>Z0-Math.tan(EG*RAD)*y, PED=140, HR=[-120,2330], HR0=[-320,2070], HL=[165,2215], FR=[-285,650], FL=[235,560], DER=20 /* küçük tutamağın derinliği */;
 const KAY=1.16 /* ayak kayar */, KOP=1.335, BIR=1.80 /* eller bırakır */, SURE=5.0;
@@ -17,7 +17,7 @@ const halka=(k,j,x,en,kal=.5,pay=.45)=>{ const Y=yol(k), I=Y.map((_,i)=>i).filte
 const A2=[8.2,13.0,17.8,22.6] /* dört dilim, her biri 4,8 mm: 5,8–25 mm */, SOL=[.50,.55,.56];
 /* ---------- parmaklar: kapalı tutuş. Parmak uçları tek çizgide (tutamağın üstünde) ---------- */
 const PED4=n=>{ const f=E.R.parmak[n], v=f.map(g=>bir(X(g.a,g.d))); return top(top(f[2].c,f[2].d,13),v[2],4.6); }, {uz:U0,av:V0}=elEkseni('R'), KB=E.R.bilek.kb;
-const cerceve=(u,v)=>{ const a=new T3.Vector3(...u).normalize(), b=new T3.Vector3(...v); b.addScaledVector(a,-b.dot(a)).normalize(); return new T3.Quaternion().setFromRotationMatrix(new T3.Matrix4().makeBasis(a,b,a.clone().cross(b))); }, Q0=cerceve(U0.toArray(),V0.toArray()).invert(), TERS=M=>{ const q=M.q.clone().invert(); return {q,t:M.t.clone().negate().applyQuaternion(q)}; };
+const Q0=cerceve(U0.toArray(),V0.toArray()).invert();
 const AL=6 /* elin öne eğimi */, TU=[0,Math.cos(AL*RAD),Math.sin(AL*RAD)], TA=[0,-Math.sin(AL*RAD),Math.cos(AL*RAD)];
 /* parmak ucunun bilekten uzaklığı, el u–a yönündeyken */
 const uzak=(q,n,u,a)=>{ const W=D.hesapla(q), v=new T3.Vector3(...D.uyg(D.carp(TERS(W.elR),W['p'+n+'3R']),PED4(n))).sub(new T3.Vector3(...KB)); return v.applyQuaternion(cerceve(u,a).multiply(Q0)).toArray(); };
@@ -38,7 +38,6 @@ export const sahne=k=>({kemik:{p41R:1,p42R:1,p43R:1,elR:.5,p31R:.7,p32R:.7,p33R:
       cisim:[['d','tirmanisDuvari',{yer:{x:0,y:0,z:0},z0:DUV(PED),egim:EG,x0:-1150,x1:1250,boy:3250-PED,ped:1,tut:[[HR[0]+10,HR[1],110,DER,24,'#a83a2e'],[HR0[0],HR0[1],130,30,30,'#a83a2e'],[HL[0],HL[1],130,30,30,'#a83a2e'],[FR[0],FR[1],120,78,45,'#a83a2e'],[FL[0],FL[1],120,78,45,'#a83a2e'],
         ...[[-700,2500,190,70,150,'#e0a53c'],[620,2600,220,60,130,'#2f5d86'],[-820,1500,200,65,140,'#2f5d86'],[760,1700,180,70,160,'#e0a53c'],[-560,1080,170,55,110,'#e0a53c'],[520,1130,190,60,120,'#5a7d4a'],[-150,1560,130,45,90,'#5a7d4a'],[330,2900,180,60,120,'#a83a2e'],[-420,2860,170,60,110,'#5a7d4a'],[880,820,170,60,120,'#2f5d86'],[-900,760,160,60,110,'#5a7d4a']].map(a=>[...a,1])].map(([x,y,...a])=>[x,y-PED,...a])}]]}});
 /* ---------- hareket: sağ el küçük tutamağa uzanır, ayaklar kayar, gövde ellerde asılı kalır, A2 kopunca bırakır, mindere iner, elini tutar ---------- */
-const yol3=l=>{ const f=[0,1,2].map(e=>egri(l.map(x=>[x[0],x[1][e]]))); return t=>f.map(g=>g(t)); };
 /* minderin üst yüzü zemin düzlemine iner: gölge üstüne düşer. Hareket minder PED yüksekteyken çözülür, sonra her şey PED kadar indirilir */
 export const poz=ek=>{ console.log('   anatomik bükülme (MKF,PİF,DİF)',[2,3,4,5].map(n=>n+': '+flek(n).join('/')).join('  '));
   const TI=BIR+.255, k={...kf([[0,{kx:-60,ky:1200,kz:149,pt:-9,bf:-2,yf:-18,yr:-8,yl:0,pr:0,po:-3,bl:-2,br:4}],[.35,{ky:1210,kx:-60,kz:149}],[.8,{kx:-50,ky:1252,kz:152,pt:-10,bf:-3,yf:-20,yr:-4,po:-6,bl:3,br:4}],[KAY,{kx:-48,ky:1252,kz:152,pt:-10}],[1.33,{kx:-45,ky:1232,kz:150,pt:-9,bf:-2,yf:-20,yr:-4,po:-4,bl:-7,br:2}],[1.42,{ky:1226,kz:130,pt:-10,bf:2}],[1.62,{ky:1228,kz:135,pt:-7,bf:0,yf:-14}],[BIR,{ky:1226,kz:130,pt:-6,bf:2,yf:-6}],[TI,{kx:-20,kz:0,pt:4,bf:10,yf:4,bl:0,br:0}],[TI+.2,{ky:792,kz:-90,pt:22,bf:16,yf:-4}],[2.65,{kx:-20,ky:915,kz:-90,pt:6,bf:9,yf:8,yr:-2,pr:0,br:0,po:0}],[3.05,{kx:-50,ky:925,kz:-150,pr:-26,br:-4,yf:16}],[3.45,{ky:942,kx:-50,kz:-160,pt:3,bf:8,yf:20,yr:-4,pr:-46,br:-8}],[SURE,{kx:-50,ky:942,kz:-160,pt:3,bf:8,yf:22,yr:-4,pr:-46,br:-8}]])};

@@ -1,6 +1,6 @@
 /* ---------- 20: güreş, posterolateral dirsek çıkığı. Yere indirilirken geride açık el üstüne düşme: el minderde sabit, gövde elin çevresinde döner; eksenel yük + valgus + supinasyon ----------
    Kaynak: StatPearls NBK549817 (kuvvetler ve yırtılma sırası: lateral kollateral bağ, ön ve arka kapsül, medial kollateral bağ); Almeida 2017, PMC5608741 (aynı mekanizma ve sıra); Fedorka ve Oh 2016, PMC4896886; Am J Sports Med 2016, 26546303 (liselerde dirsek çıkığının %46,1'i güreşte, özet) */
-import {D,SM,T3,bir,egri,izgara,kf,kur,top} from './ortak.mjs'; import {avucYere} from './radius.mjs'; import {tekAg} from './ak.mjs';
+import {D,SM,T3,bir,egri,izgara,kf,kur,top} from './ortak.mjs'; import {tekAg} from './ortak-ag.mjs'; import {avucYere,yol3} from './ortak-hareket.mjs';
 const CIK=1.61, MIN=0 /* minderin üst yüzü */;
 /* bağın orta çizgisi: tutunma yerleri dinlenme koordinatında; n yüzden dışa, en genişlik */
 const serit=(P,n,en,kal,nt=13)=>()=>{ const c=new T3.CatmullRomCurve3(P.map(p=>new T3.Vector3(...p))), l=[]; for(let i=0;i<nt;i++){ const u=i/(nt-1), k=Math.min(.999,u)*(n.length-1), a=k|0, f=k-a; l.push({c:c.getPoint(u).toArray(),n:bir(top(n[a].map(x=>x*(1-f)),n[a+1],f)),en:typeof en==='function'?en(u):en,kal}); } return izgara(l,7); };
@@ -23,7 +23,6 @@ export const poz=ek=>{ const FPS=60, sure=4.4;
     mtR:0,mtL:0,
     ...kf([[0,{ofR:44,oaR:14,orR:10,diR:100,ofL:50,oaL:16,orL:10,diL:90}],[.2,{ofL:84,oaL:62,diL:70}],[.32,{ofL:124,oaL:98,diL:28}],[.4,{ofR:40,oaR:52,diR:100}],[.5,{ofR:56,oaR:56,diR:60,ofL:128,oaL:60,diL:24}],[1.05,{ofR:30,oaR:46,orR:0,diR:50,ofL:72,oaL:80,orL:0,diL:40}],[1.35,{ofR:-35,oaR:40,orR:0,diR:22,ofL:56,oaL:86,diL:40}],[1.7,{ofL:40,oaL:92,diL:48}],[2.0,{ofL:37,oaL:93,diL:50}],[2.32,{ofL:4,oaL:96,diL:30}],[2.65,{ofL:22,oaL:58,diL:84}],[2.1,{ofR:-40,oaR:30,orR:10,diR:40}],[2.75,{ofR:26,oaR:10,orR:10,diR:45}],[2.95,{ofL:50,oaL:20,orL:40,diL:98}],/* sol avuç çıkık kolun ön kolunu alttan tutar (açılar, humerus kaburgadan ayrı kalacak biçimde arandı) */[3.4,{ofL:28.9,oaL:-15,orL:70.4,diL:83.1}],[4.4,{ofR:26,oaR:10,orR:10,diR:45,ofL:28.9,oaL:-15,orL:70.4,diL:83.1}]]),
     prR:egri([[0,20],[1.05,20],[1.4,-45],[2.0,-45],[2.7,30]]),prL:egri([[2.6,20],[3.2,-85]]),efR:egri([[1.05,0],[1.45,-60],[2.0,-55],[2.6,0]]),acL:egri([[2.7,.3],[3.1,.6]]),acR:egri([[0,.3],[1.1,.3],[1.4,.92],[2.0,.9],[2.7,.4]])};
-  const yol3=l=>{ const f=[0,1,2].map(e=>egri(l.map(x=>[x[0],x[1][e]]))); return t=>f.map(g=>g(t)); };
   const son={}, H=[-330,MIN+37,-972], ELI=yol3([[1.15,[H[0],H[1]+150,H[2]]],[1.56,H],[2.0,H],[2.27,[-385,135,-860]],[2.58,[-370,270,-540]],[2.95,[-185,352,-150]]]), sag=avucYere('R',{w:t=>SM(1.30,1.58,t),h:ELI,uz:()=>[-.5,0,-.87],yon:t=>1-SM(2.0,2.3,t),son,agir:{pr:.15,or:.12,ud:.4,di:.1,ef:.12},sin:{di:[8,145]}},ek);
   const a=kur({sure,fps:FPS,k,ek,her:(q,t)=>{ sag(q,t); }}); console.log('   el sapması',son.m&&son.m.toFixed(1),son.t);
   /* rakip: elleri a'nın uyluklarının arkasında; hedefler a'nın çözülmüş duruşundan */
