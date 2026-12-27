@@ -4,8 +4,8 @@
 const koy=(K,ek)=>{ const e=new T3.Euler(), q=new T3.Quaternion(), s=ek.yer; return {K,tasi:(n,T,F)=>{ n=n||s||{x:0,y:0,z:0}; K.position.set(n.x/1000,n.y/1000,n.z/1000).applyQuaternion(F); K.quaternion.copy(F).multiply(q.setFromEuler(e.set((n.a||0)*RAD,(n.b||0)*RAD,(n.c||0)*RAD,'YXZ'))); }}; };
 const cember=(r,t,h,a,b)=>[new T3.TorusGeometry(r,t,6,44),h,new T3.Matrix4().makeRotationFromEuler(new T3.Euler(a,b,0))];
 const fonla=o=>({...o,mal:({isk,...q})=>o.mal(q)});
-/* ek.sil [a,b,c,d]: cisim a–b arasında silinir, c–d arasında geri gelir */
-const silinir=(k,ek)=>{ const s=ek.sil; if(!s) return k; const u={value:1}, S=(a,b,x)=>{ x=Math.max(0,Math.min(1,(x-a)/(b-a))); return x*x*(3-2*x); }; for(const m of k.K.children){ const M=m.material; M.uniforms.uSil=u; M.fragmentShader=M.fragmentShader.replace('void main(){','uniform float uSil; void main(){').replace(/\}\s*$/,'gl_FragColor.a*=uSil; }'); M.blending=T3.NormalBlending; M.needsUpdate=true; } return {K:k.K,tasi:(n,T,F,p)=>{ k.tasi(n,T,F,p); u.value=1-S(s[0],s[1],T)*(1-S(s[2],s[3],T)); k.K.visible=u.value>.01; }}; };
+/* ek.sil [a,b,c,d]: cisim a–b arasında silinir, c–d arasında geri gelir; kullanıcı bakışı çevirdiyse (ca, radyan) kamera içine girmeden, .1 sn önce silinir */
+const silinir=(k,ek)=>{ const s=ek.sil; if(!s) return k; const u={value:1}, S=(a,b,x)=>{ x=Math.max(0,Math.min(1,(x-a)/(b-a))); return x*x*(3-2*x); }; for(const m of k.K.children){ const M=m.material; M.uniforms.uSil=u; M.fragmentShader=M.fragmentShader.replace('void main(){','uniform float uSil; void main(){').replace(/\}\s*$/,'gl_FragColor.a*=uSil; }'); M.blending=T3.NormalBlending; M.needsUpdate=true; } return {K:k.K,tasi:(n,T,F,p,ca)=>{ k.tasi(n,T,F,p); const e=.1*S(.2,.5,Math.abs(ca||0)); u.value=1-S(s[0]-e,s[1]-e,T)*(1-S(s[2],s[3],T)); k.K.visible=u.value>.01; }}; };
 /* minder: gölgeden önce çizilir, gölge üstüne düşer */
 const yaygi=K=>{ K.children.forEach(m=>{ if(m.renderOrder===12) m.visible=false; else m.renderOrder=m.renderOrder===30?11:10.5; }); return K; };
 GEZINTI.yaraCisim={

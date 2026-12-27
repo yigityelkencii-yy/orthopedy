@@ -12,7 +12,7 @@ const kur_=k=>{ const p=k.KASLAR.find(p=>p.id==='ks-biseps-femoris-uzun'&&p.s===
   const TAM=M; M=bol(M,yakin); M=bol(M,yakin);
   /* pencere: ızgaranın 2 mm içinde kalan yüz üçgenleri çıkar */ const yonu=q=>{ const v=j=>[0,1,2].map(e=>M.P[M.I[q+j]*3+e]), a=v(0); return Math.abs(bir(X(top(v(1),a,-1),top(v(2),a,-1))).reduce((s,x,e)=>s+x*N0[e],0)); }, I=[], Kp=[]; for(let q=0;q<M.I.length;q+=3){ const m=[0,1,2].map(e=>(M.P[M.I[q]*3+e]+M.P[M.I[q+1]*3+e]+M.P[M.I[q+2]*3+e])/3), t=(m[1]-Y0)/(Y1-Y0), d=top(m,EKS(t),-1), s=d[0]*YAN[0]+d[2]*YAN[2]; if(t>.02&&t<.98&&d[0]*N0[0]+d[2]*N0[2]>0&&Math.abs(s)<EN(t)-1.2&&yonu(q)>.62) { Kp.push(M.I[q],M.I[q+1],M.I[q+2]); continue; } I.push(M.I[q],M.I[q+1],M.I[q+2]); }
   k.KASLAR.push(modelYaz(M.P,I,M.kas,M.ten,{id:'yara-bfu',s:'R'}),modelYaz(M.P,Kp,M.kas,M.ten,{id:'yara-bfk',s:'R'})); return TAM; };
-const SOL=[.58,.23,.19], APO=[.93,.86,.76];
+const SOL=[.58,.23,.19], APO=[.89,.92,.92];
 export const sahne=k=>{ const geri=tekYuz(k,'femR'), M=kur_(k), bos={nt:2,ns:2,U:new Float32Array(12),A:new Float32Array(12)}, g=(...a)=>()=>M?yuz(M,...a):bos;
   const S={kemik:{femR:.28,tibR:o=>/plato|fibula/.test(o.k)?.4:.15,patR:.3},
     /* derinde sağlam kas ve kasın içinden inen proksimal tendon, üstünde yırtılan lifler */
