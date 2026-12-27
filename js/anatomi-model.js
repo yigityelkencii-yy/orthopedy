@@ -36,7 +36,7 @@ const boruSira=(l,n)=>new THREE.BufferAttribute(n>65535?new Uint32Array(l):new U
 /* sik (dizi ya da öznitelik) ve seyrek listeyi ağa koy */
 let boruSikMi=false;
 function boruKoy(g,sik,seyrek){ const n=g.attributes.position.count; g.userData={sik:sik.isBufferAttribute?sik:boruSira(sik,n),seyrek:boruSira(seyrek,n)}; g.setIndex(boruSikMi?g.userData.sik:g.userData.seyrek); }
-function boruSik(){ const s=AKIM.acik||!!HRK.acik; if(s===boruSikMi) return; boruSikMi=s; SOFT.forEach(m=>{ const g=m.geometry; if(g.userData.sik) g.setIndex(s?g.userData.sik:g.userData.seyrek); }); }
+function boruSik(){ const s=typeof AKIM!=='undefined'&&AKIM.acik||typeof HRK!=='undefined'&&!!HRK.acik; if(s===boruSikMi) return; boruSikMi=s; SOFT.forEach(m=>{ const g=m.geometry; if(g.userData.sik) g.setIndex(s?g.userData.sik:g.userData.seyrek); }); }
 /* pc: tek kayıtta birden çok çizgi (kökler); tek ağda birleşir */
 function modelSinir(p){
   if(p.pc){ const l=p.pc.map(x=>modelBoru(Object.assign({},p,{p:x}))), n=l.reduce((s,a)=>s+a.g.attributes.position.count,0), g=new THREE.BufferGeometry(), I=[], S=[]; let o=0;

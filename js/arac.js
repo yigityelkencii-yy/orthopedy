@@ -4,6 +4,8 @@
 'use strict';
 /* ---------- görünüm çubuğu ---------- */
 function note(t){ const n=$('fxnote'); n.textContent=t; n.hidden=!t; }
+/* yeniden deneme düğmesi olan not */
+function noteDene(t,f){ note(t); $('fxnote').append(dg('Yeniden dene',f)); }
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{ if(D.sayfa==='ev'||!TK.acik&&(!D.bolge||D.bolge==='genel')) setView(b.dataset.view); else if(TK.acik&&D.sayfa==='kayit') tkOdak(TK.acik,SELX.side,new THREE.Vector3(...VIEWS[b.dataset.view])); else { const d=camera.position.distanceTo(controls.target); flyTo(controls.target.clone(),controls.target.clone().addScaledVector(new THREE.Vector3(...VIEWS[b.dataset.view]),d)); } });
 /* kol ve bacakta “Sağ/Sol” hem taraf hem bakış yönü anlamına gelirdi: seçili tarafa göre dış yan (lateral) ve iç yan (medial) yazılır */
 function bakisKur(){

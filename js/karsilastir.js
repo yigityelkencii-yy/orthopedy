@@ -59,7 +59,7 @@ function ciz_k(){
   const bk=el('div','krs-bk'), bs=el('div','sec'); bk.append(el('span','','Ortak bakış'),bs); bs.setAttribute('role','group'); bs.setAttribute('aria-label','Ortak bakış hangi tipe göre'); E.bakis=[0,1].map(i=>{ const b=el('button'); b.type='button'; b.onclick=()=>{ P.bakis=i; yazilar(); uc(); }; bs.append(b); return b; }); E.bk=bk;
   const r=el('div','satir'), k=tipBag({kayit:o,kod:P.a.kod}), don=bag(kayitAdr(),'dg','Kayıt sayfasına dön'); k.className='dg'; k.title='Bu karşılaştırmanın adresini kopyalar'; E.donus.push(don); r.append(dg('Yerlerini değiştir',()=>{ [P.a,P.b]=[P.b,P.a]; P.bakis=1-P.bakis; sonGorus=gorus().ad; guncelle(); }),k,don);
   govde.append(bas,t,bk,r,el('p','acik','Ölçütler bu kaydın tablosundan birebir alınmıştır.'+(webgl?' 3B gösterim şematiktir, ölçüm değildir; dayanağı kayıt sayfasındadır.':' Bu tarayıcı 3B sahneyi açamıyor; tipler yalnız ölçütleriyle karşılaştırılıyor.')));
-  if(webgl){ const e=E.ekran=el('div','krs'); e.hidden=!acik; E.not=el('p','krs-not','Şematik gösterim'); E.not.setAttribute('role','status'); e.append(E.not); E.yari=[0,1].map(()=>{ const y=el('div','krs-y'), a=el('p','krs-ad'), s=el('div','krs-sy'); y.append(a,s); e.append(y); return {a,s}; }); $('arac').before(e); }
+  if(webgl){ const e=E.ekran=el('div','krs'); e.hidden=!acik; E.not=el('p','krs-not','Şematik gösterim'); E.not.setAttribute('role','status'); e.append(E.not); E.yari=[0,1].map(()=>{ const y=el('div','krs-y'), a=el('p','krs-ad'), s=el('div','krs-sy'); y.append(a,s); e.append(y); return {a,s}; }); sahneEl.append(e); }
   yazilar(); if(acik) yerles();
 }
 /* seçilen tiplere bağlı bütün yazılar ve adres */
@@ -145,7 +145,7 @@ function ac(){
   acik=true; COCUK.zorla=COCUK.tipYas(P.a.T); window.ikiliCizim=cizim; E.ekran.hidden=false; canvas.style.cursor=''; setHover(null,null); $('tip').hidden=true; yerles(); sahneKur(); kur();
 }
 function kapat(t){
-  if(t==='karsilastir'&&acik) { const p=coz(decodeURIComponent(location.hash).split('/').slice(2)); if(!p.hata) return; }
+  if(t==='karsilastir'&&acik) { const p=coz((adresOku()||[]).slice(1)); if(!p.hata) return; }
   if(E&&E.ekran) E.ekran.remove(); E=null; P=null; if(!acik) return; acik=false; COCUK.zorla=0; sira++; window.ikiliCizim=null; Y.forEach(sok); Y=[null,null]; if(golge2){ golge2.dispose(); golge2=null; } imza=''; camTween=null; ciz(true);
 }
 function dinleyiciler(){

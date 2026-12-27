@@ -3,8 +3,8 @@
 /* ---------- başlat: arayüz hemen, iskelet arkadan ---------- */
 store.all().then(a=>{ depoHazir=true; ITEMS=a.filter(o=>o&&RINFO[o.region]); if(ITEMS.length||!store.persistent()) ciz_(); });
 note(''); uygula();
-/* sayfa doğrudan açıldıysa ilk yönlendirme, sonra gelen dosyalar okunmadan yapılır. Hepsi gelince adres yeniden çözülür (#/calis, #/manset gibi sayfaları onlar tanıtır; tanınmayan adresin uyarısı da burada çıkar), "Kasılınca" ve "çalış" bölümleri çizilir */
-if(ekHazir) addEventListener('DOMContentLoaded',()=>{ if(adresYok||D.sayfa==='cocuk') uygula(); else if(D.sayfa==='yapi'||D.sayfa==='bolge') ciz_(); });
+/* sayfa doğrudan açıldıysa 3B sahne o sayfa çizilene dek kurulmaya başlamaz: ana sayfanın açılışı araya girmesin */
+const ilkSayfa=(ekBekle(adresT())||Promise.resolve()).catch(()=>{});
 const yukleJS=u=>new Promise((ok,hata)=>{ const s=document.createElement('script'); s.src=u; s.onload=ok; s.onerror=()=>hata(new Error(u+' okunamadı')); document.head.append(s); });
 /* kurulum adımları arasında tarayıcıya sıra verilir: yüklenirken arama ve sayfalar takılmaz */
 const nefes=()=>new Promise(r=>setTimeout(r,0));
@@ -17,7 +17,7 @@ async function yumusakKur(l){
   const ara=()=>new Promise(r=>setTimeout(r,hazirMi?60:0)); while(hazirMi&&!document.body.classList.contains('hazir')) await ara();
   await ekIste().catch(()=>{}); await kaslarAl().catch(e=>console.error(e)); await kurAdim(l,ara); yumusakSuren=false; if(hazirMi) return applyLayers();
   hazirMi=true; sahneEsle(bekTik); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); tipAc(); adresNot(); }
-(webgl?iskeletAl():Promise.reject(new Error('tarayıcı WebGL desteklemiyor'))).then(async({D:isk,ao})=>{ ACILIS.getir();
+(webgl?iskeletAl():Promise.reject(new Error('tarayıcı WebGL desteklemiyor'))).then(async({D:isk,ao})=>{ ACILIS.getir(); await ilkSayfa;
   decode(isk,ao); await nefes(); await kurAdim([['Omurga',splitSpine]]);
   const yumusak=buildKnee().map(f=>['Yumuşak doku',f]); yumusakSuren=D.sayfa==='ev'; if(!yumusakSuren){ await kaslarAl().catch(e=>console.error(e)); await kurAdim(yumusak); }
   await kurAdim([['Kıkırdak',kikirdakKur],['Dişler',disleriKur],['Kondiller',kondilleriKur],['Bone',buildCap]]);

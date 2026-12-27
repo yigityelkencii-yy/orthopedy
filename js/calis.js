@@ -9,7 +9,7 @@
   /* k: soru kimliği → [kutu 0–5, yeniden sorulacağı gün, doğru, yanlış, kutunun değiştiği gün] */
   const kayitMi=v=>Array.isArray(v)&&v.length===5&&v.every(Number.isFinite), sec_=(l,hep)=>{ const v=Array.isArray(l)?hep.map(x=>x[0]).filter(x=>l.includes(x)):[]; return v.length?v:hep.map(x=>x[0]); };
   const depo=(()=>{ let o={}; try{ o=JSON.parse(localStorage.getItem(DEPO))||{}; }catch(e){} return {b:Array.isArray(o.b)?o.b.filter(x=>BOLGE[x]):[],konu:sec_(o.konu,KONU),bic:sec_(o.bic,BICIM),n:[10,20,0].includes(o.n)?o.n:10,k:o.k&&typeof o.k==='object'?Object.fromEntries(Object.entries(o.k).filter(x=>kayitMi(x[1]))):{}}; })();
-  const yaz=()=>{ try{ localStorage.setItem(DEPO,JSON.stringify(depo)); }catch(e){} };
+  const yaz=()=>{ try{ localStorage.setItem(DEPO,JSON.stringify(depo)); return true; }catch(e){ return false; } };
   const durum=id=>depo.k[id]||[0,0,0,0,0], goruldu=id=>!!depo.k[id], ogrenildi=id=>durum(id)[0]>=OGRENDI, vakti=id=>goruldu(id)&&durum(id)[1]<=gun();
   function isle(id,dogru){ const q=durum(id).slice(), g=gun(); if(dogru){ q[2]++; if(q[4]!==g){ q[0]=Math.min(5,q[0]+1); q[4]=g; } q[1]=Math.max(q[1],g+ARA[q[0]]); } else { q[3]++; q[0]=0; q[1]=q[4]=g; } depo.k[id]=q; yaz(); }
   const donus=o=>{ const n=durum(o.id)[1]-gun(); return n<=0?(S&&S.donen.some(x=>x.o===o)?'Birkaç soru sonra yeniden sorulacak.':'Bugün yeniden sorulacak.'):n===1?'Yarın yeniden sorulacak.':n+' gün sonra yeniden sorulacak.'; };
@@ -206,6 +206,6 @@
 
   /* ---------- yedek: notlarla birlikte çalışma ilerlemesi ---------- */
   const yd=document.querySelector('[data-is=yedek]'), yd0=yd.onclick; yd.onclick=e=>{ yd0.call(yd,e); const n=Object.keys(depo.k).length; if(!n) return; try{ const j=JSON.parse($('bakText').value); j.calis=depo.k; $('bakText').value=JSON.stringify(j); msg(ITEMS.length+' not ve '+n+' çalışılmış soru hazır.'); }catch(h){} };
-  const it0=importText; importText=async function(x){ let n=0; try{ const j=JSON.parse(x); if(j&&j.calis&&typeof j.calis==='object') Object.entries(j.calis).forEach(([id,v])=>{ if(kayitMi(v)&&(!depo.k[id]||depo.k[id][4]<v[4])){ depo.k[id]=v.map(Number); n++; } }); }catch(e){} if(n) yaz(); await it0(x); if(n) msg($('bakMsg').textContent+' '+n+' sorunun çalışma ilerlemesi eklendi.'); };
+  const it0=importText; importText=async function(x){ let n=0; try{ const j=JSON.parse(x); if(j&&j.calis&&typeof j.calis==='object') Object.entries(j.calis).forEach(([id,v])=>{ if(kayitMi(v)&&(!depo.k[id]||depo.k[id][4]<v[4])){ depo.k[id]=v.map(Number); n++; } }); }catch(e){} const kalici=n&&yaz(), ok=await it0(x); if(n) msg($('bakMsg').textContent+' '+n+' sorunun çalışma ilerlemesi '+(kalici?'eklendi.':'yalnız bu sayfa açıkken duracak.')); return ok; };
   window.CALIS={depo,isle,durum,kalemler,basla:(ids,bic)=>{ const l=kalemler().filter(o=>ids.includes(o.id)); if(!basla(l,0,bic||BICIM.map(x=>x[0]))) return false; git('#/calis/soru'); return true; },get S(){ return S; },dokun,yanitla,ileri};
 })();

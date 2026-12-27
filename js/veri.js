@@ -63,15 +63,17 @@ const store = (()=>{
       rq.onsuccess=()=>{db=rq.result;res()}; rq.onerror=()=>res(); rq.onblocked=()=>res();
     }catch(e){res()}
   });
+  /* {ok, sonuc}: ok yalnız işlem bitince true olur (kota aşılırsa istek değil, işlem düşer) */
   const tx=(mode,fn)=>new Promise(res=>{
-    if(!db) return res(null);
-    try{const t=db.transaction('s',mode), r=fn(t.objectStore('s')); t.oncomplete=()=>res(r&&r.result); t.onerror=()=>res(null); t.onabort=()=>res(null);}catch(e){res(null)}
+    if(!db) return res({ok:false});
+    try{const t=db.transaction('s',mode), r=fn(t.objectStore('s')); t.oncomplete=()=>res({ok:true,sonuc:r&&r.result}); t.onerror=t.onabort=()=>res({ok:false});}catch(e){res({ok:false})}
   });
+  /* yazmanın sonucu: 'kalici' tarayıcıya yazıldı; 'bellek' tarayıcı saklamaya izin vermiyor, yalnız sayfa açıkken durur; 'hata' depo var ama yazılamadı (ör. dolu), depodaki eski hâl olduğu gibi durur */
+  const yazildi=async is=>{await open; return db?(await tx('readwrite',is)).ok?'kalici':'hata':'bellek'};
   return {
-    async all(){await open; if(!db) return [...mem.values()]; return (await tx('readonly',s=>s.getAll()))||[]},
-    /* true: tarayıcıya yazıldı. Depo doluysa ya da kapalıysa false; not o zaman yalnız sayfa açıkken durur */
-    async put(o){await open; mem.set(o.id,o); return (await tx('readwrite',s=>s.put(o)))!=null},
-    async del(id){await open; mem.delete(id); await tx('readwrite',s=>s.delete(id))},
+    async all(){await open; return db?(await tx('readonly',s=>s.getAll())).sonuc||[]:[...mem.values()]},
+    async put(o){const r=await yazildi(s=>s.put(o)); if(r==='bellek') mem.set(o.id,o); return r},
+    async del(id){mem.delete(id); return yazildi(s=>s.delete(id))},
     persistent(){return !!db}
   };
 })();
