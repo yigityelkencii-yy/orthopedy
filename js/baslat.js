@@ -17,11 +17,11 @@ async function yumusakKur(l){
   const ara=()=>new Promise(r=>setTimeout(r,hazirMi?60:0)); while(hazirMi&&!document.body.classList.contains('hazir')) await ara();
   await ekIste().catch(()=>{}); await kaslarAl().catch(e=>console.error(e)); await kurAdim(l,ara); yumusakSuren=false; if(hazirMi) return applyLayers();
   hazirMi=true; sahneEsle(bekTik); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); tipAc(); adresNot(); }
-(webgl?iskeletAl():Promise.reject(new Error('tarayıcı WebGL desteklemiyor'))).then(async({D:isk,ao})=>{
+(webgl?iskeletAl():Promise.reject(new Error('tarayıcı WebGL desteklemiyor'))).then(async({D:isk,ao})=>{ ACILIS.getir();
   decode(isk,ao); await nefes(); await kurAdim([['Omurga',splitSpine]]);
   const yumusak=buildKnee().map(f=>['Yumuşak doku',f]); yumusakSuren=D.sayfa==='ev'; if(!yumusakSuren){ await kaslarAl().catch(e=>console.error(e)); await kurAdim(yumusak); }
   await kurAdim([['Kıkırdak',kikirdakKur],['Dişler',disleriKur],['Kondiller',kondilleriKur],['Bone',buildCap]]);
   hazirMi=!yumusakSuren||D.sayfa==='ev'; resize(true); const t=new THREE.Vector3(); controls.target.copy(t); camera.position.set(-.35,.12,1).normalize().multiplyScalar(uzaklik(dar()?.62:1.02,1.8)*1.34); $('yukle').remove();
-  sahneEsle(); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); tipAc(); adresNot(); if(D.sayfa==='ev'&&!reduce) kurulus(); else document.body.classList.add('hazir'); requestAnimationFrame(loop); if(yumusakSuren) yumusakKur(yumusak);
+  sahneEsle(); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); tipAc(); adresNot(); if(D.sayfa==='ev'&&!reduce){ if(!ACILIS.atlasHazir(kurulus)) kurulus(); } else document.body.classList.add('hazir'); requestAnimationFrame(loop); if(yumusakSuren) yumusakKur(yumusak);
 }).catch(e=>{ $('yukle').classList.add('hata'); $('yukle').lastElementChild.textContent='3B model yüklenemedi ('+e.message+'). Sınıflamalara arama ve dizinden ulaşabilirsiniz.'; if(Object.hasOwn(EK.sayfa,D.sayfa)) ciz_(); ekIste().catch(()=>{}); });
 window.ATLAS_CHECK=validate;

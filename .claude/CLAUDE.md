@@ -70,6 +70,7 @@ Derlemesiz HTML, CSS ve JS; three.js r128 depoda (`lib/`). `main`e gönderilen h
 | Kafatası ve bone; bonedeki alet deseni; Lauge–Hansen modeli | `js/kafa.js`; `js/bone-desen.js` (renkler `BD_RENK`, çizimler `BD_ALET`, yerleşim `BD_YER`); `js/lauge-hansen.js` |
 | Sınav; karşılaştırma; resim indirme | `js/sinav.js` ve `js/sinav-havuz.js`; `js/karsilastir.js`; `js/gorsel.js` |
 | Gerçek grafi örnekleri (künye ve lisans zorunlu, tipi kullanıcı onaylar) | `js/grafi.js`, resimler `grafi/` |
+| İskelet gezintisi (`#/gezinti`) ve ilk ziyaretteki açılış animasyonu (`#/acilis` yeniden oynatır); üretici | `js/gezinti.js` (sayfa kaydı), `js/acilis.js` (karar, yükleyici), `gezinti/` (sahne, duruş, yürüyüş, arayüz, hafif iskelet, resimler; elle düzenlenmez olanlar `iskelet.json`, `fon/`); `araclar/gezinti/uret.mjs`; deneme `.claude/denemeler/gezinti.mjs`; ayrıntı `.claude/teknik.md` |
 | Görünüm ve ekran boyutları | `css/atlas.css` |
 
 3B, canlandırma, ekran düzeni ya da deneme işine başlamadan `.claude/teknik.md` dosyasını oku.

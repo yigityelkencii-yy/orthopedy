@@ -24,6 +24,13 @@
 - Yeni alet: `ALET` tablosuna `{vur,son,sars,sarsSure,kur,ciz,gizle}`; isteğe bağlı `patlat`, `ses`, `hazirla`, `tur`, `sav`, `kirinti`. Adı `ALET_AD`a, düğmesi `index.html` içindeki `#kir` grubuna. `gizle` her şeyi (ışık, ses, kemik parıltısı) eski hâline döndürmeli.
 - Parlama tek seferlik olmalı (ışığa duyarlılık); `reduce` açıkken hiç oynamaz.
 
+## İskelet gezintisi ve açılış
+- Sahne kendi tuvalinde çizer; atlasın kemik ağlarına, köşe sırasına ve sahnesine dokunmaz. İskelet atlastan inceltilmiş ayrı bir ağdır (89 bin üçgen), kemik biçimi değişirse `uret.mjs iskelet` yeniden çalıştırılır.
+- Açılış yalnız ana adreste ve cihazda ilk kez oynar (`localStorage` `acilis-animasyonu`: 1 bir kez yetişmedi, 2 görüldü ya da atlandı). Doğrudan bağlantı, hareketi azaltan ayar, veri tasarrufu, 4g'den yavaş bağlantı, 4 çekirdekten ya da 4 GB'tan küçük cihazda oynamaz. Dosyaları atlasın iskeleti indikten sonra ister; atlas hazır olduktan 1,5 sn sonra yetişmezse ya da cihaz çizmeye yetişmezse perde kalkar.
+- Son karede sahnedeki iskelet `DUR.atlas` duruşundadır (bütün dönüşümler birim) ve kamera atlasın kamerasıdır: iki iskelet üst üste gelir. Ana sayfanın başlangıç kamerası değişirse kendiliğinden uyar.
+- `gezinti/` yolları kodda bilerek parçalı yazılır: `sw.js` bu 1,2 MB'ı herkes için önceden indirmesin. Bu yüzden sayfa internetsiz açılmaz.
+- Şehir şeridi (`fon/sehir.webp`) 205°–341° yönlerini tutar, yapıların yeri gerçek koordinatlardan (`araclar/gezinti/istanbul.js`); yükseklikler büyütülmüştür.
+
 ## Ekran düzeni
 - Telefon: `(max-width:559px),(max-width:859px) and (min-height:521px)`; `dar()` ile aynı kalmalı.
 - Yatay telefon: `(min-width:560px) and (max-width:959px) and (max-height:520px)`.

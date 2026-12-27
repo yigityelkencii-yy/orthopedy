@@ -3,7 +3,7 @@
    once: js/arayuz.js'ten önce de çalışabilenler, son: ondan sonra gelmesi gerekenler. */
 'use strict';
 const EKLER={once:['js/tip-tanim.js','js/tip-ayak.js','js/tip-el.js','js/tip-kol.js','js/tip-pediatri.js','js/tip-pelvis.js','js/tip-uyluk.js','js/tip-omuz.js','js/tip-omurga.js','js/tip-protez.js','js/sinav-havuz.js','js/sinav.js','js/karsilastir.js','js/gorsel.js','js/grafi.js'],
-  son:['js/manset.js','js/cocuk-tip.js','veri/eklem-eksen.js','js/hareket.js','js/hareket-tanim.js','js/hareket-arayuz.js','js/calis-nokta.js','js/calis-havuz.js','js/calis.js','js/kaynaklar.js','veri/akim-yol.js','js/akim.js']};
+  son:['js/manset.js','js/cocuk-tip.js','veri/eklem-eksen.js','js/hareket.js','js/hareket-tanim.js','js/hareket-arayuz.js','js/calis-nokta.js','js/calis-havuz.js','js/calis.js','js/kaynaklar.js','js/gezinti.js','veri/akim-yol.js','js/akim.js']};
 const evMi=()=>/^#?\/?$/.test(location.hash), ekYaz=l=>document.write(l.map(u=>`<script src="${u}"><\/script>`).join(''));
 let ekHazir=!evMi(), ekIs=null; if(ekHazir) ekYaz(EKLER.once);
 /* ana sayfada: hepsini yükle (bir kez). index.html'deki dosyalar bitmeden başlamaz: bazıları onların üstüne kurulur */

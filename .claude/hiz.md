@@ -51,3 +51,12 @@ Yapı yetmez olursa: ilk açılış 3 MB'ı ya da bütün katmanlar 3000 çizimi
 26 Aralık, `claude/dugmeler-alt`: eski ve yeni sürüm ikişer kez ölçüldü; ilk görüntüdeki 90–200 ms fark, art arda sekiz açılışta yinelenmedi (ortanca 607 / 600 ms). Akım karesi 41 ve 30 ms, eskisi 37 ms: ölçüm oynaklığı.
 
 27 Aralık, `claude/kaynaklar`: üç düzey de sınırların içinde. Yavaş telefonda açılışta en uzun duraklama 449 ms, aynı gün aynı bilgisayarda eski sürüm 394 ms (sınır 450–530): ölçüm oynaklığı; atıf süzgecinin kendisi bu bilgisayarda 3,5 ms. İnen veri 2521 KB (eski 2518). Kısma yok.
+
+27 Aralık, `claude/gezinti` (gezinti sayfası ve açılış): üç düzey de sınırların içinde. Tekrar gelen ziyaretçide açılışta inen 2525 KB (eski 2521), bellek ve çizim aynı; yavaş telefonda ilk görüntü ikişer ölçümde 3384 ve 3463 ms (eski sürüm 3292 ve 3736): ölçüm oynaklığı. Sınırlar animasyonu görmüş ziyaretçi içindir (`olcut.mjs` bayrağı kendisi koyar).
+İlk ziyaret bir kez fazladan indirir: telefonda ~650 KB (toplam 3176), bilgisayarda ~1180 KB (toplam 3701). `olcut.mjs --ilk`, ms:
+| Düzey | Bekleme resmi | Atlas hazır | Film başlar | Film biter |
+|---|---|---|---|---|
+| Yavaş telefon | 250 | 3347 | 4639 | 11003 |
+| Orta telefon | 185 | 2133 | 3001 | 9302 |
+| Bilgisayar | 150 | 1621 | 2556 | 8913 |
+"Atla" atlası hazır olduğu anda açar. Ekran kartının süresi burada ölçülmez.
