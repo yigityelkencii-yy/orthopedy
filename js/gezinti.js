@@ -6,7 +6,7 @@
 const SAHNE=[['','Gezinti'],['kos','Koşu'],['yuru','Yürüyüş'],['bisiklet','Bisiklet'],['snowboard','Snowboard'],['kaykay','Kaykay'],['basket','Basketbol']];
 /* yaralanmalar: dosya adı, kısa ad, yer (fonu sahne dosyasıyla aynı anda insin diye burada da yazılır; sahnedeki tan.yer ile aynı olmalı), spor. Yeni sahne buraya bir satırla eklenir */
 const YARA=[['boksor','Boksör kırığı','bokssalonu','Boks'],['boksoreklem','Boksör eklemi','bokssalonu','Boks'],['mallet','Mallet finger','basketsalonu','Basketbol'],['jersey','Jersey finger','ragbi','Ragbi'],
-  ['pulley','A2 makara','dovussalonu','Tırmanış'],['stener','Kayakçı başparmağı','uludag','Kayak'],['radius','Distal radius','kordon','Kaykay'],['dirsek','Dirsek çıkığı','dovussalonu','Güreş'],
+  ['pulley','A2 makarası','dovussalonu','Tırmanış'],['stener','Kayakçı başparmağı','uludag','Kayak'],['radius','Distal radius','kordon','Kaykay'],['dirsek','Dirsek çıkığı','dovussalonu','Güreş'],
   ['spiral','Humerus spiral','kordon','Bilek güreşi'],['omuz','Anterior omuz çıkığı','hentbolsalonu','Hentbol'],['ak','Akromiyoklaviküler çıkık','dovussalonu','Judo'],['klavikula','Klavikula orta 1/3','kapadokya','Bisiklet'],
   ['manset','Rotator manşet','basketsalonu','Basketbol'],['pektoral','Pektoralis majör tendonu','agirlik','Halter, bench press'],['hamstring','Biseps femoris uzun başı','pist','Sprint'],['ocb','Ön çapraz bağ','voleybolsalonu','Voleybol'],
   ['asil','Aşil tendonu','halisaha','Futbol'],['atfl','Ön talofibular bağ','sahne','Dans'],['atflcfl','Ön talofibular ve kalkaneofibular bağ','basketsalonu','Basketbol'],['talus','Talus lateral çıkıntı','uludag','Snowboard']];
