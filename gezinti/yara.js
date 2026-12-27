@@ -66,9 +66,9 @@ GEZINTI.yaraSahne=async({kap,tuval,kur,D,iskelet,sakin})=>{ const N=D.tan, P=D.p
   const nes={}; for(const [ad,tur,ek] of N.cisim||[]) nes[ad]=GEZINTI.yaraCisim[tur]({mal:m.mal,kemU:m.kemU,at:m.at,ust:m.ust},ek||{});
   const kamF=alanlar(N.kam.map(([t,k])=>[t,(({od,...z})=>z)(k)])), odK=N.kam.map(([t,k])=>[t,k.od]).filter(k=>k[1]), gorF=N.gor?alanlar(N.gor):null, ghz=N.hiz?egri(N.hiz):()=>1;
   let W=null, WB=null; const bol=(ad,w=W)=>{ const i=ad.indexOf('#'); if(i<0) return w[ad]||w.kok; const b=ad.slice(0,i); return w[ad]||w[b]; };
-  const p_=new V(), odN=(o,q)=>{ if(o.length===3) return q.set(o[0]/1000,o[1]/1000,o[2]/1000).applyQuaternion(F); const w=o[2]==='b'?WB:W; const u=H.uyg(bol(o[0],w),o[1]); return o[2]==='b'?m.dunya(u,q,qB,oB,0):m.dunya(u,q,F,m.off,0); };
+  const p_=new V(), odN=(o,q)=>{ if(typeof o[0]==='number') return q.set(o[0]/1000,o[1]/1000,o[2]/1000).applyQuaternion(F); const w=o[2]==='b'?WB:W; const u=H.uyg(bol(o[0],w),o[1]); return o[2]==='b'?m.dunya(u,q,qB,oB,0):m.dunya(u,q,F,m.off,0); };
   const yara={T:0,N,s,
-    ayar(T){ yara.T=T; const p=tablo(P.a,T), ek={kay:{},kir:{},omuz:{}}, par=[]; for(const h of N.oynat||[]){ const x=(T-h.t0)/(h.dt||.25), k=h.egri?SM(0,1,x):cat(x); if(k){ const M=don(h,k); if(h.p){ par.push([h.b+'#'+h.p,h.b,M]); if(h.zincir) ek.kir[h.b]=M; } else { const y=h.omuz?ek.omuz:ek.kay, a=h.omuz||h.b; y[a]=y[a]?H.carp(y[a],M):M; } } }
+    ayar(T){ yara.T=T; const p=tablo(P.a,T), ek={kay:{},kir:{},omuz:{}}, par=[]; for(const h of N.oynat||[]){ const x=(T-h.t0)/(h.dt||.25), k=h.egri?SM(0,1,x):cat(x); if(k){ const M=don(h,k); if(h.p){ par.push([h.b+'#'+h.p,h.b,M]); if(h.zincir) ek.kir[h.b]=ek.kir[h.b]?H.carp(ek.kir[h.b],M):M; } else { const y=h.omuz?ek.omuz:ek.kay, a=h.omuz||h.b; y[a]=y[a]?H.carp(y[a],M):M; } } }
       W=H.hesapla(p,ek); for(const [a,b,M] of par) W[a]=H.carp(W[a]||W[b],M); m.off.set(p.xx||0,p.xy||0,p.xz||0); m.qY.copy(F); ana.ad.forEach(a=>{ const i=a.indexOf('#'); if(i>0&&!W[a]) W[a]=W[a.slice(0,i)]; }); ana.yaz(W,F,m.off,0);
       if(iki){ const q=tablo(P.b,T); WB=H.hesapla(q); qB.setFromAxisAngle(new V(0,1,0),((N.ya||0)+(q.ya||0))*RAD); oB.set(q.xx||0,q.xy||0,q.xz||0); iki.yaz(WB,qB,oB,0); m.dunya(H.uyg(WB.kok,H.ORTA),iki.kok,qB,oB,0); }
       m.dunya(H.uyg(W.kok,H.ORTA),m.kemU.uKok.value,F,m.off,0);
