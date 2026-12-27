@@ -1,22 +1,31 @@
 /* ---------- 7: snowboard, talus lateral çıkıntı kırığı. Aksiyel yük, dorsifleksiyon, eversiyon (kadavra deneyi) ---------- */
-import {RAD,T3,egri,kf,kur,nesne,parca,uc} from './ortak.mjs';
+import {RAD,SM,T3,egri,kf,kur,nesne,uc} from './ortak.mjs';
 /* talus lateral çıkıntısı, atlastaki Hawkins tip I hattı (js/tip-ayak.js, kLP) */
 export const kirik={kemik:'talus',taraf:'L',kod:`K.kes('ana',...D3([-87.5,42,62],[-88,42,46],[-95.5,57,54],[-96,42,54]),'lc','ana',{dalga:.6,ince:1.2,kor:.9});`};
+/* kar yüzeyi (mm): atlama rampası ve burnun saplandığı iniş seti. Tahta iki ucundan (±TB) buna basar */
+const TB=500, RX=[-3400,-1650], SX=[-260,660], rampa=x=>x<RX[0]||x>RX[1]?0:290*((x-RX[0])/(RX[1]-RX[0]))**1.6, set_=x=>x>1100?185*SM(2000,1100,x):185*SM(SX[0],SX[1],x), yer=x=>rampa(x)+set_(x);
+const KAR=[[...Array.from({length:15},(_,i)=>{ const x=RX[0]+(RX[1]-RX[0])*i/14; return [Math.round(x),Math.round(rampa(x))]; }),[RX[1]+25,Math.round(rampa(RX[1])*.55)],[RX[1]+45,0]],Array.from({length:27},(_,i)=>{ const x=SX[0]+(2000-SX[0])*i/26; return [Math.round(x),Math.round(set_(x))]; })];
 export const sahne=k=>({kemik:{talL:.9,kalkL:.7,tibL:o=>/malleol|distal|fibula/.test(o.k)?.6:.4,a51L:.7,a41L:.6,a31L:.5},kirik:{talus:{oran:.8,kesit:.4}},
-    tan:{ad:'Talus lateral çıkıntı kırığı',spor:'Snowboard',yer:'uludag',yerAd:'Uludağ',saat:'sabah',ya:0,an:2.30,son:4.4,
-      hiz:[[0,1],[1.75,1],[2.12,.28],[2.24,.07],[2.62,.07],[2.95,.30],[3.6,.8],[4.4,1]],
-      kam:[[0,{od:['kok',[0,760,60]],h:3.0,w:2.7,az:22,el:3}],[1.55,{h:2.9,w:2.6,az:30,el:3}],[2.16,{od:['talL',[88,50,60]],h:.30,w:.26,az:44,el:20}],[2.27,{od:['talL',[90,46,57]],h:.115,w:.11,az:50,el:27}],[2.75,{h:.105,w:.10,az:56,el:26}],[3.05,{od:['talL',[90,46,57]],h:.13,w:.12,az:48,el:22}],[3.75,{od:['kok',[0,700,60]],h:2.6,w:2.3,az:30,el:3}],[4.4,{h:2.7,w:2.4,az:26,el:3}]],
-      gor:[[0,{tibL:1,'n:g':1}],[2.16,{'n:g':1}],[2.18,{'n:g':0}],[3.2,{'n:g':0}],[3.22,{'n:g':1}],[2.05,{tibL:1}],[2.2,{tibL:.13}],[3.1,{tibL:.13}],[3.35,{tibL:1}],[4.4,{tibL:1}]],
-      oynat:[{b:'talL',p:'lc',t0:2.30,dt:.10,t:[3.6,-1.9,.9],eks:[0,.3,1],aci:-9,mer:[90,44,54]}],
+    tan:{ad:'Talus lateral çıkıntı kırığı',spor:'Snowboard',yer:'uludag',yerAd:'Uludağ',saat:'sabah',ya:0,an:2.38,son:4.4,
+      hiz:[[0,1],[1.75,1],[2.12,.28],[2.22,.07],[2.66,.07],[2.95,.30],[3.6,.8],[4.4,1]],
+      kam:[[0,{od:['kok',[0,760,60]],h:3.0,w:2.7,az:22,el:3}],[1.55,{h:2.9,w:2.6,az:30,el:4}],[2.12,{od:['talL',[88,50,60]],h:.32,w:.28,az:58,el:24}],[2.23,{od:['talL',[90,47,52]],h:.115,w:.11,az:72,el:26}],[2.75,{h:.098,w:.095,az:86,el:24}],[3.0,{od:['talL',[90,60,50]],h:.5,w:.45,az:58,el:30}],[3.45,{od:['kok',[0,800,60]],h:1.9,w:1.75,az:32,el:15}],[4.4,{h:2.0,w:1.85,az:28,el:13}]],
+      gor:[[0,{tibL:1,'n:g':1}],[2.10,{'n:g':1}],[2.12,{'n:g':0}],[3.1,{'n:g':0}],[3.12,{'n:g':1}],[2.05,{tibL:1}],[2.2,{tibL:.34}],[2.95,{tibL:.34}],[3.15,{tibL:1}],[4.4,{tibL:1}]],
+      oynat:[{b:'talL',p:'lc',t0:2.36,dt:.09,t:[1.6,-.5,3.8],eks:[0,.3,1],aci:-6,mer:[90,44,54]}],
       etiket:[{ad:'Lateral çıkıntı',od:['talL#lc',[95,44,55]],yan:1},{ad:'Talus',od:['talL',[72,62,70]],yan:-1}],
-      cisim:[['b','tahta'],['g','baglama']]}});
-/* 7: snowboard. Tahta x boyunca gider; sol ayak önde. Rampadan havalanır, burnu tümseğe basar: ön ayak dorsifleksiyon + eversiyon + aksiyel yük */
-export const poz=ek=>{ const sure=4.4, UST=45, t0=1.46, t1=2.26;
-  const by=parca([.75,0],[t0,egri([[.75,0],[t0,300,900]])],[t1,uc(t0,300,t1,40)],[9,egri([[t1,40],[2.42,14],[2.9,0]])]);
-  const be=egri([[.7,0],[1.1,14],[t0,14],[1.75,7],[2.05,5],[2.22,12],[2.36,15],[2.7,7],[3.2,0]]), br=egri([[0,0],[.9,0],[1.9,0],[2.24,-5],[2.34,-9],[2.8,-3],[3.3,0]]);
-  const ust=(x,z)=>t=>{ const q=new T3.Quaternion().setFromEuler(new T3.Euler(br(t)*RAD,0,be(t)*RAD,'YXZ')); return new T3.Vector3(x,UST,z).applyQuaternion(q).add(new T3.Vector3(0,by(t),0)); };
-  const ayak=(s,x)=>({['ay'+s+'_x']:t=>ust(x,0)(t).x,['ay'+s+'_y']:t=>ust(x,0)(t).y,['ay'+s+'_z']:t=>ust(x,0)(t).z,['ay'+s+'_pv']:.42,['ay'+s+'_yw']:s==='L'?12:6,['ay'+s+'_pi']:t=>br(t),['ay'+s+'_ro']:t=>(s==='L'?1:-1)*be(t)});
-  const h=egri([[0,770],[.6,700],[1.2,640],[t0,775],[1.85,680],[2.12,760],[2.24,735],[2.36,570],[2.5,500],[2.8,530],[3.4,600],[4.4,640]]);
-  const k={...kf([[0,{kx:0,kz:-70,pt:24,bf:18,yf:-22,bl:0,po:0,yr:52,br:14}],[1.2,{kx:10,kz:-95,pt:36,bf:24,yf:-28,yr:54,br:16}],[t0,{kx:-10,kz:-60,pt:20,bf:14,yf:-20,yr:52,br:12}],[1.9,{kx:10,kz:-80,pt:26,bf:18,yf:-22,yr:50,br:14}],[2.24,{kx:40,kz:-70,pt:24,bf:16,yf:-20,yr:48,br:14}],[2.40,{kx:115,kz:-20,pt:34,bf:30,yf:-26,yr:44,br:10}],[2.7,{kx:80,kz:-60,pt:44,bf:38,yf:-20,yr:36,br:8}],[3.4,{kx:20,kz:-110,pt:46,bf:36,yf:-14,yr:26,br:8}],[4.4,{kx:0,kz:-120,pt:46,bf:38,yf:-16,yr:20,br:10}]]),ky:t=>h(t)+by(t)+UST,...ayak('L',255),...ayak('R',-255),
-    ...kf([[0,{ofL:30,oaL:62,orL:0,diL:34,ofR:20,oaR:58,orR:0,diR:40}],[1.2,{ofL:-10,oaL:40,diL:44,ofR:-14,oaR:40,diR:46}],[1.6,{ofL:40,oaL:88,diL:28,ofR:30,oaR:86,diR:30}],[2.0,{ofL:34,oaL:78,diL:34,ofR:24,oaR:80,diR:34}],[2.42,{ofL:42,oaL:58,diL:40,ofR:10,oaR:92,diR:26}],[2.8,{ofL:58,oaL:26,orL:24,diL:44,ofR:40,oaR:50,diR:40}],[3.4,{ofL:66,oaL:12,orL:30,diL:30,ofR:58,oaR:22,orR:20,diR:44}],[4.4,{ofL:66,oaL:10,orL:30,diL:28,ofR:58,oaR:20,orR:22,diR:42}]]),prL:30,prR:30,acL:.15,acR:.15};
-  return {a:kur({sure,k,ek}),n:nesne(sure,30,t=>({bx:0,by:by(t)+14,bz:0,ba:br(t),bc:be(t),gx:0,gy:by(t)+14,gz:0,ga:br(t),gc:be(t)}))}; };
+      cisim:[['b','tahta'],['g','baglama'],['k','kar',{yol:KAR,en:1050}]]}});
+/* 7: snowboard. Tahta x boyunca kayar; sol ayak önde. Rampadan havalanır, burnu kar setine saplanır: ağırlık öne biner, ön ayak dorsifleksiyon + eversiyon + aksiyel yük. Sonra karın üstüne oturur */
+export const poz=ek=>{ const sure=4.4, UST=31, ALT=6, t0=1.72, t1=2.20, HIZ=3600, DUR=.24;
+  const X=t=>{ const s=t-t1; return s<0?HIZ*(s-DUR/2):s>DUR?0:HIZ*(s-s*s/(2*DUR)-DUR/2); };
+  const bas=t=>{ const a=yer(X(t)-TB), b=yer(X(t)+TB); return {y:(a+b)/2,e:Math.asin((b-a)/(2*TB))/RAD}; }, b0=bas(t0), b1=bas(t1), hy=uc(t0,b0.y,t1,b1.y), he=egri([[t0,b0.e],[t0+.27,4.5],[t1,b1.e,60]]);
+  const br=egri([[0,0],[.9,0],[1.9,0],[2.20,-3],[2.32,-3],[2.6,-3],[3.3,-21],[4.4,-21]]), be=t=>t>t0&&t<t1?he(t):bas(t).e, by=t=>(t>t0&&t<t1?hy(t):bas(t).y)-ALT+128*Math.abs(Math.sin(br(t)*RAD));
+  const Qb=t=>new T3.Quaternion().setFromEuler(new T3.Euler(br(t)*RAD,0,be(t)*RAD,'YXZ')), ust=(x,z,t)=>new T3.Vector3(x,UST,z).applyQuaternion(Qb(t)).add(new T3.Vector3(X(t),by(t),0));
+  /* taban tahtaya yapışık: ayağın dönüşü tahtanınki + bağlama açısı */
+  const ayak=(s,x,yw)=>{ const i=s==='R'?-1:1, a=t=>new T3.Euler().setFromQuaternion(Qb(t).multiply(new T3.Quaternion().setFromAxisAngle(new T3.Vector3(0,1,0),i*yw*RAD)),'YXZ'), n='ay'+s; return {[n+'_x']:t=>ust(x,0,t).x,[n+'_y']:t=>ust(x,0,t).y,[n+'_z']:t=>ust(x,0,t).z,[n+'_pv']:.42,[n+'_yw']:t=>i*a(t).y/RAD,[n+'_pi']:t=>a(t).x/RAD,[n+'_ro']:t=>i*a(t).z/RAD,['mt'+s]:0}; };
+  const G=kf([[0,{kx:0,h:770,kz:-70,pt:24,bf:18,yf:-22,bl:0,po:0,yr:52,br:14}],[1.2,{kx:0,h:665,kz:-105,pt:36,bf:24,yf:-28,yr:54,br:16}],[1.6,{kx:-45,h:705,kz:-85}],[t0,{kx:-35,h:745,kz:-60,pt:20,bf:14,yf:-20,yr:52,br:12}],[1.95,{kx:10,h:700,kz:-80,pt:26,bf:18,yf:-22,yr:50,br:14}],[2.18,{bl:0,kx:40,h:720,kz:-140,pt:24,bf:16,yf:-20,yr:48,br:14}],[2.34,{kx:185,h:625,kz:-200,pt:34,bf:28,yf:-26,yr:44,br:10}],[2.5,{bl:0,kx:182,h:610,kz:-205,pt:42,bf:36,yf:-24,yr:40,br:8}],[2.75,{kx:35,h:500,kz:-290,pt:30,bf:38,yf:-20,yr:36,br:8}],[3.05,{kx:0,h:190,kz:-450,pt:-6,bf:40,yf:-6,yr:30,br:7}],[3.3,{h:-20,kz:-530,pt:-30,bf:46,yf:4,yr:26,br:2,bl:12}],[3.5,{h:-52,kz:-535}],[4.4,{kx:0,h:-52,kz:-535,pt:-30,bf:54,yf:12,yr:24,br:2,bl:12}]]);
+  const h=egri(G.h), kx=egri(G.kx); delete G.h;
+  const k={...G,kx:t=>kx(t)+X(t),ky:t=>h(t)+by(t)+UST,...ayak('L',255,12),...ayak('R',-255,9),
+    ...kf([[0,{ofL:30,oaL:62,orL:0,diL:34,ofR:20,oaR:58,orR:0,diR:40}],[1.2,{ofL:-10,oaL:40,diL:44,ofR:-14,oaR:40,diR:46}],[1.75,{ofL:40,oaL:88,diL:28,ofR:30,oaR:86,diR:30}],[2.05,{ofL:34,oaL:78,diL:34,ofR:24,oaR:80,diR:34}],[2.42,{ofL:42,oaL:58,diL:40,ofR:10,oaR:92,diR:26}],[2.8,{ofL:58,oaL:26,orL:24,diL:44,ofR:-20,oaR:60,diR:30}],[3.4,{ofL:66,oaL:12,orL:30,diL:30,ofR:-30,oaR:40,orR:0,diR:20}]]),
+    elL_x:egri([[2.7,300],[3.5,212],[4.4,212]]),elL_y:egri([[2.7,420],[3.5,312],[4.4,308]]),elL_z:egri([[2.7,-20],[3.5,-126],[4.4,-122]]),elL_w:egri([[2.7,0],[3.55,1]]),
+    elR_x:egri([[2.7,-420],[3.25,-315]]),elR_y:egri([[2.7,300],[3.3,102]]),elR_z:egri([[2.7,-480],[3.25,-575]]),elR_w:egri([[2.75,0],[3.45,1]]),efR:egri([[2.7,0],[3.3,-74]]),
+    prL:30,prR:30,acL:.15,acR:.15};
+  return {a:kur({sure,k,ek}),n:nesne(sure,30,t=>({bx:X(t),by:by(t),bz:0,ba:br(t),bc:be(t),gx:X(t),gy:by(t),gz:0,ga:br(t),gc:be(t),kx:0,ky:0,kz:0}))}; };
