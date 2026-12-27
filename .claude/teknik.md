@@ -39,6 +39,7 @@
 - Cihaza uyum: `GEZ.oran` (Hafif görünüm ya da 4 GB altı bellek: 1,5, değilse 2) başlangıç çözünürlüğüdür; `oranOlc` kare 24 ms'yi aşınca düşürür, işe yaramazsa geri çıkar. 120 Hz ekranda iki karede bir çizilir. Sahne açıkken atlasın döngüsü durur (`uyku`, `js/sahne.js`); çıkınca `GEZ.birak` indirmeyi keser ve belleği bırakır.
 - `iskelet.json` normal taşımaz (sıfır yazılır), `GEZINTI.normal` açılırken hesaplar.
 - Basketbolda önce topun yolu çizilir, kollar her karede topa oturtulur (`poz.mjs`); yalnız ara duruşlarda oturtulunca top elden kopuyordu. Bırakıştaki hız potaya giden yayın hızıdır. `durus.js` `ba` ve `bk`: başparmak açma ve bükme.
+- Snowboard bağlaması ayağın ekseninde kurulur: ayak aralığı 255 mm, öne arkaya kayma -58 mm, dışa açı 14° hem `poz.mjs`te hem `cisim.js`tedir, birlikte değişir. Araçlarda kırmızı kullanmayın: kırmızı çalışan kastır.
 - `kas-bacak.json`, `kas-kol.json` ve `pozlar.js` üretilmiştir: `araclar/gezinti/kas.mjs`, `poz.mjs`. Yeni yerlerin fonu `araclar/gezinti/turkiye.js`, `uret.mjs fon <ad>`.
 - `gezinti/` dosyaları atlasla aynı kapsamda yüklenir: en dışta `const` tanımlanırsa `js/` içindeki adlarla çakışabilir (`BACAK` çakışmıştı) ve `ad-cakismasi.sh` bunu görmez. Yeni adları `GEZINTI.*` altına koyun.
 - Tuvalin boyu değişince içi silinir; sahne duruyorsa ardından `dondur()` çağrılmalıdır.
