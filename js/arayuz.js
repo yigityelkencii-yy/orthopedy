@@ -97,7 +97,7 @@ function bolgeCiz(){
 }
 
 function yaklasimCiz(b){ const l=(A.yaklasim||{})[b.id]; if(!l) return; const d=el('details','yum'), s=el('summary','bl'); s.append('Cerrahi yaklaşımlar',el('i','',l.length)); d.append(s);
-  l.forEach(([ad,plan,sinir,kay])=>{ const q=el('dl','ozel'); [['İnternervöz plan',plan],['Risk altındaki sinir',sinir],['Kaynak',kay]].forEach(([a,x])=>q.append(el('dt','',a),el('dd','',x))); d.append(el('h3','',ad),q); }); govde.append(d); }
+  l.forEach(([ad,plan,sinir])=>{ const q=el('dl','ozel'); [['İnternervöz plan',plan],['Risk altındaki sinir',sinir]].forEach(([a,x])=>q.append(el('dt','',a),el('dd','',x))); d.append(el('h3','',ad),q); }); govde.append(d); }
 
 /* ---------- yapı sayfası ---------- */
 function yapiCiz(){
@@ -126,12 +126,12 @@ function anatomi(k){
   if(S.katman==='kompleks'||S.katman==='tabaka'){ box.append(el('p','',S.tabaka||S.not_||'')); if(S.tabaka&&S.not_) box.append(el('p','acik',S.not_)); const ch=A.yapilar.filter(x=>x.ust===k); if(ch.length) box.append(el('h3','','Bileşenler'),yapiListe(ch.map(x=>x.id))); return box; }
   if(!an){ box.append(el('p','',(S.not_||'')+' Ayrıntılı tutunma verisi bu yapı için henüz girilmedi.')); box.append(el('p','acik','Geometri eğitim amaçlı şematik yerleşimdir; tutunma noktaları kemik ağından yaklaşık olarak türetilmiştir.')); return box; }
   if(S.not_) box.append(el('p','',S.not_));
-  const dl=el('dl','ozel'), tr=(a,b)=>{ if(!b) return; const d=el('dd'); d.append(b); dl.append(el('dt','',a),d); };
+  const dl=el('dl','ozel'), tr=(a,b)=>{ if(!b) return; const d=el('dd'); d.append(typeof b==='string'?kaynaksiz(b):b); dl.append(el('dt','',a),d); };
   tr('Kompleks',an.kompleks&&an.kompleks+(S.ust&&SID[S.ust]?' (üst: '+SID[S.ust].name_tr+')':'')); tr('Kökler',an.kok);
   an.tutunma.forEach(([rol,kemik,yer])=>{ const f=document.createDocumentFragment(), sw=el('span','renk'); sw.style.background='#'+FOOTCOL[rol].toString(16).padStart(6,'0'); if(kemik) f.append(sw); f.append((kemik?kemik+': ':'')+yer); tr(rol==='başlangıç'?'Başlangıç':'Sonlanma',f); });
-  tr('İnnervasyon',an.innervasyon); tr('İşlev',an.islev); tr('Seyir, yön',an.seyir); if(an.dallar){ const u=el('ul'); an.dallar.forEach(([a,b])=>{ const li=el('li'); li.append(el('b','',a+': '),b); u.append(li); }); tr('Dallar',u); } tr('Beslediği yer',S.katman==='arter'?an.besler:''); tr('Topladığı yer',S.katman==='ven'?an.besler:''); tr('Motor',an.motor); tr('Duyu',an.duyu); tr('Risk',an.risk); tr('Modelde',an.model); tr('Boyut',an.boyut); tr(an.sayfa?'Kaynak farkı':'Adlandırma farkları',an.adlandirma); tr('Kitap sayfaları',an.sayfa); tr('Doğrulama bekleyen',an.eksik); box.append(dl);
+  tr('İnnervasyon',an.innervasyon); tr('İşlev',an.islev); tr('Seyir, yön',an.seyir); if(an.dallar){ const u=el('ul'); an.dallar.forEach(([a,b])=>{ const li=el('li'); li.append(el('b','',a+': '),b); u.append(li); }); tr('Dallar',u); } tr('Beslediği yer',S.katman==='arter'?an.besler:''); tr('Topladığı yer',S.katman==='ven'?an.besler:''); tr('Motor',an.motor); tr('Duyu',an.duyu); tr('Risk',an.risk); tr('Modelde',an.model); tr('Boyut',an.boyut); if(!an.sayfa) tr('Adlandırma farkları',an.adlandirma); tr('Doğrulama bekleyen',an.eksik); box.append(dl);
   { const l=damarMi(k)?an.yan||[]:S.katman==='sinir'?A.yapilar.filter(y=>damarMi(y.id)&&(y.anatomi.yan||[]).includes(k)).map(y=>y.id):[]; if(l.length) box.append(el('h3','',damarMi(k)?'Komşu sinirler':'Komşu damarlar'),yapiListe(l)); }
-  const d=el('details','kay'); d.append(el('summary','','Anatomi kaynakları ('+an.kaynak.length+')'),kaynakListe(an.kaynak,false)); box.append(d,el('p','acik',modelYapi(k)?damarMi(k)?'Damar yolu kitaplardaki seyre ve komşuluklara göre çizildi; kalınlığı ve yeri yaklaşıktır, kişiden kişiye değişir, cerrahi ölçü için kullanılmaz.':S.katman==='sinir'?'Sinir yolu kitaplardaki seyre göre çizildi; kalınlığı ve yeri yaklaşıktır, cerrahi ölçü için kullanılmaz.':'Kas ağı Z-Anatomy modelinden alınıp iskelete oturtuldu (CC BY-SA 4.0); hacim ve sınırlar yaklaşıktır.':'Şematik model: tutunma noktaları kemik ağından kaynaklardaki tanıma göre seçilmiştir; birebir anatomik rekonstrüksiyon değildir.')); return box;
+  box.append(el('p','acik',modelYapi(k)?damarMi(k)?'Damar yolu kitaplardaki seyre ve komşuluklara göre çizildi; kalınlığı ve yeri yaklaşıktır, kişiden kişiye değişir, cerrahi ölçü için kullanılmaz.':S.katman==='sinir'?'Sinir yolu kitaplardaki seyre göre çizildi; kalınlığı ve yeri yaklaşıktır, cerrahi ölçü için kullanılmaz.':'Kas ağı Z-Anatomy modelinden alınıp iskelete oturtuldu (CC BY-SA 4.0); hacim ve sınırlar yaklaşıktır.':'Şematik model: tutunma noktaları kemik ağından kaynaklardaki tanıma göre seçilmiştir; birebir anatomik rekonstrüksiyon değildir.')); return box;
 }
 function yapiAraci(k,S){
   const w=el('div','yarac'), g=el('div','sec'); g.setAttribute('role','group'); g.setAttribute('aria-label','Çevre dokular');
@@ -145,7 +145,7 @@ function kayitCiz(){
   const o=D.kayit, k=D.yapi, b=BOLGE[D.bolge];
   sayfaBasi([['İskelet','#/'],...(k==='genel'?[['Genel',YAPI('genel')]]:[...bolgeYol(b),[RINFO[k].name,YAPI(k)]])]);
   const m=el('article','oku'); m.append(el('h1','',o.ad));
-  const t=el('p','kunye'); t.append(el('span','',o.cins)); if(o.durum[0]&&!taslakMi(o)) t.append(el('span','im '+({ok:'yesil',warn:'sari',bad:'kirmizi'}[o.durum[1]]||''),o.tur==='rec'?'İçerik: '+o.durum[0]:o.durum[0][0].toLocaleUpperCase('tr')+o.durum[0].slice(1)));
+  const t=el('p','kunye'); t.append(el('span','',o.cins)); if(o.durum[0]&&!taslakMi(o)&&(o.tur==='rec'||o.durum[1]!=='ok')) t.append(el('span','im '+({ok:'yesil',warn:'sari',bad:'kirmizi'}[o.durum[1]]||''),o.tur==='rec'?'İçerik: '+o.durum[0]:o.durum[0][0].toLocaleUpperCase('tr')+o.durum[0].slice(1)));
   if(COCUK_ID.yalniz.has(o.id)){ const c=bag(/^risser/.test(o.id)?'#/cocuk/risser':'#/cocuk','im',/^risser/.test(o.id)?'3B’de göster':'Çocuk bölümü'); t.append(c); }
   if(o.cls&&o.cls.guncel) t.append(el('span','im','Güncellendi '+o.cls.guncel)); m.append(t);
   if(o.tur==='rec') recOku(m,o,k); else clsOku(m,o);
@@ -156,44 +156,28 @@ function kayitCiz(){
 function recOku(m,o,k){
   const r=o.rec; m.append(el('p','giris',r.summary));
   const tl=el('div','tipler'); m.append(el('h2','','Tipler ve ayırt edici ölçütler'),tl);
-  r.types.forEach(ty=>{ const d=el('div','tip'); d.dataset.tip=tipSlug(ty.code); const x=el('div'); x.append(el('h3','',ty.code)); if(ty.name&&ty.name!==ty.code) x.append(el('p','tad',ty.name)); x.append(el('p','',ty.criteria)); const s=el('p','kr'); ty.source_ids.forEach(id=>s.append(refBag(id))); x.append(s); d.append(x);
+  r.types.forEach(ty=>{ const d=el('div','tip'); d.dataset.tip=tipSlug(ty.code); const x=el('div'); x.append(el('h3','',ty.code)); if(ty.name&&ty.name!==ty.code) x.append(el('p','tad',ty.name)); x.append(el('p','',ty.criteria)); d.append(x);
     if(ty.scene&&ty.scene.effect){ const b=dg('3B göster',()=>{ tl.querySelectorAll('.tip').forEach(q=>q.classList.toggle('on',q===d)); goster3B(r,ty,k); tipYaz(o,ty.code,0); },'k'); d.append(b); } tl.append(d); });
   const dl=el('dl','ozel');
   [['Neyi sınıflar',r.population],['Tanı ölçütleri ve ölçüm',r.diagnostic_criteria],['Görüntüleme',r.imaging],['Klinik kullanım',r.clinical_relevance],['Cerrahi planlamaya katkı ve sınırı',r.surgical_relevance],['Sınırlılıklar',r.limitations],['Güvenilirlik, geçerlilik',r.reliability_evidence],
-   ['Özgün ad ve sürüm',r.name_original+'. '+r.original_version],['Modifikasyonlar',r.modifications],['Kaynak farkları',(r.conflicts||[]).length?r.conflicts:'Saptanmadı'],['Sık karıştırılan',r.confused_with],['Eş anlamlılar',r.aliases.join(', ')],['Listede geçen ad',(r.liste_adlari||[]).join(', ')]]
+   ['Özgün ad ve sürüm',r.name_original+'. '+r.original_version],['Modifikasyonlar',r.modifications],['Sık karıştırılan',r.confused_with],['Eş anlamlılar',r.aliases.join(', ')],['Listede geçen ad',(r.liste_adlari||[]).join(', ')]]
    .forEach(([a,v])=>{ if(!v||Array.isArray(v)&&!v.length) return; const d=el('dd'); if(Array.isArray(v)&&v.length>1){ const u=el('ul'); v.forEach(x=>u.append(el('li','',x))); d.append(u); } else d.textContent=Array.isArray(v)?v[0]:v; dl.append(el('dt','',a),d); });
-  m.append(el('h2','','Değerlendirme'),dl,el('h2','','Kaynaklar'),kaynakListe(r.sources,true));
-  m.append(el('p','acik','Kaynak durumu: '+r.source_status+'. 3B gösterim: '+r.visualization_status+'. Son kontrol: '+r.last_verified+'.'));
+  m.append(el('h2','','Değerlendirme'),dl);
+  m.append(el('p','acik','3B gösterim: '+r.visualization_status+'. Son kontrol: '+r.last_verified+'.'));
 }
-const refBag=id=>{ const S=A.kaynaklar[id], a=el('a','ref',id); if(S){ if(S.url){ a.href=S.url; a.target='_blank'; a.rel='noopener'; } a.title=(S.author?S.author+(S.year?' ('+S.year+')':'')+'. ':'')+S.title; } return a; };
-function kaynakListe(ids,uzun){ const ol=el('ol','kaynak'); ids.forEach(id=>{ const S=A.kaynaklar[id]; if(!S) return; const li=el('li'); li.append(el('b','',id),' ');
-    li.append(uzun?(S.author?S.author+(S.year?' ('+S.year+')':'')+'. ':'')+S.title+(S.journal?'. '+S.journal:'')+'. ':S.title+'. '); if(uzun){ if(S.doi) li.append('DOI '+S.doi+'. '); if(S.pmid) li.append('PMID '+S.pmid+'. '); if(S.pmc) li.append(S.pmc+'. '); if(S.isbn) li.append('ISBN '+S.isbn+'. '); }
-    if(S.url){ const a=bag(S.url,'','Kaynağı aç'); a.target='_blank'; a.rel='noopener'; li.append(a); }
-    li.append(el('small','',(uzun?'Erişim: '+(S.erisim_tarihi||A.erisim)+'. Düzey: ':'')+S.erisim+'. '+(uzun?'Desteklediği: ':'')+S.destek)); ol.append(li); }); return ol; }
-const REF=/\[((?:[KE]\d+)(?:\s*[–\-,;]\s*[KE]?\d+)*)\]/g;
 function clsOku(m,o){
   const e=o.cls; const es=o.esad.filter(x=>sade(x)!==o.a1); if(es.length) m.append(el('p','esad','Eş ad: '+es.join(', ')));
   if(e.lezyon) m.append(el('p','giris',e.lezyon));
   if(e.t==='Lauge Hansen') m.append(dg('Etkileşimli 3B mekanizma modelini aç',()=>git('#/lauge-hansen/SER'),'ana'));
-  if(!e.html){ m.append(el('p','bos','Bu kayıt için yalnız ad bulunuyor; içerik bekliyor.')); return; }
-  const tk=webgl&&TIPLER[e.t]&&tipSerit(m,TIPLER[e.t],o); const z=el('div','zengin'); z.innerHTML=e.html; z.querySelectorAll('colgroup').forEach(x=>x.remove());
+  if(!o.html){ m.append(el('p','bos','Bu kayıt için yalnız ad bulunuyor; içerik bekliyor.')); return; }
+  const tk=webgl&&TIPLER[e.t]&&tipSerit(m,TIPLER[e.t],o); const z=el('div','zengin'); z.innerHTML=o.html; z.querySelectorAll('colgroup').forEach(x=>x.remove());
   z.querySelectorAll('table').forEach(t=>{ if(!t.parentElement.classList.contains('tw')){ const w=el('div','tw'); t.replaceWith(w); w.append(t); } t.parentElement.tabIndex=0; });
   if(tk) tk.tablo(z);
   // yalnız biçim: “Görüntüleme: …” gibi satır başlarını kalın göster, metne dokunma
   z.querySelectorAll('p').forEach(p=>{ const n=p.firstChild; if(!n||n.nodeType!==3) return; const h=n.data.match(/^\s*([A-ZÇĞİÖŞÜ][^:.\[\]()]{2,46}):(?=\s)/); if(h){ n.data=n.data.slice(h[0].length); p.prepend(el('b','on',h[1]+':')); if(h[1]==='Etiket') p.className='etk'; } });
-  /* kitapçık kaynakçası “Sık karıştırılan isimler” bölümünün altına düşmüş; satırlar kapalı bir başlık altında toplanır */
-  const kaynakca=/kaynaklar \([KE] num/i.test(e.t), kk=[...z.querySelectorAll('p')].filter(p=>KUNYE.test(p.textContent.trim())); if(!kaynakca&&kk.length>3){ const d=el('details','kky'), no=kk.map(p=>p.textContent.trim().match(KUNYE)[1]); d.append(el('summary','','Kitapçık kaynakçası ('+no[0]+'–'+no[no.length-1]+')')); kk[0].before(d); d.append(...kk); }
-  const kul=new Set(), w=document.createTreeWalker(z,NodeFilter.SHOW_TEXT), ns=[]; while(w.nextNode()) ns.push(w.currentNode);
-  if(!kaynakca) ns.forEach(n=>{ if(!/\[[KE]\d/.test(n.data)||kk.includes(n.parentNode)) return; const f=document.createDocumentFragment(); let s=0; n.data.replace(REF,(tam,ic,at)=>{ f.append(n.data.slice(s,at)); s=at+tam.length; let P='',son=0; ic.split(/(\s*[–\-,;]\s*)/).forEach((q,i,arr)=>{ const x=q.match(/^([KE]?)(\d+)$/); if(!x) return; P=x[1]||P; if(/[–-]/.test(arr[i-1]||'')) for(let j=son+1;j<+x[2];j++) kul.add(P+j); son=+x[2]; kul.add(P+son); });
-      const r=el('span','ref',tam); f.append(r); return tam; }); f.append(n.data.slice(s)); n.replaceWith(f); });
-  // düz metindeki adresleri bağlantı yap
-  ns.forEach(n=>{ if(!kaynakca&&!kk.includes(n.parentNode)) return; const u=n.data.match(/https?:\/\/\S+/); if(u){ const a=bag(u[0],'',u[0]); a.target='_blank'; a.rel='noopener'; const i=n.data.indexOf(u[0]); n.replaceWith(n.data.slice(0,i),a,n.data.slice(i+u[0].length)); } });
   m.append(z);
   if(typeof grafiBolum==='function') grafiBolum(m,o);
   if(tk) tk.dayanak(m);
-  const var_=[...kul].sort((a,b)=>a[0].localeCompare(b[0])||+a.slice(1)-+b.slice(1)), bil=var_.filter(x=>KAYNAK[x]), yok=var_.filter(x=>!KAYNAK[x]);
-  if(var_.length){ m.append(el('h2','','Kaynaklar')); if(bil.length){ const ol=el('ol','kaynak'); bil.forEach(x=>{ const li=el('li'); li.append(el('b','',x),' ',KAYNAK[x].t+' '); if(KAYNAK[x].u){ const a=bag(KAYNAK[x].u,'','Kaynağı aç'); a.target='_blank'; a.rel='noopener'; li.append(a); } ol.append(li); }); m.append(ol); }
-    if(yok.length) m.append(el('p','acik',yok.join(', ')+' için künye sitedeki kaynak listesinde yer almıyor; kitapçığa bakın.')); }
 }
 /* ---------- tipe özgü kırık: seçici, tablo düğmeleri, dayanak ---------- */
 function tipSerit(m,K,o){
@@ -216,7 +200,7 @@ function tipSerit(m,K,o){
   window.tipDurum=()=>{ if(s.isConnected) durum(); }; D.serit={o,ac:(slug,i)=>{ const x=L.find(([q])=>tipSlug(q)===slug); if(!x) return false; goster(x[0],x[1].alt&&x[1].alt[i]?i:0); return true; }};
   durum();
   return { tablo(z){ const S={}, l=tipSatirlari(K,z); l.forEach(({kod:c,tr,h})=>S[c]={h,sr:tr,t:tr.closest('table')}); l.forEach(({kod:c})=>tanim[c]=tipOlcut(S,c).filter(([,h])=>sade(h.textContent)!==sade(c)).map(([b,h])=>[b,[...h.childNodes].map(n=>n.cloneNode(true))])); l.forEach(({kod:c,tr,h})=>{ satirlar[c]=K.hucre?h:tr; const b=dg('3B',()=>goster(c,0),'k tk-b'); b.setAttribute('aria-label',c+' 3B göster'); h.append(b); }); },
-    dayanak(m){ m.append(el('h2','','3B gösterimin dayanağı')); m.append(el('p','acik',V?'Tip ölçütü yukarıdaki tablodandır. Aksesuar parçanın yeri aşağıdaki kaynaklardaki tariflere dayanır; boyutu ve aralığı şematiktir, ölçüm değildir.':'Tip ölçütü yukarıdaki tablodandır. Kırık hattının yeri ve parçaların kayma yönü aşağıdaki kaynaklardaki tariflere dayanır. Kaynakların ayrıntı vermediği parça sınırları ve kayma miktarı şematiktir, ölçüm değildir.')); if(K.not) m.append(el('p','acik',K.not)); const u=el('ul','kaynak'); K.kay.forEach(([t,h])=>{ const li=el('li'), a=bag(h,'',t); a.target='_blank'; a.rel='noopener'; li.append(a); u.append(li); }); m.append(u); } };
+    dayanak(m){ m.append(el('h2','','3B gösterim hakkında')); m.append(el('p','acik',V?'Tip ölçütü yukarıdaki tablodandır. Aksesuar parçanın yeri yayımlanmış tariflere dayanır; boyutu ve aralığı şematiktir, ölçüm değildir.':'Tip ölçütü yukarıdaki tablodandır. Kırık hattının yeri ve parçaların kayma yönü yayımlanmış tariflere dayanır. Kaynakların ayrıntı vermediği parça sınırları ve kayma miktarı şematiktir, ölçüm değildir.')); if(K.not) m.append(el('p','acik',K.not)); } };
 }
 /* adresteki tipi aç: 3B seçici, yoksa tip kartı ya da tablo satırı */
 function tipAc(){
@@ -262,7 +246,7 @@ function lhDurum(){
   const p0=el('div'); p0.append(el('p','','Ayak tibiaya göre '+L.ayak+' konumunda (mavi ok); uygulanacak kuvvet: '+L.kuvvet+' (turuncu ok). Fibula düzeyi: '+L.weber+'.')); ev(0,'Ayak pozisyonu ve kuvvet',n===0&&!LH.normal?p0:null);
   L.evreler.forEach(e=>{ const al=e.alt.find(x=>x.id===LH.alts[e.no])||e.alt[0], d=el('div'); 
     if(e.alt.length>1){ const g=el('div','alts'); g.setAttribute('role','radiogroup'); g.setAttribute('aria-label','Evre '+e.no+' seçeneği'); e.alt.forEach(a=>{ const l=el('label'), i=el('input'); i.type='radio'; i.name='alt'+e.no; i.checked=a===al; i.onchange=()=>{ LH.alts[e.no]=a.id; const k=Math.max(LH.stage,e.no); lhBuild(); LH.cur={}; lhGo(k,true); }; l.append(i,a.ad); g.append(l); }); d.append(g); }
-    const p=el('p'); p.append(e.alt.length>1?'':el('b','',al.ad+' ')); p.append(el('span','tur',{bag:'bağ yırtığı',avulsiyon:'kemik avulsiyonu',kirik:'kırık'}[al.tur]),' ',al.acik||''); d.append(p); const kr=el('p','kr'); al.src.forEach(i=>kr.append(refBag(i))); d.append(kr);
+    const p=el('p'); p.append(e.alt.length>1?'':el('b','',al.ad+' ')); p.append(el('span','tur',{bag:'bağ yırtığı',avulsiyon:'kemik avulsiyonu',kirik:'kırık'}[al.tur]),' ',al.acik||''); d.append(p);
     ev(e.no,e.baslik,!LH.normal&&e.no===n?d:null); });
   etiketKur();
   if(od){ const q=o.querySelector('[data-o="'+od+'"]'); if(q) q.focus(); }

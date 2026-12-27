@@ -15,8 +15,8 @@
   let HAVUZ=null;
   function havuz(){
     if(HAVUZ) return HAVUZ; HAVUZ=[]; const dis=typeof SINAV_DIS==='undefined'?{}:SINAV_DIS;
-    Object.entries(TIPLER).forEach(([t,K])=>{ const d=dis[t], o=KAYIT.find(k=>k.cls&&k.cls.t===t); if(d===true||d&&d.hepsi||!o||!o.cls.html) return;
-      const z=el('div'); z.innerHTML=o.cls.html; const yok=new Set(d&&d.tip||[]), l=tipSatirlari(K,z), sat={}, grup=new Map(), say=new Map(); l.forEach(x=>say.set(x.tr,(say.get(x.tr)||0)+1));
+    Object.entries(TIPLER).forEach(([t,K])=>{ const d=dis[t], o=KAYIT.find(k=>k.cls&&k.cls.t===t); if(d===true||d&&d.hepsi||!o||!o.html) return;
+      const z=el('div'); z.innerHTML=o.html; const yok=new Set(d&&d.tip||[]), l=tipSatirlari(K,z), sat={}, grup=new Map(), say=new Map(); l.forEach(x=>say.set(x.tr,(say.get(x.tr)||0)+1));
       const sistem=new Set(); l.forEach(x=>{ const tb=x.tr.closest('table'), s=(SISTEM[t]||[]).find(q=>x.kod.startsWith(q[0]+' ')), g=s?s[1]:tb; sistem.add(g); if(yok.has(x.kod)) return; sat[x.kod]={...x,tek:say.get(x.tr)>1}; if(!grup.has(g)) grup.set(g,[]); grup.get(g).push(x.kod); });
       const cok=sistem.size>1; grup.forEach((kod,g)=>{ if(kod.length<2) return; kod=Object.keys(K.tip).filter(k=>kod.includes(k)); HAVUZ.push({o,K,sis:!cok?null:typeof g==='string'?g:(g.tHead?g.tHead.rows[0].cells[0].textContent.trim():null),kod,sor:kod,sat}); }); });
     return HAVUZ;
@@ -108,7 +108,7 @@
   /* tablo satırı birebir: sütun başlığı ve hücre. Satırda başka tip de varsa yalnız bu tipin hücresi */
   function satirCiz(h,kod){
     const {tr,h:hc,tek}=h.sat[kod], tb=tr.closest('table'), b=tb.tHead?[...tb.tHead.rows[0].cells]:[], d=el('dl','ozel');
-    [...tr.cells].forEach((c,i)=>{ const x=c.textContent.trim().replace(/\s+/g,' ').replace(/^Tip /,''); if(tek?c!==hc:c===hc&&(' '+kod).endsWith(' '+x)) return; const y=el('dd'); y.innerHTML=c.innerHTML.replace(REF,'<span class="ref">$&</span>'); d.append(el('dt','',b[i]?b[i].textContent.trim():''),y); }); return d;
+    [...tr.cells].forEach((c,i)=>{ const x=c.textContent.trim().replace(/\s+/g,' ').replace(/^Tip /,''); if(tek?c!==hc:c===hc&&(' '+kod).endsWith(' '+x)) return; const y=el('dd'); y.innerHTML=c.innerHTML; d.append(el('dt','',b[i]?b[i].textContent.trim():''),y); }); return d;
   }
   const IM={d:'<path d="m4 10.5 4 4 8-9"/>',y:'<path d="m5 5 10 10M15 5 5 15"/>'}, im=d=>{ const s=el('span','sn-im'); s.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true">'+IM[d?'d':'y']+'</svg>'; return s; };
   function soruCiz(){

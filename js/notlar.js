@@ -45,6 +45,6 @@ function durumHTML(){
   <details><summary>Liste eşlemesi ve düzeltmeler (${LMAP.done} eşlendi)</summary><ul>${CLS.e.filter(e=>e.duzeltme).map(e=>'<li><b>'+esc(e.t)+'</b>: '+esc(e.duzeltme)+'</li>').join('')}</ul></details>
   <details open><summary>Geliştirme kuyruğu</summary><div class="tw"><table><thead><tr><th>No</th><th>Öncelik grubu</th><th>İş</th><th>Durum</th></tr></thead><tbody>${A.kuyruk.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')}</tbody></table></div></details>
   <details><summary>Atlas değişiklik kaydı</summary><ul>${A.degisiklik.map(([d,t])=>'<li><b>'+esc(d)+'</b> — '+esc(t)+'</li>').join('')}</ul></details>
-  ${Object.entries(A.ozel).map(([t,h])=>`<details><summary>Kitapçık: ${esc(t)}</summary><div class="zengin">${h}</div></details>`).join('')}
+  ${Object.entries(A.ozel).map(([t,h])=>`<details><summary>Kitapçık: ${esc(t)}</summary><div class="zengin">${kaynaksiz(h)}</div></details>`).join('')}
   <div class="satir"><button class="dg" type="button" id="durumClose">Kapat</button></div>`;
 }

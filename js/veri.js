@@ -164,7 +164,7 @@ const KALDIRILAN=new Set([
   'AO Spine–DGOU osteoporotik kırık (OF) sınıflaması',
   'AO Spine torakolomber yaralanma sınıflaması (2013) ve TL AOSIS',
   'AO Magerl torakolomber sınıflaması (1994, tarihsel)',
-  /* kullanıcının listeden seçtikleri, 26 Aralık 2026 (49 kayıt). Kaynak listeleri dizinden kalkar; künyeler KAYNAK ile kayıt sayfalarında görünmeye devam eder */
+  /* kullanıcının listeden seçtikleri, 26 Aralık 2026 (49 kayıt). Kaynak listeleri dizinden kalkar; künyeleri js/kaynaklar.js okur */
   'Goss süperior omuz süspansuar kompleksi (SSSC) – çift yaralanma / yüzen omuz',
   'Miller',
   'Modifiye Neer Craig distal klavikula kırıkları',
@@ -287,12 +287,22 @@ BOLGELER.forEach(b=>{ BOLGE[b.id]=b; b.yumusak=b.yum?A.yapilar.filter(s=>[].conc
 const SAHNE_OF={}; Object.entries(SAHNE_B).forEach(([s,l])=>l.forEach(k=>SAHNE_OF[k]=s)); A.yapilar.forEach(y=>{ const g=GK[y.grup]; if(g) SAHNE_OF[y.id]=SAHNE_K[g]||g; });
 
 /* ---------- birleşik kayıt listesi ---------- */
-const KUNYE=/^\[?([KE]\d+)\]?\s+(\S[\s\S]{20,})$/; // “K31 Jensen JS. …” ve “[K94] Rorabeck CH. …” biçimindeki kaynakça satırı
+/* Kaynak bilgisi sayfalarda gösterilmez (kullanıcı kararı, 27 Aralık 2026); künyeler #/kaynaklar sayfasındadır (js/kaynaklar.js). veri/ değişmez, yalnız gösterilen metinden çıkar.
+   Geri getirmek: KAYNAKSIZ=false (numaralar, atıflar ve “Kaynak …” paragrafları metinde yeniden görünür). */
+const KAYNAKSIZ=true, KITAP='(?:Tachdjian|Miller|Netter|Hoppenfeld|McRae|AO Principles)';
+const KY_NO=/\s*\[[KE]\d+(?:\s*[–\-,;]\s*[KE]?\d+)*(?:;[^\]]*)?\]/g, KY_TABLO=/(?:Tablo(?: kaynağı)?:? K\d+(?:, Tablo \d+| özetidir)\.\s*)/g,
+  KY_AYRAC=new RegExp('\\s*\\((?:'+KITAP+'[^():]*\\bs\\. ?\\d[^():]*|Miller \\d+(?: yaş)?|(?:20\\d\\d, )?s\\. ?\\d[^():]*|PMC\\d+[^():]*|PMID \\d+|(?:Orthobullets|Radiopaedia|iospress)(?: özeti| notu)?|StatPearls(?: NBK\\d+)?|İkincil kaynak: [^()]*)\\)','g'),
+  KY_SON=new RegExp('(?:([;.]) tablo: |\\s*(?:Tablo: )?)Tachdjian 2022, (?:s\\.|Tablo) [\\s\\S]*$','i'),   // “… Tachdjian 2022, s. 640–642, Şekil 18.19.”
+  /* yalnız hangi kaynağın okunduğunu anlatan paragraflar; içinde tıbbi bilgi olan “Kaynak sınırı” ve “Kitap dayanağı” paragrafları kalır */
+  KY_PARAGRAF=/<p[^>]*>\s*(?:Kaynak (?:farkı|durumu|erişimi)|Kaynak sınırı: (?:1989 özet|Klasik alt gruplar|Açık erişilen|Greif 2020)|Kitap dayanağı: (?:tip I için 7|tip I–V|dereceler Miller 2016 \(s\. 617\)))[\s\S]*?<\/p>\s*/g;
+const kaynaksiz=x=>!KAYNAKSIZ||!x?x:x.replace(KY_PARAGRAF,'').replace(KY_TABLO,'').replace(KY_NO,'').replace(KY_AYRAC,'');
+/* yapılandırılmış kaydın gösterilen eşi: aynı alanlar, atıfsız metin */
+const recSade=r=>{ const t=x=>typeof x==='string'?kaynaksiz(x):Array.isArray(x)?x.map(t):x, y={...r}; ['summary','population','diagnostic_criteria','imaging','clinical_relevance','surgical_relevance','limitations','reliability_evidence','modifications','confused_with'].forEach(f=>y[f]=t(r[f])); if(KAYNAKSIZ) y.original_version=kaynaksiz(r.original_version).replace(KY_SON,(_,n)=>n?'.':'').replace(/; DOI 10\.\S+?(?=\.?$)/,''); y.types=r.types.map(q=>({...q,name:t(q.name),criteria:t(q.criteria)})); return y; };
 const sade=s=>String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const KAYIT=[], KAYIT_ID={}, KAYIT_REC={}, KAYIT_CLS={};
 {
   const ek=(o)=>{ let b=sade(o.ad).replace(/ /g,'-').slice(0,70)||'kayit', id=b, n=2; while(KAYIT_ID[id]) id=b+'-'+n++; o.id=id; KAYIT_ID[id]=o; KAYIT.push(o); };
-  REC.forEach(r=>{
+  REC.map(recSade).forEach(r=>{
     const o={tur:'rec',ad:r.name_tr,rec:r,yapilar:[...new Set([...r.structure_ids,...(r.related_regions||[])])].filter(k=>RINFO[k]),
       cins:r.record_type,ozet:r.summary,kod:r.types.map(t=>t.code),esad:[...new Set([...r.aliases,...(r.liste_adlari||[]),r.name_original])],
       durum:[r.content_status,STATUS_CLS(r.content_status)]};
@@ -303,10 +313,10 @@ const KAYIT=[], KAYIT_ID={}, KAYIT_REC={}, KAYIT_CLS={};
   const kap=document.createElement('div');
   CLS.e.forEach((e,i)=>{
     if(!yer[i]) return;
-    kap.innerHTML=e.html||'';
+    const html=kaynaksiz(e.html||''); kap.innerHTML=html;
     const kod=[...kap.querySelectorAll('table')].slice(0,1).flatMap(t=>[...t.querySelectorAll('tbody tr')].map(tr=>tr.firstElementChild&&tr.firstElementChild.textContent.replace(/\s+/g,' ').trim())).filter(Boolean);
-    const o={tur:'cls',ad:e.t,cls:e,i,yapilar:yer[i],cins:e.sec==='Liste'?'Liste kaydı':e.sec,kod:kod.every(x=>x.length<34)?kod:[],esad:e.esad||[],durum:durumOf(e),
-      govde:(/kaynaklar \([KE] num/i.test(e.t)?kap.textContent:[...kap.children].filter(x=>!(x.matches('p')&&KUNYE.test(x.textContent.trim()))).map(x=>x.textContent).join(' ')).replace(/\s+/g,' ')};
+    const o={tur:'cls',ad:e.t,cls:e,html,i,yapilar:yer[i],cins:e.sec==='Liste'?'Liste kaydı':e.sec,kod:kod.every(x=>x.length<34)?kod:[],esad:e.esad||[],durum:durumOf(e),
+      govde:[...kap.children].map(x=>x.textContent).join(' ').replace(/\s+/g,' ')};
     const p=kap.querySelector('p'); o.ozet=(p?p.textContent:'').replace(/\s+/g,' ').trim();
     ek(o); KAYIT_CLS[i]=o;
   });
@@ -384,7 +394,3 @@ function ara(q,n=40){
   const notlar=ITEMS.filter(e=>{ const h=' '+sade(e.title+' '+e.body); return t0.every(w=>h.includes(' '+w)); });
   return {kayit,yapi,notlar};
 }
-/* K / E kaynak numaraları → kaynak metni. K20 ve sonrasının künyeleri kitapçıkta “Sık karıştırılan isimler” bölümünün altındadır; hangi bölümde olursa olsun okunur */
-const KAYNAK={};
-{ const d=document.createElement('div');
-  CLS.e.filter(e=>e.html&&/<(p|li)[^>]*>\s*\[?[KE]\d+\]?\s/.test(e.html)).forEach(e=>{ d.innerHTML=e.html; d.querySelectorAll('p,li').forEach(p=>{ const m=p.textContent.trim().match(KUNYE); if(m&&!KAYNAK[m[1]]){ const u=m[2].match(/https?:\/\/[^\s;]+/); KAYNAK[m[1]]={t:m[2].replace(/https?:\/\/[^\s;]+/g,'').replace(/\s+/g,' ').replace(/(\s*;)+\s*(?=—|$)/,' ').replace(/\.\s+—/,'. —').trim(),u:u&&u[0]}; } }); }); }

@@ -121,7 +121,7 @@ h1:focus-visible{outline:0}h1{font-size:30px;line-height:1.14;font-weight:700;fo
 .cips{display:flex;flex-wrap:wrap;gap:6px}.cip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 13px;border-radius:17px;background:var(--yuzey);color:var(--yazi);text-decoration:none;font-size:14px;font-weight:550}.cip:hover{background:var(--mor-acik)}.cip[aria-pressed=true]{background:var(--mor);color:#fff}.cip i{font-style:normal;font-weight:450;opacity:.75}
 
 /* anatomi */
-.anat{background:var(--yuzey);border-radius:10px;padding:16px 18px;margin-bottom:14px}.anat h3{font-size:15px;font-weight:650;margin:12px 0 2px}.anat .kay{margin-top:12px;font-size:14px}.anat summary{cursor:pointer;color:var(--mor);font-weight:550}
+.anat{background:var(--yuzey);border-radius:10px;padding:16px 18px;margin-bottom:14px}.anat h3{font-size:15px;font-weight:650;margin:12px 0 2px}
 .renk{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
 .yarac{display:flex;flex-wrap:wrap;gap:8px}
 .ozel{display:grid;grid-template-columns:minmax(110px,168px) 1fr;gap:0 20px}.ozel dt{font-weight:600;padding:9px 0;line-height:1.45}.ozel dd{padding:9px 0;line-height:1.55;overflow-wrap:anywhere}
@@ -148,9 +148,8 @@ h1:focus-visible{outline:0}h1{font-size:30px;line-height:1.14;font-weight:700;fo
 .tw tr.on td{background:var(--mor-acik)}.tw td.on{background:linear-gradient(var(--mor-acik) 0 0) 0 0/calc(100% - 10px) 100% no-repeat}.tw tr.on td:first-child,.tw td.on{box-shadow:inset 3px 0 var(--mor);padding-left:10px}.tk-b.dg{display:inline-flex;vertical-align:middle;min-height:28px;margin:0 0 0 10px;padding:0 9px;font-size:13px;width:max-content}
 @media (max-width:760px){.tk .sec button{min-width:35px;padding:0 9px}.tk-b.dg{min-height:36px;padding:0 12px}}
 .tip{display:flex;gap:16px;align-items:flex-start;padding:14px 0 12px 16px;border-left:4px solid var(--cizgi);margin-bottom:6px;transition:border-color .2s,background .2s}.tip>div{flex:1;min-width:0}.tip.on{border-color:var(--mor);background:var(--mor-acik);padding-right:12px;border-radius:0 8px 8px 0}
-.tip h3{font-size:16.5px;font-weight:700;line-height:1.35}.tad{font-weight:550}.kr{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px}
-.ref{font-size:.8em;color:var(--soluk);font-weight:500;white-space:nowrap}.ref[href]{text-decoration-thickness:1px;text-underline-offset:2px}.ref[href]:hover{color:var(--mor)}
-.kaynak{list-style:none;padding:0;font-size:14.5px;line-height:1.5}.kaynak li{margin:0 0 10px;overflow-wrap:anywhere}.kaynak small{display:block;font-size:13px;color:var(--soluk)}
+.tip h3{font-size:16.5px;font-weight:700;line-height:1.35}.tad{font-weight:550}
+.kaynak{list-style:none;padding:0;font-size:14.5px;line-height:1.5}.kaynak li{margin:0 0 10px;overflow-wrap:anywhere}.kaynak small{display:block;font-size:13px;color:var(--soluk)}.acik+.suz{margin-top:14px}.kyn>.yum>.kaynak{margin-top:8px}.kyn .kaynak>li{margin-bottom:16px}.kyn .kaynak>li>a:first-child,.kyn .kaynak>li>b{font-weight:600;font-size:15.5px}.kyn .kaynak ul{list-style:none;padding:0;margin:3px 0 0}.kyn .kaynak ul li{margin-bottom:6px}
 .zengin{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.zengin>p{max-width:70ch}.zengin .etk{color:var(--soluk);font-size:15px}.zengin .on{font-weight:650}.zengin h3{font-size:18px;font-weight:680;margin-top:10px}
 .tw{overflow-x:auto;margin:4px 0}.tw table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
 .tw th{text-align:left;font-weight:650;padding:9px 14px 9px 0;border-bottom:2px solid var(--yazi);vertical-align:bottom}.tw th strong{font-weight:inherit}

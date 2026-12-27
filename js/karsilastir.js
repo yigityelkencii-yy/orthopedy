@@ -29,7 +29,7 @@ const yonler=()=>[P.a,P.b].map(g=>new THREE.Vector3(...g.T.yon).normalize()), ay
 /* ---------- ölçütler: kayıttaki tablonun satırları, birebir ---------- */
 /* satır eşleme js/arayuz.js tipSerit().tablo ile aynıdır (K.bolum: aynı tabloda birden çok sistem, K.hucre: tip adı ilk sütunda değil) */
 function satirlar(o,K){
-  if(o.satir_) return o.satir_; const z=new DOMParser().parseFromString(o.cls.html||'','text/html'), kodlar=Object.keys(K.tip), s={}; let bol='';
+  if(o.satir_) return o.satir_; const z=new DOMParser().parseFromString(o.html,'text/html'), kodlar=Object.keys(K.tip), s={}; let bol='';
   z.querySelectorAll(K.bolum?'tr':'tbody tr').forEach(sr=>[...sr.cells].slice(0,K.hucre?9:1).forEach(h=>{ const x0=metin(h); if(K.bolum&&K.bolum.includes(x0)){ bol=x0; return; }
     const x=bol?bol+' '+x0.replace(/^Tip /,''):x0, c=kodlar.filter(k=>x===k||x===k.replace(/^(Tip|Zon|Evre) /,'')||x.startsWith(k+' ')).sort((a,b)=>b.length-a.length)[0]; if(c&&!s[c]) s[c]={h,sr,t:sr.closest('table')}; }));
   return o.satir_=s;
