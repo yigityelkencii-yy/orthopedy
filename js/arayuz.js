@@ -16,7 +16,7 @@ function uygula(){
   if(!ekHazir&&!evMi()){ note('Yükleniyor.'); return void ekIste().then(()=>{ note(''); uygula(); },()=>{}); }   // js/ekler.js
   const h=decodeURIComponent(location.hash.replace(/^#\/?/,'')).split('/'), onceki=D.sayfa+D.yapi+D.bolge+D.kayit; duzenle=null; adresYok=false; aramaKapat(); menuKapat(); katKapat(); const gp=$('gorsel'); if(gp&&gp.open) gp.close();
   const [t,a,b,c,no]=h, tik=D.tiklama, ekOnce=EK.sayfa[D.sayfa]; D.tiklama=false; D.tip=null; D.ek=[]; if(ekOnce&&ekOnce.kapat) ekOnce.kapat(t);
-  if(LH.active&&t!=='lauge-hansen') LH.close();
+  if(LH.active&&t!=='lauge-hansen') LH.close(); LH.tarafKoy(t==='lauge-hansen');
   const bl=Object.hasOwn(ESKI_BOLGE,a||'')?ESKI_BOLGE[a]:a;
   if(t==='bolge'&&Object.hasOwn(BOLGE,bl||'')){ if(BOLGE[bl].tek) Object.assign(D,{sayfa:'yapi',bolge:bl,yapi:BOLGE[bl].k[0],kayit:null}); else Object.assign(D,{sayfa:'bolge',bolge:bl,yapi:null,kayit:null}); }
   else if(t==='yapi'&&RINFO[a]) Object.assign(D,{sayfa:'yapi',bolge:BOLGE_OF[a],yapi:a,kayit:null});
@@ -45,7 +45,7 @@ function ciz_(){ D.serit=null; ustB.textContent=''; govde.textContent=''; (({ev(
 /* sayfa durumu → 3B sahne */
 function sahneEsle(tik){
   if(!hazirMi) return; if(typeof HRKA!=='undefined') HRKA.kapat(); tkKapat(); clearEffects(); resize();
-  const k=D.sayfa==='yapi'||D.sayfa==='kayit'?D.yapi:null, anahtar=D.sayfa==='kayit'||D.sayfa==='yapi'?'y'+k+D.taraf:D.sayfa+D.bolge+(D.lh||'');
+  const k=D.sayfa==='yapi'||D.sayfa==='kayit'?D.yapi:null, anahtar=D.sayfa==='kayit'||D.sayfa==='yapi'?'y'+k+D.taraf:D.sayfa+D.bolge+(D.sayfa==='lh'?D.lh:D.sayfa==='bolge'?D.taraf:'');
   sahneBolge=D.yapi?SAHNE_OF[D.yapi]:D.bolge?SAHNE_OF[BOLGE[D.bolge].k[0]]:null; sel={k:k&&!SID[k]?k:null,side:D.etiket||!/^[RL]$/.test(D.taraf)?(/^V/.test(D.taraf)?D.taraf:D.taraf):D.taraf};
   if(k&&(byRegion[k]||[]).every(m=>m.userData.side!==D.taraf)) sel.side=null;
   const yeni=sahneSon!==anahtar;

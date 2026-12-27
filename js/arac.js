@@ -34,7 +34,7 @@ kat.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ LAY.kesit=b.dataset.
 $('layOp').oninput=e=>{ LAY.opacity=+e.target.value; applyLayers(); };
 const katL=[...kat.querySelectorAll('[data-l]')], katB=[...kat.querySelectorAll('[data-b]')], katK=[...kat.querySelectorAll('[data-k]')];
 /* applyLayers her çağrıldığında gelir: panel kapalıyken yazılmaz, düğmeler bir sonraki karede bir kez güncellenir */
-function katYaz(){ if(kat.hidden) return; katL.forEach(c=>c.checked=!!LAY[c.dataset.l]); katB.forEach(c=>c.checked=!!LAY.bolge[c.dataset.b]); katK.forEach(b=>b.setAttribute('aria-pressed',LAY.kesit===b.dataset.k)); }
+function katYaz(){ if(kat.hidden) return; katL.forEach(c=>c.checked=!!LAY[c.dataset.l]); katB.forEach(c=>c.checked=!!LAY.bolge[c.dataset.b]); katK.forEach(b=>b.setAttribute('aria-pressed',LAY.kesit===b.dataset.k)); katK[0].closest('.kay').hidden=LH.active; }   // Lauge–Hansen parçaları kesilmez
 let aracBek=0; const aracSonra=()=>{ aracBek=aracBek||requestAnimationFrame(()=>{ aracBek=0; aracEsle(); }); };
 window.katmanEsle=()=>{ katYaz(); aracSonra(); };
 

@@ -43,16 +43,17 @@ function yasBoya(yas=COCUK_YAS){ COCUK.boya=yas; const K=COCUK_RENK, a6=yas===6,
 /* applyLayers sonunda çağrılır */
 COCUK.onEsle=()=>{ const y=COCUK.tipte()||(COCUK.acik()?COCUK_YAS:0); COCUK.bicimKoy(y); if(y&&COCUK.hazir&&(COCUK.boya||12)!==y) yasBoya(y); };
 COCUK.esle=()=>{ const on=COCUK.acik(), ty=COCUK.tipte(); if(COCUK.g){ COCUK.g.visible=on&&LAY.kemik; if(on) COCUK.m.forEach(m=>{ if(ty){ const e=COCUK.esi(m), o=!e||fx&&fx.meshes&&fx.meshes.has(e)?0:e.userData.hopE; m.visible=o>.01; m.renderOrder=o<.999?2:0; return matAyar(m,o); } m.visible=true; m.renderOrder=0; const op=Math.min(LAY.opacity,SELX.mode==='saydam'&&SELX.k?.3:1); matAyar(m,op); }); }
-  document.body.classList.toggle('cocuk',YAS==='cocuk'); if((YAS==='cocuk'||ty)&&webgl&&!COCUK.hazir&&!cocukIs&&hazirMi){ note('Çocuk iskeleti yükleniyor.'); cocukYukle().then(()=>{ note(''); if(fx&&fx.tk) COCUK.tmEkle(fx.tm); applyLayers(); if(!TK.acik) yenidenBak(); else poseFx(fx.p); }).catch(()=>note('Çocuk iskeleti yüklenemedi. İnternet bağlantınızı denetleyip sayfayı yenileyin.')); } };
+  document.body.classList.toggle('cocuk',cocukYazi()); if((YAS==='cocuk'||ty)&&webgl&&!COCUK.hazir&&!cocukIs&&hazirMi){ note('Çocuk iskeleti yükleniyor.'); cocukYukle().then(()=>{ note(''); if(fx&&fx.tk) COCUK.tmEkle(fx.tm); applyLayers(); if(!TK.acik) yenidenBak(); else poseFx(fx.p); }).catch(()=>note('Çocuk iskeleti yüklenemedi. İnternet bağlantınızı denetleyip sayfayı yenileyin.')); } };
 COCUK.tik=y=>{ if(!COCUK.hazir||!COCUK.g.visible) return false; let devam=false; const bl=hover.k&&hover.k[0]==='@'?BOLGE[hover.k.slice(1)]:null, var_=(u,k)=>u.k===k||!COCUK.esas.has(k)&&u.r.includes(k);
   COCUK.m.forEach(m=>{ const u=m.userData, v=m.material.userData.uV, h=bl?bl.k.includes(u.k):hover.k&&var_(u,hover.k)&&(!hover.side||hover.side===u.side), s=sel.k&&var_(u,sel.k)&&(!sel.side||sel.side===u.side), t=u.tur==='fiz'?0:h?.55:s?.4:0, d=t-v.value; if(Math.abs(d)>.004){ v.value+=d*y; devam=true; } else v.value=t; }); return devam; };
 
 /* ---------- seçim düğmesi ve sayfa ---------- */
+const cocukYazi=()=>YAS==='cocuk'&&!['lh','manset'].includes(D.sayfa);   // bu iki model yalnız erişkindir
 const yasSec=el('div','sec'); yasSec.id='yasSec'; yasSec.setAttribute('role','group'); yasSec.setAttribute('aria-label','İskelet'); [['eriskin','Erişkin'],['cocuk','Çocuk']].forEach(([y,ad])=>{ const b=el('button','',ad); b.type='button'; b.dataset.yas=y; b.onclick=()=>yasKoy(y); yasSec.append(b); }); sahneEl.append(yasSec); const yasEt=el('p'); yasEt.id='yasEt'; sahneEl.append(yasEt);
-function yasDurum(){ [...yasSec.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.yas===YAS)); document.body.classList.toggle('cocuk',YAS==='cocuk'); yasEt.textContent='Çocuk iskeleti, '+(COCUK_YAS===6?'6':'12–13')+' yaş, şematik'; }
+function yasDurum(){ [...yasSec.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.yas===YAS)); document.body.classList.toggle('cocuk',cocukYazi()); yasEt.textContent='Çocuk iskeleti, '+(COCUK_YAS===6?'6':'12–13')+' yaş, şematik'; }
 function yasKoy(y){ if(y==='cocuk'){ if(D.sayfa==='ev'||D.sayfa==='cocuk') return git('#/cocuk'); YAS=y; } else { YAS='eriskin'; if(D.sayfa==='cocuk') return git('#/'); } yasDurum(); ciz_(); applyLayers(); yenidenBak(); if(document.activeElement===document.body) yasSec.querySelector('[aria-pressed=true]').focus({preventScroll:true}); }
 /* ana sayfada sahnenin köşesinde, öbür sayfalarda panel başlığında durur; çalışmanın kendi seçimi vardır, Lauge–Hansen ve manşet modeli yalnız erişkindir */
-window.yasYer=()=>{ const k=ustB.querySelector('.kapat'); if(k&&!['calis','lh','manset'].includes(D.sayfa)) k.before(yasSec); else if(D.sayfa==='ev') sahneEl.append(yasSec); };
+window.yasYer=()=>{ const k=ustB.querySelector('.kapat'); if(k&&!['calis','lh','manset'].includes(D.sayfa)) k.before(yasSec); else if(D.sayfa==='ev') sahneEl.append(yasSec); else yasSec.remove(); };
 /* iki iskelette aynı kemik başka yerde durur: odak yeniden kurulur */
 function yenidenBak(){ if(!hazirMi) return; sahneSon=''; sahneEsle(); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); }
 function risserSec(){

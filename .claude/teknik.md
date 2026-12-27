@@ -17,6 +17,8 @@
 - İskelet `veri/iskelet.json`dan gelir (kayıpsız sıkıştırılmış, `js/iskelet-ac.js` açar). Kaynağı `veri/iskelet.js` ve `iskelet-golge.js`dir; değişirlerse `node araclar/iskelet_sikistir.js` çalıştır (bire bir aynı değilse yazmaz). Sayfa dosyadan açılınca kaynak okunur.
 - Ana sayfada bağ ve kaslar iskelet göründükten sonra kurulur (`yumusakKur`, `js/baslat.js`); bitene kadar `yumusakSuren` true. Kemik inceltme o sırada bekler, yoksa bağlar inceltilmiş kemiğe oturur ve şekil değişir. Denemede `hazir` sınıfı yetmez, `!yumusakSuren` da beklenir.
 
+- Lauge–Hansen modeli hep sağ ayak bileğidir (`LH.tarafKoy`); ayağının kemikleri `userData.lhAyak` taşır, katman düğmeleri onları gizleyemez.
+
 ## Kemik kırma
 - `startStrike` kırığı önceden hesaplar (`kirikKur`), `strikeTick` vuruş anında `fracture` ile gösterir. Yarıda kesmek için hep `vurusBirak()`.
 - Yeni alet: `ALET` tablosuna `{vur,son,sars,sarsSure,kur,ciz,gizle}`; isteğe bağlı `patlat`, `ses`, `hazirla`, `tur`, `sav`, `kirinti`. Adı `ALET_AD`a, düğmesi `index.html` içindeki `#kir` grubuna. `gizle` her şeyi (ışık, ses, kemik parıltısı) eski hâline döndürmeli.
@@ -51,6 +53,7 @@ Playwright ve Chromium hazır kurulu. Önce depo kökünde: `python3 -I -m http.
 | Panelin hissi (savurma, tutma, çekip kapatma) | `node panel-his.js 8766` |
 | Sayfa adresi, açılış sırası ya da `js/ekler.js` değişince | `node adres.js 8766 normal`, `webglsiz`, `yavas` (sonuna `0` ya da `1` ile iki parça) |
 | Görünürlük, kamera ya da bölge geçişi değişince | `node bolge.js 8766 masa`, `tel` |
+| Lauge–Hansen, katman ya da taraf işi değişince | `node lh-ayak.js 8766 masa 0` … `5`, ayrıca `tel` |
 | Hız sınırları (yayından önce zorunlu) | `node olcut.mjs yavas`, `orta`, `masa`; ayrıntı `.claude/hiz.md` |
 | 3B şekiller aynı kaldı mı | değişiklikten önce ve sonra `node iz.js 8766 0 4 K/iz-once-0.json` … (dört parça; sonrakiler `iz-sonra-0.json`), sonra `python3 -I kiyas.py K` |
 

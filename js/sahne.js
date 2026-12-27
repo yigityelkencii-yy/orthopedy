@@ -209,10 +209,10 @@ const GOVDE_ACAN=new Set(['omuz','omurga']);
 function saydamlik(mt,op){ mt.transparent=op<.999; mt.opacity=op; mt.depthWrite=op>.6; }
 function matAyar(m,op,sec){ const u=m.userData; if(u.model) m.material=ortakMat(u.katman,op,sec); else { saydamlik(m.material,op); if(sec!=null&&m.material.userData.uSec) m.material.userData.uSec.value=sec?.4:0; } m.castShadow=op>.6; }
 /* bölgeye yakından yandan bakarken görüşü kapatanlar çekilir: bacakta karşı bacak, kalça ve bacakta bakılan yandaki kol. Önden, arkadan ve uzaktan bakınca yerlerinde dururlar:
-   kullanıcı oradan öteki tarafa dokunabilsin. Tip açıkken, sınavda, çalışmada ve karşılaştırmada hepsi çekilir (o görünüşler buna göre ayarlı) */
+   kullanıcı oradan öteki tarafa dokunabilsin. Tip ve Lauge–Hansen modeli açıkken, sınavda, çalışmada ve karşılaştırmada hepsi çekilir (o görünüşler buna göre ayarlı) */
 const CEK={bacak:false,R:false,L:false}, _ck=new THREE.Vector3();
 function cekBak(){ // değiştiyse true; kamera uçuyorsa varacağı yere göre
-  if(camTween) _ck.setFromSpherical(camTween.e); else _ck.copy(camera.position).sub(controls.target); const hep=!!TK.acik||!!window.ikiliCizim||!!(EK.sayfa[D.sayfa]||{}).kilit, d=_ck.length(), yan=_ck.x/(d||1), pay=on=>on?-.05:0; let fark=false;
+  if(camTween) _ck.setFromSpherical(camTween.e); else _ck.copy(camera.position).sub(controls.target); const hep=!!TK.acik||LHH.active||!!window.ikiliCizim||!!(EK.sayfa[D.sayfa]||{}).kilit, d=_ck.length(), yan=_ck.x/(d||1), pay=on=>on?-.05:0; let fark=false;
   const koy=(k,v)=>{ if(CEK[k]!==v){ CEK[k]=v; fark=true; } }, yakin=d<1.6;
   koy('bacak',hep||yakin&&Math.abs(yan)>.45+pay(CEK.bacak)); koy('R',hep||yakin&&-yan>.32+pay(CEK.R)); koy('L',hep||yakin&&yan>.32+pay(CEK.L)); return fark; }
 const kemikOf=ids=>ids.flatMap(i=>SAHNE_B[i]);
@@ -228,7 +228,7 @@ function applyLayers(){
     if(sb){ vis=vis&&sb.has(u.k)&&u.side===SELX.side; op=Math.min(op,.6); }
     if(fade) op=Math.min(op,.3);
     if(TK.soluk.has('*'+u.k)||(TK.soluk.has(u.k)||TK.soluk.has(m))&&u.side!==(SELX.side==='L'?'R':'L')) op=Math.min(op,.2);
-    u.hop=vis&&!u.lhHide&&!cekilen(u)&&!TK.gizle.has('*'+u.k)&&!(yl&&(u.side===karsi_||!yl.has(u.k)&&!yl.has(m)))&&!((TK.gizle.has(u.k)||TK.gizle.has(m))&&u.side!==(SELX.side==='L'?'R':'L'))&&!(TK.acik&&TK.acik.karsi&&u.side===(SELX.side==='L'?'R':'L')&&(KOL_K.has(u.k)||TK.acik.karsi>1&&(u.k==='skapula'||u.k==='klavikula')))?op:0; if(u.lhHide){ m.material.opacity=0; m.visible=false; } if(TK.perde.has(m)) u.hop=Math.min(u.hop,TK.perde.get(m)); u.hopE=u.hop; if(ck&&COCUK.k.has(u.k)) u.hop=0; });   // hopE: çocuk iskeleti açıkken yerine geçen parçanın izlediği değer
+    u.hop=vis&&!u.lhHide&&!cekilen(u)&&!TK.gizle.has('*'+u.k)&&!(yl&&(u.side===karsi_||!yl.has(u.k)&&!yl.has(m)))&&!((TK.gizle.has(u.k)||TK.gizle.has(m))&&u.side!==(SELX.side==='L'?'R':'L'))&&!(TK.acik&&TK.acik.karsi&&u.side===(SELX.side==='L'?'R':'L')&&(KOL_K.has(u.k)||TK.acik.karsi>1&&(u.k==='skapula'||u.k==='klavikula')))?op:0; if(u.lhAyak) u.hop=1; if(u.lhHide){ m.material.opacity=0; m.visible=false; } if(TK.perde.has(m)) u.hop=Math.min(u.hop,TK.perde.get(m)); u.hopE=u.hop; if(ck&&COCUK.k.has(u.k)) u.hop=0; });   // lhAyak: Lauge–Hansen modelinin ayağı, kırık parçaları gibi katmanlardan etkilenmez. hopE: çocuk iskeleti açıkken yerine geçen parçanın izlediği değer
   const gh=!GOGUS_KAS.has(SELX.k)&&!(LAY.kas&&LAY.bolge.govde&&!fade)&&(GOVDE_ACAN.has(sahneBolge)||fade)||sb;
   ctxMeshes.forEach(m=>{ const u=m.userData; u.hop=sb||TK.gizle.has(u.k)||TK.gizle.has(m)||yl&&!yl.has(u.k)&&!yl.has(m)||!(u.kem?LAY.kemik:LAY.govde)?0:(gh||TK.soluk.has('_gogus'))&&(u.k==='_gogus'||!gh&&u.k==='_disk')?.13:Math.min(u.kem&&fade?.3:1,LAY.opacity); if(TK.perde.has(m)) u.hop=Math.min(u.hop,TK.perde.get(m)); });
   SOFT.forEach(m=>{ const u=m.userData, S=SID[u.k]||{}, g=GK[S.grup], sel=matchSel(u), kom=!sel&&damarKomsu(u);

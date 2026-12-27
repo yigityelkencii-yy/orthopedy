@@ -191,6 +191,8 @@ function lhArrows(){
   LH.arrows=g; LH.group.add(g);
 }
 
+/* model hep sağ ayak bileğidir: açıkken seçili taraf sağ olur (yoksa bakış adları ters düşer, sağ bacak “öteki bacak” diye çekilir), çıkınca öncekine döner */
+LH.tarafKoy=on=>{ if(on){ LH.taraf=LH.taraf||D.taraf; D.taraf='R'; } else if(LH.taraf){ D.taraf=LH.taraf; LH.taraf=null; } };
 LH.open=function(type){
   const L=lhLandmarks(); if(!L){ note('Lauge–Hansen modeli için gerekli ayak bileği ağları bulunamadı.'); return false; }
   if(LH.active) LH.close(true);
@@ -198,7 +200,7 @@ LH.open=function(type){
   LH.active=true; LHH.active=true; LH.cur={};
   ['tib','fib','lm','mmM'].forEach(b=>{ L[b].userData.lhHide=true; L[b].visible=false; LH.hidden.push(L[b]); });
   LH.foot=['talus','kalkaneus','orta-ayak','metatars','ayak-falanks'].flatMap(k=>(byRegion[k]||[]).filter(m=>m.userData.side==='R'&&!m.userData.soft));
-  LH.foot.forEach(m=>{ m.matrixAutoUpdate=false; });
+  LH.foot.forEach(m=>{ m.matrixAutoUpdate=false; m.userData.lhAyak=true; }); LAY.kesit='yok';   // tiplerdeki gibi kesit kapanır; parçalar kesilmez
   lhBuild(); applyLayers(); LH.kur=true; lhGo(0,true); LH.kur=false; return true;
 };
 /* her evreye yaralanan yapının göründüğü yönden bak: [ön, medial, yukarı] m; 4. sayı odağın yukarı kayması */
@@ -214,7 +216,7 @@ LH.capa=function(no){ const x=lhHedef(no), h=x&&x.h[0]; if(!h||!LH.cur.tib) retu
 LH.close=function(){
   if(!LH.active) return;
   LH.play=false; clearTimeout(LH.playT); LH.playT=0;
-  LH.foot.forEach(m=>{ m.matrix.identity(); m.matrixAutoUpdate=true; m.position.set(0,0,0); m.quaternion.identity(); m.updateMatrix(); });
+  LH.foot.forEach(m=>{ delete m.userData.lhAyak; m.matrix.identity(); m.matrixAutoUpdate=true; m.position.set(0,0,0); m.quaternion.identity(); m.updateMatrix(); });
   LH.hidden.forEach(m=>delete m.userData.lhHide); LH.hidden=[];
   lhClearGroup(); root.remove(LH.group); LH.group=null; LH.active=false; LHH.active=false; LH.tw=null; applyLayers();
 };
