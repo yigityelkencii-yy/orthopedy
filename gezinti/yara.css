@@ -10,3 +10,5 @@
 .ya .sp-dg{margin-top:2px}.ya .sp-dg [data-dur]{min-width:92px}.ya.bitti [data-bas]{background:#fff6e2;color:#7d1c12}
 @media(max-width:700px){.ya .sp-dg{justify-content:space-between}.ya .sp-dg button{padding-inline:9px;font-size:14.5px}.ya .sp-dg [data-dur]{min-width:78px}.ya-cb{height:36px}.ya-cb i{top:10px}}
 @media(max-height:520px){.ya-ad{top:8px;font-size:19px}.ya .sp-k{padding-block:8px 4px}.ya-yer{position:absolute;right:max(14px,5vw);bottom:18px}}
+@media(max-width:380px){.ya .sp-dg{gap:0}.ya .sp-dg button{padding-inline:5px;font-size:13.5px}.ya .sp-dg [data-dur]{min-width:66px}}
+@media(pointer:coarse){.ya-cb{height:44px}.ya-cb i{top:14px}}
