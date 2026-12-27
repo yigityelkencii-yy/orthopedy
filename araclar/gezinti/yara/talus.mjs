@@ -19,7 +19,7 @@ export const sahne=k=>{ butun(k); return {kemik:{'talL#tam':.55,talL:.9,kalkL:.7
       oynat:[{b:'talL',p:'lc',t0:2.36,dt:.09,t:[2,-2.6*YON,3.4],eks:[0,0,1],aci:-3*YON,mer:[90,44,54]}],
       etiket:[{ad:'Lateral çıkıntı',od:['talL#lc',[95,44,55]],yan:1},{ad:'Talus',od:['talL',[72,62,70]],yan:-1}],
       cisim:[['b','tahta'],['g','baglama'],['k','kar',{yol:KAR,en:1050}]]}}; };
-/* 7: snowboard. Tahta x boyunca kayar; sol ayak önde. Rampadan havalanır, burnu kar setine saplanır: ağırlık öne biner, ön ayak dorsifleksiyon + eversiyon + aksiyel yük. Sonra karın üstüne oturur */
+/* 7: snowboard. Tahta x boyunca kayar; sol ayak önde. Rampadan havalanır, burnu kar setine saplanır: ağırlık öne biner, ön ayak dorsifleksiyon + inversiyon + aksiyel yük. Sonra karın üstüne oturur */
 const BILEK=[[0,15,13],[1.2,26,15],[1.6,22,12],[1.72,15,10],[1.95,18,6],[2.19,11,0],[2.27,25,10],[2.36,35,25],[2.46,36,27.5],[2.70,35,26],[3.0,22,10],[3.3,2,2],[3.5,-3,1],[4.4,-3,1]];
 export const poz=ek=>{ const sure=4.4, UST=42, ALT=6, t0=1.72, t1=2.20, HIZ=3600, DUR=.24;
   const X=t=>{ const s=t-t1; return s<0?HIZ*(s-DUR/2):s>DUR?0:HIZ*(s-s*s/(2*DUR)-DUR/2); };

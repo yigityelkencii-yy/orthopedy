@@ -1,7 +1,7 @@
 /* Yaralanma sahnelerinin ham malzemesi: atlasın çalışan sayfasından kemik ağları, bağ ızgaraları ve kırık parçaları (atlasın kendi kırık motoruyla kesilir).
      DENEME=<klasör> node araclar/gezinti/yara-ham.mjs     → GECICI/ham.json; sonra yara-ag.mjs
    Kırıklar sahne dosyalarında (kirik), atlasın tip dosyalarındaki ölçülerle: sağ taraf, mm (x mediale, y yukarı, z öne). */
-import fs from 'fs'; import path from 'path'; import {createRequire} from 'module'; import {fileURLToPath} from 'url';
+import fs from 'fs'; import path from 'path'; import {createRequire} from 'module';
 const DEN=process.env.DENEME||process.cwd(), r=createRequire(path.join(DEN,'x.js')), {chromium}=r('playwright-core'), c=(await import(r.resolve('@sparticuz/chromium'))).default;
 const {KIRIK,GECICI}=await import('./yara-sahne.mjs');
 const b=await chromium.launch({executablePath:await c.executablePath(),args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}), s=await b.newPage({viewport:{width:500,height:400}}); s.on('pageerror',e=>console.log('HATA',e.message));

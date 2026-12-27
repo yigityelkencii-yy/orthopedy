@@ -1,6 +1,6 @@
 /* ---------- 20: güreş, posterolateral dirsek çıkığı. Yere indirilirken geride açık el üstüne düşme: el minderde sabit, gövde elin çevresinde döner; eksenel yük + valgus + supinasyon ----------
    Kaynak: StatPearls NBK549817 (kuvvetler ve yırtılma sırası: lateral kollateral bağ, ön ve arka kapsül, medial kollateral bağ); Almeida 2017, PMC5608741 (aynı mekanizma ve sıra); Fedorka ve Oh 2016, PMC4896886; Am J Sports Med 2016, 26546303 (liselerde dirsek çıkığının %46,1'i güreşte, özet) */
-import {D,E,RAD,SM,T3,bir,egri,izgara,kf,kur,top} from './ortak.mjs'; import {avucYere} from './radius.mjs'; import {tekAg} from './ak.mjs';
+import {D,SM,T3,bir,egri,izgara,kf,kur,top} from './ortak.mjs'; import {avucYere} from './radius.mjs'; import {tekAg} from './ak.mjs';
 const CIK=1.61, MIN=0 /* minderin üst yüzü */;
 /* bağın orta çizgisi: tutunma yerleri dinlenme koordinatında; n yüzden dışa, en genişlik */
 const serit=(P,n,en,kal,nt=13)=>()=>{ const c=new T3.CatmullRomCurve3(P.map(p=>new T3.Vector3(...p))), l=[]; for(let i=0;i<nt;i++){ const u=i/(nt-1), k=Math.min(.999,u)*(n.length-1), a=k|0, f=k-a; l.push({c:c.getPoint(u).toArray(),n:bir(top(n[a].map(x=>x*(1-f)),n[a+1],f)),en:typeof en==='function'?en(u):en,kal}); } return izgara(l,7); };
@@ -13,7 +13,7 @@ export const sahne=k=>{ const geri=tekAg(k,'humR','ulnaR','radR'); return {get k
       hiz:[[0,1],[1.25,1],[1.50,.30],[1.60,.07],[1.92,.07],[2.2,.35],[2.8,.9],[4.4,1]],
       kam:[[0,{od:[0,850,450],h:2.2,w:2.7,az:-8,el:4}],[1.1,{od:['kok',[0,820,150]],h:2.1,w:2.4,az:-6,el:4}],[1.40,{od:['humR',[-215,1100,60]],h:1.1,w:1.1,az:-4,el:4}],[1.57,{od:['ulnaR',[-222,1046,64]],h:.165,w:.16,az:-4,el:4}],[1.66,{od:['ulnaR',[-222,1046,70]],h:.14,w:.135,az:0,el:5}],[1.95,{od:['ulnaR',[-222,1046,72]],h:.145,w:.14,az:16,el:9}],[2.25,{h:.5,w:.45,az:4,el:7}],[2.7,{od:['kok',[0,1060,280]],h:1.75,w:2.0,az:-10,el:8}],[3.2,{od:['kok',[0,1080,330]],h:1.95,w:2.05,az:-14,el:8}],[4.4,{h:1.95,w:2.05,az:-17,el:9}]],
       /* kay ulnaya bağlıdır, radius ve el birlikte gider: 1 dışa dönme (radius başı arkaya) ve valgus, 2 arkaya ve dışa kayma, 3 koronoid trokleayı geçince yukarı binme */
-      oynat:[{b:'ulnaR',t0:CIK-.04,dt:.09,egri:1,eks:[0,1,0],aci:-17,mer:[-208,1045,66],t:[0,-6,-2]},{b:'ulnaR',t0:CIK-.04,dt:.09,egri:1,eks:[0,0,1],aci:-3,mer:[-228,1046,66]},{b:'ulnaR',t0:CIK+.03,dt:.08,egri:1,t:[-18.5,1,-25]},{b:'ulnaR',t0:CIK+.075,dt:.12,egri:1,eks:[0,0,1],aci:2,mer:[-228,1046,66],t:[0,24,3]}],
+      oynat:[{b:'ulnaR',t0:CIK-.04,dt:.09,egri:1,eks:[0,1,0],aci:-17,mer:[-208,1045,66],t:[0,-6,-2]},{b:'ulnaR',t0:CIK-.04,dt:.09,egri:1,eks:[0,0,1],aci:-3,mer:[-228,1046,66]},{b:'ulnaR',t0:CIK+.03,dt:.08,egri:1,t:[-20,1,-25]},{b:'ulnaR',t0:CIK+.075,dt:.12,egri:1,eks:[0,0,1],aci:2,mer:[-228,1046,66],t:[0,24,3]}],
       etiket:[{ad:'Olekranon',od:['ulnaR',[-210,1056,42]],yan:-1},{ad:'Lateral kollateral bağ',od:['bag:lucl',.6],yan:1}],cisim:[['m','minder',{yer:{x:0,y:0,z:60}}]]}}; };
 /* a yere indirilen, b rakip (karşıdan, ya 180; kendi ekseninde x ve z ters). b alçalıp a'nın sol uyluğuna sarılır (tek bacak), iter; a geriye düşerken sağ elini arkasına basar */
 export const poz=ek=>{ const FPS=60, sure=4.4;

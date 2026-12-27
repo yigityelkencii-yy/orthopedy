@@ -15,7 +15,6 @@ export const SIN={kf:[-20,125],ka:[-22,45],kr:[-40,40],dz:[0,140],ab:[-48,38],st
 /* ayak: üç taban noktası (topuk, 1. ve 5. MT başı); hedef: dayanak noktası (pv: 0 topuk, 1 parmak dibi) x,y,z'de; yw parmaklar dışa, pi topuk yukarı, ro dış kenar yukarı */
 export const TAB={}; for(const s of ['R','L']){ const e=E[s]; TAB[s]={t:[e.abilek.c[0],2,e.abilek.c[2]-38],b:[e.ayakp[1][0].c[0],2,e.ayakp[1][0].c[2]],k:[e.ayakp[5][0].c[0],2,e.ayakp[5][0].c[2]]}; }
 const ay=(s,h)=>{ const i=s==='R'?-1:1, B=TAB[s], orta=[(B.b[0]+B.k[0])/2,2,(B.b[2]+B.k[2])/2], pv=h.pv==null?1:h.pv, d=[L(B.t[0],orta[0],pv),2,L(B.t[2],orta[2],pv)], q=new T3.Quaternion().setFromEuler(new T3.Euler((h.pi||0)*RAD,i*(h.yw||0)*RAD,i*(h.ro||0)*RAD,'YXZ')); return ['t','b','k'].map(n=>V(B[n][0]-d[0],B[n][1]-d[1],B[n][2]-d[2]).applyQuaternion(q).add(V(h.x,(h.y||0)+6,h.z))); };
-export const uygu=(M,c)=>D.uyg(M,c);
 /* o: {sure, fps, k: kanallar (kx,ky,kz kalça ortası; pt,po,pr; bf,bl,br; yf,yl,yr; ayR_x… ; elR_x… ya da eklem adları), her(p,t): son ayar}
    ayak kanalları yoksa bacak eklem açılarından gelir. ayR_w: 0–1 hedefe bağlılık */
 export function kur(o){ const fps=o.fps||30, n=Math.round(o.sure*fps)+1, F={}; for(const a in o.k) F[a]=egri(o.k[a]); const kare=[]; let on=null, buyuk=0, nerede='';
