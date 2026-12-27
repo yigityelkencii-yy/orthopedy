@@ -29,6 +29,10 @@
 - Açılış yalnız ana adreste ve cihazda ilk kez oynar (`localStorage` `acilis-animasyonu`: 1 bir kez yetişmedi, 2 görüldü ya da atlandı). Doğrudan bağlantı, hareketi azaltan ayar, veri tasarrufu, 4g'den yavaş bağlantı, 4 çekirdekten ya da 4 GB'tan küçük cihazda oynamaz. Dosyaları atlasın iskeleti indikten sonra ister; atlas hazır olduktan 1,5 sn sonra yetişmezse ya da cihaz çizmeye yetişmezse perde kalkar.
 - Son karede sahnedeki iskelet `DUR.atlas` duruşundadır (bütün dönüşümler birim) ve kamera atlasın kamerasıdır: iki iskelet üst üste gelir. Ana sayfanın başlangıç kamerası değişirse kendiliğinden uyar.
 - `gezinti/` yolları kodda bilerek parçalı yazılır: `sw.js` bu 1,2 MB'ı herkes için önceden indirmesin. Bu yüzden sayfa internetsiz açılmaz.
+- Spor sahneleri `#/gezinti/kos|yuru|bisiklet|snowboard|kaykay|basket`: kaslar, sıra, kamera ve kaynaklar `gezinti/spor.js` içindeki `GEZINTI.SPOR`; kodu, kasları (`kas.json`) ve fonu yalnız kendi adresi açılınca iner (`GEZ.spor`). Sahnede yalnız kas adı yazar, görev ve cümle yazılmaz (kullanıcı kararı); kaynak ve lisans "Bilgi" düğmesindedir.
+- `kas.json` ve `pozlar.js` üretilmiştir: `araclar/gezinti/kas.mjs`, `poz.mjs`. Yeni yerlerin fonu `araclar/gezinti/turkiye.js`, `uret.mjs fon <ad>`.
+- `gezinti/` dosyaları atlasla aynı kapsamda yüklenir: en dışta `const` tanımlanırsa `js/` içindeki adlarla çakışabilir (`BACAK` çakışmıştı) ve `ad-cakismasi.sh` bunu görmez. Yeni adları `GEZINTI.*` altına koyun.
+- Tuvalin boyu değişince içi silinir; sahne duruyorsa ardından `dondur()` çağrılmalıdır.
 - Şehir şeridi (`fon/sehir.webp`) 205°–341° yönlerini tutar, yapıların yeri gerçek koordinatlardan (`araclar/gezinti/istanbul.js`); yükseklikler büyütülmüştür.
 
 ## Ekran düzeni

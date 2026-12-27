@@ -9,7 +9,10 @@ const GEZ=(()=>{
   const kucuk=()=>Math.min(screen.width,screen.height)<600, resim=ad=>K+'fon/'+(kucuk()?'k/':'')+ad+'.webp';
   const kodAl=()=>kod||(kod=Promise.all(['../veri/eklem-eksen','durus','yuruyus','sahne'].map(a=>js(a[0]==='.'?a.slice(3)+'.js':K+a+'.js'))).catch(e=>{ kod=null; throw e; }));
   const iskAl=o=>isk||(isk=fetch(K+'iskelet.json',o).then(r=>{ if(!r.ok) throw new Error('iskelet '+r.status); return r.arrayBuffer(); }).catch(e=>{ isk=null; throw e; }));
+  /* spor sahneleri: kodu, kasları ve fonları yalnız kendi adresleri açılınca iner */
+  let sKod=null, kas=null; const sporAl=()=>sKod||(sKod=kodAl().then(()=>Promise.all(['kosu','pozlar','cisim','spor'].map(a=>js(K+a+'.js')))).catch(e=>{ sKod=null; throw e; })), kasAl=()=>kas||(kas=fetch(K+'kas.json').then(r=>{ if(!r.ok) throw new Error('kas '+r.status); return r.arrayBuffer(); }).catch(e=>{ kas=null; throw e; }));
   return {K,js,AD,resim,
+    spor:async(kap,sahne)=>{ const [,ab,kb]=await Promise.all([sporAl(),iskAl(),kasAl()]); return GEZINTI.spor(kap,{sahne,kur:o=>GEZINTI.kur({resim,iskelet:GEZINTI.iskeletCoz(ab),kas:kb,...o})}); },
     /* önceden indir (düşük öncelikle): sonra kur() bunları önbellekten alır */
     getir:()=>Promise.all([kodAl(),iskAl({priority:'low'}),...AD.map(a=>new Promise((ok,no)=>{ const i=res[a]=new Image(); i.fetchPriority='low'; i.onload=ok; i.onerror=()=>no(new Error(a)); i.src=resim(a); }))]),
     kur:async o=>{ const [,ab]=await Promise.all([kodAl(),iskAl()]); return GEZINTI.kur({resim,iskelet:GEZINTI.iskeletCoz(ab),...o}); }};
