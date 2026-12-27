@@ -1,0 +1,12 @@
+/* Yaralanma sahneleri: gezinti/spor.css üstüne ekler */
+.ya canvas{touch-action:pinch-zoom}.ya::before{content:"";position:absolute;inset:0 0 auto;height:110px;z-index:0;background:linear-gradient(rgb(15 45 48/.62),transparent);pointer-events:none}.ya canvas{z-index:-1}.ya{isolation:isolate}
+.ya-ad{position:absolute;left:max(14px,5vw);right:max(14px,5vw);top:14px;margin:0;font-size:clamp(20px,2.3vw,30px);line-height:1.15;font-weight:650;letter-spacing:-.01em;color:#fff8e6;text-wrap:balance;text-shadow:0 1px 14px rgb(15 45 48/.8);pointer-events:none}
+.ya .sp-et{font-size:clamp(16px,1.5vw,20px);padding:5px 10px 6px}.ya .sp-cz g{opacity:0;transition:opacity .4s}.ya.var .sp-cz g{opacity:1}.ya .sp-et.yok,.ya .sp-cz g.yok{opacity:0!important}
+.ya-yer{margin:0;font-size:14.5px;line-height:1.3;color:#fff6e2}.ya-yer b{font-weight:650;margin-right:8px}
+.ya-cb{position:relative;height:30px;margin-top:2px}.ya-cb input{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;background:none;cursor:pointer;touch-action:none;--iz:linear-gradient(#fff6e2,#fff6e2) 0/calc(8px + (100% - 16px)*var(--pay,0)) 100% no-repeat #fff6e24d}
+.ya-cb input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--iz)}.ya-cb input::-moz-range-track{height:4px;border-radius:2px;background:var(--iz)}
+.ya-cb input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border:0;border-radius:50%;background:#fff6e2}.ya-cb input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff6e2}
+.ya-cb i{position:absolute;top:7px;left:calc(8px + (100% - 16px)*var(--an));width:3px;height:16px;margin-left:-1.5px;border-radius:2px;background:#f0785f}
+.ya .sp-dg{margin-top:2px}.ya .sp-dg [data-dur]{min-width:92px}.ya.bitti [data-bas]{background:#fff6e2;color:#7d1c12}
+@media(max-width:700px){.ya .sp-dg{justify-content:space-between}.ya .sp-dg button{padding-inline:9px;font-size:14.5px}.ya .sp-dg [data-dur]{min-width:78px}.ya-cb{height:36px}.ya-cb i{top:10px}}
+@media(max-height:520px){.ya-ad{top:8px;font-size:19px}.ya .sp-k{padding-block:8px 4px}.ya-yer{position:absolute;right:max(14px,5vw);bottom:18px}}
