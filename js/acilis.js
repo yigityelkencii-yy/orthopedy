@@ -20,7 +20,7 @@ const GEZ=(()=>{
     birak(){ kes.abort(); kes=new AbortController(); dosya={}; resimBirak(); },
     /* açılış animasyonu: düşük öncelikle önceden indir; kur() eldekileri kullanır. Liste, sahnedeki GEZINTI.resimler('salacak',true) ile aynıdır */
     film:()=>Promise.all([kod(),veri('iskelet','low'),...['gok','sehir','kizkulesi','vapur','marti','su','tas','lale','esya','firca'].map(a=>resim(a,'low'))]),
-    kur:async o=>{ const [ab]=await Promise.all([veri('iskelet'),kod()]); return GEZINTI.kur({al:resim,iskelet:GEZINTI.iskeletCoz(ab),px:oran(),...o}); }};
+    kur:async o=>{ const [ab]=await Promise.all([veri('iskelet'),kod()]); return GEZINTI.kur({al:resim,iskelet:o.iskelet||GEZINTI.iskeletCoz(ab),px:oran(),...o}); }};
 })();
 const ACILIS=(()=>{
   const ANAHTAR='acilis-animasyonu', YETIS=1500, zorla=/^#\/?acilis$/.test(location.hash); if(zorla) try{ history.replaceState(null,'','#/'); }catch(e){ location.hash='#/'; }
