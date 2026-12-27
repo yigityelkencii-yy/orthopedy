@@ -33,6 +33,8 @@
 - `kas.json` ve `pozlar.js` üretilmiştir: `araclar/gezinti/kas.mjs`, `poz.mjs`. Yeni yerlerin fonu `araclar/gezinti/turkiye.js`, `uret.mjs fon <ad>`.
 - `gezinti/` dosyaları atlasla aynı kapsamda yüklenir: en dışta `const` tanımlanırsa `js/` içindeki adlarla çakışabilir (`BACAK` çakışmıştı) ve `ad-cakismasi.sh` bunu görmez. Yeni adları `GEZINTI.*` altına koyun.
 - Tuvalin boyu değişince içi silinir; sahne duruyorsa ardından `dondur()` çağrılmalıdır.
+- `gok`, `sehir`, `kizkulesi`, `vapur`, `tas`, `esya` resimleri kod çizimlerinden Higgsfield ile yeniden boyandı (konum ve ölçü aynı, iskelet hiç gönderilmedi). `uret.mjs fon` bunların üstüne yazmaz (`ELLE`). Resim değişirse `uret.mjs afis` yeniden çalıştırılır.
+- Açılışın sonunda `uGec` fonu atlasın zemin rengine, iskeleti kemik rengine çevirir; renkler `css/atlas.css` `#sahne::before` ile aynı olmalı. `lamba` seçeneği (`gecis.js`) feneri başlığın ve yüzün önünden çeker.
 - Şehir şeridi (`fon/sehir.webp`) 205°–341° yönlerini tutar, yapıların yeri gerçek koordinatlardan (`araclar/gezinti/istanbul.js`); yükseklikler büyütülmüştür.
 
 ## Ekran düzeni

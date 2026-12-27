@@ -52,7 +52,7 @@ Yapı yetmez olursa: ilk açılış 3 MB'ı ya da bütün katmanlar 3000 çizimi
 
 27 Aralık, `claude/kaynaklar`: üç düzey de sınırların içinde. Yavaş telefonda açılışta en uzun duraklama 449 ms, aynı gün aynı bilgisayarda eski sürüm 394 ms (sınır 450–530): ölçüm oynaklığı; atıf süzgecinin kendisi bu bilgisayarda 3,5 ms. İnen veri 2521 KB (eski 2518). Kısma yok.
 
-27 Aralık, `claude/spor-sahneleri`: üç düzey de sınırların içinde; tekrar gelen ziyaretçide açılışta inen 2526 KB (eski 2525). Spor sahnesi yalnız açılınca iner: ilki telefonda ~670 KB, sonrakiler ~50–70 KB (sıkıştırmasız; `kas.json` 490 KB, gzip ile 194 KB). Sahnenin gerçek ekran kartındaki kare hızı ölçülmedi.
+27 Aralık, `claude/spor-sahneleri`: üç düzey de sınırların içinde; tekrar gelen ziyaretçide açılışta inen 2526 KB (eski 2525). Spor sahnesi yalnız açılınca iner: ilki telefonda ~670 KB, sonrakiler ~50–70 KB (sıkıştırmasız; `kas.json` 490 KB, gzip ile 194 KB). Bilgisayar düzeyi bir ölçümde üç süre sınırını %4–8 aştı (kıyas 21 ms, sınırlar ×0,87'ye inmişti); betadaki sürümle dönüşümlü üçer ölçümde ikisi de sınırların içinde: ilk görüntü 2001–2136 ms (beta 2040–2175), açılışta en uzun duraklama 203–280 ms (beta 232–243). Sahnenin gerçek ekran kartındaki kare hızı ölçülmedi.
 
 27 Aralık, `claude/gezinti` (gezinti sayfası ve açılış): üç düzey de sınırların içinde. Tekrar gelen ziyaretçide açılışta inen 2525 KB (eski 2521), bellek ve çizim aynı; yavaş telefonda ilk görüntü ikişer ölçümde 3384 ve 3463 ms (eski sürüm 3292 ve 3736): ölçüm oynaklığı. Sınırlar animasyonu görmüş ziyaretçi içindir (`olcut.mjs` bayrağı kendisi koyar).
 İlk ziyaret bir kez fazladan indirir: telefonda ~650 KB (toplam 3176), bilgisayarda ~1180 KB (toplam 3701). `olcut.mjs --ilk`, ms:
@@ -64,3 +64,5 @@ Yapı yetmez olursa: ilk açılış 3 MB'ı ya da bütün katmanlar 3000 çizimi
 "Atla" atlası hazır olduğu anda açar. Ekran kartının süresi burada ölçülmez.
 
 Aynı gün 67f536a üzerine birleştirildi. Bilgisayarda ilk görüntü 12'şer dönüşümlü açılışta ortanca 1531 ms, eski sürüm 1501 ms. Tam ölçümde bilgisayar düzeyi yedi koşunun üçünde ilk görüntü sınırını 1–6 % aştı, son üç koşu üst üste geçti: sınır bu bilgisayarın o andaki hızına göre oynuyor ve pay az. Orta ve yavaş geçti. `bolge.js tel` 7, `lh-ayak.js masa 3` 1 hata verir; ikisi de 67f536a'da aynıdır.
+
+27 Aralık, `claude/project-thread-t3ytyh` (açılış resimleri): üç düzey de sınırların içinde; animasyonu görmüş ziyaretçide açılışta inen 2525 KB (değişmedi). Yalnız ilk ziyarette inen fon resimleri bilgisayarda 158 KB, telefonda 64 KB büyüdü. Kısma yok.
