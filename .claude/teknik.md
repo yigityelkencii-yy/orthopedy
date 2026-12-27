@@ -30,6 +30,7 @@
 - Son karede sahnedeki iskelet `DUR.atlas` duruşundadır (bütün dönüşümler birim) ve kamera atlasın kamerasıdır: iki iskelet üst üste gelir. Ana sayfanın başlangıç kamerası değişirse kendiliğinden uyar.
 - `gezinti/` yolları kodda bilerek parçalı yazılır: `sw.js` bu 1,2 MB'ı herkes için önceden indirmesin. Bu yüzden sayfa internetsiz açılmaz.
 - Spor sahneleri `#/gezinti/kos|yuru|bisiklet|snowboard|kaykay|basket`: kaslar, sıra, kamera ve kaynaklar `gezinti/spor.js` içindeki `GEZINTI.SPOR`; kodu, kasları (`kas.json`) ve fonu yalnız kendi adresi açılınca iner (`GEZ.spor`). Sahnede yalnız kas adı yazar, görev ve cümle yazılmaz (kullanıcı kararı); kaynak ve lisans "Bilgi" düğmesindedir.
+- Basketbolda önce topun yolu çizilir, kollar her karede topa oturtulur (`poz.mjs`); yalnız ara duruşlarda oturtulunca top elden kopuyordu. Bırakıştaki hız potaya giden yayın hızıdır. `durus.js` `ba` ve `bk`: başparmak açma ve bükme.
 - `kas.json` ve `pozlar.js` üretilmiştir: `araclar/gezinti/kas.mjs`, `poz.mjs`. Yeni yerlerin fonu `araclar/gezinti/turkiye.js`, `uret.mjs fon <ad>`.
 - `gezinti/` dosyaları atlasla aynı kapsamda yüklenir: en dışta `const` tanımlanırsa `js/` içindeki adlarla çakışabilir (`BACAK` çakışmıştı) ve `ad-cakismasi.sh` bunu görmez. Yeni adları `GEZINTI.*` altına koyun.
 - Tuvalin boyu değişince içi silinir; sahne duruyorsa ardından `dondur()` çağrılmalıdır.

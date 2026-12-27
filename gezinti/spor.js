@@ -42,8 +42,8 @@ GEZINTI.SPOR={
   basket:{ad:'Basketbol',yer:'moda',yerAd:'İstanbul, Moda',eylem:'basket',arac:'basket',saat:'batim',tek:1,genis:1.42,az0:.12,kol:1,sag0:-.13,alt0:.52,
     alt:'Moda sahilindeki sahada serbest atış kullanan iskelet, kol kasları üstünde.',
     kaslar:[
-      {ad:'Biseps braki',id:['ks-biseps-uzun','ks-biseps-kisa'],nokta:'ks-biseps-uzun',ev:[.227,.36],az:.45,zum:0,g:.62,ust:.45,k:0},
-      {ad:'Triseps braki',id:['ks-triseps-uzun','ks-triseps-lateral','ks-triseps-medial'],nokta:'ks-triseps-lateral',ev:[.35,.392],az:-.15,zum:0,g:.68,ust:.56,k:0}],
+      {ad:'Biseps braki',id:['ks-biseps-uzun','ks-biseps-kisa'],nokta:'ks-biseps-uzun',ev:[.227,.35],az:.45,zum:0,g:.62,ust:.45,k:0},
+      {ad:'Triseps braki',id:['ks-triseps-uzun','ks-triseps-lateral','ks-triseps-medial'],nokta:'ks-triseps-lateral',ev:[.35,.38],az:-.15,zum:0,g:.68,ust:.56,k:0}],
     kaynak:[['Pakosz ve ark. 2021, Sci Rep','https://pmc.ncbi.nlm.nih.gov/articles/PMC8021567/']]}
 };
 GEZINTI.KASGRUP={bacak:['ks-gluteus-maksimus','ks-gluteus-medius','ks-rektus-femoris','ks-vastus-lateralis','ks-vastus-intermedius','ks-vastus-medialis','ks-biseps-femoris-uzun','ks-biseps-femoris-kisa','ks-semitendinosus','ks-semimembranosus','ks-gastroknemius','ks-soleus'],kol:['ks-biseps-uzun','ks-biseps-kisa','ks-triseps-uzun','ks-triseps-lateral','ks-triseps-medial']};
