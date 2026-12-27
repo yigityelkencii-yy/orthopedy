@@ -37,4 +37,4 @@ function cizgi(c,W,H,f,adim=4){ c.beginPath(); c.moveTo(0,H); for(let x=0;x<=W;x
 /* kemik fırça dokusu: iki yönde döşenir, gri */
 function firca(){ const W=512,c=tuval(W,W),I=c.createImageData(W,W),g=gur(5); for(let i=0;i<W*W;i++){ const x=i%W,y=i/W|0,u=y/W,s=u*u*(3-2*u),n=L(fbm(g,x/W*7,u*7,7,4),fbm(g,x/W*7,(u-1)*7+64,7,4),s), v=128+(n-.5)*330; I.data.set([v,v,v,255],i*4); } c.putImageData(I,0,0); return boya(c.getImageData(0,0,W,W),{seed:77,dikey:true,yon:(x,y)=>.5+(fbm(g,x/W*4,2,4,2)-.5)*1.6,sabitYon:true,oynak:46,kil:46,kabart:.2,gecis:[[11,13,50,.7],[5,9,28,.7]]}); }
 window.F={gok,firca};
-</script><script src="istanbul.js"></script><script src="turkiye.js"></script>
+</script><script src="istanbul.js"></script><script src="turkiye.js"></script><script src="yer.js"></script>

@@ -5,8 +5,8 @@
 { let s=null, no=0;
 const SAHNE=[['','Gezinti'],['kos','Koşu'],['yuru','Yürüyüş'],['bisiklet','Bisiklet'],['snowboard','Snowboard'],['kaykay','Kaykay'],['basket','Basketbol']];
 /* yaralanmalar: dosya adı, kısa ad, yer (fonu sahne dosyasıyla aynı anda insin diye burada da yazılır; sahnedeki tan.yer ile aynı olmalı), spor. Yeni sahne buraya bir satırla eklenir */
-const YARA=[['talus','Talus lateral çıkıntı','uludag','Snowboard'],['ocb','Ön çapraz bağ','bogaz','Voleybol'],['asil','Aşil tendonu','moda','Futbol'],['spiral','Humerus spiral','kordon','Bilek güreşi'],['mallet','Mallet finger','moda','Basketbol'],
-  ['boksor','Boksör kırığı','salacak','Boks'],['boksoreklem','Boksör eklemi','bogaz','Boks'],['atfl','Ön talofibular bağ','salacak','Dans'],['atflcfl','ATFL ve CFL','moda','Basketbol'],['klavikula','Klavikula orta 1/3','kapadokya','Bisiklet'],['ak','Akromiyoklaviküler çıkık','bogaz','Judo'],['radius','Distal radius','kordon','Kaykay'],['dirsek','Dirsek çıkığı','kordon','Güreş']];
+const YARA=[['talus','Talus lateral çıkıntı','uludag','Snowboard'],['ocb','Ön çapraz bağ','voleybolsalonu','Voleybol'],['asil','Aşil tendonu','halisaha','Futbol'],['spiral','Humerus spiral','kordon','Bilek güreşi'],['mallet','Mallet finger','basketsalonu','Basketbol'],
+  ['boksor','Boksör kırığı','bokssalonu','Boks'],['boksoreklem','Boksör eklemi','bokssalonu','Boks'],['atfl','Ön talofibular bağ','sahne','Dans'],['atflcfl','ATFL ve CFL','basketsalonu','Basketbol'],['klavikula','Klavikula orta 1/3','kapadokya','Bisiklet'],['ak','Akromiyoklaviküler çıkık','dovussalonu','Judo'],['radius','Distal radius','kordon','Kaykay'],['dirsek','Dirsek çıkığı','dovussalonu','Güreş']];
 const ADRES='#/gezinti', UST=[['',SAHNE[0][1],ADRES],['spor','Sporlar',ADRES+'/'+SAHNE[1][0]],['yara','Yaralanmalar',ADRES+'/yara/'+YARA[0][0]]];
 const uyut=v=>{ if(uyku===v) return; uyku=v; if(!v) ciz(true); };
 const kapa=()=>{ no++; if(s){ s.kapat(); s=null; } const k=$('gezinti'); if(k) k.remove(); uyut(false); setTimeout(()=>{ if(!$('gezinti')) GEZ.birak(); }); };
