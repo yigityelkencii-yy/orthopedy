@@ -1,7 +1,7 @@
 /* Hız ölçütü: siteyi üç cihaz düzeyinde açar, .claude/sinirlar.json ile karşılaştırır; sınır aşılırsa adını yazar ve hata koduyla biter.
    node .claude/denemeler/olcut.mjs [yavas|orta|masa …] [--yaz=dosya.json] [--ilk] [--sahne]
    Sınırlar açılış animasyonunu görmüş ziyaretçi içindir. --ilk yalnız ilk ziyareti ölçer: animasyonlu açılışta inen, atlasın hazır olduğu an, filmin başı ve sonu, "Atla"ya basılırsa atlasın göründüğü an.
-   --sahne: ana sayfadan bir gezinti ya da spor sahnesi açılınca inen veri ve sahnenin hazır olduğu süre (her sahne temiz tarayıcıda). gezinti/ dosyaları açılışta inerse üç ölçüm de bunu yakalar.
+   --sahne: ana sayfadan bir gezinti, spor ya da yaralanma sahnesi açılınca inen veri ve sahnenin hazır olduğu süre (her sahne temiz tarayıcıda). gezinti/ dosyaları açılışta inerse üç ölçüm de bunu yakalar.
    Tarayıcı: "playwright" ya da "playwright-core" + "@sparticuz/chromium" (kurulu oldukları klasör DENEME ortam değişkeniyle verilebilir).
    Çizim çağrıları sayılır ama yapılmaz: ekran kartının süresi burada ölçülmez, gerçek telefonun yerini tutmaz.
    Süreler, bu bilgisayarın hızına göre düzeltilir (kiyasMs: sınırların konduğu bilgisayarda sabit bir hesabın süresi). */
@@ -65,7 +65,7 @@ async function olc(b,o){
 const b=await tarayici(); let kotu=0; const cikti={}, p0=await b.newPage(), kiyas=orta(await p0.evaluate(()=>Array.from({length:7},()=>{ const t=performance.now(); let x=1; const m=new Map(); for(let i=0;i<4e5;i++){ x=(x*16807)%2147483647; m.set(x&8191,(m.get(x&8191)||0)+Math.sqrt(x)); } return performance.now()-t; }))); await p0.close();
 const oran=Math.max(.5,Math.min(3,kiyas/S.kiyasMs)); console.log(`bu bilgisayar: ${kiyas.toFixed(0)} ms, kıyas ${S.kiyasMs} ms, süre sınırları ×${oran.toFixed(2)}`);
 if(arg.includes('--ilk')){ for(const d of duzey.length?duzey:Object.keys(DUZEY)) for(const atla of [false,true]){ const {Y,hata}=await ilkOlc(b,DUZEY[d],atla), sn=S.ilkSahneKB[d], a=Y.sahneKB>sn||hata.length; if(a) kotu++; console.log((a?'AŞTI  ':'tamam ')+S.ad[d]+(atla?', Atla’ya basınca':', animasyon izlenince')+` (sahne dosyası sınırı ${sn} KB): `+JSON.stringify(Y)+(hata.length?' HATA '+hata.join(' | '):'')); } await b.close(); sunucu.close(); process.exit(kotu?1:0); }
-if(arg.includes('--sahne')){ for(const d of duzey.length?duzey:Object.keys(DUZEY)) for(const ad of ['','kos','yuru','bisiklet','snowboard','kaykay','basket']){ const {Y,hata}=await sahneOlc(b,DUZEY[d],ad); if(hata.length) kotu++; console.log(d+' '+(ad||'gezinti')+': '+JSON.stringify(Y)+(hata.length?' HATA '+hata.join(' | '):'')); } await b.close(); sunucu.close(); process.exit(kotu?1:0); }
+if(arg.includes('--sahne')){ for(const d of duzey.length?duzey:Object.keys(DUZEY)) for(const ad of ['','kos','yuru','bisiklet','snowboard','kaykay','basket','yara/pektoral','yara/spiral','yara/talus']){ const {Y,hata}=await sahneOlc(b,DUZEY[d],ad); if(hata.length) kotu++; console.log(d+' '+(ad||'gezinti')+': '+JSON.stringify(Y)+(hata.length?' HATA '+hata.join(' | '):'')); } await b.close(); sunucu.close(); process.exit(kotu?1:0); }
 for(const d of duzey.length?duzey:Object.keys(DUZEY)){ const {Y,hata}=await olc(b,DUZEY[d]); cikti[d]=Y; console.log('\n'+S.ad[d]);
   for(const [k,v] of Object.entries(Y)){ const [ad,birim]=S.olcu[k], sn=S.sinir[d][k], L=sn==null?null:/Ms$/.test(k)?sn*oran:sn, a=L!=null&&v>L; if(a) kotu++; console.log(`  ${a?'AŞTI ':'tamam'} ${ad}: ${v} ${birim}${L==null?'':` (sınır ${Math.round(L)})`}`); }
   if(hata.length){ kotu++; console.log('  SAYFA HATASI: '+hata.join(' | ')); } }

@@ -1,7 +1,6 @@
 /* Yaralanma sahnesi dosyalarının ortak yardımcıları: kemik yüzeyine oturan ızgaralar, uçuş ve top yolları. Sahneye özel olan burada durmaz. */
 import {D,RAD,SM,T3} from '../yara-poz-kit.mjs';
 export * from '../yara-poz-kit.mjs';
-export const sol=v=>[-v[0],v[1],v[2]];
 /* kemik yüzeyine ışın: P noktasından d yönüne ilk çarpma */
 export const isin=(L,P,d)=>{ let en=null; for(const {V,I} of L) for(let t=0;t<I.length;t+=3){ const a=I[t]*3,b=I[t+1]*3,c=I[t+2]*3, e1=[V[b]-V[a],V[b+1]-V[a+1],V[b+2]-V[a+2]], e2=[V[c]-V[a],V[c+1]-V[a+1],V[c+2]-V[a+2]], p=[d[1]*e2[2]-d[2]*e2[1],d[2]*e2[0]-d[0]*e2[2],d[0]*e2[1]-d[1]*e2[0]], det=e1[0]*p[0]+e1[1]*p[1]+e1[2]*p[2]; if(Math.abs(det)<1e-9) continue; const s=[P[0]-V[a],P[1]-V[a+1],P[2]-V[a+2]], u=(s[0]*p[0]+s[1]*p[1]+s[2]*p[2])/det; if(u<0||u>1) continue; const q=[s[1]*e1[2]-s[2]*e1[1],s[2]*e1[0]-s[0]*e1[2],s[0]*e1[1]-s[1]*e1[0]], w=(d[0]*q[0]+d[1]*q[1]+d[2]*q[2])/det; if(w<0||u+w>1) continue; const x=(e2[0]*q[0]+e2[1]*q[1]+e2[2]*q[2])/det; if(x>0&&(en==null||x<en)) en=x; } return en==null?null:[P[0]+d[0]*en,P[1]+d[1]*en,P[2]+d[2]*en]; };
 export const agi=(k,bs)=>k.H.o.filter(o=>bs.includes(o.b)).map(o=>({V:k.f64(o.P,Float32Array),I:k.f64(o.I,Uint32Array)}));

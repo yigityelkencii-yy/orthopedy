@@ -85,3 +85,30 @@ Kayıpsız: iskeletin normalleri dosyadan çıktı (345 → 262 KB), kaslar baca
 Kısma: Hafif görünümde ve 4 GB altı bellekte sahne çözünürlüğü 2 yerine 1,5'ten başlar (geri almak: `oran`, `js/acilis.js`); 120 Hz ekranda 60 kare (`dongu`, `gezinti/sahne.js`). Kare süresi ekran kartıyla ölçülmedi, çözünürlük kuralı yalnız sayılarla denendi.
 Üç düzey sınırların içinde; bilgisayar düzeyi üç koşunun birinde en uzun duraklamayı 335 ms ile aştı (sınır 321), aynı anda eski sürüm de üç koşunun ikisinde sınır aştı (duraklama 271, 367, 309; yeni 335, 333, 314 ms). Yeni sınır: `sahneKB` 0, ilk ziyaret için `ilkSahneKB`.
 Adres denemesi: iki tarayıcı aynı anda çalışırken yenilemede panel ara sıra boş ölçülüyordu (`#/kayit/schatzker`, `#/sinav`). Betadaki c0dc759'da da görüldü. Neden, ölçümün panelin açılma geçişi bitmeden yapılmasıydı; metin yaklaşık yarım saniye sonra görünüyordu. `adres.js` artık geçişin bitmesini bekler, site değişmedi.
+
+27 Aralık 2026, `claude/yaralanma-sahneleri`: 20 yaralanma sahnesi. Yalnız açılan sahnenin dosyaları iner; ana sayfada inen sahne dosyası 0 KB. Aynı oturumda ikinci sahnede ortak dosyalar (~307 KB: iskelet 253, kod ve biçim 54) yeniden inmez.
+KB, sıkıştırılmış, ilk açılan sahne için: ortak dosyalar + sahne dosyası + yerin kodu ve resimleri. Dosya boylarından hesaplandı; `olcut.mjs orta masa --sahne` ile ölçülen pektoral, spiral ve talus aynı çıktı.
+| Sahne | Sahne dosyası | Telefon | Bilgisayar | İşlemci, ms/kare (ortalama / %95) |
+|---|---|---|---|---|
+| Boksör kırığı | 61 | 427 | 517 | 0,22 / 0,30 |
+| Boksör eklemi | 47 | 412 | 502 | 1,13 / 4,40 |
+| Mallet finger | 26 | 394 | 492 | 0,63 / 2,90 |
+| Jersey finger | 50 | 449 | 611 | 2,06 / 5,30 |
+| A2 makara | 44 | 410 | 499 | 1,74 / 4,90 |
+| Kayakçı başparmağı | 49 | 555 | 951 | 1,15 / 4,60 |
+| Distal radius | 65 | 687 | 1228 | 0,27 / 0,20 |
+| Dirsek çıkığı | 60 | 426 | 515 | 1,49 / 5,20 |
+| Humerus spiral | 82 | 704 | 1246 | 0,46 / 2,10 |
+| Anterior omuz çıkığı | 55 | 424 | 525 | 0,71 / 3,50 |
+| Akromiyoklaviküler çıkık | 55 | 421 | 510 | 1,25 / 7,00 |
+| Klavikula orta 1/3 | 49 | 575 | 990 | 0,29 / 0,40 |
+| Rotator manşet | 70 | 438 | 537 | 2,29 / 5,90 |
+| Pektoralis majör tendonu | 82 | 445 | 552 | 5,60 / 15,70 |
+| Biseps femoris uzun başı | 65 | 462 | 628 | 1,77 / 5,80 |
+| Ön çapraz bağ | 64 | 433 | 534 | 1,70 / 4,40 |
+| Aşil tendonu | 77 | 475 | 646 | 1,83 / 4,30 |
+| Ön talofibular bağ | 69 | 431 | 521 | 1,84 / 5,10 |
+| Ön talofibular ve kalkaneofibular bağ | 80 | 448 | 546 | 2,55 / 9,60 |
+| Talus lateral çıkıntı | 107 | 613 | 1009 | 0,22 / 0,40 |
+İşlemci süreleri yük altında, başka işler de çalışırken, yavaşlatmasız alındı: yalnız sahneleri birbiriyle kıyaslamaya yarar, sınır değildir. Ekran kartının süresi ölçülmedi, gerçek telefonda denenmedi. En ağırı pektoral, en büyük dosya talus.
+Açık havada fon resimleri büyüktür (Kordon, Uludağ, Kapadokya); salonlar telefonda 394–475 KB. Kısma yok.

@@ -1,5 +1,5 @@
 /* ---------- 3: futbol, Aşil tendonu kopması. Diz ekstansiyona, ayak bileği dorsifleksiyona giderken ---------- */
-import {RAD,egri,izgara,kf,kur,nesne,top,yol} from './ortak.mjs';
+import {RAD,egri,izgara,kf,kur,nesne,yol} from './ortak.mjs';
 /* tendon: gastroknemius aponevrozundan kalkaneusun arkasına tek lif demeti; kalkaneusun üst kenarından (UST) aşağısı kemiğe yapışıktır, gergin tendon oraya düz iner. [y, orta x, en, arka yüz z, kalınlık, kavis] mm; atlastaki tendon ağının kesitlerinden okundu */
 const KESIT=[[212,-85,50,19,1.6,9],[196,-83.5,47,20,2,9],[180,-83,40,21.5,2.6,7],[164,-82,34,21.5,3.2,5.5],[148,-81,28,22.5,4,4],[132,-80.5,23,23,4.8,2.5],[116,-79.5,19,22.7,5.2,1.5],[100,-78.5,16.5,22,5.4,1],[84,-77,15.5,20.5,5.4,.8],[68,-76,15.5,18,5.2,.8],[56,-75.5,16.2,15,5,.7],[44,-75.2,17.4,11.4,4,.5],[36,-75,18.2,9.6,3,.5],[28,-75,18.5,8.6,2.2,.4],[18,-75.5,17,8,1.4,.3]], UST=44, LT=y=>(212-y)/(212-UST), serit=(a,b)=>izgara(KESIT.filter(q=>q[0]<=a&&q[0]>=b).map(([y,x,en,z,kal,egr])=>({c:[x,y,z+kal],n:[0,0,-1],en,kal,egr})),9);
 export const sahne=k=>{ const u=q=>(430-q[1])/(430-45), et=p=>{ const m=k.modelAc(p); for(let i=0;i<m.nv;i++) if(m.kas(i)||m.P[i*3+1]>300) return true; return false; } /* atlasın tendon ağı çizilmez, yerini lif demeti alır */;

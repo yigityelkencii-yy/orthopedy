@@ -1,6 +1,6 @@
 /* ---------- 5: ele gelen top, mallet finger (terminal ekstansör tendon kopması) ---------- */
 import fs from 'fs'; import os from 'os'; import path from 'path';
-import {D,E,G9,KOK,RAD,T3,egri,kf,kur,nesne,top,ucEkstansor} from './ortak.mjs';
+import {D,E,G9,KOK,RAD,T3,egri,kf,kur,nesne,ucEkstansor} from './ortak.mjs';
 export const sahne=k=>({kemik:{p33R:1,p32R:1,p31R:.8,p23R:.7,p22R:.7,p43R:.6,p42R:.6},
     /* belirgin çekilme yok (Bachoura 2017): aralığı DİF'in bükülmesi açar */
     bag:[{ad:'eks',G:()=>ucEkstansor(k,'R',3),ek:{a:'p32R',b:'p33R',b0:.64,b1:.86,lif:9,kat:1,adim:24,tur:'tendon',kop:{t0:1.335,dt:.09,u:.80,du:.05,ra:.05,rb:.10,sac:.8,dalga:.12}}},...[-1,1].map(i=>({ad:i<0?'bantR':'bantU',G:()=>ucEkstansor(k,'R',3,i),ek:{a:'p31R',b:'p32R',b0:.36,b1:.64,lif:4,kat:1,adim:22,tur:'tendon',tohum:977+i}}))],

@@ -1,5 +1,5 @@
 /* ---------- 2: voleybol, ön çapraz bağ kopuşu ---------- */
-import {D,E,RAD,T3,TAB,egri,kf,kur,nesne,parca,top,uc,yol} from './ortak.mjs';
+import {D,E,RAD,T3,TAB,egri,kf,kur,nesne,parca,uc,yol} from './ortak.mjs';
 const SOL=[.42,.47,.50]; /* sağlam bağlar donuk, ön çapraz bağ açık renkte */
 export const sahne=k=>({kemik:{femL:o=>/distal/.test(o.k)?.6:.25,tibL:o=>/plato/.test(o.k)?.7:.25,patL:.6},
     bag:[{id:'diz-ocb',s:'L',ad:'ocb',ek:{a:'femL',b:'tibL',lif:13,kat:3,tur:'bag',kiris:1,renk:[.80,.95,1],kop:{t0:2.04,dt:.10,u:.52,du:.14,ra:.13,rb:.22,sac:1.3,dus:[-3,-1,-17],dusb:[-1.5,1.5,3]}}},{id:'diz-acb',s:'L',ad:'acb',ek:{a:'femL',b:'tibL',lif:9,kat:2,tur:'bag',kiris:1,renk:SOL}},{id:'diz-mkb',s:'L',ad:'mkb',ek:{a:'femL',b:'tibL',lif:12,tur:'bag',kiris:1,renk:SOL}},{id:'diz-lkb',s:'L',ad:'lkb',ek:{a:'femL',b:'tibL',b1:.74,lif:7,tur:'bag',kiris:1,renk:SOL}}],
@@ -13,7 +13,7 @@ export const sahne=k=>({kemik:{femL:o=>/distal/.test(o.k)?.6:.25,tibL:o=>/plato/
       etiket:[{ad:'Ön çapraz bağ',od:['bag:ocb',.3],yan:1}],
       cisim:[['f','file',{h:2240,yer:{x:900,y:0,z:885}}],['v','voleybol']]}});
 /* 2: voleybol. File önde (FZ). Sağ, sol adım ve sıçrama; sağ elle filenin üstünden smaç; sol tek ayağa düz tabanla iniş (diz ekstansiyona yakın), sonra valgus, tibianın öne kayması ve öne çöküş: sağ diz ile sağ el yerde */
-export const FZ=885;
+const FZ=885;
 export const poz=ek=>{ const sure=4.3, T1=1.34, T2=2.0, TV=1.633, KY=801, UC=.61 /* smaçtan yere */;
   const ky=parca([T1,egri([[0,798],[.28,790],[.60,772],[.95,655],[1.08,628],[1.17,630],[1.21,648],[1.25,694],[1.29,762],[T1,884,2950]])],[T2,uc(T1,884,T2,KY)],[9,egri([[T2,KY,-1900],[2.035,762],[2.10,741],[2.20,712],[2.40,624],[2.65,518],[2.95,436],[4.3,428]])]);
   const k={ky,...kf([[0,{kz:-1430,kx:0,pt:14,bf:4,yf:4,br:0,pr:0,bl:0,po:0,yl:0}],[.30,{kz:-1130,pt:16,bf:6,br:-8,pr:-6}],[.62,{kz:-630,pt:18,bf:8,br:8,pr:-14}],[.95,{kz:-370,pt:34,bf:16,yf:-6,br:-4,pr:-20}],[T1,{kz:-245,pt:4,bf:-10,yf:-12,br:-16,pr:-14}],[1.48,{kz:-190,kx:0,pt:-4,bf:-18,yf:-14,br:-26,bl:-4,pr:-8}],[TV,{kz:-100,pt:4,bf:0,yf:-12,br:14,bl:-12,pr:0}],[1.78,{kz:0,pt:14,bf:14,yf:-8,br:22,bl:-6,pr:4}],[T2,{kz:110,kx:20,pt:8,bf:10,yf:-6,br:10,bl:-8,pr:6,po:-4}],[2.10,{kz:150,kx:12,pt:14,bf:16,yf:-8,br:8,bl:-10,pr:6,po:-6}],[2.4,{kz:135,kx:-20,pt:28,bf:26,yf:-14,br:0,bl:-6,pr:4,po:-6}],[2.75,{kz:85,kx:-60,pt:31,bf:42,yf:-18,br:6,bl:6,po:-6}],[3.15,{kz:52,kx:-80,pt:30,bf:58,yf:-30,br:16,bl:14,pr:-4,po:-4}],[4.3,{kz:48,kx:-80,pt:30,bf:62,yf:-36,br:17,bl:14,pr:-4,po:-4}]]),
