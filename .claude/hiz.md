@@ -49,3 +49,5 @@ Resim kıyası bunu neden yakalamadı: iki sürüm yalnız birbirine benziyor mu
 Yapı yetmez olursa: ilk açılış 3 MB'ı ya da bütün katmanlar 3000 çizimi geçerse derleme adımı ve bölge bölge model yükleme konuşulur.
 
 26 Aralık, `claude/dugmeler-alt`: eski ve yeni sürüm ikişer kez ölçüldü; ilk görüntüdeki 90–200 ms fark, art arda sekiz açılışta yinelenmedi (ortanca 607 / 600 ms). Akım karesi 41 ve 30 ms, eskisi 37 ms: ölçüm oynaklığı.
+
+27 Aralık, `claude/kaynaklar`: üç düzey de sınırların içinde. Yavaş telefonda açılışta en uzun duraklama 449 ms, aynı gün aynı bilgisayarda eski sürüm 394 ms (sınır 450–530): ölçüm oynaklığı; atıf süzgecinin kendisi bu bilgisayarda 3,5 ms. İnen veri 2521 KB (eski 2518). Kısma yok.

@@ -14,6 +14,7 @@ Ortopedi kırık sınıflamalarının Türkçe, 3B iskelet üzerinden gezilen at
 ## Değişmez kurallar
 1. **Tıbbi metne dokunma.** "Emin olmadığın hiçbir şeye dokunma." Bilgileri bir uzman kitaplardan derledi; internette bulunmaması yanlış olduğunu göstermez. Uzman metinleri tek tek inceliyor, notlarını kullanıcı getirecek. Metin ancak kullanıcı o maddeyi onaylarsa değişir.
 2. Kaynak, sayı, yazar ya da alıntı uydurma. Son karar ortopedi uzmanınındır.
+   Kaynak numarası, kaynak listesi, kitap sayfası ve “Kaynak farkı” notu sayfalarda gösterilmez (kullanıcı kararı, 27 Aralık 2026). Yeni kayıtta kaynak yine `veri/` içine yazılır, ekranda yalnız `#/kaynaklar` sayfasında çıkar. Grafi künyeleri ve model lisansları lisans gereği yerinde kalır.
 3. Doğru anatomi çok önemli. Başarım ya da görünüm işi, 3B kırık şekillerini değiştirmemeli.
 4. Telefonda ana sayfadaki bölge şeridinin biçimi için kullanıcı "Böyle kalsın" dedi; değiştirme. Bölge adı olarak "Kol" sözcüğü kullanılmaz (kullanıcı isteği); bölgeler `BOLGELER`de (`js/veri.js`) kemik ve segment adlarıyla durur.
 5. `sw.js` dosyasını silme (internetsiz kullanım). Bozulursa `KAPALI=true` yapılıp yayımlanır.
@@ -47,6 +48,7 @@ Derlemesiz HTML, CSS ve JS; three.js r128 depoda (`lib/`). `main`e gönderilen h
 | Sınıflama metinleri (dokunma) | `veri/siniflamalar.js`, eşi `ek-siniflamalar.js`; ikisi birlikte değişir. **`veri/atlas.js` içindeki `kitap` aynı başlıkta farklıysa ekranda o görünür** (`js/veri.js`): onu da değiştir, yoksa düzeltme görünmez. Birkaçı `js/tip-*.js` içinde |
 | Sayfalar, tip seçici, dizin, arama | `js/arayuz.js` |
 | Sahne etiketleri, tıklama, dokunma, alt panel | `js/etkilesim.js` |
+| Kaynaklar sayfası (`#/kaynaklar`); sayfa metninden atıfları çıkaran süzgeç | `js/kaynaklar.js`; `js/veri.js` (`KAYNAKSIZ`, `kaynaksiz()`); deneme `.claude/denemeler/kaynaksiz.js` |
 | Notlar ve yedek; açılış sırası | `js/notlar.js`; `js/baslat.js` |
 | Sonradan yüklenen dosyaların listesi (yeni özellik buraya) | `js/ekler.js` |
 | Hız ölçütü, sınırlar, defter; gerçek telefonda ölçüm sayfası | `.claude/denemeler/olcut.mjs`, `.claude/sinirlar.json`, `.claude/hiz.md`; `olcum.html` |
@@ -88,6 +90,7 @@ Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğru
 - Kaynak doğrulaması (2026-12-26, kullanıcı "88 kaynağı doğrula" dedi): 58 kayıt doğrulandı (`"d"` alanı, `durumOf`), 30'u bekliyor; nedenleri `.claude/taslaklar.md` içinde. Kullanıcı "ekle ve dene" dedi: Topliss, Ahlbäck ve Kfuri–Schatzker tip III metinleri düzeltildi. Biyani tip 2–3 önerisi bekliyor (tek ikincil kaynak; önce Biyani 1995 tam metni). "Taslak" yazısı ekranda gösterilmez. Sınavdan çıkarma önerisine "Şimdilik kalsın" dedi.
 
 ## Yapılan işler (yeni olan üstte, her iş tek satır)
+- 2026-12-27: Kaynak listeleri, numaraları, kitap sayfaları, “Kaynak durumu” ve “Kaynak farkı” notları sayfalardan kalktı; künyeler `#/kaynaklar` sayfasında, menüden açılır (kullanıcı: "kaynaklar kısımlarını uygulamadan çıkaralım", "Kaynak farkı da kalksın"). `veri/` değişmedi. `claude/kaynaklar` dalında, yayın sözü bekliyor.
 - 2026-12-27: Düğmeler küçüldü ve tek çubukta ekranın altına indi, yan sütunlar kalktı (kullanıcı: "iskelet ekranını işgal etmeyecek şekilde"); ekran kumandası (dört yön) ile artı ve eksi eklendi. Tıbbi metin değişmedi. Betada yayında (kullanıcı: "Betada yayımla"); gerçek telefonda denenmedi.
 - 2026-12-26: Bacağa dokununca öteki bacak ve kollar artık kaybolmuyor; doğrudan açılan sayfalarda yanlış "bağlantı bulunamadı" notu düzeldi; denemeler `bolge.js`, `adres.js`. Betada yayında (27 Aralık).
 - 2026-12-26: Bütün site hız ve kod düzeni: ilk bölge sayfasındaki donma, açılış, katmanlar, akım, kas hareketi hızlandı; ölçüt ve sınırlar kuruldu; arayüz dosyası bölündü (`.claude/hiz.md`). Yeni düğmelerle birlikte betada yayında; nihai site değişmedi.
