@@ -23,5 +23,10 @@ GEZINTI.yaraCisim={
   /* spor sahnesinin kaykayı; burada bir öbeğin içinde durur, ayak altından kaçar. Tekerlek x boyunca gidilen yolla döner */
   kaykay(o,ek){ const G=new T3.Group(), don=GEZINTI.cisim.kaykay({...fonla(o),ust:G}), dz=new T3.Quaternion(), k=koy(G,ek); o.ust.add(G); return {K:G,tasi:(n,T,F)=>{ don({ce:0,cy:0},0,{yol:(n?n.x:0)/1000},dz); k.tasi(n,T,F); }}; },
   /* güreş minderi: üst yüzü h, ortada çember */
-  minder(o,ek){ const h=ek.h/1000, y=i=>h+i*.0012, d=(r,c,i)=>[new T3.CylinderGeometry(r,r,.002,56),c,new T3.Matrix4().makeTranslation(0,y(i)-.001,0)]; return koy(ciz(fonla(o),[kutu(v(0,h/2,0),[4.4,h,2.9],'#2f5d86'),d(1.32,'#e9b43c',1),d(1.24,'#3f78a8',2)]),ek); }
+  minder(o,ek){ const h=ek.h/1000, y=i=>h+i*.0012, d=(r,c,i)=>[new T3.CylinderGeometry(r,r,.002,56),c,new T3.Matrix4().makeTranslation(0,y(i)-.001,0)]; return koy(ciz(fonla(o),[kutu(v(0,h/2,0),[4.4,h,2.9],'#2f5d86'),d(1.32,'#e9b43c',1),d(1.24,'#3f78a8',2)]),ek); },
+  /* kum torbası: askı noktasından (yeri orası) sarkar, onun çevresinde sallanır; UST–ALT gövdenin askıdan uzaklığı, R yarıçapı (mm) */
+  kumTorbasi(o,ek){ const u=ek.UST/1000, a=ek.ALT/1000, r=ek.R/1000, b=.035 /* kenar yuvarlağı */, l=[], P=[[0,-u],[r-b,-u],[r-b*.3,-u-b*.3],[r,-u-b],[r,-a+b],[r-b*.3,-a+b*.3],[r-b,-a],[0,-a]].reverse().map(p=>new T3.Vector2(...p)), h='#a83a2e'; l.push([new T3.LatheGeometry(P,40),h]); for(const y of [u+.10,a-.12]) l.push([new T3.CylinderGeometry(r+.0008,r+.0008,.045,40,1,true),'#efe2c8',new T3.Matrix4().makeTranslation(0,-y,0)]);
+    for(let i=0;i<4;i++){ const f=i*Math.PI/2+.4, n=7, A=v(Math.cos(f)*(r-.02),-u,Math.sin(f)*(r-.02)), B=v(0,-.07,0); for(let j=0;j<n;j++) l.push(boru(A.clone().lerp(B,(j+.08)/n),A.clone().lerp(B,(j+.92)/n),j%2?.0055:.0038,'#7d848c')); } l.push(boru(v(0,-.08,0),v(0,.0,0),.008,'#7d848c')); return koy(ciz(fonla(o),l),ek); },
+  /* torbanın ayağı: arkada direk, üstte kol, yerde iki yana açılan taban */
+  torbaAyak(o,ek){ const p=ek.piv/1000, z=.62, c='#2f3b48', l=[boru(v(0,0,z),v(0,p+.05,z),.032,c),boru(v(0,p+.03,z+.05),v(0,p+.03,-.05),.026,c),boru(v(0,p-.38,z),v(0,p+.02,z-.40),.018,c),kutu(v(0,.03,z),[.96,.05,.07],c)]; for(const i of [-1,1]) l.push(kutu(v(i*.45,.03,z-.42),[.06,.05,.90],c)); return koy(ciz(fonla(o),l),ek); }
 }; }
