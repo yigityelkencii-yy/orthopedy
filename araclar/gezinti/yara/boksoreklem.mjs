@@ -22,7 +22,7 @@ const bant=(k,yan)=>{ const L=kemikler(k), Y=yol(L), p=Y[tepe(Y)], e=yn(p.nu,p.n
   return izgara(R.map((p,i)=>({c:top(C,p.d,r3[i]+.25+(i>n-3?.25:0)),n:p.d,en:EN-(i<5?(5-i)*.7:0),kal:.62}))); };
 /* tendonun kayması: şaft ekseni çevresinde ulnara döner, 3. ve 4. metakarp başlarının arasına iner */
 const KAY=58, UST=bir(DU.map((x,i)=>x+N[i]));
-const TC=1.30, KOP=1.318;
+const TC=1.30, KOP=1.318, SIL=[1.292,1.309,1.78,1.90];
 const SOL=[.62,.69,.74];
 export const sahne=k=>({kemik:{elR:1,p31R:1,p21R:.7,p41R:.7,p32R:.6,mk5R:.6,p51R:.5},
     bag:[{ad:'edcP',G:()=>tendon(k,0),ek:{a:'elR',b:'elR#edc',b0:.45,b1:1,kiris:1 /* gergin tendon bilekten oluğa düz gider */,lif:8,kat:1,adim:30,tur:'tendon'}},{ad:'edcD',G:()=>tendon(k,1),ek:{a:'elR#edc',b:'elR',b0:.02,b1:.42 /* yalnız MKF ucu kayar, ötesi falanksın sırtında kalır */,lif:8,kat:1,adim:26,tur:'tendon',renk:[1.20,1.27,1.31] /* ışığın arkasındaki yüz */}},
@@ -30,9 +30,8 @@ export const sahne=k=>({kemik:{elR:1,p31R:1,p21R:.7,p41R:.7,p32R:.6,mk5R:.6,p51R
     tan:{ad:'Boksör eklemi (sagital bant yırtığı)',spor:'Boks',yer:'bokssalonu',yerAd:'Boks salonu',saat:'batim',ya:90,an:KOP+.02,son:3.6,kaynak:[{ad:"Miller's Review of Orthopaedics (7. baskı)"},{ad:'Giannatos 2022',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC9434859'},{ad:'Spor kaynaklı el yaralanmaları derlemesi',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC5025579/'},{ad:'Chinchalkar 2015',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC4461641'},{ad:'Sagital bant yırtığı, olgu sunumu ve derleme',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC10976532'}],
       hiz:[[0,1],[1.05,1],[1.21,.3],[1.29,.05],[1.50,.05],[1.70,.075],[1.86,.4],[2.25,.9],[3.6,1]],
       kam:[[0,{od:[0,960,420],h:2.25,w:2.3,az:14,el:3}],[.85,{od:[0,980,440],h:2.2,w:2.2,az:16,el:3}],[1.15,{od:[0,1200,520],h:1.35,w:1.4,az:14,el:8}],[1.275,{od:['elR',[-266,739,128]],h:.15,w:.15,az:-16,el:52}],[1.31,{od:['elR',[-265,739,127]],h:.072,w:.072,az:-26,el:60}],[1.36,{od:['elR',[-265,739,127]],h:.072,w:.072,az:-14,el:58}],[1.47,{od:['elR',[-264,739,128]],h:.074,w:.074,az:52,el:46}],[1.57,{od:['elR',[-264,737,129]],h:.074,w:.074,az:104,el:35}],[1.72,{od:['elR',[-264,737,129]],h:.074,w:.074,az:112,el:33}],[1.88,{od:['elR',[-264,745,127]],h:.17,w:.17,az:84,el:26}],[2.22,{od:[0,1170,300],h:1.6,w:1.5,az:30,el:5}],[3.6,{od:[0,1150,320],h:1.35,w:1.35,az:28,el:5}]],
-      /* kamera yumruğun önüne geçerken torba yolundan çekilir */ gor:[[0,1],[1.43,1],[1.432,0],[1.84,0],[1.842,1]].map(([t,x])=>[t,{'n:k':x,'n:a':x}]),
       oynat:[{b:'elR',p:'edc',t0:TC,dt:.016,egri:1,eks:DU,aci:5,mer:C},{b:'elR',p:'edc',t0:KOP+.012,dt:.075,egri:1,eks:DU,aci:KAY-5,mer:C,t:top(UL.map(x=>x*3.6),UST,1.4)}],
-      etiket:[{ad:'Sagital bant',od:['bag:sagR',.55],yan:1},{ad:'Ekstansör tendon',od:['bag:edcP',.72],yan:-1}],cisim:[['a','torbaAyak',{piv:TOR.PIV}],['k','kumTorbasi',TOR]]}});
+      etiket:[{ad:'Sagital bant',od:['bag:sagR',.55],yan:1},{ad:'Ekstansör tendon',od:['bag:edcP',.72],yan:-1}],/* yakın planda torba silinir: kamera yumruğun önüne geçer, bakış çevrilince de içinde kalmaz */ cisim:[['a','torbaAyak',{piv:TOR.PIV,sil:SIL}],['k','kumTorbasi',{...TOR,sil:SIL}]]}});
 /* sol direkt mesafeyi ölçer (torbaya değmez), arkasından sağ düz: ön kol torbaya dik, 3. metakarp başı önde */
 export const poz=ek=>{ const sure=3.6, KY=772;
   const k={...kf([[0,{kx:0,ky:KY,kz:0,pt:10,bf:10,yf:0,pr:-38,br:-8,yr:38,bl:0,po:0}],[.35,{ky:KY-10,pr:-40,kz:-5}],[.62,{ky:KY-2,kz:20,pr:-48,br:-12,yr:52}],[.92,{ky:KY-4,kz:10,pr:-40,br:-10,yr:42}],[TC,{ky:KY-10,kz:78,pt:14,bf:10,pr:4,br:22,yr:-22,bl:-3,yf:2}],[1.42,{ky:KY-10,kz:84,pr:8,br:22,yr:-24}],[2.1,{ky:KY,kz:10,pt:8,bf:14,pr:-14,br:2,yr:4,yf:8}],[2.6,{kz:-10,pt:8,bf:18,yf:18,pr:-20,br:-2,yr:8}],[3.6,{kz:-10,bf:19,yf:22,pr:-20,br:-2,yr:8}]]),
