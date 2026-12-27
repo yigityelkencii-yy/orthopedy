@@ -72,7 +72,7 @@ GEZINTI.yaraSahne=async({kap,tuval,kur,D,iskelet,sakin})=>{ const N=D.tan, P=D.p
     ayar(T){ yara.T=T; const p=tablo(P.a,T), ek={kay:{},kir:{},omuz:{}}, par=[]; for(const h of N.oynat||[]){ const x=(T-h.t0)/(h.dt||.25), k=h.egri?SM(0,1,x):cat(x); if(k){ const M=don(h,k); if(h.p){ par.push([h.b+'#'+h.p,h.b,M]); if(h.zincir) ek.kir[h.b]=ek.kir[h.b]?H.carp(ek.kir[h.b],M):M; } else { const y=h.omuz?ek.omuz:ek.kay, a=h.omuz||h.b; y[a]=y[a]?H.carp(y[a],M):M; } } }
       W=H.hesapla(p,ek); for(const [a,b,M] of par) W[a]=H.carp(W[a]||W[b],M); m.off.set(p.xx||0,p.xy||0,p.xz||0); m.qY.copy(F); ana.ad.forEach(a=>{ const i=a.indexOf('#'); if(i>0&&!W[a]) W[a]=W[a.slice(0,i)]; }); ana.yaz(W,F,m.off,0);
       if(iki){ const q=tablo(P.b,T); WB=H.hesapla(q); qB.setFromAxisAngle(new V(0,1,0),((N.ya||0)+(q.ya||0))*RAD); oB.set(q.xx||0,q.xy||0,q.xz||0); iki.yaz(WB,qB,oB,0); m.dunya(H.uyg(WB.kok,H.ORTA),iki.kok,qB,oB,0); }
-      m.dunya(H.uyg(W.kok,H.ORTA),m.kemU.uKok.value,F,m.off,0);
+      /* N.kok: [bölüt, nokta] derinlik gölgesinin başladığı yer (yatan figürde leğen değil, göğüs) */ m.dunya(N.kok?H.uyg(bol(N.kok[0]),N.kok[1]):H.uyg(W.kok,H.ORTA),m.kemU.uKok.value,F,m.off,0);
       const uzak=!D.kas.length&&kamF(T).h>1.6; /* bağ lifleri uzaktan seçilmez: hesaplanmaz, çizilmez */ Y.K.visible=!!Y.top.length&&!uzak;
       if(Y.K.visible){ for(const x of Y.top) x.f(X,x.v0,bol,T); for(const a of ['position','normal','renk']) Y.g.attributes[a].needsUpdate=true; Y.K.quaternion.copy(F); Y.K.position.copy(m.off).divideScalar(1000).applyQuaternion(F); }
       if(gorF){ const g=gorF(T); for(const b in g) if(b.slice(0,2)==='n:') nes[b.slice(2)].K.visible=g[b]>.5; else (b.slice(0,2)==='b:'?iki:ana).gor(b.replace('b:',''),g[b]); ana.camli(); if(iki) iki.camli(); }

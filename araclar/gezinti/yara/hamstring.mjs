@@ -1,7 +1,7 @@
 /* ---------- 17: sprint, biseps femoris uzun baş yırtığı. Geç salınımda kalça fleksiyonda, diz ekstansiyona giderken; proksimal kas–tendon bileşkesinde, lif demetinin bir bölümü ----------
    Yer: koşuda yırtık intramusküler tendon (aponevroz) ve komşu liflerde, proksimalde distalden çok (Heiderscheit 2010, JOSPT 40(2):67-81, Tablo 1; salınımın sonu); uzun başta en yüksek yerel gerinim proksimal bileşke boyunca ve
    yaralanma proksimal aponevroza komşu dokuda (Fiorentino ve Blemker 2014, PMC4196999); görüntüde sprint tipi üç yaralanmanın üçü proksimal biseps femoris (Jokela ve ark., PMC10128906). Distal T bileşkesi yırtığı ayrı bir tablodur (PMC5524253) */
-import {D,E,RAD,SM,TAB,T3,X,bir,egri,isin,izgara,kf,kur,top} from './ortak.mjs'; import {avucYere} from './radius.mjs';
+import {D,E,RAD,SM,TAB,T3,X,bir,egri,isin,izgara,kf,kur,top} from './ortak.mjs'; import {avucYere} from './radius.mjs'; import {tekYuz} from './manset.mjs';
 const TY=1.512, FPS=60, KOK=[703,772] /* kasın pelvise bağlı kaldığı aralık (y); pencere bunun altında, bütünüyle uyluğa bağlıdır: kopan uçlar kasla birlikte gider */, DIZ=[385,468], KASR=[.80,.40,.33];
 /* ---------- kas ağı: atlastaki ağ yırtık çevresinde inceltilir, pencere açılır; yerini lifler alır ---------- */
 /* js/anatomi-model.js modelAc biçimine yazar */
@@ -20,22 +20,22 @@ const kur_=k=>{ const p=k.KASLAR.find(p=>p.id==='ks-biseps-femoris-uzun'&&p.s===
   const TAM=M; M=bol(M,yakin); M=bol(M,yakin);
   /* pencere: ızgaranın 2 mm içinde kalan yüz üçgenleri çıkar */ const yonu=q=>{ const v=j=>[0,1,2].map(e=>M.P[M.I[q+j]*3+e]), a=v(0); return Math.abs(bir(X(top(v(1),a,-1),top(v(2),a,-1))).reduce((s,x,e)=>s+x*N0[e],0)); }, I=[], Kp=[]; for(let q=0;q<M.I.length;q+=3){ const m=[0,1,2].map(e=>(M.P[M.I[q]*3+e]+M.P[M.I[q+1]*3+e]+M.P[M.I[q+2]*3+e])/3), t=(m[1]-Y0)/(Y1-Y0), d=top(m,EKS(t),-1), s=d[0]*YAN[0]+d[2]*YAN[2]; if(t>.02&&t<.98&&d[0]*N0[0]+d[2]*N0[2]>0&&Math.abs(s)<EN(t)-1.2&&yonu(q)>.62) { Kp.push(M.I[q],M.I[q+1],M.I[q+2]); continue; } I.push(M.I[q],M.I[q+1],M.I[q+2]); }
   k.KASLAR.push(modelYaz(M.P,I,M.kas,M.ten,{id:'yara-bfu',s:'R'}),modelYaz(M.P,Kp,M.kas,M.ten,{id:'yara-bfk',s:'R'})); return TAM; };
-const SOL=[.46,.17,.16];
-export const sahne=k=>{ const M=kur_(k), bos={nt:2,ns:2,U:new Float32Array(12),A:new Float32Array(12)}, g=(...a)=>()=>M?yuz(M,...a):bos;
-  return {kemik:{femR:.28,tibR:o=>/plato|fibula/.test(o.k)?.4:.15,patR:.3},
+const SOL=[.58,.23,.19], APO=[.93,.86,.76];
+export const sahne=k=>{ const geri=tekYuz(k,'femR'), M=kur_(k), bos={nt:2,ns:2,U:new Float32Array(12),A:new Float32Array(12)}, g=(...a)=>()=>M?yuz(M,...a):bos;
+  const S={kemik:{femR:.28,tibR:o=>/plato|fibula/.test(o.k)?.4:.15,patR:.3},
     /* derinde sağlam kas ve kasın içinden inen proksimal tendon, üstünde yırtılan lifler */
-    bag:[{ad:'yatak',G:g([5.6,8.6]),ek:{...agirlik(),lif:11,kat:1,adim:12,tur:'bag',renk:SOL,tohum:71}},{ad:'aponevroz',G:g([4.4,5.8],0,.80,.30),ek:{...agirlik(),lif:7,kat:1,adim:12,tur:'tendon',tohum:53}},
-      {ad:'bfu',G:g([0,4.6]),ek:{...agirlik(),lif:15,kat:3,adim:22,tur:'bag',renk:KASR,tohum:2203,kop:{t0:TY,dt:.075,u:.40,du:.09,ra:.34,rb:.30,sac:1.1,dalga:.7,oran:.88,dus:top(N0.map(x=>x*1.5),[0,1,0],2),dusb:top(N0.map(x=>x*2),[0,1,0],-3)}}}],
-    kas:[{id:'yara-bfu',ad:'bfu',s:'R',u:()=>0,pay:q=>1-SM(DIZ[0],DIZ[1],q[1]),ek:{a:'femR',b:'tibR',ust:{b:'kok',y:KOK}}},{id:'yara-bfk',ad:'kapak',s:'R',u:()=>.4,pay:()=>0,ek:{a:'femR',b:'femR',cek:{t0:TY,dt:.012,t:[0,0,0],sis:-11}}}],
+    bag:[{ad:'yatak',G:g([5.6,8.6],-.08,1.08,1.15),ek:{...agirlik(),lif:20,kat:1,adim:12,tur:'bag',renk:SOL,tohum:71}},{ad:'aponevroz',G:g([4.7,6.4],-.05,.86,.36),ek:{...agirlik(),lif:14,kat:1,adim:12,tur:'tendon',renk:APO,tohum:53}},
+      {ad:'bfu',G:g([1.2,4.8]),ek:{...agirlik(),lif:15,kat:3,adim:22,tur:'bag',renk:KASR,tohum:2203,kop:{t0:TY-.022 /* sağlam yüz kalkarken aralık açılmıştır */,dt:.055,u:.40,du:.17,ra:.30,rb:.26,sac:1.6,dalga:.9,oran:.9,dus:top(N0.map(x=>x*1.5),[0,1,0],2),dusb:top(N0.map(x=>x*2),[0,1,0],-3)}}}],
+    kas:[{id:'yara-bfu',ad:'bfu',s:'R',u:()=>0,pay:q=>1-SM(DIZ[0],DIZ[1],q[1]),ek:{a:'femR',b:'tibR',ust:{b:'kok',y:KOK}}},{id:'yara-bfk',ad:'kapak',s:'R',u:()=>.4,pay:()=>0,ek:{a:'femR',b:'femR',kal:.8 /* altındaki lifler erken görünmesin */,cek:{t0:TY,dt:.003,t:[0,0,0],sis:-14}}}],
     /* kapak: pencerenin sağlam yüzü. Yırtılana dek kas tek parça görünür, o anda liflerin altına iner */
     tan:{ad:'Biseps femoris uzun baş yırtığı',spor:'Sprint',yer:'pist',yerAd:'Atletizm pisti',saat:'batim',ya:90,an:TY+.01,son:5,kaynak:[{ad:'Pimenta 2023',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC9855802'},{ad:'Kalema 2021',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC8540816'},{ad:'Heiderscheit 2010',url:'https://uwnmbl.engr.wisc.edu/pubs/jospt10.pdf'},{ad:'Fiorentino ve Blemker 2014',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC4196999'},{ad:'Jokela ve ark.: hamstring yaralanması',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC10128906'}],
-      hiz:[[0,.75],[1.05,.6],[1.36,.25],[1.48,.06],[1.68,.06],[1.86,.3],[2.4,.85],[5,1]],
-      kam:[[0,{od:['kok',[0,800,60]],h:2.3,w:2.5,az:10,el:3}],[.95,{od:['kok',[0,800,60]],h:2.2,w:2.3,az:-8,el:3}],[1.34,{od:['femR',[-80,620,60]],h:1.0,w:.9,az:-40,el:0}],[1.47,{od:['femR',[-92,640,45]],h:.40,w:.32,az:-58,el:-4}],[1.53,{od:['femR',[-92,655,42]],h:.24,w:.20,az:-60,el:-4}],[1.60,{od:['femR',[-92,658,42]],h:.175,w:.155,az:-58,el:-3}],[1.70,{od:['femR',[-92,656,42]],h:.19,w:.165,az:-50,el:0}],[1.95,{od:['femR',[-85,650,60]],h:.8,w:.7,az:-36,el:4}],[2.5,{od:['kok',[0,780,80]],h:2.1,w:1.9,az:-14,el:4}],[3.6,{h:1.95,w:1.75,az:-22,el:5}],[5,{h:1.9,w:1.7,az:-28,el:6}]],
-      oynat:[],etiket:[{ad:'Biseps femoris uzun başı',od:['bag:bfu',.2],yan:-1}],cisim:[]}}; };
+      hiz:[[0,.75],[1.05,.6],[1.24,.42],[1.38,.2],[1.48,.06],[1.68,.06],[1.86,.3],[2.4,.85],[5,1]],
+      kam:[[0,{od:['kok',[0,800,60]],h:2.3,w:2.5,az:10,el:3}],[.95,{od:['kok',[0,800,60]],h:2.2,w:2.3,az:-6,el:3}],[1.20,{od:['kok',[0,790,60]],h:2.15,w:2.1,az:-20,el:3}],[1.38,{od:['femR',[-80,620,60]],h:.85,w:.8,az:-46,el:0}],[1.47,{od:['femR',[-92,640,45]],h:.40,w:.32,az:-58,el:-4}],[1.53,{od:['femR',[-92,655,42]],h:.24,w:.20,az:-60,el:-4}],[1.60,{od:['femR',[-92,658,42]],h:.175,w:.155,az:-58,el:-3}],[1.70,{od:['femR',[-92,656,42]],h:.19,w:.165,az:-50,el:0}],[1.84,{od:['femR',[-88,652,50]],h:.36,w:.32,az:-44,el:2}],[2.03,{od:['kok',[0,780,80]],h:2.1,w:1.9,az:-26,el:4}],[2.5,{h:2.1,w:1.9,az:-14,el:4}],[3.6,{h:1.95,w:1.75,az:-22,el:5}],[5,{h:1.9,w:1.7,az:-28,el:6}]],
+      oynat:[],etiket:[{ad:'Biseps femoris uzun başı',od:['bag:bfu',.2],yan:-1}],cisim:[]}}; const kas=S.kas; Object.defineProperty(S,'kas',{get(){ geri(); return kas; }}); return S; };
 /* ---------- hareket ---------- */
 /* basmalar: [taraf, değme, kalkma, kalçaya göre öne (mm), topuk açısı değerken/ortada/kalkarken, sonraki salınımın biçimi]. Yaralanana dek depar temposu (adım .235 sn, basma .09 sn), sonra sağ bacak yük almaz, adımlar kısalır, sol ayak üstünde durur */
-const A=.235, B=.09, R1=1.56, KOSU_=[]; for(let i=-3;i<7;i++) KOSU_.push([i%2?'L':'R',R1-(6-i)*A,R1-(6-i)*A+B,278,[16,9,34],'kos']);
-const BAS=[...KOSU_.slice(0,-1),['R',R1,R1+.088,275,[10,12,30],'aksak'],['L',1.80,1.92,295,[-6,3,32],'yavas'],['R',2.07,2.18,205,[14,16,34],'aksak'],['L',2.32,2.52,265,[-8,0,32],'yavas'],['R',2.66,2.80,190,[14,16,30],'aksak'],['L',2.92,9,215,[-6,0,0],0],['R',3.30,9,150,[16,18,18],0]];
+const KR=x=>x/60 /* değme ve kalkma tam karede: ara karede yarım basış olmaz */, A=KR(14), B=KR(5), R1=KR(94), KOSU_=[]; for(let i=-3;i<7;i++) KOSU_.push([i%2?'L':'R',R1-(6-i)*A,R1-(6-i)*A+B,278,[16,9,34],'kos']);
+const BAS=[...KOSU_.slice(0,-1),['R',R1,KR(99),275,[10,12,30],'aksak'],['L',KR(108),KR(115),295,[-6,3,32],'yavas'],['R',KR(124),KR(131),205,[14,16,34],'aksak'],['L',KR(139),KR(151),265,[-8,0,32],'yavas'],['R',KR(160),KR(168),190,[14,16,30],'aksak'],['L',KR(175),9,215,[-6,0,0],0],['R',3.30,9,150,[16,18,18],0]];
 /* salınım biçimleri: [pay, uyluk (dikeye göre), diz, ayak bileği] */
 const SAL={kos:[[0,-20,20,-18],[.17,-14,54,-15],[.38,16,114,-4],[.52,46,112,3],[.68,59,76,5],[.84,44,33,5],[.93,30,22,2],[1,21,24,-3]],aksak:[[0,-14,16,-14],[.3,-2,50,-6],[.6,18,56,2],[1,10,30,-10]],yavas:[[0,-16,18,-20],[.25,-4,66,-8],[.55,26,70,4],[.82,28,28,6],[1,20,14,2]]};
 const HIZ=egri([[-.5,6200],[1.5,6200],[1.72,5250],[2.0,4300],[2.3,3000],[2.65,1850],[2.95,950],[3.2,330],[3.5,0],[5,0]]), ZT=[0]; for(let i=1;i<=5500;i++) ZT.push(ZT[i-1]+HZ_(i/1000-.5)/1000); function HZ_(t){ return HIZ(t); }
