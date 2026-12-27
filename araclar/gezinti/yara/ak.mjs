@@ -6,9 +6,10 @@ import {D,E,KOSE,RAD,T3,coz,egri,kf,kur,sinS} from './ortak.mjs';
 const FPS=60, SURE=3.5, DUS=1.24, K1=DUS+.025 /* AK bağ, önce gerilir */, K2=DUS+.065 /* KK bağlar */, SOL=[.42,.47,.50], KB=[.80,.95,1];
 /* bağın iki yüzü yer değiştirir: atlastaki bu üç ızgaranın sarımı ötekilerin tersidir, düzeltilmezse lifler arkadan boyanır */
 const ters=(id,ad)=>H=>{ const g=H.iz.find(z=>z.id===id&&z.s==='R'&&(!ad||z.ad===ad)); return {nt:g.nt,ns:g.ns,U:g.A,A:g.U}; };
-/* atlasın gövde ve uç ağları ayrı durur, birleşimleri yakın planda kırık gibi çizgi verir: bölütün bütün ağları tek ağ olur (dirsek.mjs de kullanır) */
-export const tekAg=(k,...bl)=>{ for(const b of bl){ const l=k.H.o.filter(o=>o.b===b); if(l.length<2) continue; const P=[], I=[], y=(a,T)=>Buffer.from(T.from(a).buffer).toString('base64'); for(const o of l){ const n=P.length/3; for(const x of k.f64(o.P,Float32Array)) P.push(x); for(const i of k.f64(o.I,Uint32Array)) I.push(n+i); } k.H.o.splice(k.H.o.indexOf(l[0]),1,{...l[0],k:b.slice(0,-1)+'-tek',P:y(P,Float32Array),I:y(I,Uint32Array)}); for(const o of l.slice(1)) k.H.o.splice(k.H.o.indexOf(o),1); } };
-export const sahne=k=>(tekAg(k,'humR'),{kemik:{klavR:.55,skapR:.5,humR:.3},
+/* atlasın gövde ve uç ağları ayrı durur, birleşimleri yakın planda kırık gibi çizgi verir: bölütün bütün ağları tek ağ olur (dirsek.mjs de kullanır). Ortak liste öteki sahneler için geri konur:
+   paketleyici kemikten sonra kas listesini okur, geri koyan işlev orada çağrılır */
+export const tekAg=(k,...bl)=>{ const eski=k.H.o.slice(); for(const b of bl){ const l=k.H.o.filter(o=>o.b===b); if(l.length<2) continue; const P=[], I=[], y=(a,T)=>Buffer.from(T.from(a).buffer).toString('base64'); for(const o of l){ const n=P.length/3; for(const x of k.f64(o.P,Float32Array)) P.push(x); for(const i of k.f64(o.I,Uint32Array)) I.push(n+i); } k.H.o=k.H.o.filter(o=>!l.includes(o)); k.H.o.push({...l[0],k:b.slice(0,-1)+'-tek',P:y(P,Float32Array),I:y(I,Uint32Array)}); } return ()=>{ k.H.o=eski; return []; }; };
+export const sahne=k=>{ const geri=tekAg(k,'humR'); return {get kas(){ return geri(); },kemik:{klavR:.55,skapR:.5,humR:.3},
     bag:[{id:'omz-ak-bag',s:'R',ad:'ak',ek:{a:'klavR',b:'skapR',lif:16,adim:16,tur:'bag',renk:KB,kop:{t0:K1,dt:.045,u:.56,du:.10,ra:.12,rb:.08,sac:.8,dus:[0,.5,0]}}},
       {G:ters('omz-kk-bag','konoid'),ad:'konoid',ek:{a:'skapR',b:'klavR',lif:9,kat:2,adim:16,tur:'bag',kiris:1,renk:KB,kop:{t0:K2,dt:.09,u:.52,du:.14,ra:.10,rb:.10,sac:1.2}}},
       {G:ters('omz-kk-bag','trapezoid'),ad:'trapezoid',ek:{a:'skapR',b:'klavR',lif:9,kat:2,adim:16,tohum:311,tur:'bag',kiris:1,renk:KB,kop:{t0:K2+.02,dt:.09,u:.48,du:.14,ra:.10,rb:.10,sac:1.2}}},
@@ -18,7 +19,7 @@ export const sahne=k=>(tekAg(k,'humR'),{kemik:{klavR:.55,skapR:.5,humR:.3},
       kam:[[0,{od:[0,850,250],h:2.5,w:2.3,az:12,el:4}],[.95,{od:[-80,760,480],h:2.5,w:2.4,az:10,el:4}],[1.12,{od:['gogus',[-60,1250,80]],h:1.3,w:1.2,az:8,el:10}],[1.22,{od:['klavR',[-134,1356,68]],h:.30,w:.27,az:2,el:22}],[1.27,{od:['klavR',[-134,1354,70]],h:.165,w:.155,az:2,el:26}],[1.46,{h:.15,w:.145,az:10,el:30}],[1.62,{od:['klavR',[-134,1354,70]],h:.24,w:.22,az:6,el:26}],[2.15,{od:[-120,600,820],h:2.4,w:2.5,az:8,el:7}],[SURE,{h:2.45,w:2.6,az:6,el:6}]],
       oynat:[{omuz:'R',t0:DUS-.045,dt:.075,egri:1,t:[-2.5,-3.7,0]},{omuz:'R',t0:DUS+.04,dt:.11,egri:1,t:[1.5,-2.2,0]},{b:'klavR',t0:DUS+.04,dt:.11,egri:1,eks:[0,.4,1],aci:-.6,mer:[-14,1344,132]}],
       etiket:[{ad:'Akromiyoklaviküler bağ',od:['bag:ak',.3],yan:1},{ad:'Korakoklaviküler bağ',od:['bag:trapezoid',.4],yan:-1}],
-      cisim:[['m','tatami',{yer:{x:0,y:0,z:500}}]]}});
+      cisim:[['m','tatami',{yer:{x:0,y:0,z:500}}]]}}; };
 /* gövdenin yönü: u kaudalden kraniale, l sağdan sola; arada düzgün eğri */
 const yon=K=>{ const F=[1,2].map(j=>[0,1,2].map(e=>egri(K.map(k=>[k[0],k[j][e]])))); return t=>{ const V=T3.Vector3, u=new V(...F[0].map(f=>f(t))).normalize(), l=new V(...F[1].map(f=>f(t))); l.addScaledVector(u,-l.dot(u)).normalize(); const q=new T3.Euler().setFromRotationMatrix(new T3.Matrix4().makeBasis(l,u,l.clone().cross(u)),'YZX'); return {pr:q.y/RAD,po:q.z/RAD,pt:q.x/RAD}; }; };
 const surekli=(f,n)=>{ const T=[], ad=['pr','po','pt']; for(let i=0;i<=n;i++){ const a=f(i/FPS); if(i) for(const b of ad){ while(a[b]-T[i-1][b]>180) a[b]-=360; while(a[b]-T[i-1][b]<-180) a[b]+=360; } T.push(a); } return Object.fromEntries(ad.map(b=>[b,t=>T[Math.min(n,Math.round(t*FPS))][b]])); };
