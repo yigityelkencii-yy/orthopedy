@@ -30,5 +30,5 @@ const sm=(a,b,x)=>{ x=Math.max(0,Math.min(1,(x-a)/(b-a))); return x*x*(3-2*x); }
 /* yol tablosu: basan ayağın geriye gidişi kadar ilerlenir, ayak kaymaz */
 const NT=160; let yol=null, ADIM=0; function yolKur(){ const G=[]; for(let i=0;i<=NT;i++) G.push(oturt(adim(i/NT),{R:bas(i/NT),L:bas(i/NT+.5)},destek(i/NT),1)); const d=[]; for(let i=0;i<NT;i++){ const a=G[i],b=G[i+1], g=s=>{ const [bl,x,u]=a.en[s].n; return u[2]-D.uyg(b.W[bl],x)[2]; }, k=destek((i+.5)/NT); d.push(g('R')*k+g('L')*(1-k)); } const e=d.map((_,i)=>{ let t=0; for(let k=-5;k<=5;k++) t+=d[(i+k+NT)%NT]; return t/11; }); yol=[0]; e.forEach(x=>yol.push(yol[yol.length-1]+x)); ADIM=yol[NT]; return {ADIM,d,y:G.map(g=>g.y),toe:G.map(g=>[g.en.R.y+g.y,g.en.L.y+g.y])}; }
 const yolda=f=>{ const t=Math.floor(f), x=(f-t)*NT, i=x|0; return t*ADIM+yol[i]+(yol[Math.min(NT,i+1)]-yol[i])*(x-i); };
-return {destek,adim,DUR,karis,oturt,tabanKur,yolKur,yolda,bas,eg,get ADIM(){return ADIM;}};
+return {kur,destek,adim,DUR,karis,oturt,tabanKur,yolKur,yolda,bas,eg,get ADIM(){return ADIM;}};
 })();
