@@ -54,7 +54,7 @@ mark{background:none;color:var(--mor);text-decoration:underline;text-decoration-
 #alan{position:relative;height:calc(100% - var(--ust) - var(--cubuk));overflow:hidden}
 #sahne{position:absolute;inset:0;background:#1b5654;overflow:hidden}
 /* ışık lekesi panel açılınca sola kayar; katman geniş tutulup taşınır, her karede yeniden boyanmaz. Sahnenin %62'si genişlikte, merkezi %50 → %28 */
-#sahne::before{content:"";position:absolute;inset:0 -22% 0 0;background:radial-gradient(ellipse 50.8197% 78% at 40.9836% 44%,#4f9790 0,#2f7470 46%,#1b5654 100%);transition:transform .5s}
+#sahne::before{content:"";position:absolute;inset:0 -22% 0 0;background:radial-gradient(ellipse 42% 60% at 30% 0,rgb(255 214 150/.13) 0,transparent 100%),radial-gradient(ellipse 50.8197% 78% at 40.9836% 44%,#4f9790 0,#2f7470 46%,#1b5654 100%);transition:transform .5s}
 [data-sayfa=acik] #sahne::before{transform:translateX(-18.0328%)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;opacity:0;transition:opacity .5s}
 body.hazir #gl,#yukle~#gl{opacity:1}#sahne:not(:has(#yukle)) #gl{opacity:1}

@@ -29,6 +29,8 @@
 - Açılış yalnız ana adreste ve cihazda ilk kez oynar (`localStorage` `acilis-animasyonu`: 1 bir kez yetişmedi, 2 görüldü ya da atlandı). Doğrudan bağlantı, hareketi azaltan ayar, veri tasarrufu, 4g'den yavaş bağlantı, 4 çekirdekten ya da 4 GB'tan küçük cihazda oynamaz. Dosyaları atlasın iskeleti indikten sonra ister; atlas hazır olduktan 1,5 sn sonra yetişmezse ya da cihaz çizmeye yetişmezse perde kalkar.
 - Son karede sahnedeki iskelet `DUR.atlas` duruşundadır (bütün dönüşümler birim) ve kamera atlasın kamerasıdır: iki iskelet üst üste gelir. Ana sayfanın başlangıç kamerası değişirse kendiliğinden uyar.
 - `gezinti/` yolları kodda bilerek parçalı yazılır: `sw.js` bu 1,2 MB'ı herkes için önceden indirmesin. Bu yüzden sayfa internetsiz açılmaz.
+- `gok`, `sehir`, `kizkulesi`, `vapur`, `tas`, `esya` resimleri kod çizimlerinden Higgsfield ile yeniden boyandı (konum ve ölçü aynı, iskelet hiç gönderilmedi). `uret.mjs fon` bunların üstüne yazmaz (`ELLE`). Resim değişirse `uret.mjs afis` yeniden çalıştırılır.
+- Açılışın sonunda `uGec` fonu atlasın zemin rengine, iskeleti kemik rengine çevirir; renkler `css/atlas.css` `#sahne::before` ile aynı olmalı. `lamba` seçeneği (`gecis.js`) feneri başlığın ve yüzün önünden çeker.
 - Şehir şeridi (`fon/sehir.webp`) 205°–341° yönlerini tutar, yapıların yeri gerçek koordinatlardan (`araclar/gezinti/istanbul.js`); yükseklikler büyütülmüştür.
 
 ## Ekran düzeni
