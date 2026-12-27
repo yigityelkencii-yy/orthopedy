@@ -1,4 +1,4 @@
-/* Spor sahnelerinin kasları: atlasın kas ağlarını (veri/kalca-anatomi.js, veri/bacak-anatomi.js) okur, her köşeyi en çok üç bölüte bağlar: gezinti/kas.json
+/* Spor sahnelerinin kasları: atlasın kas ağlarını (veri/kalca-anatomi.js, veri/bacak-anatomi.js) okur, her köşeyi en çok üç bölüte bağlar: gezinti/kas-bacak.json ve gezinti/kas-kol.json
      node araclar/gezinti/kas.mjs
    Ağların biçimi ve üçgenleri değişmez. Bağ: kas eklemi geçerken payı bir bölütten ötekine yumuşakça devreder; eklem merkezleri veri/eklem-eksen.js'ten. */
 import fs from 'fs'; import vm from 'vm'; import path from 'path'; import zlib from 'zlib'; import {fileURLToPath} from 'url';
@@ -24,6 +24,8 @@ for(const [id,tur] of KAS) for(const s of ['R','L']) for(const p of parcalar.fil
   /* sol taraf aynalanmış olabilir: yüzler dışa baksın */ { let v=0; const I=m.I; for(let t=0;t<I.length;t+=3){ const [A,B_,C]=[I[t]*3,I[t+1]*3,I[t+2]*3], q=k=>[P[k]-P[0],P[k+1]-P[1],P[k+2]-P[2]], a1=q(A),b1=q(B_),c1=q(C); v+=a1[0]*(b1[1]*c1[2]-b1[2]*c1[1])-a1[1]*(b1[0]*c1[2]-b1[2]*c1[0])+a1[2]*(b1[0]*c1[1]-b1[1]*c1[0]); } if(v<0) for(let t=0;t<I.length;t+=3){ const x=I[t+1]; I[t+1]=I[t+2]; I[t+2]=x; } }
   /* etiketin tutunacağı nokta: karnın ortasına en yakın köşe */ let c=[0,0,0],nk=0; for(let k=0;k<n;k++) if(!ten[k]){ nk++; for(let q=0;q<3;q++) c[q]+=P[k*3+q]; } c=c.map(x=>x/nk);
   kayit.push({id,s,kol:/bis|tri/.test(tur)&&!/femoris/.test(id)?1:0,nv:n,nf:m.I.length/3,mn:p.mn,ad:p.ad,yu:+yu.toFixed(1),ya:+ya.toFixed(1),c:c.map(x=>+x.toFixed(1))}); const Q=new Uint16Array(n*3); for(let k=0;k<n*3;k++) Q[k]=Math.round((P[k]-p.mn[k%3])/p.ad); B.push([Q,m.I,bag,ten]); nv+=n; nf+=m.I.length/3; }
-const bas=Buffer.from(JSON.stringify({lisans:'Kas ağları: Z-Anatomy (https://www.z-anatomy.com), CC BY-SA 4.0; iskelete oturtuldu, sadeleştirildi',bol:BOL,kas:kayit})), by=Buffer.alloc(4); by.writeUInt32LE(bas.length);
-const cik=Buffer.concat([by,bas,...B.flatMap(([Q,I,b,t])=>[[Q,I].map(x=>{ /* fark + alt/üst bayt */ const o=x===Q?3:1, u=new Uint16Array(x.length); for(let k=0;k<x.length;k++){ const f=((x[k]-(k>=o?x[k-o]:0))<<16)>>16; u[k]=((f<<1)^(f>>15))&65535; } const r=Buffer.alloc(u.length*2); for(let k=0;k<u.length;k++){ r[k]=u[k]&255; r[k+u.length]=u[k]>>8; } return r; }),Buffer.from(b),Buffer.from(t)].flat())]);
-fs.writeFileSync(path.join(KOK,'gezinti/kas.json'),cik); console.log(kayit.map(k=>k.id.slice(3)+k.s+' '+k.nf+' '+k.ya+'..'+k.yu).join('\n'),'\n',nf,'üçgen',nv,'köşe',cik.length,'gzip',zlib.gzipSync(cik).length);
+for(const [dosya,kol] of [['kas-bacak',0],['kas-kol',1]]){ const sec=kayit.map((k,i)=>i).filter(i=>kayit[i].kol===kol);
+const bas=Buffer.from(JSON.stringify({lisans:'Kas ağları: Z-Anatomy (https://www.z-anatomy.com), CC BY-SA 4.0; iskelete oturtuldu, sadeleştirildi',bol:BOL,kas:sec.map(i=>kayit[i])})), by=Buffer.alloc(4); by.writeUInt32LE(bas.length);
+const cik=Buffer.concat([by,bas,...sec.map(i=>B[i]).flatMap(([Q,I,b,t])=>[[Q,I].map(x=>{ /* fark + alt/üst bayt */ const o=x===Q?3:1, u=new Uint16Array(x.length); for(let k=0;k<x.length;k++){ const f=((x[k]-(k>=o?x[k-o]:0))<<16)>>16; u[k]=((f<<1)^(f>>15))&65535; } const r=Buffer.alloc(u.length*2); for(let k=0;k<u.length;k++){ r[k]=u[k]&255; r[k+u.length]=u[k]>>8; } return r; }),Buffer.from(b),Buffer.from(t)].flat())]);
+fs.writeFileSync(path.join(KOK,'gezinti',dosya+'.json'),cik); console.log(dosya,cik.length,'gzip',zlib.gzipSync(cik).length); }
+console.log(kayit.map(k=>k.id.slice(3)+k.s+' '+k.nf+' '+k.ya+'..'+k.yu).join('\n'),'\n',nf,'üçgen',nv,'köşe');

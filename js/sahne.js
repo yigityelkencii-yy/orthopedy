@@ -340,8 +340,10 @@ function isikTik(){
   const s=anaIsik.shadow.camera; if(Math.abs(s.right-R)>.02*R){ s.left=s.bottom=-R; s.right=s.top=R; s.near=3.94-Math.max(.16,R*1.55); s.far=6.5; s.updateProjectionMatrix(); anaIsik.shadow.normalBias=.0009+R*.0009; }
 }
 let sonKonum=new THREE.Vector3(1e9,0,0), golgeSira=0;
+/* uyku: atlasın üstünü tümüyle örten bir sahne açık (js/gezinti.js); atlas o sürede ne hesaplar ne çizer */
+let uyku=false;
 function loop(now){
-  requestAnimationFrame(loop); const g=saatTik(now); controls.dampingFactor=yum(.09);
+  requestAnimationFrame(loop); if(uyku) return; const g=saatTik(now); controls.dampingFactor=yum(.09);
   camTik(saat); kurTik(saat); incelTik(); fareTik(); strikeTick(saat); fxTick(saat); vurguTik();
   if(LH.active&&lhTik()) ciz(true); if(typeof HRKA!=='undefined'&&HRKA.oyn) HRK.tik();
   if(Math.abs(kay.x-kay.hx)+Math.abs(kay.y-kay.hy)>.4){ const y=yum(.16); kay.x+=(kay.hx-kay.x)*y; kay.y+=(kay.hy-kay.y)*y; uygulaKay(); ciz(); }

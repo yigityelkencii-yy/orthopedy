@@ -1,7 +1,7 @@
 /* Gezinti sayfasının arayüzü: film akışı, düğmeler, eklem açıları, bilgi. Dönen nesne sahnedir; sayfa kapanınca kapat() her şeyi bırakır. */
 'use strict';
 window.GEZINTI=window.GEZINTI||{};
-GEZINTI.sayfa=async kap=>{
+GEZINTI.sayfa=async(kap,{kur})=>{
   const sakin=matchMedia('(prefers-reduced-motion:reduce)').matches, SM=(a,b,x)=>{ x=Math.max(0,Math.min(1,(x-a)/(b-a))); return x*x*(3-2*x); };
   const dg=(t,o)=>`<button type="button" ${o}>${t}</button>`, grup=(ad,l)=>`<div role="group" aria-label="${ad}">${l.join('')}</div>`;
   kap.innerHTML=`<div class="gz-s"><canvas tabindex="0" role="img" aria-label="Salacak kıyısında yürüyen iskelet. Arkada Kız Kulesi, tarihî yarımada ve Galata. Sürükleyerek ya da sağ ve sol okla bakış açısı değişir."></canvas><p class="gz-yazi" aria-live="polite"></p>
@@ -10,11 +10,10 @@ GEZINTI.sayfa=async kap=>{
    <div class="gz-bilgi" hidden tabindex="-1"><h1>İskelet gezintisi</h1><p>Yürüyen, atlasın kendi iskeletidir. Diz, omuz kuşağı, önkol ve omurga, atlasın kas hareketi bölümündeki eklem merkezleri ve eksenleriyle oynar. Kemikler bu sahne için inceltildi, asıl modele dokunulmadı.</p>
     <p>Kalça, diz ve ayak bileği açıları yayımlanmış tipik değerlere dayanır: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC555760/table/T3" target="_blank" rel="noopener">PMC555760, Tablo 3</a>. Kol salınımı, gövde dönüşü, pelvis eğimi, el sallama ve çömelme ölçüm değil, canlandırmadır.</p>
     <p>Bakış yeri Üsküdar’da Salacak kıyısı, yön batı. Soldan sağa: Sultanahmet Camii, Ayasofya, Topkapı Sarayı, Beyazıt Kulesi, Süleymaniye, Yeni Cami, Kız Kulesi ve Galata Kulesi. Sıra ve yönler gerçeğe göredir, yapılar görünsün diye büyütüldü. Arka plan resimleri bu sahne için yapay zekâ yardımıyla üretildi.</p>
-    <p>3B kemik ağları: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 JP</a>.</p>${dg('Kapat','class="dg" data-is="bilgi"')}</div>
-   <p class="gz-bekle">Sahne hazırlanıyor</p></div>
+    <p>3B kemik ağları: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 JP</a>.</p>${dg('Kapat','class="dg" data-is="bilgi"')}</div></div>
    <div class="gz-k">${grup('Hareket',[['film','Film'],['yuru','Yürü'],['dur','Dur'],['salla','El salla'],['comel','Çömel']].map(([k,t])=>dg(t,`data-e="${k}"`)))}${grup('Günün saati',[['batim','Gün batımı'],['sabah','Sabah'],['gece','Gece']].map(([k,t])=>dg(t,`data-t="${k}"`)))}${grup('Görünüm',[dg('Yakından bak','data-is="yakin"'),dg('Eklem açıları','data-is="aci"'),dg('Duraklat','data-is="dur"'),dg('Bilgi','data-is="bilgi" aria-expanded="false"')])}</div>`;
   const q=x=>kap.querySelector(x), hepsi=x=>[...kap.querySelectorAll(x)], sh=q('.gz-s'), tv=q('canvas'), yazi=q('.gz-yazi'), AC=q('.gz-aci'), bilgi=q('.gz-bilgi');
-  const s=await GEZ.kur({kap:sh,tuval:tv,sakin}), {d}=s, Y=window.YURU; let kip=sakin?'elle':'film', film=0, kaldi=true;
+  const s=await kur({kap:sh,tuval:tv,sakin}), {d}=s, Y=window.YURU; let kip=sakin?'elle':'film', film=0, kaldi=true;
 
   /* ---------- film ---------- */
   const FILM=[[0,'yuru','batim',0,'Gün batarken yola çıktı.'],[7,'yuru','batim',1,'Her adımda dizi altmış derece bükülüyordu.'],[13.5,'yuru','batim',0,''],[14.5,'dur','batim',0,'Kız Kulesi’nin ardından bir vapur çıktı.'],[18.5,'salla','batim',0,'El salladı.'],[23,'dur','batim',0,'Vapur düdüğüyle karşılık verdi.'],[27.5,'yuru','gece',0,'Şehrin ışıkları yandı, o yürümeye devam etti.'],[36,'yuru','gece',0,'']], SONU=39;

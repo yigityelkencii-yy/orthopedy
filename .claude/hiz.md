@@ -68,3 +68,20 @@ Yapı yetmez olursa: ilk açılış 3 MB'ı ya da bütün katmanlar 3000 çizimi
 Aynı gün 67f536a üzerine birleştirildi. Bilgisayarda ilk görüntü 12'şer dönüşümlü açılışta ortanca 1531 ms, eski sürüm 1501 ms. Tam ölçümde bilgisayar düzeyi yedi koşunun üçünde ilk görüntü sınırını 1–6 % aştı, son üç koşu üst üste geçti: sınır bu bilgisayarın o andaki hızına göre oynuyor ve pay az. Orta ve yavaş geçti. `bolge.js tel` 7, `lh-ayak.js masa 3` 1 hata verir; ikisi de 67f536a'da aynıdır.
 
 27 Aralık, `claude/project-thread-t3ytyh` (açılış resimleri): üç düzey de sınırların içinde; animasyonu görmüş ziyaretçide açılışta inen 2525 KB (değişmedi). Yalnız ilk ziyarette inen fon resimleri bilgisayarda 158 KB, telefonda 64 KB büyüdü. Kısma yok.
+
+27 Aralık, `claude/sahne-yukleme`: spor sahneleri açılışta zaten inmiyordu; erken inen, ilk ziyaretteki açılış animasyonuydu. Aynı yöntemle önce → sonra (KB, sıkıştırılmış, benzetim):
+| Ne | Telefon | Bilgisayar |
+|---|---|---|
+| İlk ziyarette animasyonun eklediği | 733 → 615 | 1279 → 1163 |
+| Tekrar gelen ziyaretçide sahne dosyası | 0 → 0 | 0 → 0 |
+| Gezinti | 714 → 632 | 1283 → 1200 |
+| Koşu | 906 → 760 | 1447 → 1285 |
+| Yürüyüş | 929 → 780 | 1498 → 1328 |
+| Bisiklet | 960 → 661 | 1604 → 1076 |
+| Snowboard | 940 → 641 | 1564 → 1037 |
+| Kaykay | 930 → 756 | 1530 → 1298 |
+| Basketbol | 873 → 530 | 1360 → 849 |
+Kayıpsız: iskeletin normalleri dosyadan çıktı (345 → 262 KB), kaslar bacak ve kol diye ayrıldı, her yer yalnız kendi resimlerini ister, gece resimleri yalnız gezintide iner. Altı sahne ve gezintinin 900×560 karesi eskisiyle karşılaştırıldı: piksellerin en çok %0,04'ü belirgin farklı.
+Kısma: Hafif görünümde ve 4 GB altı bellekte sahne çözünürlüğü 2 yerine 1,5'ten başlar (geri almak: `oran`, `js/acilis.js`); 120 Hz ekranda 60 kare (`dongu`, `gezinti/sahne.js`). Kare süresi ekran kartıyla ölçülmedi, çözünürlük kuralı yalnız sayılarla denendi.
+Üç düzey sınırların içinde; bilgisayar düzeyi üç koşunun birinde en uzun duraklamayı 335 ms ile aştı (sınır 321), aynı anda eski sürüm de üç koşunun ikisinde sınır aştı (duraklama 271, 367, 309; yeni 335, 333, 314 ms). Yeni sınır: `sahneKB` 0, ilk ziyaret için `ilkSahneKB`.
+Adres denemesi (1–4/8): iki tarayıcı aynı anda çalışırken `#/kayit/schatzker` yenilemesi iki kez boş panel gördü (ölçüm anında panel gizli); tek başına eski ve yeni sürümde sekizer kez yinelenmedi.
