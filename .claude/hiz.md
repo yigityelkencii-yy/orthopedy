@@ -112,3 +112,5 @@ KB, sıkıştırılmış, ilk açılan sahne için: ortak dosyalar + sahne dosya
 | Talus lateral çıkıntı | 107 | 613 | 1009 | 0,22 / 0,40 |
 İşlemci süreleri yük altında, başka işler de çalışırken, yavaşlatmasız alındı: yalnız sahneleri birbiriyle kıyaslamaya yarar, sınır değildir. Ekran kartının süresi ölçülmedi, gerçek telefonda denenmedi. En ağırı pektoral, en büyük dosya talus.
 Açık havada fon resimleri büyüktür (Kordon, Uludağ, Kapadokya); salonlar telefonda 394–475 KB. Kısma yok.
+
+27 Aralık, `claude/yaralanma` (20 yaralanma sahnesi, on yeni yer): üç düzey de sınırların içinde. Açılışta inen 2530 KB, sahne dosyası 0 KB; ilk görüntü yavaş 3281, orta 2148, masa 1734 ms. Benzetimdir, gerçek telefonda denenmedi.
