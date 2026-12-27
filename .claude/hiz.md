@@ -54,6 +54,8 @@ Yapı yetmez olursa: ilk açılış 3 MB'ı ya da bütün katmanlar 3000 çizimi
 
 27 Aralık, `claude/spor-sahneleri`: üç düzey de sınırların içinde; tekrar gelen ziyaretçide açılışta inen 2526 KB (eski 2525). Spor sahnesi yalnız açılınca iner: ilki telefonda ~670 KB, sonrakiler ~50–70 KB (sıkıştırmasız; `kas.json` 490 KB, gzip ile 194 KB). Bilgisayar düzeyi bir ölçümde üç süre sınırını %4–8 aştı (kıyas 21 ms, sınırlar ×0,87'ye inmişti); betadaki sürümle dönüşümlü üçer ölçümde ikisi de sınırların içinde: ilk görüntü 2001–2136 ms (beta 2040–2175), açılışta en uzun duraklama 203–280 ms (beta 232–243). Sahnenin gerçek ekran kartındaki kare hızı ölçülmedi.
 
+27 Aralık, basketbol düzeltmesi: açılış dosyaları değişmedi, inen veri aynı (2526 KB). O sıra kıyas 17–18 ms olduğundan sınırlar ×0,69–0,73'e indi; telefon düzeylerinde ilk görüntü sınırı hem betadaki sürümde hem yenisinde birkaç kez %0–6 aşıldı. Dönüşümlü ölçüm, yavaş: yeni 3045 ve 3050, beta 3134 ve 3036 ms; orta: yeni 1921, beta 1922 ve 1903 ms. Fark yok; ağ süresi bilgisayar hızıyla küçülmediği için ölçek yanıltıyor.
+
 27 Aralık, `claude/gezinti` (gezinti sayfası ve açılış): üç düzey de sınırların içinde. Tekrar gelen ziyaretçide açılışta inen 2525 KB (eski 2521), bellek ve çizim aynı; yavaş telefonda ilk görüntü ikişer ölçümde 3384 ve 3463 ms (eski sürüm 3292 ve 3736): ölçüm oynaklığı. Sınırlar animasyonu görmüş ziyaretçi içindir (`olcut.mjs` bayrağı kendisi koyar).
 İlk ziyaret bir kez fazladan indirir: telefonda ~650 KB (toplam 3176), bilgisayarda ~1180 KB (toplam 3701). `olcut.mjs --ilk`, ms:
 | Düzey | Bekleme resmi | Atlas hazır | Film başlar | Film biter |
