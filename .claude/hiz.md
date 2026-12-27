@@ -60,3 +60,5 @@ Yapı yetmez olursa: ilk açılış 3 MB'ı ya da bütün katmanlar 3000 çizimi
 | Orta telefon | 185 | 2133 | 3001 | 9302 |
 | Bilgisayar | 150 | 1621 | 2556 | 8913 |
 "Atla" atlası hazır olduğu anda açar. Ekran kartının süresi burada ölçülmez.
+
+Aynı gün 67f536a üzerine birleştirildi. Bilgisayarda ilk görüntü 12'şer dönüşümlü açılışta ortanca 1531 ms, eski sürüm 1501 ms. Tam ölçümde bilgisayar düzeyi yedi koşunun üçünde ilk görüntü sınırını 1–6 % aştı, son üç koşu üst üste geçti: sınır bu bilgisayarın o andaki hızına göre oynuyor ve pay az. Orta ve yavaş geçti. `bolge.js tel` 7, `lh-ayak.js masa 3` 1 hata verir; ikisi de 67f536a'da aynıdır.
