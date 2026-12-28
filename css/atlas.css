@@ -223,8 +223,8 @@ dialog h2{font-size:22px;font-weight:700;margin-bottom:8px}dialog textarea{heigh
   .lhtip,.yl,.dizin .kl{grid-template-columns:1fr}.lhtip{grid-template-columns:1fr 1fr}.tip{display:block}.tip>.dg{margin-top:10px}.yarac .sec{flex:0 1 auto}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
-  /* panel kaymaz, yumuşakça belirir */
-  #sayfa{opacity:0;transition:opacity .18s,transform 0s .18s,visibility 0s .18s!important}[data-sayfa=acik] #sayfa,[data-sayfa=genis] #sayfa{opacity:1;transition:opacity .18s!important}
+  /* panel kaymaz; açılınca hemen okunur (yavaş cihazda belirme geçişi içeriği bir saniyeden uzun gizliyordu), kapanınca yumuşakça söner */
+  #sayfa{opacity:0;transition:opacity .18s,transform 0s .18s,visibility 0s .18s!important}[data-sayfa=acik] #sayfa,[data-sayfa=genis] #sayfa{opacity:1;transition:none!important}
   :is(button,.ub,.dg,.cip,.lhtip a):active{scale:none!important}
 }
 /* yüksek karşıtlık: renk silinince seçili olan kaybolmasın */

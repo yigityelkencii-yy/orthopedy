@@ -1,5 +1,5 @@
 .gz-s{position:relative;flex:1;min-height:0;overflow:hidden}
-.gz-s canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .9s}#gezinti.hazir .gz-s canvas{opacity:1}.gz-s canvas:active{cursor:grabbing}
+.gz-s canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .35s}#gezinti.hazir .gz-s canvas{opacity:1}.gz-s canvas:active{cursor:grabbing}
 .gz-yazi{position:absolute;left:max(24px,5vw);right:24px;top:8%;max-width:15em;font-size:clamp(26px,3.6vw,46px);line-height:1.08;font-weight:650;letter-spacing:-.015em;color:#fff8e6;text-wrap:balance;text-shadow:0 1px 2px rgb(44 28 48/.7),0 1px 8px rgb(44 28 48/.6),0 2px 26px rgb(44 28 48/.75);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;pointer-events:none}.gz-yazi.var{opacity:1;transform:none;transition:opacity 1.1s,transform 1.3s}
 @media(max-aspect-ratio:1/1){.gz-yazi.alt{top:auto;bottom:12px;max-width:none;font-size:clamp(22px,3.4vw,40px)}}
 .gz-k{flex:none;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:center;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:var(--ortu-derin)}.gz-k div{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}

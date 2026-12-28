@@ -1,6 +1,6 @@
 /* İstanbul sahnesinin kapısı: yükleyici ve ilk ziyaretteki açılış animasyonunun kararı. Sahnenin kendisi gezinti/ klasöründedir ve yalnız gerekince iner.
    Açılış yalnız ana adreste ve cihazda ilk kez oynar. Oynamadığı yerler: doğrudan bir kayda ya da sayfaya açılan bağlantı, hareketi azaltan ayar, veri tasarrufu,
-   yavaş bağlantı ya da cihaz. #/acilis adresi onu yeniden oynatır. Atlasın açılışını bekletmez: resimler iskeletten sonra gelir, YETIS süresinde yetişmezse atlanır; atlanınca ya da “Atla”ya basılınca kalan indirme kesilir.
+   yavaş bağlantı ya da cihaz. #/acilis adresi onu yeniden oynatır. Atlasın açılışını bekletmez: resimler iskeletten sonra gelir, YETIS süresinde inmezse ya da inenler KURMA süresinde ilk kareyi çizmezse atlanır; atlanınca ya da “Atla”ya basılınca kalan indirme kesilir.
    gezinti/ yolları bilerek parçalı yazıldı: sw.js bu dosyaları herkes için önceden indirmesin. */
 'use strict';
 const GEZ=(()=>{
@@ -23,7 +23,7 @@ const GEZ=(()=>{
     kur:async o=>{ const [ab]=await Promise.all([veri('iskelet'),kod()]); return GEZINTI.kur({al:resim,iskelet:o.iskelet||GEZINTI.iskeletCoz(ab),px:oran(),...o}); }};
 })();
 const ACILIS=(()=>{
-  const ANAHTAR='acilis-animasyonu', YETIS=1500, zorla=/^#\/?acilis$/.test(location.hash); if(zorla) try{ history.replaceState(null,'','#/'); }catch(e){ location.hash='#/'; }
+  const ANAHTAR='acilis-animasyonu', YETIS=1500, KURMA=5000, zorla=/^#\/?acilis$/.test(location.hash); if(zorla) try{ history.replaceState(null,'','#/'); }catch(e){ location.hash='#/'; }
   const al=()=>{ try{ return localStorage.getItem(ANAHTAR); }catch(e){ return 'yok'; } }, yaz=v=>{ try{ localStorage.setItem(ANAHTAR,v); }catch(e){} }, b=navigator.connection||{};
   const uygun=/^#?\/?$/.test(location.hash)&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&location.protocol!=='file:'&&'WebGL2RenderingContext' in window&&(zorla||(!al()||al()==='1')&&!GEZ.azVeri()&&!(b.effectiveType&&b.effectiveType!=='4g')&&!(b.downlink&&b.downlink<3)&&!(navigator.deviceMemory<4)&&!(navigator.hardwareConcurrency<4));
   const A={etkin:uygun,getir(){},birak(){},atlasHazir:()=>false}; if(!uygun) return A;
@@ -40,8 +40,8 @@ const ACILIS=(()=>{
   /* atlas açılamadı (WebGL yok, dosya inmedi): perde kalkar, altındaki uyarı görünür */
   A.birak=()=>kaldir(true,false);
   /* js/baslat.js atlas hazır olunca çağırır; true dönerse kemiklerin toplanması bekletilir */
-  A.atlasHazir=f=>{ if(durum!=='bekle') return false; A.getir(); sonra=f; yaz(al()==='1'?'2':'1'); let gec=false; zaman=setTimeout(()=>{ gec=true; kaldir(false,true); },zorla?15000:YETIS);
-    dosya.then(async()=>{ if(gec||durum!=='bekle') return; clearTimeout(zaman); await GEZ.js(GEZ.K+'gecis.js'); if(durum!=='bekle') return; const f=await GEZINTI.gecis({kap:k,tuval:k.querySelector('canvas'),iptal:()=>durum==='bitti',bitti:yavas=>kaldir(false,!!yavas)}); film=f; if(durum!=='bekle') return f.kapat(); durum='film'; yaz('2'); k.classList.add('oyna'); }).catch(e=>{ console.warn('Açılış atlandı:',e.message); kaldir(false,true); });
+  A.atlasHazir=f=>{ if(durum!=='bekle') return false; A.getir(); sonra=f; yaz(al()==='1'?'2':'1'); /* sahne ilk karesini çizene dek hep bir süre sınırı işler: inmeyen dosya ya da yavaş kurulum perdeyi takılı bırakmaz */ const sinir=ms=>{ clearTimeout(zaman); zaman=setTimeout(()=>kaldir(false,true),ms); }; sinir(zorla?15000:YETIS);
+    dosya.then(async()=>{ if(durum!=='bekle') return; sinir(zorla?15000:KURMA); await GEZ.js(GEZ.K+'gecis.js'); if(durum!=='bekle') return; const f=await GEZINTI.gecis({kap:k,tuval:k.querySelector('canvas'),iptal:()=>durum==='bitti',bitti:yavas=>kaldir(false,!!yavas)}); if(durum!=='bekle') return f.kapat(); film=f; clearTimeout(zaman); durum='film'; yaz('2'); k.classList.add('oyna'); }).catch(e=>{ console.warn('Açılış atlandı:',e.message); kaldir(false,true); });
     return true; };
   return A;
 })();
