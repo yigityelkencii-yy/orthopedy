@@ -23,7 +23,8 @@ const ekYeniden=()=>{ note('Yükleniyor.'); ekIste().then(()=>note(''),()=>{}); 
 /* adresin beklediği dosyalar; beklenecek bir şey yoksa null (js/arayuz.js uygula). Metin sayfası ekleri beklemez ama eksik kaldılarsa yeniden ister */
 function ekBekle(t){ if(!t||ekHazir) return null; const e=ekIste(); if(!TEMEL_SAYFA.has(t)) return e; e.catch(()=>{}); return temelHazir?null:temelIste(); }
 /* sonradan gelen dosyalar bölge ve yapı sayfasına “Kasılınca” ve “çalış” bölümlerini, çocuk sayfasına çalışma düğmesini ekler. Yazılmakta olan not ya da süzgeç silinmez */
-function ekBitti(){ if(!['yapi','bolge','cocuk'].includes(D.sayfa)||govde.querySelector('form.form')||[...govde.querySelectorAll('input.suz')].some(x=>x.value)) return; const y=govde.scrollTop, ad=d=>d.querySelector('summary')?.firstChild?.textContent, acik=[...govde.querySelectorAll('details[open]')].map(ad); ciz_(); govde.querySelectorAll('details').forEach(d=>{ if(acik.includes(ad(d))) d.open=true; }); govde.scrollTop=y; }
+const yaziliyor=()=>!!govde.querySelector('form.form')||[...govde.querySelectorAll('input.suz')].some(x=>x.value);
+function ekBitti(){ if(!['yapi','bolge','cocuk'].includes(D.sayfa)||yaziliyor()) return; const y=govde.scrollTop, ad=d=>d.querySelector('summary')?.firstChild?.textContent, acik=[...govde.querySelectorAll('details[open]')].map(ad); ciz_(); govde.querySelectorAll('details').forEach(d=>{ if(acik.includes(ad(d))) d.open=true; }); govde.scrollTop=y; }
 /* bağlantı gelince eksikler kendiliğinden istenir */
 addEventListener('online',()=>{ if(!ekHazir&&(D.sayfa!=='ev'||hazirMi)) ekIste().then(()=>{ if(D.sayfa==='ev') note(''); },()=>{}); });
 /* yükleme bitmeden dokunulan düğme ya da yazılan arama bekletilir, sonra kaldığı yerden sürer. Bir bölüm inmediyse ona gerek duymayan düğmeler yine çalışır */

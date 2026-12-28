@@ -42,16 +42,18 @@ function uygula(dustu){
   /* tıklanan bağlantı silindiyse klavye ve ekran okuyucu yeni sayfanın başlığından sürer */
   if(acildi&&onceki!==D.sayfa+D.yapi+D.bolge+D.kayit&&document.activeElement===document.body&&!eks){ const h=govde.querySelector('h1'); if(h){ h.tabIndex=-1; h.focus({preventScroll:true}); } } acildi=true;
   document.title=(D.kayit?D.kayit.ad+' | ':D.sayfa==='lh'?'Lauge–Hansen mekanizma modeli | ':D.yapi?RINFO[D.yapi].name+' | ':D.bolge&&D.sayfa==='bolge'?BOLGE[D.bolge].ad+' | ':D.sayfa==='dizin'?'Dizin | ':eks?eks.baslik+' | ':'')+'Kırık Sınıflandırma İskeleti';
-  $('evBas').hidden=D.sayfa!=='ev'; if(yumusakSuren&&D.sayfa!=='ev'){ hazirMi=false; bekTik=tik; } sahneEsle(tik); if(eks&&eks.ac) eks.ac(); tipAc(); adresNot(); eksikNot();
+  $('evBas').hidden=D.sayfa!=='ev'; if(yumusakSuren&&D.sayfa!=='ev'){ hazirMi=false; bekTik=tik; } sahneEsle(tik); if(eks&&eks.ac) eks.ac(); tipAc(); adresNot();
 }
 /* kayıt okunur: telefonda tam boy, tablette (dikey) sahne de görünsün diye yarım; model yoksa hep tam */
 const boyKoy=()=>{ sayfa.dataset.boy=D.sayfa!=='ev'&&!modelVar()||D.sayfa==='kayit'&&innerWidth<700?'tam':'yarim'; };
 /* gereken dosyalar inmediyse sayfanın yerinde neden ve yeniden deneme durur; bağlantı gelince kendiliğinden açılır */
 EK.sayfa.inmedi={baslik:'Sayfa yüklenemedi',duzen:'acik',ciz(){ sayfaBasi([['İskelet','#/'],['Yüklenemedi']]); const r=el('div','satir'); r.append(dg('Yeniden dene',()=>uygula(),'ana'),bag('#/','dg','Ana sayfa'));
   govde.append(el('h1','','Sayfa yüklenemedi'),el('p','bos',navigator.onLine===false?'İnternet bağlantısı yok. Bağlantı gelince sayfa kendiliğinden açılır.':'Sayfanın bir dosyası inmedi. İnternet bağlantınızı denetleyip yeniden deneyin.'),r); }};
-addEventListener('online',()=>{ if(D.sayfa==='inmedi'||eksik) uygula(); });
-function eksikNot(){ if(eksik) noteDene('Sayfanın resimleri ve 3B gösterimleri yüklenemedi. İnternet bağlantınızı denetleyin.',()=>uygula()); }
-function adresNot(){ if(!adresYok) return; ipucuGizle(); note('Bu bağlantı bulunamadı; adres eksik ya da yanlış olabilir. Aradığınız sınıflamayı aramadan ya da dizinden açabilirsiniz.'); }
+addEventListener('online',()=>{ if(D.sayfa==='inmedi') uygula(); else if(eksik) tamamla(); });
+/* metni okunan sayfanın eksikleri: gelince sayfa yeniden çizilir, yazılmakta olan not ya da süzgeç varsa ona dokunulmaz */
+function eksikNot(){ if(eksik) noteDene('Sayfanın resimleri ve 3B gösterimleri yüklenemedi. İnternet bağlantınızı denetleyin.',tamamla); }
+function tamamla(){ note('Yükleniyor.'); return ekIste().catch(()=>{}).then(()=>{ if(!eksik) return; if(!temelHazir) return eksikNot(); if(!yaziliyor()) return uygula(); eksik=false; note(''); }); }
+function adresNot(){ if(!adresYok) return eksikNot(); ipucuGizle(); note('Bu bağlantı bulunamadı; adres eksik ya da yanlış olabilir. Aradığınız sınıflamayı aramadan ya da dizinden açabilirsiniz.'); }
 /* "İçeriğe geç": adres değişmez, yoksa ana sayfaya dönülür */
 document.querySelector('.atla').onclick=e=>{ e.preventDefault(); const h=D.sayfa==='ev'?[...document.querySelectorAll('#etiketler a,#serit a')].find(x=>x.offsetWidth):govde.querySelector('h1'); if(h){ if(h.tagName==='H1') h.tabIndex=-1; h.focus(); } else govde.focus(); };
 addEventListener('hashchange',()=>uygula());

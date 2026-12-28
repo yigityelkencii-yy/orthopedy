@@ -23,13 +23,13 @@ async function importText(x){
   let l; try{ const j=JSON.parse(x); l=Array.isArray(j)?j:j.kayitlar; }catch(e){} if(!Array.isArray(l)){ msg('Bu metin geçerli bir yedek değil. “Yedeği kopyala” ile alınan metni eksiksiz yapıştırın.'); return false; }
   const n={kalici:0,bellek:0,hata:0}, t=Date.now(), gelen=new Set(); let atlanan=0, yinelenen=0;
   for(const [i,o] of l.entries()){ const ad=o&&/^(string|number)$/.test(typeof o.title)?String(o.title).trim():''; if(!ad||typeof o.region!=='string'||!Object.hasOwn(RINFO,o.region)){ atlanan++; continue; }
-    const r={id:String(o.id||'u'+t+'-'+i),region:o.region,title:ad,body:typeof o.body==='string'?o.body:'',img:/^data:image\//.test(o.img||'')?String(o.img):'',t:+o.t||t+i}, s=await store.put(r); if(s==='hata'){ n.hata++; continue; } if(gelen.has(r.id)) yinelenen++; else { gelen.add(r.id); n[s]++; }
+    const r={id:/^(string|number)$/.test(typeof o.id)&&o.id?String(o.id):'u'+t+'-'+i,region:o.region,title:ad,body:typeof o.body==='string'?o.body:'',img:/^data:image\//.test(o.img||'')?String(o.img):'',t:+o.t||t+i}, s=await store.put(r); if(gelen.has(r.id)) yinelenen++; else { if(s!=='hata') gelen.add(r.id); n[s]++; } if(s==='hata') continue;
     const k=ITEMS.findIndex(y=>y.id===r.id); if(k>=0) ITEMS[k]=r; else ITEMS.push(r); }
   const c=[]; if(n.kalici||!(n.bellek+n.hata)) c.push(n.kalici+' not içe aktarıldı.');
   if(n.bellek) c.push(n.bellek+' not yalnız bu sayfa açıkken duracak: tarayıcı kalıcı saklamaya izin vermiyor, sayfa yenilenince ya da kapanınca kaybolur. Elinizdeki yedeği saklayın.');
   if(n.hata) c.push(n.hata+' not kaydedilemedi: tarayıcının deposu dolu olabilir ya da yanıt vermiyor. Önceki notlarınız değişmedi, elinizdeki yedeği saklayın.');
   if(atlanan) c.push(atlanan+' satır not olarak okunamadı, atlandı.');
-  if(yinelenen) c.push(yinelenen+' satır aynı notun yinelenen kopyasıydı; sonuncusu kaldı.');
+  if(yinelenen) c.push(yinelenen+' satır aynı notun yinelenen kopyasıydı; not bir kez sayıldı.');
   msg(c.join(' ')); ciz_(); return true; }
 $('bakImport').onclick=()=>importText($('bakText').value); $('bakFile').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) f.text().then(x=>importText(x),()=>msg('Bu dosya okunamadı.')); };   // sarılmış son hâli çağrılır (js/calis.js); aynı dosya yeniden seçilebilir
 document.querySelector('[data-is=durum]').onclick=()=>{ menuKapat(); const d=$('durum'); d.innerHTML=durumHTML(); d.querySelectorAll('.kapat,#durumClose').forEach(b=>b.onclick=()=>d.close()); d.showModal(); d.scrollTop=0; };

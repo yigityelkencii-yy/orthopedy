@@ -7,7 +7,7 @@ function clearEffects(){
   EFX.meshes=[]; EFX.hidden.clear(); EFX.boya=[];
   EFX.recolored.forEach(([m,c])=>m.material.color.setHex(c)); EFX.recolored=[];
   Object.values(MENI).forEach(o=>Object.values(o.segs).forEach(m=>{ const c=m.geometry.attributes.color; for(let i=0;i<c.count;i++) c.setXYZ(i,1,1,1); c.needsUpdate=true; }));
-  note(''); applyLayers();
+  note(''); eksikNot(); applyLayers();
 }
 function recolor(m,hex){ EFX.recolored.push([m,m.material.color.getHex()]); m.material.color.copy(hx(hex)); }
 function addFx(mesh,side){ mesh.userData.side=side; root.add(mesh); EFX.meshes.push(mesh); return mesh; }

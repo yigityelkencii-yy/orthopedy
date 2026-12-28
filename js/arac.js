@@ -79,7 +79,8 @@ document.querySelectorAll('[data-alet]').forEach(b=>b.onclick=()=>{ const ad=ALE
 const PANEL=[['menuBtn','menu'],['harBtn','har'],['katBtn','kat'],['bakisBtn','bakis']], panelAcik=p=>p==='bakis'?$(p).classList.contains('ac'):!$(p).hidden, acKapa=([b,p],on)=>{ if(p==='bakis') $(p).classList.toggle('ac',on); else $(p).hidden=!on; $(b).setAttribute('aria-expanded',on); };
 const menuKapat=()=>acKapa(PANEL[0],false), katKapat=()=>PANEL.slice(1).forEach(x=>acKapa(x,false));
 /* açık paneli kapatır, odağı düğmesine verir */
-function acikKapat(){ const x=PANEL.find(([,p])=>panelAcik(p)); if(!x) return false; acKapa(x,false); $(x[0]).focus(); return true; }
+function acikKapat(){ const b=document.querySelector('.sp-bilgi:not([hidden])'); if(b){ document.querySelector('.sp-dg [data-bil]').click(); return true; }   // oynatıcının Bilgi'si; odak nerede olursa olsun
+  const x=PANEL.find(([,p])=>panelAcik(p)); if(!x) return false; acKapa(x,false); $(x[0]).focus(); return true; }
 /* geniş ekranda panel kendi düğmesinin üstünde açılır, bilgi sayfasının altına girmez */
 function panelYer(b,p){ if(dar()){ p.style.left=''; return; } const r=b.getBoundingClientRect(), en=p.offsetWidth, son=(document.body.dataset.sayfa==='acik'?innerWidth-$('olcu').offsetWidth:innerWidth)-en-10; p.style.left=Math.max(10,Math.min(son,r.left+r.width/2-en/2))+'px'; }
 PANEL.forEach(x=>{ const [b,p]=x; $(b).onclick=()=>{ const on=!panelAcik(p); PANEL.forEach(y=>acKapa(y,y===x&&on)); if(on&&p==='har'){ harDoldur(); aracEsle(); } if(on&&p==='kat') katYaz(); if(on&&(p==='kat'||p==='har')) panelYer($(b),$(p)); }; const k=$(p).querySelector('.kapat'); if(k) k.onclick=acikKapat; });
