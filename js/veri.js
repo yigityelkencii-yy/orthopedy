@@ -232,13 +232,14 @@ function softRecs(k){ const fam=new Set([k,...anc(k),...desc(k)]); return REC.fi
 function recsFor2(k){ return SID[k]?softRecs(k):REC.filter(r=>r.structure_ids.includes(k)||(r.related_regions||[]).includes(k)); }
 
 /* ---- otomatik kontrol ---- */
+/* modele bağlı eşlemeler yalnız model tam hazırken sınanır; değilse sonuçta issues.model='dogrulanamadi' yazar, öbür denetimler sürer */
 function validate(){
-  const issues=[];
+  const issues=[], model=modelHal==='hazir'&&!yumusakSuren; issues.model=model?'dogrulandi':'dogrulanamadi';
   REC.forEach(r=>{
     ['id','name_tr','name_original','record_type','anatomical_region','population','original_version','summary','sources','last_verified','content_status','visualization_status'].forEach(f=>{ if(!r[f]||(Array.isArray(r[f])&&!r[f].length)) issues.push(r.id+': boş alan '+f); });
     if(!r.types||!r.types.length) issues.push(r.id+': tip tablosu boş');
     if(!r.structure_ids.length&&!(r.related_regions||[]).length) issues.push(r.id+': yapı veya bölge bağlantısı yok');
-    r.structure_ids.forEach(s=>{ if(!SID[s]) issues.push(r.id+': tanımsız yapı '+s); else if(!(byRegion[s]||[]).length) issues.push(r.id+': 3B nesnesi yok '+s); });
+    r.structure_ids.forEach(s=>{ if(!SID[s]) issues.push(r.id+': tanımsız yapı '+s); else if(model&&!(byRegion[s]||[]).length) issues.push(r.id+': 3B nesnesi yok '+s); });
     (r.related_regions||[]).forEach(g=>{ if(!RINFO[g]) issues.push(r.id+': tanımsız bölge '+g); });
     r.sources.forEach(s=>{ if(!A.kaynaklar[s]) issues.push(r.id+': tanımsız kaynak '+s); });
     (r.types||[]).forEach(t=>{ if(!t.criteria) issues.push(r.id+'/'+t.code+': ölçüt boş'); if(!t.source_ids||!t.source_ids.length) issues.push(r.id+'/'+t.code+': kaynak bağlantısı yok');

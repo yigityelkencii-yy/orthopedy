@@ -5,6 +5,8 @@ const sahneEl=$('sahne'), canvas=$('gl');
 const kaba=matchMedia('(pointer: coarse)').matches;
 /* WebGL yoksa sayfa yine çalışır: yalnız 3B sahne kapalı kalır, içerik arama ve dizinden okunur */
 let webgl=true; const renderer=(()=>{ try{ return new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'}); }catch(e){ webgl=false; return {shadowMap:{},setPixelRatio(){},setSize(){},render(){}}; } })();
+/* 3B modelin hâli: 'yukleniyor', 'hazir', 'hata' (inmedi, yeniden denenebilir), 'yok' (tarayıcı WebGL açamıyor). body.modelsiz iken modele bağlı düğme ve bölümler (.uc3) gizlenir (css/atlas.css) */
+let modelHal=webgl?'yukleniyor':'yok'; const modelVar=()=>modelHal!=='yok'&&modelHal!=='hata', modelHalKoy=h=>{ modelHal=h; document.body.dataset.model=h; document.body.classList.toggle('modelsiz',!modelVar()); }; modelHalKoy(modelHal);
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=.9;
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFShadowMap; renderer.shadowMap.autoUpdate=false;

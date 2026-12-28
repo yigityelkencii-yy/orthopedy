@@ -17,7 +17,7 @@ GEZINTI.sayfa=async(kap,{kur})=>{
 
   /* ---------- film ---------- */
   const FILM=[[0,'yuru','batim',0,'Gün batarken yola çıktı.'],[7,'yuru','batim',1,'Her adımda dizi altmış derece bükülüyordu.'],[13.5,'yuru','batim',0,''],[14.5,'dur','batim',0,'Kız Kulesi’nin ardından bir vapur çıktı.'],[18.5,'salla','batim',0,'El salladı.'],[23,'dur','batim',0,'Vapur düdüğüyle karşılık verdi.'],[27.5,'yuru','gece',0,'Şehrin ışıkları yandı, o yürümeye devam etti.'],[36,'yuru','gece',0,'']], SONU=39;
-  let sonY=null; const yaz=t=>{ if(t===sonY) return; sonY=t; yazi.classList.remove('var'); setTimeout(()=>{ if(sonY===t&&t){ yazi.textContent=t; yazi.classList.add('var'); } },420); }, bas=()=>{ film=0; d.vapur=s.boyut()[0]/s.boyut()[1]<.85?26:46; };
+  let sonY=null; const yaz=t=>{ if(t===sonY) return; sonY=t; yazi.classList.remove('var'); setTimeout(()=>{ if(sonY===t&&t){ yazi.textContent=t; yazi.classList.toggle('alt',d.zumH>.5); /* yakın planda dik ekranda yüz yukarıdadır: yazı alta iner */ yazi.classList.add('var'); } },420); }, bas=()=>{ film=0; d.vapur=s.boyut()[0]/s.boyut()[1]<.85?26:46; };
   bas(); s.adim=dt=>{ d.duduk=Math.max(0,d.duduk-dt*.22); if(kip!=='film') return; film+=dt; if(film>SONU) bas(); let x=FILM[0]; for(const y of FILM) if(film>=y[0]) x=y; s.eylem(x[1]); d.saat=x[2]; d.zumH=x[3]; yaz(x[4]); if(film>23.3&&film<26) d.duduk=Math.max(d.duduk,SM(23.3,24.2,film)); if(kaldi!==x[2]){ kaldi=x[2]; isaret(); } };
 
   /* ---------- eklem açıları ---------- */

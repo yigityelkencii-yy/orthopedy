@@ -153,7 +153,7 @@ function durus(dt){ if(api.durus) return api.durus(dt); if(window.POZLAR&&POZLAR
   let p=null,u=0; const f=d.faz; for(const k in agir){ const a=agir[k]/top; if(a<=0) continue; const q=k==='yuru'?Y.adim(f):k==='kos'?K.adim(f):Y.DUR[k](k==='comel'||k==='salla'?eylemT:d.t); u+=a; p=p?Y.karis(p,q,a/u):q; }
   const O=Y.oturt(p,{R:Y.bas(f)*w+(wk?K.bas(f)*wk:0),L:Y.bas(f+.5)*w+(wk?K.bas(f+.5)*wk:0)},Y.destek(f),w), W=O.W, a=D.E.R.abilek.c, b=D.E.L.abilek.c, A=D.uyg(W.tibR,a), B=D.uyg(W.tibL,b), t=agir.atlas/top; off.set(-((A[0]+B[0])/2)*(1-wt)*(1-t),O.y*(1-wk)+(wk?K.yuk(f)*wk:0),(-((A[2]+B[2])/2-(a[2]+b[2])/2)*(1-wt)-60*wt)*(1-t)); d.poz=O.p; qY.setFromAxisAngle(Yek,Math.PI/2-d.yon); yerlestir(W); }
 function yerlestir(W){ const A=D.uyg(W.tibR,D.E.R.abilek.c);
-  ana.yaz(W,qY,off,d.iz); if(kasT) kasT(W);
+  api.W=W; ana.yaz(W,qY,off,d.iz); if(kasT) kasT(W);
   dunya(D.uyg(W.femR,D.E.R.kalca),eklem.kalca); dunya(D.uyg(W.femR,D.E.R.diz.l),eklem.diz); dunya(A,eklem.bilek); dunya(D.uyg(W.kok,D.ORTA),kemU.uKok.value); kemU.uKok.value.y=1; }
 function eylem(k){ if(d.eylem!==k){ d.eylem=k; eylemT=0; } }
 
@@ -178,8 +178,9 @@ function oranOlc(s){ if(dene){ if(s>YAVAS){ pxAl(Math.max(ALT,dene*KAT)); kilit=
   if(s<=YAVAS){ ilk=null; bos=0; if(!kilit&&!o.film&&px<ust&&++iyi>=10){ dene=Math.min(ust,px/KAT); pxAl(dene); } return; }
   iyi=0; if(kilit) return; if(!ilk) ilk={s,px}; else if(s<ilk.s*.9){ ilk={s,px}; bos=0; } else if(++bos>1){ pxAl(ilk.px); kilit=true; return; } if(px>ALT) pxAl(Math.max(ALT,px*KAT)); }
 let son=0, gor=true, kare=0, kT=0, ist=0, bitti=false; const api={d,agir,get kas(){ return kasK; },/* yaralanma sahneleri (yara.js) için */ motor:{mal,kemU,at,ust:sc,dunya,qY,off,D,U,get ana(){ return ana; },figur:S2=>iskeletKur(S2,{...kemU,uKok:{value:new V()},ek:{value:1}})},durus:null,eylem,olc,eklem,SAAT,U,cam,R,kare:null,oran:()=>px,/* sahnede iskeletin kökü (yon=π/2 iken): atlas konumu + kayma */ kayma:()=>new V(off.x/1000,off.y/1000,off.z/1000+d.iz),boyut:()=>[en,boy],pxKoy:v=>{ px=v; olc(); if(d.dur) api.dondur(); }};
-api.ciz=gz=>{ const dt=gz*d.agirlik; d.t+=dt; eylemT+=dt; U.uT.value=d.t; d.vapur+=d.vapurHiz*dt; const f=d.yonH-d.yon; d.yon+=Math.sign(f)*Math.min(Math.abs(f),dt*1.5); if(api.adim) api.adim(dt); durus(dt); saatTik(gz); kamera(gz); R.render(sc,cam); if(api.kare) api.kare(); };
-api.dondur=h=>{ kamera(h||.016); R.render(sc,cam); if(api.kare) api.kare(); };
+/* sıra: adim (saat), duruş, poza (duruşa bağlı renk), kamera, çizim, kare (ekrandaki yazılar): hepsi aynı karenin */
+api.ciz=gz=>{ const dt=gz*d.agirlik; d.t+=dt; eylemT+=dt; U.uT.value=d.t; d.vapur+=d.vapurHiz*dt; const f=d.yonH-d.yon; d.yon+=Math.sign(f)*Math.min(Math.abs(f),dt*1.5); if(api.adim) api.adim(dt,gz); durus(dt); if(api.poza) api.poza(); saatTik(gz); kamera(gz); R.render(sc,cam); if(api.kare) api.kare(); };
+api.dondur=h=>{ if(api.poza) api.poza(); kamera(h||.016); R.render(sc,cam); if(api.kare) api.kare(); };
 function dongu(z){ ist=0; if(bitti||!gor||document.hidden) return; if(z-son<9.5&&z>son){ ist=requestAnimationFrame(dongu); return; } /* 120 ve 144 Hz ekranda iki karede bir: göz ayırmaz, pil ve ısı yarıya iner */ const h=Math.min(.1,Math.max(0,(z-son)/1000)||.016); son=z; if(!d.dur) api.ciz(h); else if(Math.abs(d.azH-d.az)+Math.abs(d.zumH-d.zum)>.002||d.kirli){ d.kirli=0; api.dondur(h); } /* duruyorken yalnız bakış değişirse çizilir */ kT+=h; if(++kare>=30){ const s=kT/kare; kare=0; kT=0; if(!d.dur) oranOlc(s); } if(!bitti) ist=requestAnimationFrame(dongu); }
 api.saatKoy=()=>saatTik(9);
 api.basla=()=>{ if(!ist&&gor&&!document.hidden&&!bitti){ son=performance.now(); kare=kT=0; ist=requestAnimationFrame(dongu); } };

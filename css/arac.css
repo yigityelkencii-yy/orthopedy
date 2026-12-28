@@ -9,7 +9,8 @@
 
 /* alt çubuk */
 #arac{position:relative;z-index:10;display:flex;justify-content:center;gap:4px;height:var(--cubuk);padding:4px 8px calc(4px + var(--guv));background:var(--ortu-derin);color:var(--ortu-yazi)}
-[data-sayfa=genis] #arac{display:none}body[data-sayfa=genis]{--cubuk:0px}
+/* model yokken yalnız girişler kalır, o da ana sayfada */
+[data-sayfa=genis] #arac,.modelsiz:not([data-sayfa=kapali]) #arac{display:none}body[data-sayfa=genis],body.modelsiz:not([data-sayfa=kapali]){--cubuk:0px}
 .gr{display:flex;gap:1px;min-width:0}.gr+.gr{padding-left:4px;border-left:1px solid rgb(255 255 255/.2)}#arac>.gr[hidden]:first-child+.gr{border:0}
 .gr :is(button,a){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:44px;height:44px;padding:0 5px;border-radius:7px;color:inherit;font-size:11.5px;font-weight:600;line-height:1.05;text-align:center;text-decoration:none;white-space:nowrap;transition:background-color .14s,color .14s,scale .14s}
 .gr .ik{width:19px;height:19px}.gr .ok{min-width:32px;padding:0;touch-action:none;-webkit-touch-callout:none;user-select:none}
@@ -64,8 +65,8 @@ body.cocuk[data-sayfa=acik]:not(.tipli) #yasEt{display:block}
   :root{--cubuk:calc(48px + var(--guv))}
   .ub{flex-direction:column;justify-content:center;gap:1px;padding:0 9px;font-size:12px;line-height:1.2}
   /* ana sayfa: iki sıra; üstte dokular ve aletler, altta görünüm ve girişler */
-  body[data-sayfa=kapali]{--cubuk:calc(90px + var(--guv))}[data-sayfa=kapali] #arac{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:2px 0;padding-top:3px;padding-bottom:calc(3px + var(--guv))}
-  [data-sayfa=kapali] #sistem{grid-column:span 25}[data-sayfa=kapali] #kir{grid-column:span 15;order:1}[data-sayfa=kapali] #gorev{grid-column:span 28;order:2;border:0;padding:0}[data-sayfa=kapali] #giris{grid-column:span 12;order:3}[data-sayfa=kapali] .gr :is(button,a){height:41px}
+  body[data-sayfa=kapali]{--cubuk:calc(100px + var(--guv))}[data-sayfa=kapali] #arac{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:2px 0;padding-top:3px;padding-bottom:calc(3px + var(--guv))}
+  [data-sayfa=kapali] #sistem{grid-column:span 23}[data-sayfa=kapali] #kir{grid-column:span 17;order:1}[data-sayfa=kapali] #gorev{grid-column:span 25;order:2;border:0;padding:0}[data-sayfa=kapali] #giris{grid-column:span 15;order:3}[data-sayfa=kapali] .gr :is(button,a){height:46px;gap:2px;line-height:1.05}
   #giris a{max-width:none}.gr :is(button,a){font-size:10.5px}#kir button{white-space:normal}
   #serit{padding-bottom:8px!important}
   #sahne #yasSec{top:8px;right:8px}#ipucu{left:12px;top:10px;max-width:calc(50% - 60px);font-size:12.5px;line-height:1.35}
@@ -94,3 +95,5 @@ body.cocuk[data-sayfa=acik]:not(.tipli) #yasEt{display:block}
 
 /* iPhone, yazısı 16 pikselden küçük kutuya dokununca sayfayı büyütür */
 @media (pointer:coarse){.form input[type=text],.form textarea,dialog textarea,input.suz,.krs-t select,select.krs-s,#har select{font-size:16px}}
+/* model yok: ana sayfada tek sıra */
+body.modelsiz[data-sayfa=kapali]{--cubuk:calc(52px + var(--guv))}body.modelsiz[data-sayfa=kapali] #arac{display:flex}

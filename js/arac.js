@@ -88,6 +88,6 @@ addEventListener('pointerdown',e=>{ if(!e.target.closest('#ustNav')) menuKapat()
 /* düğmelerin basılı ve görünür hâli; sayfa değişince hemen, katman değişince aracSonra ile. Yalnız değişen yazılır */
 const DUGME=k=>[...document.querySelectorAll('[data-'+k+']')], D_S=DUGME('s'), D_AKIM=DUGME('akim'), D_ALET=DUGME('alet'), basili=(b,on)=>{ on=String(!!on); if(b.getAttribute('aria-pressed')!==on) b.setAttribute('aria-pressed',on); };
 function aracEsle(){
-  const sis=webgl&&SIS_SAYFA.has(D.sayfa); $('sistem').hidden=$('harBtn').hidden=!sis; $('kir').hidden=$('giris').hidden=D.sayfa!=='ev';
+  const sis=modelVar()&&SIS_SAYFA.has(D.sayfa); $('sistem').hidden=$('harBtn').hidden=!sis; $('giris').hidden=D.sayfa!=='ev'; $('kir').hidden=D.sayfa!=='ev'||!modelVar(); $('bakis').hidden=$('gorev').hidden=!modelVar();
   if(sis) D_S.forEach(b=>basili(b,sisAcik(b.dataset.s))); if(!$('har').hidden) D_AKIM.forEach(b=>basili(b,akimAcik(b.dataset.akim)));
   D_ALET.forEach(b=>basili(b,kirikAcik&&alet===b.dataset.alet)); }

@@ -17,11 +17,19 @@ async function yumusakKur(l){
   const ara=()=>new Promise(r=>setTimeout(r,hazirMi?60:0)); while(hazirMi&&!document.body.classList.contains('hazir')) await ara();
   await ekIste().catch(()=>{}); await kaslarAl().catch(e=>console.error(e)); await kurAdim(l,ara); yumusakSuren=false; if(hazirMi) return applyLayers();
   hazirMi=true; sahneEsle(bekTik); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); tipAc(); adresNot(); }
-(webgl?iskeletAl():Promise.reject(new Error('tarayıcı WebGL desteklemiyor'))).then(async({D:isk,ao})=>{ ACILIS.getir(); await ilkSayfa;
+/* model kurulur; yalnız indirme başarısızsa “Yeniden dene” aynı işi baştan yapar (kurulum başladıysa ağlar iki kez eklenirdi: sayfa yenilenir) */
+function modelKur(){ (webgl?iskeletAl():Promise.reject(new Error('WebGL yok'))).then(async({D:isk,ao})=>{ ACILIS.getir(); await ilkSayfa;
   decode(isk,ao); await nefes(); await kurAdim([['Omurga',splitSpine]]);
   const yumusak=buildKnee().map(f=>['Yumuşak doku',f]); yumusakSuren=D.sayfa==='ev'; if(!yumusakSuren){ await kaslarAl().catch(e=>console.error(e)); await kurAdim(yumusak); }
   await kurAdim([['Kıkırdak',kikirdakKur],['Dişler',disleriKur],['Kondiller',kondilleriKur],['Bone',buildCap]]);
-  hazirMi=!yumusakSuren||D.sayfa==='ev'; resize(true); const t=new THREE.Vector3(); controls.target.copy(t); camera.position.set(-.35,.12,1).normalize().multiplyScalar(uzaklik(dar()?.62:1.02,1.8)*1.34); $('yukle').remove();
+  hazirMi=!yumusakSuren||D.sayfa==='ev'; resize(true); const t=new THREE.Vector3(); controls.target.copy(t); camera.position.set(-.35,.12,1).normalize().multiplyScalar(uzaklik(dar()?.62:1.02,1.8)*1.34); $('yukle').remove(); modelHalKoy('hazir'); aracEsle();
   sahneEsle(); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); tipAc(); adresNot(); if(D.sayfa==='ev'&&!reduce){ if(!ACILIS.atlasHazir(kurulus)) kurulus(); } else document.body.classList.add('hazir'); requestAnimationFrame(loop); if(yumusakSuren) yumusakKur(yumusak);
-}).catch(e=>{ ACILIS.birak(); $('yukle').classList.add('hata'); $('yukle').lastElementChild.textContent='3B model yüklenemedi ('+e.message+'). Sınıflamalara arama ve dizinden ulaşabilirsiniz.'; if(Object.hasOwn(EK.sayfa,D.sayfa)) ciz_(); ekIste().catch(()=>{}); });
+}).catch(e=>{ console.error(e); if(!$('yukle')) return; ACILIS.birak(); modelHalKoy(webgl?'hata':'yok'); modelYok(); sayfa.dataset.boy=D.sayfa==='ev'?'yarim':'tam'; if(!govde.querySelector('form.form')&&D.sayfa!=='ev') ciz_(); aracEsle(); resize(true); ekIste().catch(()=>{}); }); }
+/* model açılamayınca sahnenin yerinde: neden, varsa yeniden deneme; ana sayfada bölgeler ve dizin */
+function modelYok(){ const k=$('yukle'), l=el('nav','cips'), r=el('div','satir'); k.classList.add('hata'); k.textContent=''; l.setAttribute('aria-label','Bölgeler'); BOLGELER.forEach(b=>{ const a=bag(BLG(b.id),'cip',b.ad); a.append(el('i','',b.sayi)); l.append(a); });
+  k.append(el('span','',webgl?'3B model yüklenemedi. İnternet bağlantınızı denetleyin; sınıflamalar 3B olmadan da okunur.':'Bu tarayıcı 3B modeli açamıyor (WebGL kapalı ya da desteklenmiyor). Sınıflamalar 3B olmadan da okunur.'),r,l);
+  if(webgl) r.append(dg('Yeniden dene',modelDene,'ana')); r.append(bag('#/dizin','dg','Dizini aç')); }
+function modelDene(){ if(modelHal!=='hata') return; if(parts.length) return location.reload(); const k=$('yukle'); k.classList.remove('hata'); k.textContent=''; k.append(el('i'),el('span','','İskelet yükleniyor')); modelHalKoy('yukleniyor'); aracEsle(); modelKur(); }
+addEventListener('online',()=>{ if(!parts.length) modelDene(); });
+modelKur();
 window.ATLAS_CHECK=validate;
