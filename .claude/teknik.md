@@ -75,10 +75,13 @@ Playwright ve Chromium hazır kurulu. Önce depo kökünde: `python3 -I -m http.
 | Telefon alt paneli | `node panel.js 8766` ve `node panel-birak.js 8766 0` … `4` (beş parça; türlü anlarda bırakma) |
 | Panelin hissi (savurma, tutma, çekip kapatma) | `node panel-his.js 8766` |
 | Sayfa adresi, açılış sırası ya da `js/ekler.js` değişince | `node adres.js 8766 normal`, `webglsiz`, `yavas` (sonuna `0` ya da `1` ile iki parça) |
+| Notlar, yükleyici, adres, oynatıcı arayüzü, menü ve pencereler, 3B yokluğu | `DENEME=<playwright-core klasörü> node gerileme.mjs [ad …]`; adlar dosyanın başında. Aynı anda başka ağır deneme çalıştırma: `karsi` ve `acilis` yük altında zaman aşımına düşebilir |
 | Görünürlük, kamera ya da bölge geçişi değişince | `node bolge.js 8766 masa`, `tel` |
 | Lauge–Hansen, katman ya da taraf işi değişince | `node lh-ayak.js 8766 masa 0` … `5`, ayrıca `tel` |
 | Hız sınırları (yayından önce zorunlu) | `node olcut.mjs yavas`, `orta`, `masa`; ayrıntı `.claude/hiz.md` |
 | 3B şekiller aynı kaldı mı | değişiklikten önce ve sonra `node iz.js 8766 0 4 K/iz-once-0.json` … (dört parça; sonrakiler `iz-sonra-0.json`), sonra `python3 -I kiyas.py K` |
+
+3B hâli `modelHal` (`yukleniyor`, `hazir`, `hata`, `yok`; js/sahne.js): model isteyen yeni düğme `.uc3` sınıfını alır, model yoksa gizlenir. Modelsiz çalışmayan sayfa `modelNeden(ad)` yazısını gösterir (js/baslat.js). Spor oynatıcısının sırası sahnenin saatiyle (`s.adim`) ilerler, boyama `s.poza` içinde çizimden önce yapılır; ayrı zamanlayıcı ekleme.
 
 Beklenen durumlar, hata değildir: `etk.js sahne` içinde "önceki konum" zaman aşımı (düğme dar ekranda bilerek gizli); `ac.js` içinde "Terrible triad 0/1"; `yer.js` içinde 28 px `#tut` (dokunma alanı daha geniş).
 

@@ -114,3 +114,5 @@ KB, sıkıştırılmış, ilk açılan sahne için: ortak dosyalar + sahne dosya
 Açık havada fon resimleri büyüktür (Kordon, Uludağ, Kapadokya); salonlar telefonda 394–475 KB. Kısma yok.
 
 27 Aralık, `claude/yaralanma` (20 yaralanma sahnesi, on yeni yer): üç düzey de sınırların içinde. Açılışta inen 2530 KB, sahne dosyası 0 KB; ilk görüntü yavaş 3281, orta 2148, masa 1734 ms. Benzetimdir, gerçek telefonda denenmedi.
+
+28 Aralık, `claude/duzeltme` (hata listesi): üç düzey de sınırların içinde. Açılışta inen 2536 KB; ilk görüntü yavaş 3016, orta 1839 ms. Bilgisayarda bir ölçüm sınırı aştı (1728 ms); eski sürümle nöbetleşe dörder ölçümde yeni 1166–1190, eski 1140–1172 ms, yani aşma tek seferlikti. Doğrudan açılan Garden sayfasının yazısı (4 kat yavaş işlemci, 10 Mbit) ortanca 3,59 sn, eski 3,62 sn. Benzetimdir, gerçek telefonda denenmedi.
