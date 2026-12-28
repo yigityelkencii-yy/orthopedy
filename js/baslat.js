@@ -24,12 +24,14 @@ function modelKur(){ (webgl?iskeletAl():Promise.reject(new Error('WebGL yok'))).
   await kurAdim([['Kıkırdak',kikirdakKur],['Dişler',disleriKur],['Kondiller',kondilleriKur],['Bone',buildCap]]);
   hazirMi=!yumusakSuren||D.sayfa==='ev'; resize(true); const t=new THREE.Vector3(); controls.target.copy(t); camera.position.set(-.35,.12,1).normalize().multiplyScalar(uzaklik(dar()?.62:1.02,1.8)*1.34); $('yukle').remove(); modelHalKoy('hazir'); aracEsle();
   sahneEsle(); const eks=EK.sayfa[D.sayfa]; if(eks&&eks.ac) eks.ac(); tipAc(); adresNot(); if(D.sayfa==='ev'&&!reduce){ if(!ACILIS.atlasHazir(kurulus)) kurulus(); } else document.body.classList.add('hazir'); requestAnimationFrame(loop); if(yumusakSuren) yumusakKur(yumusak);
-}).catch(e=>{ console.error(e); if(!$('yukle')) return; ACILIS.birak(); modelHalKoy(webgl?'hata':'yok'); modelYok(); sayfa.dataset.boy=D.sayfa==='ev'?'yarim':'tam'; if(!govde.querySelector('form.form')&&D.sayfa!=='ev') ciz_(); aracEsle(); resize(true); ekIste().catch(()=>{}); }); }
+}).catch(e=>{ console.error(e); if(!$('yukle')) return; ACILIS.birak(); modelHalKoy(webgl?'hata':'yok'); modelYok(); boyKoy(); if(!govde.querySelector('form.form')&&D.sayfa!=='ev') ciz_(); aracEsle(); resize(true); ekIste().catch(()=>{}); }); }
 /* model açılamayınca sahnenin yerinde: neden, varsa yeniden deneme; ana sayfada bölgeler ve dizin */
 function modelYok(){ const k=$('yukle'), l=el('nav','cips'), r=el('div','satir'); k.classList.add('hata'); k.textContent=''; l.setAttribute('aria-label','Bölgeler'); BOLGELER.forEach(b=>{ const a=bag(BLG(b.id),'cip',b.ad); a.append(el('i','',b.sayi)); l.append(a); });
   k.append(el('span','',webgl?'3B model yüklenemedi. İnternet bağlantınızı denetleyin; sınıflamalar 3B olmadan da okunur.':'Bu tarayıcı 3B modeli açamıyor (WebGL kapalı ya da desteklenmiyor). Sınıflamalar 3B olmadan da okunur.'),r,l);
   if(webgl) r.append(dg('Yeniden dene',modelDene,'ana')); r.append(bag('#/dizin','dg','Dizini aç')); }
-function modelDene(){ if(modelHal!=='hata') return; if(parts.length) return location.reload(); const k=$('yukle'); k.classList.remove('hata'); k.textContent=''; k.append(el('i'),el('span','','İskelet yükleniyor')); modelHalKoy('yukleniyor'); aracEsle(); modelKur(); }
+function modelDene(){ if(modelHal!=='hata') return; if(parts.length) return location.reload(); const k=$('yukle'); k.classList.remove('hata'); k.textContent=''; k.append(el('i'),el('span','','İskelet yükleniyor')); modelHalKoy('yukleniyor'); aracEsle(); boyKoy(); if(D.sayfa==='calis'||D.sayfa==='sinav') ciz_(); modelKur(); }
+/* modele dayanan sayfanın (çalışma, sınav) yerine geçen açıklama: neden ve varsa yeniden deneme. Model varsa ya da beklenirken null */
+function modelNeden(ad){ if(modelHal!=='yok'&&modelHal!=='hata') return null; const d=el('div'); d.append(el('p','',ad+' 3B modelle çalışır; '+(webgl?'3B model yüklenemedi. İnternet bağlantınızı denetleyip yeniden deneyin.':'bu tarayıcıda 3B model açılamadı. WebGL’i destekleyen güncel bir tarayıcıyla yeniden deneyin.')+' Sınıflamaları dizinden okuyabilirsiniz.')); const p=el('p','satir'); if(webgl) p.append(dg('Yeniden dene',modelDene,'ana')); p.append(bag('#/dizin','dg','Dizini aç')); d.append(p); return d; }
 addEventListener('online',()=>{ if(!parts.length) modelDene(); });
 modelKur();
 window.ATLAS_CHECK=validate;

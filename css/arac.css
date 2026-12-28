@@ -85,7 +85,7 @@ body.cocuk[data-sayfa=acik]:not(.tipli) #yasEt{display:block}
 
 /* yatay telefon */
 @media (min-width:560px) and (max-width:959px) and (max-height:520px){
-  :root{--cubuk:calc(46px + var(--guv))}#arac{padding:2px var(--sag) calc(2px + var(--guv)) var(--sol)}.gr :is(button,a){flex:1 1 auto;height:42px;font-size:10.5px}#giris a,#kir button{white-space:normal;max-width:none}.ub{padding:0 9px;font-size:14px}
+  :root{--cubuk:calc(46px + var(--guv))}#arac{padding:2px var(--sag) calc(2px + var(--guv)) var(--sol)}.gr :is(button,a){flex:1 1 auto;height:42px;font-size:10.5px}#giris a,#kir button{white-space:normal;max-width:none}[data-sayfa=kapali] .gr{min-width:min-content}[data-sayfa=kapali] .gr :is(button,a){min-width:min-content;padding:0 2px}[data-sayfa=kapali] #giris{flex:0 0 auto}[data-sayfa=kapali] #giris a{flex:0 0 auto;width:min-content;padding:0 5px}.ub{padding:0 9px;font-size:14px}
   #sahne #yasSec{top:6px;right:var(--sag)}#ipucu{left:var(--sol);top:10px;max-width:min(230px,calc(50% - 70px));font-size:12.5px;line-height:1.35}
   #fxnote{left:var(--sol);font-size:12.5px;padding:8px 10px}.pnl{bottom:6px;max-height:calc(100% - 12px)}#sahne #akimK{top:6px;left:var(--sol)}.tipli :is(#sistem,#harBtn){display:none}
 }

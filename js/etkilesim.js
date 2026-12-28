@@ -102,6 +102,6 @@ const cekBirak=e=>{ if(!cek||e.pointerId!==cek.id) return; const c=cek; cek=null
 addEventListener('pointerup',cekBirak); addEventListener('pointercancel',cekBirak);   // pencerede: panelin dışında bırakılırsa da biter
 document.addEventListener('touchstart',()=>{},{passive:true});   // iOS Safari basılı görünümü (:active) yalnız dokunma dinleyicisi varsa gösterir
 $('tut').onclick=()=>{ if(performance.now()-cekSon>350) sayfa.dataset.boy=sayfa.dataset.boy==='tam'?'yarim':'tam'; };
-addEventListener('keydown',e=>{ if(document.querySelector('dialog[open]')) return; const yaz=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!/checkbox|radio|range/.test(e.target.type);
+addEventListener('keydown',e=>{ if(document.querySelector('dialog[open]')) return; /* açık pencerede Escape yalnız pencereyi kapatır */ const yaz=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!/checkbox|radio|range/.test(e.target.type);
   if((e.key==='/'&&!yaz)||(e.key.toLowerCase()==='k'&&(e.metaKey||e.ctrlKey))){ e.preventDefault(); q.focus(); q.select(); return; }
-  if(e.key==='Escape'&&!yaz&&!document.querySelector('dialog[open]')){ /* açık pencerede Escape yalnız pencereyi kapatır */ if(acikKapat()) return; if(D.sayfa==='kayit') git(YAPI(D.yapi)); else if(D.sayfa==='yapi'&&!BOLGE[D.bolge].tek) git(BLG(D.bolge)); else if(D.sayfa!=='ev') git('#/'); } });
+  if(e.key==='Escape'&&!yaz){ if(acikKapat()) return; if(D.sayfa==='kayit') git(YAPI(D.yapi)); else if(D.sayfa==='yapi'&&!BOLGE[D.bolge].tek) git(BLG(D.bolge)); else if(D.sayfa!=='ev') git('#/'); } });

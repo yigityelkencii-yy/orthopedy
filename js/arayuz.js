@@ -12,22 +12,24 @@ const ekSayfa=()=>Object.hasOwn(EK.sayfa,D.sayfa)?EK.sayfa[D.sayfa]:{};
 let acildi=false, hazirMi=false, adresYok=false, yumusakSuren=false, bekTik, duzenle=null, sahneSon='';
 
 /* ---------- yönlendirme ---------- */
-/* adresin parçaları; her parça bir kez çözülür. Çözülemeyen adres (ör. #/kayit/%) null döner ve bulunamadı sayılır */
-function adresOku(){ try{ return location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent); }catch(e){ if(e instanceof URIError) return null; throw e; } }
+/* adresin parçaları, bir kez çözülür (bazı uygulamalar bağlantının eğik çizgisini de kodlar). Çözülemeyen adres (ör. #/kayit/%) null döner ve bulunamadı sayılır */
+function adresOku(){ try{ return decodeURIComponent(location.hash).replace(/^#\/?/,'').split('/'); }catch(e){ if(e instanceof URIError) return null; throw e; } }
 const adresT=()=>(adresOku()||[])[0];
 /* istekler sırayla bitmeyebilir: yalnız son yönlendirmenin beklediği istek sayfayı çizer. dustu: gereken dosyalar inmedi (js/ekler.js) */
-let yolNo=0;
+let yolNo=0, eksik=false;
+const KENDI_SAYFA=new Set(['bolge','yapi','kayit','dizin','lauge-hansen']);   // çizimi index.html'deki dosyalarda olanlar: öbür ek dosyalar inmese de okunur, yalnız resmi ya da 3B gösterimi eksik kalır
 function uygula(dustu){
   const no_=++yolNo, okunan=adresOku(), bekle=dustu===true?null:ekBekle(okunan&&okunan[0]); if(bekle){ note('Yükleniyor.'); return void bekle.then(()=>{ if(no_===yolNo) uygula(); },()=>{ if(no_===yolNo) uygula(true); }); }
-  if($('fxnote').textContent==='Yükleniyor.') note('');
+  if(acildi||$('fxnote').textContent==='Yükleniyor.') note('');   // önceki sayfanın bildirimi yenisinde kalmaz
   const h=okunan||[''], onceki=D.sayfa+D.yapi+D.bolge+D.kayit; duzenle=null; adresYok=!okunan; aramaKapat(); menuKapat(); katKapat(); const gp=$('gorsel'); if(gp&&gp.open) gp.close();
   const [t,a,b,c,no]=h, tik=D.tiklama, ekOnce=EK.sayfa[D.sayfa]; D.tiklama=false; D.tip=null; D.ek=[]; if(ekOnce&&ekOnce.kapat) ekOnce.kapat(t);
   if(LH.active&&t!=='lauge-hansen') LH.close(); LH.tarafKoy(t==='lauge-hansen');
   const bl=Object.hasOwn(ESKI_BOLGE,a||'')?ESKI_BOLGE[a]:a;
-  if(dustu===true&&(TEMEL_SAYFA.has(t)?!temelHazir:!Object.hasOwn(EK.sayfa,t))) Object.assign(D,{sayfa:'inmedi',bolge:null,yapi:null,kayit:null});
+  eksik=dustu===true&&!temelHazir&&KENDI_SAYFA.has(t)&&(typeof TIPLER!=='undefined'||t==='lauge-hansen');   // kayıt listeleri tip tablosunu ister (js/tip-tanim.js)
+  if(dustu===true&&!eksik&&(TEMEL_SAYFA.has(t)?!temelHazir:!Object.hasOwn(EK.sayfa,t))) Object.assign(D,{sayfa:'inmedi',bolge:null,yapi:null,kayit:null});
   else if(t==='bolge'&&Object.hasOwn(BOLGE,bl||'')){ if(BOLGE[bl].tek) Object.assign(D,{sayfa:'yapi',bolge:bl,yapi:BOLGE[bl].k[0],kayit:null}); else Object.assign(D,{sayfa:'bolge',bolge:bl,yapi:null,kayit:null}); }
-  else if(t==='yapi'&&RINFO[a]) Object.assign(D,{sayfa:'yapi',bolge:BOLGE_OF[a],yapi:a,kayit:null});
-  else if(t==='kayit'&&KAYIT_ID[a]){ const o=KAYIT_ID[a]; const y=b&&RINFO[b]?b:(o.yapilar.includes(D.yapi)?D.yapi:o.sonYapi||o.yapilar[0]); o.sonYapi=y; Object.assign(D,{sayfa:'kayit',kayit:o,yapi:y,bolge:BOLGE_OF[y]}); if(b==='tip'&&c) D.tip={slug:c,i:Math.max(0,(parseInt(no,10)||1)-1)}; sonEkle(o.id); }
+  else if(t==='yapi'&&Object.hasOwn(RINFO,a||'')) Object.assign(D,{sayfa:'yapi',bolge:BOLGE_OF[a],yapi:a,kayit:null});
+  else if(t==='kayit'&&Object.hasOwn(KAYIT_ID,a||'')){ const o=KAYIT_ID[a]; const y=Object.hasOwn(RINFO,b||'')?b:(o.yapilar.includes(D.yapi)?D.yapi:o.sonYapi||o.yapilar[0]); o.sonYapi=y; Object.assign(D,{sayfa:'kayit',kayit:o,yapi:y,bolge:BOLGE_OF[y]}); if(b==='tip'&&c) D.tip={slug:c,i:Math.max(0,(parseInt(no,10)||1)-1)}; sonEkle(o.id); }
   else if(t==='lauge-hansen') Object.assign(D,{sayfa:'lh',bolge:'ayak-bilegi',yapi:'malleol',kayit:null,lh:Object.hasOwn(A.lh,a||'')?a:'SER',lhEvre:Math.max(0,parseInt(b,10)||0)});
   else if(t==='dizin') Object.assign(D,{sayfa:'dizin',bolge:null,yapi:null,kayit:null});
   else if(t!=='inmedi'&&Object.hasOwn(EK.sayfa,t)) Object.assign(D,{sayfa:t,bolge:null,yapi:null,kayit:null,ek:h.slice(1)});
@@ -35,18 +37,20 @@ function uygula(dustu){
   const eks=EK.sayfa[D.sayfa]; if(t==='cocuk') YAS='cocuk'; if(window.yasDurumu) yasDurumu();
   if(!tik) { D.etiket=null; if(D.taraf[0]==='V') D.taraf='R'; }
   document.body.dataset.sayfa=D.sayfa==='ev'?'kapali':D.sayfa==='dizin'?'genis':eks&&eks.duzen||'acik';
-  /* kayıt okunur: telefonda tam boy, tablette (dikey) sahne de görünsün diye yarım; model yoksa hep tam */
-  sayfa.dataset.boy=!modelVar()||D.sayfa==='kayit'&&innerWidth<700?'tam':'yarim';
+  boyKoy();
   ciz_(); if(onceki!==D.sayfa+D.yapi+D.bolge+D.kayit) govde.scrollTop=0;
   /* tıklanan bağlantı silindiyse klavye ve ekran okuyucu yeni sayfanın başlığından sürer */
   if(acildi&&onceki!==D.sayfa+D.yapi+D.bolge+D.kayit&&document.activeElement===document.body&&!eks){ const h=govde.querySelector('h1'); if(h){ h.tabIndex=-1; h.focus({preventScroll:true}); } } acildi=true;
   document.title=(D.kayit?D.kayit.ad+' | ':D.sayfa==='lh'?'Lauge–Hansen mekanizma modeli | ':D.yapi?RINFO[D.yapi].name+' | ':D.bolge&&D.sayfa==='bolge'?BOLGE[D.bolge].ad+' | ':D.sayfa==='dizin'?'Dizin | ':eks?eks.baslik+' | ':'')+'Kırık Sınıflandırma İskeleti';
-  $('evBas').hidden=D.sayfa!=='ev'; if(yumusakSuren&&D.sayfa!=='ev'){ hazirMi=false; bekTik=tik; } sahneEsle(tik); if(eks&&eks.ac) eks.ac(); tipAc(); adresNot();
+  $('evBas').hidden=D.sayfa!=='ev'; if(yumusakSuren&&D.sayfa!=='ev'){ hazirMi=false; bekTik=tik; } sahneEsle(tik); if(eks&&eks.ac) eks.ac(); tipAc(); adresNot(); eksikNot();
 }
+/* kayıt okunur: telefonda tam boy, tablette (dikey) sahne de görünsün diye yarım; model yoksa hep tam */
+const boyKoy=()=>{ sayfa.dataset.boy=D.sayfa!=='ev'&&!modelVar()||D.sayfa==='kayit'&&innerWidth<700?'tam':'yarim'; };
 /* gereken dosyalar inmediyse sayfanın yerinde neden ve yeniden deneme durur; bağlantı gelince kendiliğinden açılır */
 EK.sayfa.inmedi={baslik:'Sayfa yüklenemedi',duzen:'acik',ciz(){ sayfaBasi([['İskelet','#/'],['Yüklenemedi']]); const r=el('div','satir'); r.append(dg('Yeniden dene',()=>uygula(),'ana'),bag('#/','dg','Ana sayfa'));
   govde.append(el('h1','','Sayfa yüklenemedi'),el('p','bos',navigator.onLine===false?'İnternet bağlantısı yok. Bağlantı gelince sayfa kendiliğinden açılır.':'Sayfanın bir dosyası inmedi. İnternet bağlantınızı denetleyip yeniden deneyin.'),r); }};
-addEventListener('online',()=>{ if(D.sayfa==='inmedi') uygula(); });
+addEventListener('online',()=>{ if(D.sayfa==='inmedi'||eksik) uygula(); });
+function eksikNot(){ if(eksik) noteDene('Sayfanın resimleri ve 3B gösterimleri yüklenemedi. İnternet bağlantınızı denetleyin.',()=>uygula()); }
 function adresNot(){ if(!adresYok) return; ipucuGizle(); note('Bu bağlantı bulunamadı; adres eksik ya da yanlış olabilir. Aradığınız sınıflamayı aramadan ya da dizinden açabilirsiniz.'); }
 /* "İçeriğe geç": adres değişmez, yoksa ana sayfaya dönülür */
 document.querySelector('.atla').onclick=e=>{ e.preventDefault(); const h=D.sayfa==='ev'?[...document.querySelectorAll('#etiketler a,#serit a')].find(x=>x.offsetWidth):govde.querySelector('h1'); if(h){ if(h.tagName==='H1') h.tabIndex=-1; h.focus(); } else govde.focus(); };

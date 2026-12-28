@@ -95,7 +95,7 @@
   const ayak=(...l)=>{ const d=el('div','sn-ayak'); d.append(...l.filter(Boolean)); return d; };
   function basCiz(){
     if(D.ek.length) history.replaceState(null,'','#/sinav'); sayfaBasi([['İskelet','#/'],['Sınav']]); const m=el('div','sn'); m.append(baslik('Sınav')); govde.append(m);
-    if(!webgl||$('yukle')&&$('yukle').classList.contains('hata')){ m.append(el('p','','Sınav 3B modelle çalışır; bu tarayıcıda 3B model açılamadı. WebGL’i destekleyen güncel bir tarayıcıyla yeniden deneyin. Sınıflamaları dizinden okuyabilirsiniz.')); const p=el('p','satir'); p.append(bag('#/dizin','dg','Dizini aç')); m.append(p); return; }
+    { const n=modelNeden('Sınav'); if(n) return void m.append(n); }
     sayfa.dataset.boy='tam'; m.append(el('p','','Modelde bir sınıflamanın tipi gösterilir, hangisi olduğunu siz seçersiniz. Yanıttan sonra tablodaki ölçütü okursunuz.'));
     if(S&&!S.bitti){ const p=el('div','sn-suren'); p.append(el('span','','Süren sınavınız var: soru '+S.no+(S.n?' / '+S.n:'')+'.'),dg('Sürdür',()=>git('#/sinav/soru'),'k')); m.append(p); }
     const g=el('div','sn-b'), hep=havuz(), ozet=el('p','sn-oz'); g.setAttribute('role','group'); g.setAttribute('aria-label','Bölge'); ozet.setAttribute('role','status');

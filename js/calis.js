@@ -7,11 +7,11 @@
   const H=CALIS_HAVUZ, DEPO='anatomi-calis', ARA=[1,1,3,7,16,35], OGRENDI=3, KONU=[['kemik','Kemikler'],['kas','Kaslar'],['sinir','Sinirler'],['damar','Damarlar']], BICIM=[['bul','Modelde bul'],['ad','İşaretleneni adlandır'],['sec','Çoktan seçmeli'],['kart','Kart']];
   const rast=n=>Math.floor(Math.random()*n), cocukMu=()=>YAS==='cocuk', gun=()=>{ const d=new Date(); return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5); };
   /* k: soru kimliği → [kutu 0–5, yeniden sorulacağı gün, doğru, yanlış, kutunun değiştiği gün] */
-  const kayitMi=v=>Array.isArray(v)&&v.length===5&&v.every(Number.isFinite), sec_=(l,hep)=>{ const v=Array.isArray(l)?hep.map(x=>x[0]).filter(x=>l.includes(x)):[]; return v.length?v:hep.map(x=>x[0]); };
+  const kayitMi=v=>Array.isArray(v)&&v.length===5&&v.every(Number.isFinite)&&v[0]>=0&&v[0]<ARA.length, sec_=(l,hep)=>{ const v=Array.isArray(l)?hep.map(x=>x[0]).filter(x=>l.includes(x)):[]; return v.length?v:hep.map(x=>x[0]); };
   const depo=(()=>{ let o={}; try{ o=JSON.parse(localStorage.getItem(DEPO))||{}; }catch(e){} return {b:Array.isArray(o.b)?o.b.filter(x=>BOLGE[x]):[],konu:sec_(o.konu,KONU),bic:sec_(o.bic,BICIM),n:[10,20,0].includes(o.n)?o.n:10,k:o.k&&typeof o.k==='object'?Object.fromEntries(Object.entries(o.k).filter(x=>kayitMi(x[1]))):{}}; })();
   const yaz=()=>{ try{ localStorage.setItem(DEPO,JSON.stringify(depo)); return true; }catch(e){ return false; } };
   const durum=id=>depo.k[id]||[0,0,0,0,0], goruldu=id=>!!depo.k[id], ogrenildi=id=>durum(id)[0]>=OGRENDI, vakti=id=>goruldu(id)&&durum(id)[1]<=gun();
-  function isle(id,dogru){ const q=durum(id).slice(), g=gun(); if(dogru){ q[2]++; if(q[4]!==g){ q[0]=Math.min(5,q[0]+1); q[4]=g; } q[1]=Math.max(q[1],g+ARA[q[0]]); } else { q[3]++; q[0]=0; q[1]=q[4]=g; } depo.k[id]=q; yaz(); }
+  let soylendi=false; function isle(id,dogru){ const q=durum(id).slice(), g=gun(); if(dogru){ q[2]++; if(q[4]!==g){ q[0]=Math.min(5,q[0]+1); q[4]=g; } q[1]=Math.max(q[1],g+ARA[q[0]]); } else { q[3]++; q[0]=0; q[1]=q[4]=g; } depo.k[id]=q; if(!yaz()&&!soylendi){ soylendi=true; note('Çalışma ilerlemeniz bu cihaza kaydedilemiyor; sayfa kapanınca kaybolur. Menüden yedeğini alın.'); } }
   const donus=o=>{ const n=durum(o.id)[1]-gun(); return n<=0?(S&&S.donen.some(x=>x.o===o)?'Birkaç soru sonra yeniden sorulacak.':'Bugün yeniden sorulacak.'):n===1?'Yarın yeniden sorulacak.':n+' gün sonra yeniden sorulacak.'; };
 
   /* ---------- kalemler: modeli olmayan yapı modelde sorulmaz ---------- */
@@ -140,7 +140,7 @@
   function basCiz(){
     if(D.ek[0]==='cocuk'&&!cocukMu()){ YAS='cocuk'; if(window.yasDurumu) yasDurumu(); } if(D.ek[0]==='bolge'&&BOLGE[D.ek[1]]){ depo.b=[D.ek[1]]; yaz(); }
     if(D.ek.length){ history.replaceState(null,'','#/calis'); D.ek=[]; } sayfaBasi([['İskelet','#/'],['Çalış']]); const m=el('div','sn cl'); m.append(sekme('calis'),baslik('Anatomi çalış')); govde.append(m);
-    if(!webgl||$('yukle')&&$('yukle').classList.contains('hata')){ m.append(el('p','','Çalışma 3B modelle yürür; bu tarayıcıda 3B model açılamadı. WebGL’i destekleyen güncel bir tarayıcıyla yeniden deneyin.')); return; }
+    { const n=modelNeden('Çalışma'); if(n) return void m.append(n); }
     sayfa.dataset.boy='tam'; const ck=cocukMu(); m.append(el('p','',ck?'Büyüme plaklarını, epifizleri ve kemikleşme yaşlarını çalışın. Yanlış yaptıklarınız yeniden sorulur.':'Kemik, kas, sinir ve damarları modelde bulun, adlandırın, tutunma ve sinirlerini çalışın. Yanlış yaptıklarınız yeniden sorulur.'));
     if(ck&&!COCUK.hazir&&hazirMi) cocukYukle().then(()=>{ if(D.sayfa==='calis'&&ekran()==='bas') { ciz_(); applyLayers(); } }).catch(()=>note('Çocuk iskeleti yüklenemedi. İnternet bağlantınızı denetleyip sayfayı yenileyin.'));
     const hazir=hazirMi&&(!ck||COCUK.hazir), hepsi=kalemler(), vak=hepsi.filter(o=>vakti(o.id));

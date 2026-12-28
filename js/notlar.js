@@ -9,7 +9,7 @@ function notForm(e){
   const pv=el('img'); pv.alt='Seçilen görsel'; pv.hidden=!img; if(img) pv.src=img; const rm=dg('Görseli kaldır',()=>{ img=''; pv.hidden=rm.hidden=true; fi.value=''; }); rm.hidden=!img;
   fi.onchange=()=>{ const d=fi.files[0]; if(d) shrink(d).then(u=>{ img=u; pv.src=u; pv.hidden=rm.hidden=false; }).catch(()=>{ fi.setCustomValidity('Bu görsel açılamadı. JPEG veya PNG seçin.'); fi.reportValidity(); fi.setCustomValidity(''); }); };
   const s=dg('Kaydet',null,'ana'); s.type='submit'; const r=el('div','satir'); r.append(s,dg('Vazgeç',()=>{ duzenle=null; ciz_(); }),rm); f.append(pv,r);
-  f.onsubmit=ev=>{ ev.preventDefault(); if(!t.value.trim()) return; const o=e?{...e}:{id:'u'+Date.now()+Math.random().toString(36).slice(2,7),region:D.yapi,t:Date.now()}; o.title=t.value.trim(); o.body=b.value.trim(); o.img=img; store.put(o).then(r=>{ if(r!=='kalici') note('Not bu cihaza kaydedilemedi: tarayıcının deposu '+(r==='hata'?'dolu':'kapalı')+'. Sayfa kapanınca '+(r==='hata'&&e?'son değişiklik':'not')+' kaybolur; menüden yedeğini alın.'); }); const i=ITEMS.findIndex(x=>x.id===o.id); if(i>=0) ITEMS[i]=o; else ITEMS.push(o); duzenle=null; ciz_(); }; return f; }
+  f.onsubmit=ev=>{ ev.preventDefault(); if(!t.value.trim()) return; const o=e?{...e}:{id:'u'+Date.now()+Math.random().toString(36).slice(2,7),region:D.yapi,t:Date.now()}; o.title=t.value.trim(); o.body=b.value.trim(); o.img=img; store.put(o).then(r=>{ if(r!=='kalici') note('Not bu cihaza kaydedilemedi: tarayıcının deposu '+(r==='hata'?'dolu ya da yanıt vermiyor':'kapalı')+'. Sayfa kapanınca '+(e?'kaydedilmeyen değişiklikler':'not')+' kaybolur; menüden yedeğini alın.'); }); const i=ITEMS.findIndex(x=>x.id===o.id); if(i>=0) ITEMS[i]=o; else ITEMS.push(o); duzenle=null; ciz_(); }; return f; }
 function shrink(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onerror=rej; r.onload=()=>{ const im=new Image(); im.onerror=rej; im.onload=()=>{ const s=Math.min(1,1500/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*s); c.height=Math.round(im.height*s); const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',.86)); }; im.src=r.result; }; r.readAsDataURL(file); }); }
 /* menüden açılan pencere kapanınca odak menü düğmesine döner (açan satır menüyle birlikte gizlenmiştir) */
 for(const p of [$('bak'),$('durum')]) p.addEventListener('close',()=>$('menuBtn').focus());
@@ -21,14 +21,15 @@ $('bakCopy').onclick=()=>{ const t=$('bakText'); const el_=()=>{ t.select(); msg
    Tarayıcı saklamaya izin vermiyorsa notlar yalnız sayfa açıkken durur; kullanıcıya söylenir, yedeği yine alınabilir. Okunamayan yedekte false döner */
 async function importText(x){
   let l; try{ const j=JSON.parse(x); l=Array.isArray(j)?j:j.kayitlar; }catch(e){} if(!Array.isArray(l)){ msg('Bu metin geçerli bir yedek değil. “Yedeği kopyala” ile alınan metni eksiksiz yapıştırın.'); return false; }
-  const n={kalici:0,bellek:0,hata:0}, t=Date.now(); let atlanan=0;
-  for(const [i,o] of l.entries()){ if(!o||!Object.hasOwn(RINFO,o.region)||!o.title){ atlanan++; continue; }
-    const r={id:String(o.id||'u'+t+'-'+i),region:o.region,title:String(o.title),body:String(o.body||''),img:/^data:image\//.test(o.img||'')?String(o.img):'',t:+o.t||t+i}, s=await store.put(r); n[s]++; if(s==='hata') continue;
+  const n={kalici:0,bellek:0,hata:0}, t=Date.now(), gelen=new Set(); let atlanan=0, yinelenen=0;
+  for(const [i,o] of l.entries()){ const ad=o&&/^(string|number)$/.test(typeof o.title)?String(o.title).trim():''; if(!ad||typeof o.region!=='string'||!Object.hasOwn(RINFO,o.region)){ atlanan++; continue; }
+    const r={id:String(o.id||'u'+t+'-'+i),region:o.region,title:ad,body:typeof o.body==='string'?o.body:'',img:/^data:image\//.test(o.img||'')?String(o.img):'',t:+o.t||t+i}, s=await store.put(r); if(s==='hata'){ n.hata++; continue; } if(gelen.has(r.id)) yinelenen++; else { gelen.add(r.id); n[s]++; }
     const k=ITEMS.findIndex(y=>y.id===r.id); if(k>=0) ITEMS[k]=r; else ITEMS.push(r); }
   const c=[]; if(n.kalici||!(n.bellek+n.hata)) c.push(n.kalici+' not içe aktarıldı.');
   if(n.bellek) c.push(n.bellek+' not yalnız bu sayfa açıkken duracak: tarayıcı kalıcı saklamaya izin vermiyor, sayfa yenilenince ya da kapanınca kaybolur. Elinizdeki yedeği saklayın.');
-  if(n.hata) c.push(n.hata+' not kaydedilemedi: tarayıcının deposu dolu olabilir. Önceki notlarınız değişmedi, elinizdeki yedeği saklayın.');
+  if(n.hata) c.push(n.hata+' not kaydedilemedi: tarayıcının deposu dolu olabilir ya da yanıt vermiyor. Önceki notlarınız değişmedi, elinizdeki yedeği saklayın.');
   if(atlanan) c.push(atlanan+' satır not olarak okunamadı, atlandı.');
+  if(yinelenen) c.push(yinelenen+' satır aynı notun yinelenen kopyasıydı; sonuncusu kaldı.');
   msg(c.join(' ')); ciz_(); return true; }
 $('bakImport').onclick=()=>importText($('bakText').value); $('bakFile').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) f.text().then(x=>importText(x),()=>msg('Bu dosya okunamadı.')); };   // sarılmış son hâli çağrılır (js/calis.js); aynı dosya yeniden seçilebilir
 document.querySelector('[data-is=durum]').onclick=()=>{ menuKapat(); const d=$('durum'); d.innerHTML=durumHTML(); d.querySelectorAll('.kapat,#durumClose').forEach(b=>b.onclick=()=>d.close()); d.showModal(); d.scrollTop=0; };
