@@ -31,7 +31,7 @@ function secici(sec){ const bas=el('div','gz-bas'), ust=el('nav','gz-ust'), git=
 async function ac(kap,{kume,ad,yer},ilerle,iptal){ if(!webgl||!('WebGL2RenderingContext' in window)) throw new Error('WebGL yok');   // indirmeye başlamadan
   const yara=kume==='yara'; let top=8, inen=0; const say=(p,n)=>p.then(x=>{ inen+=n; ilerle(inen/top); return x; }), dur=()=>{ if(iptal()) throw new Error('sahneden çıkıldı'); };
   const isk=say(GEZ.veri('iskelet'),6), ys=yara&&say(GEZ.veri('yara/'+ad),2); isk.catch(()=>{}); if(ys){ top+=2; ys.catch(()=>{}); } await say(Promise.all([GEZ.kod(),...(yara?['cisim','yara-cisim','yara']:ad?['kosu','pozlar','cisim','spor']:['sayfa']).map(a=>GEZ.js(GEZ.K+a+'.js'))]),2); dur();
-  const N=ad&&!yara?GEZINTI.SPOR[ad]:{yer}, l=GEZINTI.resimler(N.yer,!!ad), kas=ad&&!yara&&(N.kol?'kas-kol':'kas-bacak'); top+=l.length+(kas?2:0); GEZ.resimBirak(l); const [ib,kb,yb]=await Promise.all([isk,kas&&say(GEZ.veri(kas),2),ys,...l.map(a=>say(GEZ.resim(a),1))]); dur();
+  const N=ad&&!yara?GEZINTI.SPOR[ad]:{yer}, l=GEZINTI.resimler(N.yer,!!ad), kas=(N.dosya||[]).map(a=>say(GEZ.veri('kas-'+a),2)); top+=l.length+kas.length*2; kas.forEach(p=>p.catch(()=>{})); GEZ.resimBirak(l); const [ib,kb,yb]=await Promise.all([isk,Promise.all(kas),ys,...l.map(a=>say(GEZ.resim(a),1))]); dur();
   if(yara){ await Promise.all([css('spor'),css('yara')]); dur(); return GEZINTI.yara(kap,{dosya:yb,iskelet:GEZINTI.iskeletCoz(ib),kur:o=>GEZ.kur({iptal,...o})}); }
   return ad?GEZINTI.spor(kap,{sahne:ad,kur:o=>GEZ.kur({kas:kb,gecesiz:true,iptal,...o})}):GEZINTI.sayfa(kap,{kur:o=>GEZ.kur({iptal,...o})}); }
 /* sahne açılamadı: neden ve yeniden deneme. İnternet geri gelince kendiliğinden dener */
