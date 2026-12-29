@@ -116,3 +116,6 @@ Açık havada fon resimleri büyüktür (Kordon, Uludağ, Kapadokya); salonlar t
 27 Aralık, `claude/yaralanma` (20 yaralanma sahnesi, on yeni yer): üç düzey de sınırların içinde. Açılışta inen 2530 KB, sahne dosyası 0 KB; ilk görüntü yavaş 3281, orta 2148, masa 1734 ms. Benzetimdir, gerçek telefonda denenmedi.
 
 28 Aralık, `claude/duzeltme` (hata listesi): üç düzey de sınırların içinde. Açılışta inen 2536 KB; ilk görüntü yavaş 3016, orta 1839 ms. Bilgisayarda bir ölçüm sınırı aştı (1728 ms); eski sürümle nöbetleşe dörder ölçümde yeni 1166–1190, eski 1140–1172 ms, yani aşma tek seferlikti. Doğrudan açılan Garden sayfasının yazısı (4 kat yavaş işlemci, 10 Mbit) ortanca 3,59 sn, eski 3,62 sn. Benzetimdir, gerçek telefonda denenmedi.
+
+29 Aralık, `claude/spor-kaslar` (sporlarda daha çok kas): üç düzey de sınırların içinde, açılışta sahne dosyası 0 KB. Bilgisayarda sahne açılınca inen (KB, önce → sonra): koşu 1289 → 1344, yürüyüş 1332 → 1422, basketbol 852 → 999; bisiklet, snowboard, kaykay aynı.
+Kısma: kas köşeleri 0,2 mm adımla yazılır (gözle ayrılmaz; geri almak: `ad`, `araclar/gezinti/kas.mjs`), bir sahnede gösterilmeyen kas çözülmez, kaslar dört dosyaya bölündü. Koşu karesi yazılım çiziminde 290–340 → 330–384 ms, üçgen 319 → 344 bin; ekran kartıyla ölçülmedi.
