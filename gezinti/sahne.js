@@ -34,14 +34,14 @@ const SAAT={batim:{kaz:[1,1,1],kald:[0,0,0],doy:1,sog:0,isik:[1,.93,.78],golge:[
   sabah:{kaz:[1.02,1.03,1.04],kald:[.03,.035,.035],doy:.95,sog:.72,isik:[1,.98,.90],golge:[.55,.58,.66],gunes:0,gece:0,par:[1,.93,.74],yon:[-.42,.66,.62],dus:[-.40,.74,.52]},
   gece:{kaz:[.20,.31,.50],kald:[0,.010,.030],doy:.62,sog:.35,isik:[.86,.86,.90],golge:[.24,.27,.42],gunes:0,gece:1,par:[1,.80,.52],yon:[.62,.66,.42],dus:[.45,.80,-.25]}};
 if(YER.ic) for(const k in SAAT) SAAT[k]=GEZINTI.yerIsik(o.yer); /* salonun ışığı günün saatine bağlı değil */
-const U={uKaz:{value:new V(1,1,1)},uKald:{value:new V()},uDoy:{value:1},uSog:{value:0},uGece:{value:0},uGunes:{value:1},uPar:{value:new V(1,.8,.48)},uT:{value:0},uBoy:{value:new T3.Vector2(1,1)},uGun:{value:new T3.Vector2(.8,.4)},uYol:{value:0},uGec:{value:0},uOdak:{value:0},uAlan:{value:new T3.Vector4(.5,.5,1,1)}};
+const U={uKaz:{value:new V(1,1,1)},uKald:{value:new V()},uDoy:{value:1},uSog:{value:0},uGece:{value:0},uGunes:{value:1},uPar:{value:new V(1,.8,.48)},uT:{value:0},uBoy:{value:new T3.Vector2(1,1)},uGun:{value:new T3.Vector2(.8,.4)},uYol:{value:0},uGec:{value:0},uOdak:{value:0},uFon:{value:new V(1,1,1)},uAlan:{value:new T3.Vector4(.5,.5,1,1)}};
 /* uGec: açılışın sonunda fon atlasın zemin rengine (css/atlas.css, #sahne::before; uAlan onun yeri), iskelet (ISK) atlasın kemik rengine döner */
-const ORTAK=`precision highp float; uniform vec3 uKaz,uKald,uPar; uniform float uDoy,uSog,uGece,uGunes,uT,uGec,uOdak; uniform vec2 uBoy,uGun; uniform vec4 uAlan;
+const ORTAK=`precision highp float; uniform vec3 uKaz,uKald,uPar; uniform float uDoy,uSog,uGece,uGunes,uT,uGec,uOdak; uniform vec2 uBoy,uGun; uniform vec3 uFon; uniform vec4 uAlan;
 vec3 saat(vec3 c){ float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,uDoy); c=mix(c,mix(c,vec3(l)*vec3(.76,.98,1.13)+.02,.55+.45*smoothstep(.0,.25,c.r-c.b)*step(.55,l)),uSog); return c*uKaz+uKald; }
 float gd(){ vec2 g=gl_FragCoord.xy/uBoy; return length((g-uGun)*vec2(uBoy.x/uBoy.y,1.)); }
 vec3 bez(vec3 c){ vec2 p=gl_FragCoord.xy, q=p/uBoy-.5; float w=sin(p.x*2.1)*sin(p.y*2.1)*.5+sin(p.x*.93+sin(p.y*.31))*.25; c*=1.+.018*w; c*=1.-.34*dot(q,q);
 #ifndef ISK
- if(uOdak>0.) c=mix(c,mix(vec3(.13,.27,.30),vec3(.24,.42,.44),dot(c,vec3(.3,.59,.11))),uOdak); /* yakın planda fon koyulaşır, yapı öne çıkar */
+ if(uOdak>0.) c=mix(c,mix(vec3(.13,.27,.30),vec3(.24,.42,.44),dot(c,vec3(.3,.59,.11))),uOdak); /* yakın planda fon koyulaşır, yapı öne çıkar */ c*=uFon;
 #endif
  if(uGec<=0.) return c;
 #ifdef ISK
