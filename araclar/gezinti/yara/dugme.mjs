@@ -19,7 +19,7 @@ const AYRIM=-29.5, tendon=k=>{ const e=k.E.R.parmak[3], L=agi(k,['elR','p31R']),
 const ucgen=(k,fi)=>{ const e=k.E.R.parmak[3], L=agi(k,['p31R','p32R','p33R']), O=e[1].c, Dd=e[1].d, B=bir(e[1].a), N=bir(X(B,Dd)).map(x=>-x), nt=17, ns=9, U=new Float32Array(nt*ns*3), A=new Float32Array(nt*ns*3);
   for(let i=0;i<nt;i++){ const P=[]; for(let j=0;j<ns;j++){ const x=6.6+(SON-1.6-6.6)*j/(ns-1), f=(i/(nt-1)*2-1)*(dogru(fi,x)-3)*RAD, u=top(N.map(a=>a*Math.cos(f)),B,Math.sin(f)), M=top(O,Dd,x), h=isin(L,top(M,u,30),u.map(a=>-a)); P.push({x,u,M,r:h?30-Math.hypot(...top(h,top(M,u,30),-1)):0}); }
     const R=zarf(P); P.forEach((p,j)=>{ const a=top(p.M,p.u,R(p.x)+.16), b=top(a,p.u,.42); for(let n=0;n<3;n++){ A[(i*ns+j)*3+n]=a[n]; U[(i*ns+j)*3+n]=b[n]; } }); } return {nt,ns,U,A}; };
-const BANT=[.66,.80,.85], AK=[.95,.97,.98]; /* adların göründüğü aralıklar */ const ILK=[1.33,2.0];
+const BANT=[.66,.80,.85], AK=[.95,.97,.98]; /* adların göründüğü aralıklar */ const ILK=[1.33,1.47];
 const KZ=z=>z+Z0;
 export const sahne=k=>({kemik:{p33R:1,p32R:1,p31R:1,p23R:.7,p22R:.7,p43R:.6,p42R:.6},
     bag:[{ad:'tendon',G:()=>tendon(k),ek:{a:'elR',b:'p31R',b0:.68,b1:.90,lif:10,kat:1,adim:30,tur:'tendon',tohum:149,sol:.06,renk:AK}},{ad:'eks',G:()=>ucEkstansor(k,'R',3,0,{x0:SON-3}),ek:{a:'p32R',b:'p33R',b0:.50,b1:.88,lif:9,kat:1,adim:20,tur:'tendon',renk:BANT}},
