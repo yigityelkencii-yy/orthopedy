@@ -1,7 +1,7 @@
 /* Sınıflama tipi → 3B gösterim: gerilme, kısmi yırtık, kopma, avulsiyon, menisküs desenleri (şematik) */
 'use strict';
 const EFX={meshes:[],hidden:new Set(),recolored:[],boya:[]};
-const RED=0xe8573f, ORANGE=0xf29a3b, YELLOW=0xf2d14b;
+const RED=0xe8573f, ORANGE=0xf29a3b;
 function clearEffects(){
   EFX.meshes.forEach(m=>{ root.remove(m); m.geometry.dispose(); if(m.material.dispose) m.material.dispose(); });
   EFX.meshes=[]; EFX.hidden.clear(); EFX.boya=[];

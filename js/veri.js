@@ -1,4 +1,4 @@
-/* İçerik katmanı: kitapçık eşitleme, bölge–kayıt eşlemesi, arama dizini. Tıbbi metin veri/ klasöründedir. */
+/* İçerik katmanı: bölge–kayıt eşlemesi, birleşik kayıt listesi, arama dizini. Tıbbi metin veri/ klasöründedir. */
 'use strict';
 const CLS=window.SINIFLAMALAR;
 const REGIONS = [
@@ -80,34 +80,12 @@ const store = (()=>{
 let depoHazir=false, ITEMS=[];   // user entries {id, region, title, body, img, t}
 
 const A=window.ATLAS;
-const norm=s=>String(s||'').toLocaleLowerCase('tr').replace(/[^a-zçğıöşü0-9]/g,'');
-const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SID=Object.fromEntries(A.yapilar.map(s=>[s.id,s]));
 const REC=A.kayitlar;
 
-/* ---------------- 1. kitapçık eşitleme ve durum etiketleri ---------------- */
-const STAT={kitapGuncel:0,kitapYeni:0,gizli:0};
-const _tx=document.createElement('div'); const txtOf=h=>{ _tx.innerHTML=h||''; return _tx.textContent.replace(/\s+/g,' ').trim(); };
-CLS.e.forEach(e=>{ if(e.sec!=='Liste'&&!e.n) e.kit=1; });
-const idxByTitle={}; CLS.e.forEach((e,i)=>{ (idxByTitle[norm(e.t)]=idxByTitle[norm(e.t)]||[]).push(i); });
-A.kitap.forEach(k=>{
-  const hits=(idxByTitle[norm(k.t)]||[]).filter(i=>CLS.e[i].kit);
-  if(hits.length){ hits.forEach(i=>{ if(txtOf(CLS.e[i].html)!==txtOf(k.html)){ CLS.e[i].html=k.html; CLS.e[i].guncel=A.surum; STAT.kitapGuncel++; } }); }
-  else if(k.regions){
-    const i=CLS.e.length; CLS.e.push({t:k.t,sec:k.h1.replace(/^\d+\s*/,''),html:k.html,kit:1,yeni:A.surum});
-    (idxByTitle[norm(k.t)]=idxByTitle[norm(k.t)]||[]).push(i);
-    k.regions.forEach(r=>{ (CLS.m[r]=CLS.m[r]||[]).push(i); }); STAT.kitapYeni++;
-  }
-});
-Object.keys(A.yerine).forEach(t=>{
-  (idxByTitle[norm(t)]||[]).filter(i=>CLS.e[i].n).forEach(i=>{
-    CLS.e[i].gizli=A.yerine[t];
-    Object.keys(CLS.m).forEach(r=>{ const a=CLS.m[r], j=a.indexOf(i); if(j>=0){ a.splice(j,1); } });
-    STAT.gizli++;
-  });
-});
+/* ---------------- 1. durum etiketleri ---------------- */
 function durumOf(e){
-  if(e.kit) return e.yeni?['kitapçık · yeni bölüm','ok']:['kitapçık','ok'];
+  if(e.sec!=='Liste'&&!e.n) return e.yeni?['kitapçık · yeni bölüm','ok']:['kitapçık','ok'];
   if(e.d) return ['kaynağı doğrulandı','ok']; // n + d: künye ve tip tanımları kaynakta teyit edildi (d = tarih)
   if(e.n) return ['taslak · kaynak doğrulaması bekliyor','warn'];
   if(e.sec==='Liste'){ if(e.lezyon) return ['lezyon adı · sınıflama değil','info']; const L=String(e.html||'').replace(/<[^>]+>/g,'').trim().length; return L>160?['liste · kısa özet','warn']:['yalnız ad · içerik bekliyor','bad']; }
@@ -118,107 +96,7 @@ function durumOf(e){
 { const gr=[]; A.yapilar.forEach(s=>{ let g=gr.find(x=>x[0]===s.grup); if(!g){ g=[s.grup,[]]; gr.push(g); } g[1].push([s.id,s.name_tr,s.name_original]); });
   gr.forEach(g=>REGIONS.splice(REGIONS.length-1,0,g)); }
 A.yapilar.forEach(s=>RINFO[s.id]={name:s.name_tr,lat:s.name_original+' · şematik geometri'});
-Object.entries(A.kitap_bag).forEach(([sid,titles])=>titles.forEach(t=>{
-  const hit=(idxByTitle[norm(t)]||[]).filter(i=>!CLS.e[i].gizli)[0];
-  if(hit!=null){ const a=(CLS.m[sid]=CLS.m[sid]||[]); if(!a.includes(hit)) a.push(hit); }
-}));
 const STATUS_CLS=s=>/tamamlandı/.test(s)?'ok':/kısmi|bekliyor|şematik/.test(s)?'warn':'info';
-const recsFor=k=>REC.filter(r=>r.structure_ids.includes(k)||(r.related_regions||[]).includes(k));
-/* Liste kayıtlarını hedef kayıtlara bağla (mükerrerlik), lezyon adlarını etiketle */
-const LMAP={unresolved:[],done:0};
-CLS.e.forEach((e,i)=>{
-  if(e.sec!=='Liste') return;
-  if(A.lezyon[e.t]){ e.lezyon=A.lezyon[e.t]; return; }
-  const tg=A.liste_map[e.t]; if(!tg) return;
-  const regs=Object.keys(CLS.m).filter(r=>CLS.m[r].includes(i));
-  if(tg.startsWith('R-')){
-    const r=REC.find(x=>x.id===tg); if(!r){ LMAP.unresolved.push(e.t+' → '+tg); return; }
-    r.related_regions=r.related_regions||[]; if(!r.bolge_kilit) regs.forEach(g=>{ if(!r.structure_ids.includes(g)&&!r.related_regions.includes(g)) r.related_regions.push(g); });
-    (r.liste_adlari=r.liste_adlari||[]).push(e.t);
-  } else {
-    const j=(idxByTitle[norm(tg)]||[]).filter(x=>!CLS.e[x].gizli&&CLS.e[x].sec!=='Liste')[0];
-    if(j==null){ LMAP.unresolved.push(e.t+' → '+tg); return; }
-    regs.forEach(g=>{ if(!CLS.m[g].includes(j)) CLS.m[g].push(j); });
-    (CLS.e[j].esad=CLS.e[j].esad||[]).push(e.t);
-  }
-  regs.forEach(g=>{ const a=CLS.m[g], x=a.indexOf(i); if(x>=0) a.splice(x,1); });
-  e.eslendi=tg; if(A.duzeltme[e.t]) e.duzeltme=A.duzeltme[e.t]; LMAP.done++;
-});
-
-/* ---- siteden kaldırılan kayıtlar (kullanıcı isteği, 25 Aralık 2026): AO adını taşıyan sınıflamalar ----
-   Metinleri veri/ içinde durur, çünkü kayıt adresleri ve bölge eşlemesi sıra numarasına bağlıdır. Buradaki başlık sayfalarda, aramada,
-   sınavda ve karşılaştırmada çıkmaz; satırı silmek kaydı geri getirir. Liste eşlemesinden sonra çalışmalıdır. */
-const KALDIRILAN=new Set([
-  'AO/OTA skapula kırıkları (14)',
-  'AO/OTA diyafiz kırıkları – ortak kodlama (12, 22, 32, 42)',
-  'AO/OTA eklem ucu kırıkları – ortak mantık (13, 33, 41, 43)',
-  'AO/OTA 13B3: distal humerus koronal kısmi eklem içi kırıklar',
-  'Distal radius AO/OTA: sürüm ayrımı ve modifiye AO kaydı',
-  'AO sürümleri: karşılaştırma ve kullanım sınırları',
-  'AO/OTA: güvenilirlik kanıtı ve sürüme aktarım sınırı',
-  'AO/OTA proksimal femur (31A trokanterik, 31B boyun) – 2018',
-  'AO/OTA patella kırıkları (34)',
-  'AO/OTA distal tibia 43: ana tipler ve morfolojik gruplar',
-  'AO/OTA malleol kırıkları (44) – 2018',
-  'OTA açık kırık sınıflaması (OTA-OFC, 2010)',
-  'AOSpine sakral yaralanma sınıflaması',
-  'AO Spine subaksiyel servikal sınıflama (faset ve modifikatörlerle)',
-  'AO Spine–DGOU osteoporotik kırık (OF) sınıflaması',
-  'AO Spine torakolomber yaralanma sınıflaması (2013) ve TL AOSIS',
-  'AO Magerl torakolomber sınıflaması (1994, tarihsel)',
-  /* kullanıcının listeden seçtikleri, 26 Aralık 2026 (49 kayıt). Kaynak listeleri dizinden kalkar; künyeleri js/kaynaklar.js okur */
-  'Goss süperior omuz süspansuar kompleksi (SSSC) – çift yaralanma / yüzen omuz',
-  'Miller',
-  'Modifiye Neer Craig distal klavikula kırıkları',
-  'Patte modifikasyonları ve yeni kanıtlar',
-  'Robinson güvenilirlik notu',
-  'Yeni distal klavikula önerisi',
-  'Boileau proksimal humerus kırık sekelleri',
-  'UCS – Birleşik periprostetik kırık sınıflaması',
-  'Neer–Horwitz pediatrik proksimal humerus fizis kırıkları',
-  'Koronoid için güncel yayın izleme notu',
-  'O’Driscoll: güvenilirlik ve klinik kanıt',
-  'Biyani distal ulna kırıkları (distal radius kırığına eşlik eden)',
-  'Frykman: güvenilirlik ve kaynak sınırı',
-  'Geissler artroskopik interkarpal bağ derecelendirmesi',
-  'Hauck ulnar stiloid kaynamaması',
-  'IDEAL distal radius sınıflaması',
-  'Watson SLAC ve SNAC el bileği',
-  'Ranawat nörolojik sınıflaması (romatoid servikal omurga)',
-  'ARCO 2019 revize femur başı osteonekrozu evrelemesi',
-  'ARCO 2021 erken evre osteonekroz sınıflaması',
-  'JIC 2001 revizyonu: femur başı osteonekrozunda yerleşim tipleri',
-  'Aitken proksimal femoral fokal eksiklik sınıflaması',
-  'Billing: güvenilirlik ve sürüm kontrolü',
-  'Calcar femorale: güvenilirlik ve kanıt sınırı',
-  'Catterall güvenilirlik ve tamamlanma sınırı',
-  'Herring güvenilirliği ve modifikasyon kontrolü',
-  'Loder: tanısal doğruluk ve mekanik stabilite sınırı',
-  'Mose: prognostik kanıt ve kayıt standardı',
-  'Salter Thompson güvenilirlik ve kaynak sınırları',
-  'Salter Thompson Perthes sınıflaması',
-  'Southwick: eşik sürümleri ve güvenilirlik',
-  'Stulberg güvenilirlik ve güncel izlem',
-  'Waldenström klinik kullanım ve güvenilirlik',
-  'Waldenström ve Joseph modifiye Perthes evrelemesi',
-  'MESS – Mangled Extremity Severity Score',
-  'Letts–Vincent pediatrik yüzen diz sınıflaması',
-  'DiGioia Rubash ve Chen distal femur kırıkları',
-  'Neer distal femur için tarihsel sınıflama',
-  'Ottawa diz kuralı',
-  'Kfuri–Schatzker revize tibia plato sınıflaması (2018)',
-  'Saupe bipartit patella sınıflaması',
-  'Thaunat ramp lezyonu sınıflaması',
-  'AITFL avulsiyon kırığı tipleri (Park; modifiye Wagstaffe)',
-  'Lauge Hansen',
-  'Berndt–Harty talus osteokondral lezyonları',
-  'Essex–Lopresti kalkaneus kırıkları',
-  'Eklenen sınıflamalar: kaynaklar (E numaraları)',
-  'Kaynaklar (K numaraları)',
-  'Sık karıştırılan isimler'
-].map(norm));
-Object.keys(CLS.m).forEach(k=>{ CLS.m[k]=CLS.m[k].filter(i=>!KALDIRILAN.has(norm(CLS.e[i].t))); });
-for(let i=REC.length;i--;) if(KALDIRILAN.has(norm(REC[i].name_tr))) REC.splice(i,1);
 
 /* ---- ilişki türleri ---- */
 const anc=k=>{ const a=[]; let s=SID[k]; while(s&&s.ust){ a.push(s.ust); s=SID[s.ust]; } return a; };
@@ -248,8 +126,6 @@ function validate(){
   });
   Object.entries(A.kaynaklar).forEach(([id,S])=>{ if(!S.url&&!S.doi&&!S.pmid&&S.isbn===undefined) issues.push(id+': bağlantı/DOI/PMID yok'); if(!S.erisim) issues.push(id+': erişim düzeyi yok'); });
   Object.entries(CLS.m).forEach(([k,a])=>{ if(!RINFO[k]) issues.push('Bölge eşlemesi tanımsız: '+k); a.forEach(i=>{ if(!CLS.e[i]) issues.push(k+': geçersiz kayıt indeksi '+i); }); });
-  Object.entries(A.kitap_bag).forEach(([k,ts])=>ts.forEach(t=>{ if(!(idxByTitle[norm(t)]||[]).length) issues.push('Kitapçık bağlantısı bulunamadı: '+t); }));
-  LMAP.unresolved.forEach(x=>issues.push('Liste eşlemesi çözülemedi: '+x));
   return issues;
 }
 
@@ -279,6 +155,39 @@ const BOLGELER=[
 ];
 /* eski bölge adresleri açılmaya devam eder */
 const ESKI_BOLGE={'kol-dirsek':'dirsek',el:'el-bilegi','pelvis-kalca':'pelvis','uyluk-diz':'diz',bacak:'kruris',ayak:'ayak-bilegi'};
+/* atlastan kaldırılan kayıtların eski adresleri: açılacak sayfa → kayıtlar. Metinleri depoda durmaz (kullanıcı kararı, 30 Aralık 2026); adres ilgili sayfaya gider */
+const KALKAN={};
+Object.entries({
+ 'yapi/torakal':'ao-spine-dgou-osteoporotik-kirik-of-siniflamasi ao-spine-torakolomber-yaralanma-siniflamasi-2013-ve-tl-aosis ao-magerl-torakolomber-siniflamasi-1994-tarihsel',
+ 'yapi/ust-servikal':'ranawat-norolojik-siniflamasi-romatoid-servikal-omurga',
+ 'yapi/femur-saft':'letts-vincent-pediatrik-yuzen-diz-siniflamasi',
+ 'yapi/femur-basi':'aitken-proksimal-femoral-fokal-eksiklik-siniflamasi herring-guvenilirligi-ve-modifikasyon-kontrolu waldenstrom-ve-joseph-modifiye-perthes-evrelemesi waldenstrom-klinik-kullanim-ve-guvenilirlik salter-thompson-perthes-siniflamasi salter-thompson-guvenilirlik-ve-kaynak-sinirlari catterall-guvenilirlik-ve-tamamlanma-siniri stulberg-guvenilirlik-ve-guncel-izlem mose-prognostik-kanit-ve-kayit-standardi arco-2019-revize-femur-basi-osteonekrozu-evrelemesi arco-2021-erken-evre-osteonekroz-siniflamasi jic-2001-revizyonu-femur-basi-osteonekrozunda-yerlesim-tipleri',
+ 'yapi/ayb-aitfl':'aitfl-avulsiyon-kirigi-tipleri-park-modifiye-wagstaffe',
+ 'yapi/klavikula':'yeni-distal-klavikula-onerisi robinson-guvenilirlik-notu modifiye-neer-craig-distal-klavikula-kiriklari miller goss-superior-omuz-suspansuar-kompleksi-sssc-cift-yaralanma-yuzen-omuz',
+ 'yapi/skapula':'patte-modifikasyonlari-ve-yeni-kanitlar ao-ota-skapula-kiriklari-14',
+ 'yapi/proksimal-humerus':'boileau-proksimal-humerus-kirik-sekelleri neer-horwitz-pediatrik-proksimal-humerus-fizis-kiriklari ucs-birlesik-periprostetik-kirik-siniflamasi',
+ 'yapi/olekranon':'koronoid-icin-guncel-yayin-izleme-notu o-driscoll-guvenilirlik-ve-klinik-kanit',
+ 'yapi/distal-radius':'frykman-guvenilirlik-ve-kaynak-siniri ideal-distal-radius-siniflamasi distal-radius-ao-ota-surum-ayrimi-ve-modifiye-ao-kaydi ao-surumleri-karsilastirma-ve-kullanim-sinirlari ao-ota-guvenilirlik-kaniti-ve-surume-aktarim-siniri',
+ 'yapi/distal-femur':'muller-distal-femur-kirik-siniflamasi ottawa-diz-kurali neer-distal-femur-icin-tarihsel-siniflama digioia-rubash-ve-chen-distal-femur-kiriklari ao-ota-eklem-ucu-kiriklari-ortak-mantik-13-33-41-43',
+ 'yapi/patella':'saupe-bipartit-patella-siniflamasi ao-ota-patella-kiriklari-34',
+ 'yapi/diz-med-menisk':'thaunat-ramp-lezyonu-siniflamasi',
+ 'lauge-hansen/SER':'lauge-hansen',
+ 'yapi/femur-boynu':'loder-tanisal-dogruluk-ve-mekanik-stabilite-siniri southwick-esik-surumleri-ve-guvenilirlik calcar-femorale-guvenilirlik-ve-kanit-siniri billing-guvenilirlik-ve-surum-kontrolu ao-ota-proksimal-femur-31a-trokanterik-31b-boyun-2018',
+ 'kaynaklar':'kaynaklar-k-numaralari eklenen-siniflamalar-kaynaklar-e-numaralari',
+ 'yapi/genel':'sik-karistirilan-isimler ota-acik-kirik-siniflamasi-ota-ofc-2010 mess-mangled-extremity-severity-score',
+ 'yapi/ulna-saft':'ao-ota-diyafiz-kiriklari-ortak-kodlama-12-22-32-42',
+ 'yapi/distal-ulna':'biyani-distal-ulna-kiriklari-distal-radius-kirigina-eslik-eden hauck-ulnar-stiloid-kaynamamasi',
+ 'yapi/skafoid':'watson-slac-ve-snac-el-bilegi',
+ 'yapi/karpal':'geissler-artroskopik-interkarpal-bag-derecelendirmesi',
+ 'yapi/sakrum':'aospine-sakral-yaralanma-siniflamasi',
+ 'yapi/tibia-plato':'kfuri-schatzker-revize-tibia-plato-siniflamasi-2018',
+ 'yapi/fibula':'ao-ota-malleol-kiriklari-44-2018',
+ 'yapi/talus':'berndt-harty-talus-osteokondral-lezyonlari',
+ 'yapi/subaksiyel-servikal':'ao-spine-subaksiyel-servikal-siniflama-faset-ve-modifikatorlerle',
+ 'yapi/distal-humerus':'ao-ota-13b3-distal-humerus-koronal-kismi-eklem-ici-kiriklar',
+ 'yapi/distal-tibia':'ao-ota-distal-tibia-43-ana-tipler-ve-morfolojik-gruplar',
+ 'yapi/kalkaneus':'essex-lopresti-kalkaneus-kiriklari'
+}).forEach(([s,l])=>l.split(' ').forEach(id=>KALKAN[id]=s));
 /* 3B sahne komşuluğu: hangi kemiklerin çekileceği ve komşu etiketleri buradan gelir; ekranda yazmaz, bölge adlarından bağımsızdır */
 const SAHNE_B={omuz:['klavikula','skapula','proksimal-humerus'],humerus:['humerus-saft','distal-humerus','radius-basi','olekranon'],onkol:['radius-saft','ulna-saft'],el:['distal-radius','distal-ulna','skafoid','karpal','metakarp','el-falanks'],omurga:['ust-servikal','subaksiyel-servikal','torakal','lomber'],pelvis:['pelvis','sakrum','asetabulum','femur-basi','femur-boynu','intertrokanterik','subtrokanterik'],diz:['femur-saft','distal-femur','patella','tibia-plato'],kruris:['tibia-saft','fibula'],ayak:['distal-tibia','malleol','talus','kalkaneus','orta-ayak','metatars','ayak-falanks'],genel:['genel']};
 const GK={'Omuz kasları':'omuz','Brakiyal pleksus ve dalları':'omuz','Humerus çevresi kasları':'humerus','Önkol kasları':'onkol','Önkol sinirleri':'onkol','El kasları':'el','El sinirleri':'el','El bağları':'el','Kalça kasları':'kalca','Lumbosakral pleksus ve dalları':'kalca','Uyluk kasları':'uyluk','Bacak kasları':'bacak','Bacak ve ayak sinirleri':'bacak','Ayak kasları':'ayakkas','Diz yumuşak doku (şematik)':'diz','Omuz yumuşak doku (şematik)':'omuz','Ayak bileği bağları (şematik)':'ayak','Boyun kasları':'omurga','Sırt kasları':'omurga','Omurga ve gövde sinirleri':'omurga','Gövde duvarı kasları':'govde','Omuz ve humerus damarları':'omuz','Önkol damarları':'onkol','El damarları':'el','Kalça ve uyluk damarları':'kalca','Diz damarları':'diz','Bacak damarları':'bacak','Ayak damarları':'ayakkas'}, SAHNE_K={kalca:'pelvis',uyluk:'diz',bacak:'kruris',ayakkas:'ayak',govde:'omurga'};   // SAHNE_K: katman → sahne, adı farklı olanlar
@@ -362,13 +271,11 @@ const ARA_ES={bimalleolar:['malleol'],trimalleolar:['malleol'],boksor:['metakarp
  clavicle:['klavikula'],collarbone:['klavikula'],scapula:['skapula'],shoulder:['omuz','proksimal humerus'],omuz:['proksimal humerus'],kol:['humerus','onkol'],dirsek:['distal humerus'],el:['metakarp'],kalca:['proksimal femur','asetabulum'],diz:['distal femur'],bacak:['kruris','tibia'],cruris:['kruris'],ayak:['tarsal','metatars'],humeral:['humerus'],elbow:['dirsek','distal humerus'],forearm:['onkol'],wrist:['el bilegi'],hand:['el','metakarp'],scaphoid:['skafoid'],carpal:['karpal'],metacarpal:['metakarp'],phalanx:['falanks'],phalangeal:['falanks'],finger:['falanks'],radial:['radius'],ulnar:['ulna'],hip:['kalca','proksimal femur','asetabulum'],pelvic:['pelvis'],sacral:['sakrum'],sacrum:['sakrum'],acetabular:['asetabulum'],acetabulum:['asetabulum'],femoral:['femur'],intertrochanteric:['intertrokanterik'],subtrochanteric:['subtrokanterik'],
  knee:['diz','distal femur'],plateau:['plato'],tibial:['tibia'],fibular:['fibula'],patellar:['patella'],ankle:['ayak bilegi'],foot:['ayak','tarsal','metatars'],calcaneus:['kalkaneus'],calcaneal:['kalkaneus'],heel:['kalkaneus'],talar:['talus'],metatarsal:['metatars'],midfoot:['orta ayak'],leg:['kruris','tibia'],toe:['ayak falanks'],spine:['omurga'],spinal:['omurga'],cervical:['servikal'],thoracic:['torakal'],lumbar:['lomber'],
  neck:['boynu'],head:['basi'],shaft:['saft','diyafiz'],diaphyseal:['diyafiz','saft'],proximal:['proksimal'],open:['acik'],pediatric:['pediatrik','cocuk'],periprosthetic:['periprostetik'],dislocation:['cikik']};
-/* eski AO/OTA yazımı: 23-C3 → 2R3C3 */
-const araYaz=s=>sade(s).replace(/\b23 ?([abc]) ?(\d?)\b/g,'2r3$1$2');
 const araSozcuk=s=>{ const t=s.split(' ').filter(Boolean), k=t.filter(w=>!ARA_BOS.has(w)); return k.length?k:t; };
 /* önce yazıldığı gibi, sonra dolgu sözcükler atılarak aranır; hiç sonuç yoksa en yakın yazılış denenir */
 function araHepsi(v){
   const dene=s=>{ const t=araSozcuk(s), k=t.join(' '), tl=tipAra(s); return {s:k,t,tl:tl.length||k===s?tl:tipAra(k),r:ara(s,30)}; }, var_=d=>d.tl.length||d.r.yapi.length||d.r.kayit.length||d.r.notlar&&d.r.notlar.length;
-  const s=araYaz(v), a=dene(s); if(var_(a)) return a; const y=araYakin(a.t); if(y){ const b=dene(y); if(var_(b)) return {...b,yeni:true}; } return a;
+  const s=sade(v), a=dene(s); if(var_(a)) return a; const y=araYakin(a.t); if(y){ const b=dene(y); if(var_(b)) return {...b,yeni:true}; } return a;
 }
 /* yazım yanlışı: bulunamayan sözcüğün yerine başlıklarda ve eş adlarda geçen en yakın sözcük (“schazker” → “schatzker”) */
 let ARA_SOZLUK=null;
@@ -380,7 +287,7 @@ function araYakin(t){
   let d=false; const y=t.map(w=>{ if(w.length<4||bilinen(w)) return w; const x=bul(w); if(x) d=true; return x||w; }); return d?y.join(' '):null;
 }
 function ara(q,n=40){
-  const t0=araYaz(q).split(' ').filter(Boolean), t=araSozcuk(t0.join(' ')); if(!t.length) return {kayit:[],yapi:[]};
+  const t0=sade(q).split(' ').filter(Boolean), t=araSozcuk(t0.join(' ')); if(!t.length) return {kayit:[],yapi:[]};
   /* “3” yazınca “III”, “iii” yazınca “3” geçen kayıtlar da bulunur */
   const es=t.map(w=>{ const k=kodSade(w), m=k.match(/^(\d{1,2})([a-e]?)$/); return [...new Set([w,k,m&&ROMA_[m[1]]?ROMA_[m[1]]+m[2]:w])]; });
   /* eş anlamlılar ve yumuşayan ünsüz: “bilek” → “bileği” */

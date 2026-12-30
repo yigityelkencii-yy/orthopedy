@@ -1,7 +1,6 @@
 /* Tipe özgü kırıklar: proksimal femur, femur şaftı, Hoffa, tibia platosu ve patella varyantları. Ölçütler sitedeki kayıtlardan, hat ve kayma yönü 'kay' içindeki yayınlardandır. */
 (()=>{
-  const {X,Y,Z,D3,don,FB,FE,fUc,ej,gomuk,plato,cokuk,latYar,medYar,LC,df,pat,kay,NC,PM,RP,UW}=TIPY, T=TIPLER;
-  const AO='https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/';
+  const {X,Y,Z,D3,don,FB,FE,fUc,ej,plato,cokuk,latYar,medYar,LC,df,pat,kay,NC,PM,RP,UW}=TIPY, T=TIPLER;
   const LEG={soluk:['asetabulum','pelvis','sakrum'],gizle:[...ONKOL]};
   const SK={kor:5,kanal:1,dalga:1}, YUM={dalga:1.1};
   const eti=(o,ad,p,k)=>o.etiket(ad,p,'femur',k);
@@ -12,7 +11,7 @@
   /* ---------- trokanterik bölge ---------- */
   const tro=(f,x)=>({odak:[-106,778,82],yon:[-.35,.02,1],cap:120,...LEG,...x,kur:o=>f(o.kemik('femur'),o)});
   const VAR=a=>({eks:Z,aci:-(a||9),mer:FB}), KIS=(t,a)=>({t:t||[-5,5,0],eks:Y,aci:a==null?-6:a,mer:[-110,770,85],uc:fUc(760)});
-  const INT=[[-112,796,82],[.785,.62,0]], INA=[[-128,782,80],[.785,.62,0]];   // ikinci hat, lateral kortekste vastus kabartısının altından çıkar: lateral duvar ≈19 mm
+  const INT=[[-112,796,82],[.785,.62,0]];   // ikinci hat, lateral kortekste vastus kabartısının altından çıkar: lateral duvar ≈19 mm
   /* proksimal parça fleksiyon, abdüksiyon ve dış rotasyona; distal parça mediale ve yukarı kayar */
   const PRO=k=>don([[X,-7*k],[Z,-5*k],[Y,-4*k]],FB), DIS=(y,k)=>({t:[3*k,3*k,-2*k],uc:[[-107,y,88],[-90,470,85]]});
 
@@ -21,31 +20,6 @@
     II:tro((K,o)=>{ K.kes('ana',...INT,'bas','saft',YUM).blok('saft','bt',BT).blok('saft','kt',KT); K.oynat('bas',VAR(11)).oynat('saft',KIS([-6,7,0],-8)).oynat('bt',{t:[-7,12,-5]}).oynat('kt',{t:[8,11,-2]}); eti(o,'Ana hat intertrokanterik',[-117,790,103],'bas'); eti(o,'Büyük trokanter parçası',[-141,803,76],'bt'); eti(o,'Küçük trokanter parçası',[-87,759,70],'kt'); }),
     III:tro((K,o)=>{ K.kes('ana',[-108,741,84],[-.2,1,.1],'ust','saft',SK).oynat('ust',PRO(.8)).oynat('saft',DIS(740,.9)); eti(o,'Küçük trokanterin hemen distalinde',[-108,742,102],'saft'); },{odak:[-106,765,84],cap:138}),
     IV:tro((K,o)=>{ K.kes('ana',...INT,'bas','saft',YUM).kes('saft',[-109,726,88],[-.1,.62,.78],'ara','saft',SK); K.oynat('bas',VAR(8)).oynat('ara',{t:[-3,2,5],eks:X,aci:-4,mer:[-110,750,85]}).oynat('saft',{t:[2,5,-3],uc:[[-108,730,88],[-90,470,85]]}); eti(o,'Trokanterik hat',[-117,790,103],'bas'); eti(o,'Şafta inen ikinci düzlem',[-116,722,101],'ara'); },{odak:[-107,758,84],cap:150,yon:[-1,.05,.55]})}};
-
-  /* ---------- AO/OTA 31 ---------- */
-  const A2=(K,iki)=>{ K.kes('ana',...INA,'bas','saft',YUM).blok('bas','kt',KTU); if(iki) K.blok('bas','bt',[[[-119,806,80],[-.88,.3,-.36]]]); K.oynat('bas',VAR(11)).oynat('saft',KIS([-5,6,0])).oynat('kt',{t:[8,9,-3]}); if(iki) K.oynat('bt',{t:[-7,9,-6]}); };
-  const boy=(p,n,f,x)=>({odak:[-100,800,85],yon:[-.12,.02,1],cap:92,...LEG,...x,kur:o=>{ const K=o.kemik('femur').kes('ana',p,n,'bas','saft'); f(K,o); }}), TSV=[-99,802.5,87], BZ=[-105,793,84];
-  const GA=T['Garden'].tip;
-  T['AO/OTA proksimal femur (31A trokanterik, 31B boyun) – 2018']={not:'Lateral duvar, modelde innominate tüberkülün 3 cm distalinden kırık hattına 135° ile ölçülmüştür: 31A1 hattında yaklaşık 40 mm, 31A2 hattında yaklaşık 19 mm.',tip:{
-    '31A1':{alt:[
-      {ad:'A1.1 büyük trokanter',...tro((K,o)=>{ K.blok('ana','bt',[[[-129,803,80],[-.7,.71,-.1]]]).oynat('bt',{t:[-3,6,-3]}); eti(o,'İzole büyük trokanter kırığı',[-137,810,80],'bt'); },{cap:100,odak:[-108,790,84]})},
-      {ad:'A1.1 küçük trokanter',...tro((K,o)=>{ K.blok('ana','kt',KT).oynat('kt',{t:[7,10,-2]}); eti(o,'İzole küçük trokanter kırığı',[-87,759,70],'kt'); },{cap:100,odak:[-104,780,82],yon:[.35,.02,1]})},
-      {ad:'A1.2 iki parçalı',...tro((K,o)=>{ K.kes('ana',...INT,'bas','saft',YUM).oynat('bas',VAR(8)).oynat('saft',KIS([-4,4,0],-5)); eti(o,'İki parça',[-117,790,103],'bas'); })},
-      {ad:'A1.3 lateral duvar sağlam',...tro((K,o)=>{ K.kes('ana',...INT,'bas','saft',YUM).blok('saft','kt',KT).oynat('bas',VAR(9)).oynat('saft',KIS([-4,5,0],-5)).oynat('kt',{t:[8,10,-2]}); eti(o,'Kalın lateral duvar',[-133,772,92],'saft'); eti(o,'Küçük trokanter parçası',[-87,759,70],'kt'); })}]},
-    '31A2':{alt:[
-      {ad:'A2.2 bir ara parça',...tro((K,o)=>{ A2(K); eti(o,'İnce lateral duvar',[-134,776,90],'saft'); eti(o,'Ara parça',[-88,758,70],'kt'); })},
-      {ad:'A2.3 iki ara parça',...tro((K,o)=>{ A2(K,1); eti(o,'İnce lateral duvar',[-134,772,90],'saft'); eti(o,'Ara parça',[-88,758,70],'kt'); eti(o,'Ara parça',[-136,808,78],'bt'); })}]},
-    '31A3':{alt:[
-      {ad:'A3.1 ters oblik',...tro((K,o)=>{ K.kes('ana',[-110,753,82],[-.66,.75,0],'ust','saft',YUM).oynat('ust',PRO(.6)).oynat('saft',{t:[9,6,-1],uc:[[-108,740,88],[-90,470,85]]}); eti(o,'Medialden laterale aşağı inen hat',[-112,752,101],'ust'); },{odak:[-106,768,84],cap:138})},
-      {ad:'A3.2 transvers',...tro((K,o)=>{ K.kes('ana',[-112,770,82],[-.06,1,0],'ust','saft',YUM).oynat('ust',PRO(.6)).oynat('saft',{t:[7,4,-1],uc:[[-110,762,86],[-90,470,85]]}); eti(o,'Transvers hat',[-114,771,101],'ust'); },{odak:[-106,772,84],cap:134})},
-      {ad:'A3.3 kama',...tro((K,o)=>{ K.kes('ana',[-110,757,82],[-.6,.8,0],'ust','saft',YUM).blok('saft','kama',[[[-101,748,82],[.93,.36,0]]]).oynat('ust',PRO(.6)).oynat('saft',{t:[7,6,-1],uc:[[-108,740,88],[-90,470,85]]}).oynat('kama',{t:[16,3,3],eks:Z,aci:-10,mer:[-92,752,82]}); eti(o,'Ters oblik hat',[-114,754,101],'ust'); eti(o,'Kama',[-91,754,86],'kama'); },{odak:[-104,768,84],cap:140})}]},
-    '31B1':{alt:[{ad:'B1.1 valgus impakte',...GA.I},{ad:'B1.2 kaymamış',...GA.II},{ad:'B1.3 kaymış',...GA.IV}]},
-    '31B2':{alt:[
-      {ad:'B2.1 basit',...boy(TSV,[.72,.68,.12],(K,o)=>{ K.oynat('bas',{eks:Z,aci:-9,mer:FB}).oynat('saft',{t:[-2,3,1],eks:Y,aci:-7,mer:[-108,790,88],uc:fUc(780)}); eti(o,'Boyun ortasından geçen hat',[-98,808,104],'bas'); })},
-      {ad:'B2.2 parçalı',...boy(TSV,[.72,.68,.12],(K,o)=>{ K.kes('saft',[-106,795.9,85.8],[.72,.68,.12],'ara','saft').parcala('ara','p',[[[-102.5,799,87.5],[0,-.17,.98]],[[-102.5,799,87.5],[.68,-.73,.05]]],{mer:[-102.5,799,87.5],it:4.2,don:12},{dalga:.4,ince:1.2}); K.oynat('bas',{eks:Z,aci:-12,mer:FB,t:[1,1,0]}).oynat('saft',{t:[-3,3,1],eks:Y,aci:-7,mer:[-108,790,88],uc:fUc(780)}); eti(o,'Çok parçalı orta boyun',[-102,800,103],K.parcalar[0]); })},
-      {ad:'B2.3 makaslama',...T['Pauwels femur boynu kırıkları'].tip['Tip III']}]},
-    '31B3':tro((K,o)=>{ K.blok('ana','bas',[[BZ,[.806,.592,.1]],[[-115,815,80],[1,0,0]]]).oynat('bas',{eks:Z,aci:-9,mer:FB}).oynat('ana',{t:[-3,4,1],eks:Y,aci:-6,mer:[-108,790,88],uc:fUc(770)}); eti(o,'Boyun tabanı',[-104,800,103],'bas'); },{odak:[-100,800,85],yon:[-.12,.02,1],cap:92}),
-    '31C':{alt:[{ad:'C1 split',...T['Pipkin femur başı kırıkları'].tip.II},{ad:'C2 depresyon',odak:[-84,826,93],yon:[-.35,.9,.95],cap:74,yalniz:[],kur:o=>{ const K=o.kemik('femur'); gomuk(K,'ana','cok',[-84,842.5,98],7.5,5,{h:8,yon:-1,aci:8}); eti(o,'Gömülmüş eklem yüzü',[-84,842,98],'cok'); }}]}}};
 
   /* ---------- subtrokanterik ---------- */
   const sub=(f,x)=>({odak:[-108,742,86],yon:[-.3,.03,1],cap:152,...LEG,...x,kur:o=>f(o.kemik('femur'),o)});
@@ -91,20 +65,7 @@
     III:plato((K,o)=>{ rim(K,[[[-109.5,396,74],[-.98,.18,0]],[[-112,390,74],[0,1,0]],[[-112,396,64],[0,0,1]],[[-112,396,83],[0,0,-1]]],{t:[-4,5,0],eks:Z,aci:-10,mer:[-111,394,74]}); tE(o,'Lateral kenar avulsiyonu',[-114,395,76],'ken'); },{yon:[-1,.5,.75],odak:[-88,385,72]}),
     IV:plato((K,o)=>{ rim(K,[[[-104,394,76],[-.93,0,.36]],[[-108,387,76],[0,1,0]],[[-108,396,64],[0,0,1]]],{t:[-1.5,-6,1],eks:Z,aci:12,mer:[-106,392,78]}); tE(o,'Çökmüş plato kenarı',[-110,394,80],'ken'); },{yon:[-1,.75,.8],odak:[-88,385,72]}),
     V:plato((K,o)=>{ K.kes('ana',...latYar,'lat','orta',IP).kes('orta',...medYar,'med','orta',IP).blok('orta','emi',[[[-77,393,70],[0,1,0]]],IP); K.oynat('lat',{t:[-7,-3,1]}).oynat('med',{t:[7,-4,0]}).oynat('emi',{t:[0,6,0]}); tE(o,'Lateral kondil',[-108,386,85],'lat'); tE(o,'Medial kondil',[-48,386,85],'med'); tE(o,'İnterkondiler eminens',[-74,404,68],'emi'); tE(o,'Şaft',[-78,350,100],'orta'); },{yon:[0,.45,1]})}};
-  /* Kfuri–Schatzker: ekvator, fibula başındaki dış yan bağ tutunmasından medialde yüzeyel iç yan bağın arka kenarına uzanır */
-  const EKV=[[-78,395,57],[.09,0,1]], ORTA=[[-73,395,62],[1,0,0]], yuz=(x,y)=>y>378, MAV=[.35,.6,.95];
-  const AL=[[[-96,404,78],[-.74,.42,.52]]], PL=[[[-98,402,59],[-.42,.42,-.8]],[[-75,398,50],[-1,0,0]]], AM=[[[-58,404,80],[.5,.5,.71]]], PMQ=[[[-56,402,54],[.3,.52,-.8]],[[-72,398,50],[1,0,0]]];
-  const kad=(l,x)=>plato((K,o)=>{ K.fiz(...EKV,.4,yuz,MAV).fiz(...ORTA,.4,yuz,MAV); l.forEach(([b,ad,t,e,p])=>{ K.blok('ana',ad,b,IP).oynat(ad,{t}); tE(o,e,p,ad); }); if(x&&x.cok) x.cok.forEach(([c,r,ad])=>{ cokuk(K,'ana','c'+ad,c,r,6,0); tE(o,'Çökme',c,'c'+ad); }); },{...US,...x});
-  const oAL=[AL,'al',[-5,-1,4],'Anterolateral (a)',[-107,398,84]], oPL=[PL,'pl',[-3,-1,-6],'Posterolateral (p)',[-104,398,53]], oPM=[PMQ,'pm',[3,-2,-6],'Posteromedial (p)',[-54,396,44]], oAM=[AM,'am',[4,-1,5],'Anteromedial (a)',[-48,398,84]];
-  const SC=T['Schatzker'].tip, DIK=[-.06,1,.1];   // DIK: arka kenardaki çökme önden eğik bakışta görünmez
-  T['Kfuri–Schatzker revize tibia plato sınıflaması (2018)']={not:'Üstten bakışta mavi çizgiler sanal ekvatoru ve iki kolonun sınırını gösterir. Tip III ekleri de ekvatora göredir: A anterior, P posterior.',tip:{
-    'Tip I':{alt:[{ad:'Anterolateral',...kad([oAL])},{ad:'Posterolateral',...kad([oPL])}]},
-    'Tip II':{alt:[{ad:'Anterolateral',...kad([oAL],{cok:[[[-90,398,74],6,'1']]})},{ad:'Posterolateral',...kad([oPL],{cok:[[[-93,398,65],5.5,'1']]})},{ad:'Her ikisi',...kad([oAL,oPL],{cok:[[[-90,398,68],6,'1']]})}]},
-    'Tip III':{alt:[{ad:'III A, anterior',...kad([],{cok:[[[-95,398,74],6,'1']],yon:DIK})},{ad:'III P, posterior',...kad([],{cok:[[[-96,398,53.3],4,'1']],yon:DIK})},{ad:'III A+P, her ikisi',...kad([],{cok:[[[-95,398,74],6,'1'],[[-96,398,53.3],4,'2']],yon:DIK})}]},
-    'Tip IV':{alt:[{ad:'Posteromedial',...kad([oPM])},{ad:'Anteromedial',...kad([oAM])},{ad:'Tüm medial',...SC.IV}]},
-    'Tip V':{alt:[{ad:'İki kondil',...SC.V},{ad:'Örnek: AL ve PM',...kad([oAL,oPM])}]},'Tip VI':SC.VI,
-    'Kadran etiketi':kad([[PMQ,'pm',[3,-2,-6],'PM: posteromedial kırık',[-54,396,44]]],{ek:1})}};
-  T['Kfuri–Schatzker revize tibia plato sınıflaması (2018)'].tip['Kadran etiketi'].kur=(k=>o=>{ k(o); [['AL',[-98,400,82]],['PL',[-98,398,52]],['AM',[-54,400,78]]].forEach(([a,p])=>tE(o,a,p,'ana')); })(T['Kfuri–Schatzker revize tibia plato sınıflaması (2018)'].tip['Kadran etiketi'].kur);
+  const MAV=[.35,.6,.95];
   /* Luo: O tibial çıkıntıların orta noktası; A tüberositas, C fibula başının ön ucu, D posteromedial köşe */
   const O=[-72.5,62], hat=([x,z])=>{ const d=[x-O[0],z-O[1]], l=Math.hypot(...d); return [[O[0],395,O[1]],[d[1]/l,0,-d[0]/l],.4,(a,b,c)=>b>376&&(a-O[0])*d[0]+(c-O[1])*d[1]>0,MAV]; };
   const oA=[-85,103], oC=[-116,72], oD=[-47,43], onC=[[-72.5,395,62],[.224,0,.975]], onD=[[-72.5,395,62],[.597,0,.802]];
@@ -119,23 +80,19 @@
   const PS={dalga:.18,ince:1,kor:.9,skleroz:1}, var_=(l,x)=>({...pat((K,o)=>{ l.forEach(([b,ad,t,e,p],i)=>{ K.blok('ana',ad,b,PS).oynat(ad,{t}); o.etiket(e,p,'patella',ad); }); o.etiket('Ana patella',[-78,416,115],'patella','ana'); },x)});
   const YOK='Gelişimsel bir varyanttır, kırık değildir. Parçanın kenarları bu nedenle düzgün ve sklerotik çizilmiştir.';
   const pSL=[[[[-94.5,427,105],[-.74,.67,0]]],'sl',[-1.6,1.4,0],'Superolateral parça',[-100,431,107]], pLa=[[[[-97.5,415,105],[-1,.02,0]]],'la',[-1.8,0,0],'Lateral parça',[-101,415,108]], pLk=[[[[-97.5,413,105],[-1,.02,0]],[[-99,420,105],[0,-1,0]]],'la',[-1.8,-.6,0],'Lateral parça',[-101,411,108]];
-  T['Saupe bipartit patella sınıflaması']={varyant:1,not:YOK,tip:{I:var_([[[[[-84,404.5,105],[0,-1,0]]],'alt',[0,-1.8,0],'İnferior kutup',[-84,400,108]]]),II:var_([pLa]),III:var_([pSL])}};
   T['Oohashi bipartit ve tripartit patella sınıflaması']={varyant:1,not:YOK,tip:{'Superolateral bipartit':var_([pSL]),'Lateral bipartit':var_([pLa]),'Superolateral ve lateral tripartit':var_([pSL,pLk]),
     'Superolateral tripartit':var_([[[[[-93,428,105],[-.74,.67,0]],[[-96,430,105],[.67,.74,0]]],'s1',[-1,2,0],'Superolateral parça',[-94,434,106]],[[[[-94,427,105],[-.74,.67,0]]],'s2',[-2,.9,0],'Superolateral parça',[-102,425,107]]])}};
 
-  const AP=AO+'proximal-femur/', PK='https://pubmed.ncbi.nlm.nih.gov/';
+  const PK='https://pubmed.ncbi.nlm.nih.gov/';
   kay({
     'Boyd Griffin trokanterik kırıklar':[['Trokanterik ve subtrokanterik sınıflamalar, derleme',PM+'PMC6345285'],['Radiopaedia: trokanterik kırık (Boyd–Griffin)','https://images.radiopaedia.org/articles/trochanteric-fracture?lang=gb']],
-    'AO/OTA proksimal femur (31A trokanterik, 31B boyun) – 2018':[['Radiopaedia: AO/OTA proksimal femur',RP+'94090'],['AO Surgery Reference: intertrokanterik (31A3) kırık',AP+'trochanteric-fracture-intertrochanteric/definition'],['AO Surgery Reference: posteromedial tutulumlu pertrokanterik kırık',AP+'trochanteric-fracture-simple-pertrochanteric-with-posteromedial-involvement/definition']],
     'Russell Taylor subtrokanterik kırıklar':[['Trokanterik ve subtrokanterik sınıflamalar, derleme',PM+'PMC6345285']],
     'Seinsheimer subtrokanterik femur kırıkları':[['Vikipedi (İngilizce): Seinsheimer','https://en.wikipedia.org/wiki/Seinsheimer_classification'],['Wheeless: Seinsheimer sınıflaması','https://www.wheelessonline.com/bones/femur/seinsheimers-classification-of-subtrochanteric-frxs/'],['Seinsheimer 1978, PubMed',PK+'649632/']],
     'Fielding subtrokanterik kırıklar':[['Trokanterik ve subtrokanterik sınıflamalar, derleme (2,5–5 ve 5–7,5 cm)',PM+'PMC6345285'],['Radiopaedia: Fielding, çizim','https://radiopaedia.org/cases/40179']],
     'Winquist–Hansen femur şaft kominüsyonu':[['Radiopaedia: Winquist sınıflaması',RP+'winquist-classification-of-femoral-shaft-fractures-1'],['Washington Üniversitesi: Winquist–Hansen',UW+'11-lower-extremity/winquist-and-hansen-classification-of-femoral-fractures']],
     'Letenneur Hoffa kırıkları':[['Letenneur tipleri, şekil',PM+'PMC6408088/figure/F1'],['Hoffa kırıkları, derleme',PM+'PMC5990301'],['Tip II alt gruplarının oranları','https://www.scielo.org.mx/pdf/amga/v22n2/1870-7203-amga-22-02-121.pdf']],
     'Hohl Moore tibia plato kırıklı çıkıkları':[['Moore sınıflaması, derleme',PM+'PMC7273752'],['WikiDoc: tibia plato sınıflamaları','https://wikidoc.org/index.php/Tibial_plateau_fracture_classification']],
-    'Kfuri–Schatzker revize tibia plato sınıflaması (2018)':[['Kfuri ve Schatzker 2018, PubMed','https://www.pubmed.gov/30526924/'],['Radiopaedia: Kfuri–Schatzker','https://www.radiopaedia.org/articles/kfuri-and-schatzker-classification-of-tibial-plateau-fractures-1?lang=us']],
     'Luo üç kolon (BT) tibia plato sınıflaması':[['Üç kolon sınıflaması ve köşe noktaları',PM+'PMC3848575'],['Üç kolon kavramı, derleme',PM+'PMC11745588']],
-    'Saupe bipartit patella sınıflaması':[['Radiopaedia: bipartit ve multipartit patella','https://Radiopaedia.org/articles/multipartite-patella?lang=us'],['Bipartit patella, derleme',PM+'PMC8366165']],
     'Oohashi bipartit ve tripartit patella sınıflaması':[['Oohashi ve ark. 2010','https://dx.doi.org/10.1007/s00167-010-1047-y'],['Radiopaedia: bipartit ve multipartit patella','https://Radiopaedia.org/articles/multipartite-patella?lang=us']]
   });
 })();

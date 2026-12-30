@@ -1,7 +1,7 @@
 /* Tipe özgü kırıklar: ayak bileği ve ayak. Ölçüler sağ taraf, milimetre (bkz. js/tip-kirik.js). */
 'use strict';
 (()=>{
-  const {X,Y,Z,S,D3,RP,PM,UW,AO,NC,web,ME,kay}=TIPY, T=TIPLER;
+  const {X,Y,Z,S,D3,RP,PM,UW,NC,web,ME,kay}=TIPY, T=TIPLER;
   /* ---------- posterior malleol: plafond alttan, arkadan bakış; ayak kaldırılır ---------- */
   const pm=(f,x)=>({odak:[-76,76,58],yon:[-.28,-.95,-.75],cap:74,yalniz:['fibula','malleol/1'],...x,kur:o=>f(o.kemik('tibia'),o)});
   const PL=[-88,70,43], Pp={dalga:.5,ince:1.2,kor:1};                                   // posterolateral köşe (Volkmann)
@@ -26,19 +26,6 @@
     'Tip 2B':pm((K,o)=>{ K.kes('ana',...kPL,'pl','ana',Pp).kes('ana',...D3([-81,68,46.5],[-56,65,58],[-66,92,47.5],[-64,68,46]),'pm','ana',Pp).oynat('pl',tPL).oynat('pm',{t:[2,2,-3.2],eks:Y,aci:7,mer:[-60,70,52]}); o.etiket('Posterolateral üçgen (Volkmann)',[-88,68,43],'tibia','pl'); o.etiket('Posteromedial ikinci parça',[-62,64,49],'tibia','pm'); }),
     'Tip 3':pm((K,o)=>{ K.kes('ana',...D3([-95,68,58],[-55,66,60],[-77,108,49.5],PL),'p','ana',Pp).oynat('p',{t:[0,5,-4],eks:X,aci:-4,mer:[-76,80,48]}); o.etiket('Posterior plafondun tamamı',[-77,67,48],'tibia','p'); })}};
 
-  /* ---------- AO/OTA 44: fibula hattı sindesmoza göre, medial ve posterior parçalar ---------- */
-  const mm=(K,dik)=>dik?K.kes('ana',...D3([-63.5,69,48],[-63.5,69,72],[-56,94,60],[-52,74,60]),'mm','ana',Pp).oynat('mm',{t:[3,3,0],eks:Z,aci:-5,mer:[-57,80,62]}):K.kes('ana',[-57,69.5,61],[.22,-1,.05],'mm','ana',Pp).oynat('mm',{t:[2,-3.5,.5],eks:Z,aci:6,mer:[-55,66,62]});
-  const a44=(f,x)=>({odak:[-84,80,58],yon:[-.35,.02,1],cap:96,...x,kur:o=>f(o.kemik('fibula'),o.kemik('tibia'),o)});
-  const fA=(F,o)=>{ F.kes('ana',[-103,59,53],[.12,1,0],'saft','uc').oynat('uc',{t:[-1,-3,0]}); o.etiket('Sindesmozun altında',[-110,60,55],'fibula','saft'); }, fB=(F,o)=>{ F.kes('ana',[-104,78,51],[-.1,.5,.86],'saft','uc').oynat('uc',{t:[-2.5,2,-2.5],eks:Y,aci:-6,mer:[-103,70,52]}); o.etiket('Sindesmoz düzeyinde oblik',[-110,79,52],'fibula','saft'); };
-  const ARKA={yon:[-.5,.02,-1]}, pl44=(B,o)=>{ B.kes('ana',...kPL,'pl','ana',Pp).oynat('pl',tPL); o.etiket('Posterolateral tibia (Volkmann)',[-85,80,41],'tibia','pl'); };
-  T['AO/OTA malleol kırıkları (44) – 2018']={tip:{
-    '44A':{alt:[{ad:'A1 izole lateral',...a44((F,B,o)=>fA(F,o))},{ad:'A2 + medial malleol',...a44((F,B,o)=>{ fA(F,o); mm(B,1); o.etiket('Medial malleol',[-52,72,66],'tibia','mm'); })},
-      {ad:'A3 + posteromedial',...a44((F,B,o)=>{ fA(F,o); B.kes('ana',...D3([-66,69,46],[-59,64,63],[-57,96,54],[-54,72,50]),'pm','ana',Pp).oynat('pm',{t:[3,3,-2.5],eks:Z,aci:-5,mer:[-56,78,54]}); o.etiket('Posteromedial parça',[-53,72,48],'tibia','pm'); },{yon:[.6,.02,-1]})}]},
-    '44B':{alt:[{ad:'B1 izole fibula',...a44((F,B,o)=>fB(F,o))},{ad:'B2 + medial malleol',...a44((F,B,o)=>{ fB(F,o); mm(B); o.etiket('Medial malleol',[-53,64,66],'tibia','mm'); })},
-      {ad:'B3 + medial ve posterolateral tibia',...a44((F,B,o)=>{ fB(F,o); mm(B); pl44(B,o); o.etiket('Medial malleol',[-53,64,56],'tibia','mm'); },ARKA)}]},
-    '44C':{alt:[{ad:'C1 basit diyafiz',...a44((F,B,o)=>{ F.kes('ana',[-104,128,50],[.35,.8,.45],'saft','uc',{kor:2.4,kanal:1}).oynat('uc',{t:[-4,2,-1.5]}); o.etiket('Sindesmozun üstünde, basit',[-109,128,52],'fibula','saft'); },{odak:[-84,98,56],cap:130})},
-      {ad:'C2 çok parçalı diyafiz',...a44((F,B,o)=>{ const s={kor:2.4,kanal:1,ince:1.2}; F.kes('ana',[-103,144,50],[.5,1,.3],'saft','alt',s).kes('alt',[-104,113,50],[-.4,1,-.2],'ara','uc',s).parcala('ara','q',[[[-103,129,50],[1,.45,.2]],[[-103,127,50],[-.5,.8,1]]],{mer:[-99,128,50],it:4.4,don:11},s).oynat('uc',{t:[-4,2,-1.5]}); o.etiket('Çok parçalı diyafiz',[-108,128,52],'fibula',K0(F)); },{odak:[-84,98,56],cap:130})},
-      {ad:'C3 proksimal fibula (Maisonneuve)',...a44((F,B,o)=>{ F.kes('ana',[-100,352,48],[.45,.65,.6],'saft','uc',{kor:2.4,kanal:1}).oynat('uc',{t:[-6,-2.5,-2]}); o.etiket('Proksimal fibula',[-106,352,50],'fibula','saft'); },{odak:[-84,215,56],yon:[-.6,.02,1],cap:372})}]}}};
   const K0=K=>K.parcalar[0];
 
   /* ---------- pilon: gövde, medial, anterolateral (Chaput), posterolateral (Volkmann) ---------- */
@@ -60,19 +47,6 @@
     'Altı parça':pil((K,o)=>{ met(K); gomuk(K,'dis','dp',[-79,69,61],7.5,7); K.kes('dis',...dMed,'med','yan',Pp).kes('yan',...dKor,'on','arka',Pp).kes('on',...D3([-85,68,82],[-85,68,60],[-84,112,70],[-95,72,72]),'al','an',Pp).kes('arka',...D3([-80,68,40],[-80,68,60],[-79,112,50],[-90,72,46]),'pl','po',Pp);
       K.oynat('saft',{t:[0,-2,1],uc:uz}).oynat('med',{t:[7,-1,0]}).oynat('al',{t:[-6,0,5]}).oynat('an',{t:[1,1,7]}).oynat('pl',{t:[-5,0,-5]}).oynat('po',{t:[1.5,0,-6]});
       o.etiket('Anterior',[-74,70,81],'tibia','an'); o.etiket('Anterolateral (Chaput)',[-97,71,70],'tibia','al'); o.etiket('Posterolateral (Volkmann)',[-89,67,43],'tibia','pl'); o.etiket('Posterior',[-73,68,43],'tibia','po'); o.etiket('Medial',[-54,64,64],'tibia','med'); o.etiket('Santral die-punch',[-79,70,61],'tibia','dp'); },{yon:[-.2,-1,.3],cap:92})}};
-  const mBasit=K=>{ K.kes('ana',[-77,114,64],[.55,1,.35],'saft','dis',sM).oynat('dis',{t:[-4,-1.5,3],eks:Z,aci:4,mer:[-77,90,64]}); };
-  const mCok=K=>{ K.kes('ana',[-77,128,64],[.35,1,.28],'saft','dis',sM).kes('dis',[-77,103,64],[-.28,1,-.12],'ara','dis',sM).parcala('ara','q',[[[-78,116,64],[1,.6,.3]],[[-76,115,66],[-.45,.6,1]],[[-79,115,62],[.6,-.9,.7]]],{mer:[-77,115,62],it:5,don:10},sM); };
-  const uzM=[[-77,124,64],[-75,320,60]], P43=(f,x)=>pil(f,{odak:[-78,92,62],cap:100,yon:[-.25,-.2,1],...x}), ALT43={yon:[-.25,-.7,1]};
-  T['AO/OTA distal tibia 43: ana tipler ve morfolojik gruplar']={tip:{
-    '43A':{alt:[{ad:'A1 basit',...P43((K,o)=>{ mBasit(K); o.etiket('Eklem dışı, basit hat',[-77,110,80],'tibia','dis'); })},{ad:'A2 kama',...P43((K,o)=>{ K.kes('ana',[-77,108,64],[-.35,1,.1],'saft','dis',sM).blok('saft','kama',[[[-82,113,64],[-.85,-.52,.05]]],sM).oynat('kama',{t:[-7,-1,2],eks:Z,aci:-9,mer:[-90,112,64]}).oynat('dis',{t:[-1.5,1,1.5],eks:Z,aci:-3,mer:[-77,90,64]}); o.etiket('Kama parçası',[-91,112,72],'tibia','kama'); })},
-      {ad:'A3 çok parçalı',...P43((K,o)=>{ mCok(K); K.oynat('dis',{t:[-1.5,3,1.5]}).oynat('saft',{t:[1,-2,0],uc:uzM}); o.etiket('Çok parçalı metafiz',[-78,112,80],'tibia',K0(K)); })}]},
-    '43B':{alt:[{ad:'B1 ayrılma',...P43((K,o)=>{ K.kes('ana',...D3([-97,68,66],[-60,68,68],[-80,108,79],[-80,74,78]),'on','ana',Pp).oynat('on',{t:[-.5,4,5],eks:X,aci:6,mer:[-80,95,78]}); o.etiket('Ayrılan anterior parça',[-80,78,81],'tibia','on'); },ALT43)},
-      {ad:'B2 ayrılma ve çökme',...P43((K,o)=>{ K.kes('ana',...D3([-97,68,66],[-60,68,68],[-80,108,79],[-80,74,78]),'on','ana',Pp); gomuk(K,'ana','dp',[-79,69,60],7.5,7); gomuk(K,'on','dp',[-79,69,60],7.5,7); K.oynat('on',{t:[-.5,4,5],eks:X,aci:6,mer:[-80,95,78]}); o.etiket('Ayrılan anterior parça',[-80,78,81],'tibia','on'); o.etiket('Çöken eklem yüzü',[-79,70,60],'tibia','dp'); },ALT43)},
-      {ad:'B3 çökme',...P43((K,o)=>{ gomuk(K,'ana','dp',[-79,69,64],8,7); o.etiket('Çöken eklem yüzü',[-79,70,64],'tibia','dp'); },{yon:[-.15,-1,.55],odak:[-78,78,62],cap:78})}]},
-    '43C':P43((K,o)=>{ met(K); K.kes('dis',...D3([-76,68,42],[-78,68,80],[-76,112,62],[-60,70,62]),'med','lat',Pp).oynat('med',{t:[4,2,0]}).oynat('lat',{t:[-4,2,1]}).oynat('saft',{t:[0,-3,-1],uc:uz}); o.etiket('Eklem bloğunun şaftla devamlılığı yok',[-77,108,80],'tibia','saft'); },ALT43),
-    '43C1':P43((K,o)=>{ met(K); K.kes('dis',...D3([-76,68,42],[-78,68,80],[-76,112,62],[-60,70,62]),'med','lat',Pp).oynat('med',{t:[4,2,0]}).oynat('lat',{t:[-4,2,1]}).oynat('saft',{t:[0,-3,-1],uc:uz}); o.etiket('Eklem yüzü basit',[-78,69,80],'tibia','lat'); o.etiket('Metafiz basit',[-77,108,80],'tibia','saft'); },ALT43),
-    '43C2':P43((K,o)=>{ mCok(K); K.kes('dis',...D3([-76,68,42],[-78,68,80],[-76,112,62],[-60,70,62]),'med','lat',Pp).oynat('med',{t:[4,2,0]}).oynat('lat',{t:[-4,2,1]}).oynat('saft',{t:[1,-2,0],uc:uzM}); o.etiket('Eklem yüzü basit',[-78,69,80],'tibia','lat'); o.etiket('Metafiz çok parçalı',[-78,112,80],'tibia',K0(K)); },ALT43),
-    '43C3':P43((K,o)=>{ mCok(K); gomuk(K,'dis','dp',[-79,69,61],7.5,7); K.kes('dis',...dMed,'med','yan',Pp).kes('yan',...dKor,'on','pl',Pp).kes('on',...D3([-85,68,82],[-85,68,60],[-84,112,70],[-95,72,72]),'al','an',Pp).oynat('med',{t:[5,1,0]}).oynat('al',{t:[-5,2,4]}).oynat('an',{t:[1,2,6]}).oynat('pl',{t:[-3,1,-5]}).oynat('saft',{t:[1,-2,0],uc:uzM}); o.etiket('Eklem yüzü çok parçalı',[-78,69,80],'tibia','an'); o.etiket('Metafiz çok parçalı',[-78,112,80],'tibia',K0(K)); },ALT43)}};
 
   /* ---------- talus ---------- */
   const BN=[[-75,52,74],[.09,-.05,1]], AYAKON=['kalkaneus','orta-ayak','metatars','ayak-falanks'], sT={dalga:.6,ince:1.2,kor:.9};
@@ -95,13 +69,6 @@
     'Tip I':lat((K,o)=>{ K.kes('ana',...kLP,'lc','ana',sT).oynat('lc',{t:[-2.6,-1.6,.4]}); o.etiket('Büyük tek parça',[-96,45,54],'talus','lc'); }),
     'Tip II':lat((K,o)=>{ K.kes('ana',...kLP,'lc','ana',sT).parcala('lc','q',[[[-94,44,54.5],[.1,.3,1]],[[-94,46,54],[.2,1,-.3]]],{mer:[-86,47,54],it:3.2,don:10,t:[0,-.6,0]},{...sT,ince:.9}); o.etiket('Parçalı lateral çıkıntı',[-96,45,54],'talus',K0(K)); }),
     'Tip III':lat((K,o)=>{ K.blok('ana','cp',[D3([-93,39.5,62],[-97,43,52],[-89,37,54],[-95,37,58]),[[-93,40,55.5],[0,0,1]]],{dalga:.3,ince:.9,kor:.6}).oynat('cp',{t:[-2,-2.2,1.2],eks:Z,aci:8,mer:[-94,39,58]}); o.etiket('Anterior–inferior küçük parça',[-95,39,58],'talus','cp'); })}};
-  const OD=[-64.5,68.5,56], oB=[[[-65,63.5,56],[-.15,1,0]],D3([-69,70,50],[-69,70,63],[-66.5,63,56],[-60,68,56]),[[-64,66,50],[0,0,1]],[[-64,66,62.5],[0,0,-1]]], oS={dalga:.3,ince:.9,kor:.6}, okp=K=>K.blok('ana','ok',oB,oS);
-  const olt=(f)=>gov(f,{odak:[-68,64,57],cap:42,yon:[.45,1,.4]});
-  T['Berndt–Harty talus osteokondral lezyonları']={tip:{
-    '1':olt((K,o)=>{ okp(K).oynat('ok',{t:[-.2,-.9,0]}); o.etiket('Küçük subkondral kompresyon',OD,'talus','ok'); }),
-    '2':olt((K,o)=>{ okp(K).oynat('ok',{eks:X,aci:-13,mer:[-64,66,50]}); o.etiket('Bir kenarı bağlı parça',OD,'talus','ok'); }),
-    '3':olt((K,o)=>{ K.yerinde('ana','ok',oB,.45,oS); o.etiket('Tam ayrılmış, yerinde parça',OD,'talus','ok'); }),
-    '4':olt((K,o)=>{ okp(K).oynat('ok',{t:[5,6,5],eks:[.4,.3,1],aci:38,mer:[-64,67,57]}); o.etiket('Yerinden çıkmış serbest parça',OD,'talus','ok'); })}};
 
   /* ---------- kalkaneus: posterior faset x −95…−66, z 36…57 ---------- */
   const UST=['talus','tibia-saft','distal-tibia','malleol','fibula'], sK={dalga:.6,ince:1.4,kor:.9};
@@ -117,10 +84,6 @@
     II:{alt:[{ad:'IIA lateral hat',...san('A',e2('A'))},{ad:'IIB santral hat',...san('B',e2('B'))},{ad:'IIC medial hat',...san('C',e2('C'))}]},
     III:{alt:[{ad:'IIIAB',...san('AB',e3('A','B'))},{ad:'IIIAC',...san('AC',e3('A','C'))},{ad:'IIIBC',...san('BC',e3('B','C'))}]},
     IV:san('ABC',(o,a)=>{ o.etiket('Dört eklem parçası',[-84,45,42],'kalkaneus',a[1]); })}};
-  const GIS=[-88,34.5,58];
-  T['Essex–Lopresti kalkaneus kırıkları']={tip:{
-    'Eklem depresyon tipi (joint depression)':kal((K,o)=>{ K.kes('ana',GIS,[0,.28,1],'on','arka',sK).blok('arka','dep',[D3([-92,24,58],[-70,29,58],[-80,40,29.5],[-80,48,42]),[[-72,40,46],[-1,.2,0]]],sK).oynat('dep',{t:[-3.2,-5,.5],eks:X,aci:17,mer:[-84,38,46]}).oynat('arka',{t:[0,1.5,-1.5]}).oynat('on',{t:[0,0,1.5]}); o.etiket('Çöken posterior faset parçası',[-95,41,44],'kalkaneus','dep'); o.etiket('Posterior tüberozite ayrı',[-84,30,16],'kalkaneus','arka'); }),
-    'Dil tipi (tongue type)':kal((K,o)=>{ K.kes('ana',GIS,[0,.28,1],'on','arka',sK).blok('arka','dil',[D3([-90,30,58],[-70,30,58],[-78,22,9],[-80,45,35]),[[-72,40,46],[-1,.2,-.1]]],sK).oynat('dil',{t:[0,-1,0],eks:X,aci:15,mer:[-84,36,36]}).oynat('arka',{t:[0,-1,0]}).oynat('on',{t:[0,0,1.5]}); o.etiket('Dil biçimli parça',[-88,33,20],'kalkaneus','dil'); o.etiket('Posterior faset dil parçasında',[-95,42,44],'kalkaneus','dil'); })}};
   const tub=(f,x)=>kal(f,{odak:[-78,22,30],cap:74,yon:[-1,.2,-.35],...x});
   const kGG=D3([-90,39.6,27.5],[-65,39.6,27.5],[-77,14.5,7.5],[-78,33,14]);
   T['Beavis–Lee kalkaneal tüber avülsiyon kırıkları']={tip:{
@@ -167,16 +130,12 @@
     'Haraguchi':[['Posterior malleol BT sınıflamaları, derleme',PM+'PMC9532295'],['Haraguchi sınıflaması','https://en.wikipedia.org/wiki/Haraguchi_classification']],
     'Bartoníček–Rammelt posterior malleol kırıkları':[['Posterior malleol BT sınıflamaları, derleme',PM+'PMC10293398'],['Posterior malleol kırıkları, 2022','https://link.springer.com/article/10.1007/s00402-022-04620-0']],
     'Mason–Molloy posterior malleol kırıkları':[['Mason–Molloy sınıflaması ve tedavi algoritması',PM+'PMC6613847'],['Posterior malleol BT sınıflamaları, derleme',PM+'PMC10293398']],
-    'AO/OTA malleol kırıkları (44) – 2018':[['Radiopaedia: Weber sınıflaması',RP+'weber-classification']],
     'Rüedi–Allgöwer pilon kırıkları':[['Pilon kırıkları, derleme',PM+'PMC5367607']],
     'Topliss pilon kırık parçaları (BT)':[['Topliss, Jackson ve Atkins 2005, özet','https://boneandjoint.org.uk/article/10.1302/0301-620X.87B5.15982'],['Pilon kırıkları, derleme',PM+'PMC5367607']],
-    'AO/OTA distal tibia 43: ana tipler ve morfolojik gruplar':[['AO/OTA 43C kırık hatlarının üç boyutlu haritası','https://dovepress.com/three-dimensional-heat-map-the-otaao-type-43c-pilon-fracture-lines-dis-peer-reviewed-fulltext-article-IJGM']],
     'Hawkins–Canale talus boyun kırıkları':[['Talus kırıkları, RadioGraphics 2015',RG],['Radiopaedia: talus boyun kırığı',RP+'talar-neck-fracture?lang=gb'],['Radiopaedia: tip III, gövdenin posteromediale çıkması','https://radiopaedia.org/cases/talar-neck-fracture-7?lang=gb']],
     'Sneppen talus gövde kırıkları':[['Talus gövde kırıkları, derleme',PM+'PMC9528034'],['Talus kırıkları, RadioGraphics 2015',RG]],
     'Hawkins talus lateral çıkıntı kırıkları (“snowboarder kırığı”)':[['Lateral çıkıntı kırıkları, derleme',PM+'PMC5890124'],['Radiopaedia: lateral talar çıkıntı kırığı',RP+'lateral-talar-process-fracture']],
-    'Berndt–Harty talus osteokondral lezyonları':[['Talus kırıkları, RadioGraphics 2015',RG]],
     'Sanders kalkaneus kırıkları':[['Radiopaedia: Sanders BT sınıflaması',RP+'sanders-ct-classification-of-calcaneal-fracture-2'],['Kalkaneus kırıkları, derleme',PM+'PMC6370083']],
-    'Essex–Lopresti kalkaneus kırıkları':[['Kalkaneus kırıkları, derleme',PM+'PMC6370083'],['Dil tipi kırığın üç boyutlu BT anatomisi','https://pubmed.ncbi.nlm.nih.gov/29401091/'],['AO Surgery Reference: kaymış gövde kırıkları',AO+'calcaneous/displaced-body-fractures/definition']],
     'Beavis–Lee kalkaneal tüber avülsiyon kırıkları':[['Lee ve ark. 2012: tüber avülsiyon sınıflaması',PM+'PMC3360186'],['Radiopaedia: kalkaneal tüber avülsiyonu',RP+'1042']],
     'Degan kalkaneus anterior çıkıntı kırıkları':[['Degan sınıflaması ve modifikasyonu, 2022',PM+'PMC9615330']],
     'Myerson Lisfranc (TMT) kırıklı çıkıkları (Quénu–Küss / Hardcastle temelli)':[['Lisfranc yaralanmaları, derleme',PM+'PMC2551727'],['Lisfranc yaralanmaları, RadioGraphics 2014','https://pubs.rsna.org/radiographics/doi/full/10.1148/rg.342125215']],

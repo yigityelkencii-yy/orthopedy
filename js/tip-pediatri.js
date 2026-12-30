@@ -17,11 +17,6 @@
     IV:sh((K,o)=>{ K.kes('ana',[-81,68,60],[-.915,-.404,0],'pr','ana',E).oynat('pr',{t:[-3.6,3.4,.6]}); o.etiket('Metafiz, fiz ve epifiz tek parçada',[-95,86,76],'tibia','pr'); }),
     V:{...sh(0),kur:o=>{ o.kemik('tibia').fiz(FT,Y,1.2,x=>x<-76).fiz(FT,Y,1.9,x=>x>=-76,[.6,.17,.13]); o.etiket('Ezilen fiz bölümü',[-55,80.5,72],'tibia','ana'); }}}};
 
-  /* ---------- proksimal humerus fizi ---------- */
-  const HF=[-168,1317,73], HN=[.25,.968,0], nh=(d,ad,x)=>({odak:[-172,1308,76],yon:[-1,.08,.42],cap:104,gizle:GOVDE,soluk:['skapula','klavikula'],karsi:2,...x,kur:o=>{ const K=o.kemik('humerus').fiz(HF,HN,1.2); K.kes('ana',[-168,1315.8,73],HN,'epi','saft',E).kes('saft',[-160,1313,60],[.35,.62,-.7],'th','saft',E); K.oynat('saft',{t:d,uc:[[-168,1306,73],[-178,1120,66]]}); o.etiket(ad,[-178,1296,82],'humerus','saft'); }});
-  T['Neer–Horwitz pediatrik proksimal humerus fizis kırıkları']={not:'Şaft öne kaymış çizilmiştir; kayma yönü bu sınıflamanın ölçütü değildir. '+NOT,tip:{
-    I:nh([0,-.4,3],'Kayma 5 mm’nin altında'),II:nh([0,-.6,7],'Şaft genişliğinin üçte birine kadar'),III:nh([0,1.5,12.5],'Üçte bir ile üçte iki arası'),IV:nh([1.5,11,24],'Üçte ikiden fazla')}};
-
   /* ---------- suprakondiler humerus: hat önde alçak, arkada yüksek ---------- */
   const SK=[[-211,1078,58],[0,-1,-.42]], MEN=[-211,1083,47.5];
   const gar=(h,ad,x,p)=>({odak:[-212,1068,58],yon:[-1,.06,.18],cap:104,gizle:GOVDE,karsi:1,...x,kur:o=>{ o.kemik('humerus').kes('ana',...SK,'dis','ana',M).oynat('dis',h); o.tasi(ONKOL,h.t,h); o.etiket(ad,p||[-236,1066,58],'humerus','dis'); }});
@@ -106,7 +101,6 @@
   const PED='https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/';
   kay({
     'Salter Harris':[['Radiopaedia: Salter–Harris sınıflaması',RP+'2017'],['StatPearls: fiz kırıkları',NC+'NBK560546/'],['Radiopaedia: Salter–Harris tip II',RP+'50706']],
-    'Neer–Horwitz pediatrik proksimal humerus fizis kırıkları':[['Neer–Horwitz dereceleri, tablo',PM+'PMC6974310/table/tbl1'],['Çocuk proksimal humerus kırıkları, derleme (parçaları kaydıran kuvvetler)',PM+'PMC8733110'],['AO Surgery Reference: epifizyoliz, metafiz kamalı ve kamasız',PED+'proximal-humerus/epiphysiolysis-with-without-metaphyseal-wedge/definition']],
     'Gartland':[['Radiopaedia: suprakondiler kırık sınıflaması',RP+'supracondylar-fracture-classification-1'],['Suprakondiler humerus kırıkları, derleme',PM+'PMC6335593'],['Ekstansiyon tipinde distal parçanın yönü, 2021','https://link.springer.com/article/10.1007/s00590-021-02932-2']],
     'Pediatrik lateral kondil: Jakob, Weiss ve Song':[['Song evreleri, tablo','https://bmcmusculoskeletdisord.biomedcentral.com/articles/10.1186/s12891-020-03738-9/tables/1'],['Milch, Jakob ve Weiss, tablo',PM+'PMC7556363/table/T1'],['AO Surgery Reference: lateral kondil, metafiz parçası posterolateralde',PED+'distal-humerus/13-e-41l/definition']],
     'Pediatrik radius boynu kırıkları: Judet ve O’Brien':[['Çocuk radius boynu kırıkları: Judet ve O’Brien',PM+'PMC4222803'],['Judet dereceleri ve tedavi',PM+'PMC9897312'],['Radius başı ve boynu kırıkları, çocuk ve ergen','https://pubmed.ncbi.nlm.nih.gov/36741096/']],

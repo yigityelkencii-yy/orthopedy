@@ -18,8 +18,11 @@ const adresT=()=>(adresOku()||[])[0];
 /* istekler sırayla bitmeyebilir: yalnız son yönlendirmenin beklediği istek sayfayı çizer. dustu: gereken dosyalar inmedi (js/ekler.js) */
 let yolNo=0, eksik=false;
 const KENDI_SAYFA=new Set(['bolge','yapi','kayit','dizin','lauge-hansen']);   // çizimi index.html'deki dosyalarda olanlar: öbür ek dosyalar inmese de okunur, yalnız resmi ya da 3B gösterimi eksik kalır
+/* kaldırılan kaydın adresi ilgili sayfaya çevrilir; bildirim o sayfada kaldıkça durur (adresNot) */
+let kalkti='';
+function kalkanGit(){ const [t,a]=adresOku()||[]; if(t==='kayit'&&Object.hasOwn(KALKAN,a||'')){ kalkti='#/'+KALKAN[a]; history.replaceState(null,'',kalkti); } else if(location.hash!==kalkti) kalkti=''; }
 function uygula(dustu){
-  const no_=++yolNo, okunan=adresOku(), bekle=dustu===true?null:ekBekle(okunan&&okunan[0]); if(bekle){ note('Yükleniyor.'); return void bekle.then(()=>{ if(no_===yolNo) uygula(); },()=>{ if(no_===yolNo) uygula(true); }); }
+  kalkanGit(); const no_=++yolNo, okunan=adresOku(), bekle=dustu===true?null:ekBekle(okunan&&okunan[0]); if(bekle){ note('Yükleniyor.'); return void bekle.then(()=>{ if(no_===yolNo) uygula(); },()=>{ if(no_===yolNo) uygula(true); }); }
   if(acildi||$('fxnote').textContent==='Yükleniyor.') note('');   // önceki sayfanın bildirimi yenisinde kalmaz
   const h=okunan||[''], onceki=D.sayfa+D.yapi+D.bolge+D.kayit; duzenle=null; adresYok=!okunan; aramaKapat(); menuKapat(); katKapat(); const gp=$('gorsel'); if(gp&&gp.open) gp.close();
   const [t,a,b,c,no]=h, tik=D.tiklama, ekOnce=EK.sayfa[D.sayfa]; D.tiklama=false; D.tip=null; D.ek=[]; if(ekOnce&&ekOnce.kapat) ekOnce.kapat(t);
@@ -53,7 +56,7 @@ addEventListener('online',()=>{ if(D.sayfa==='inmedi') uygula(); else if(eksik) 
 /* metni okunan sayfanın eksikleri: gelince sayfa yeniden çizilir, yazılmakta olan not ya da süzgeç varsa ona dokunulmaz */
 function eksikNot(){ if(eksik) noteDene('Sayfanın resimleri ve 3B gösterimleri yüklenemedi. İnternet bağlantınızı denetleyin.',tamamla); }
 function tamamla(){ note('Yükleniyor.'); return ekIste().catch(()=>{}).then(()=>{ if(!eksik) return; if(!temelHazir) return eksikNot(); if(!yaziliyor()) return uygula(); eksik=false; note(''); }); }
-function adresNot(){ if(!adresYok) return eksikNot(); ipucuGizle(); note('Bu bağlantı bulunamadı; adres eksik ya da yanlış olabilir. Aradığınız sınıflamayı aramadan ya da dizinden açabilirsiniz.'); }
+function adresNot(){ if(kalkti){ ipucuGizle(); return note('Aradığınız kayıt atlastan kaldırıldı; ilgili sayfa açıldı.'); } if(!adresYok) return eksikNot(); ipucuGizle(); note('Bu bağlantı bulunamadı; adres eksik ya da yanlış olabilir. Aradığınız sınıflamayı aramadan ya da dizinden açabilirsiniz.'); }
 /* "İçeriğe geç": adres değişmez, yoksa ana sayfaya dönülür */
 document.querySelector('.atla').onclick=e=>{ e.preventDefault(); const h=D.sayfa==='ev'?[...document.querySelectorAll('#etiketler a,#serit a')].find(x=>x.offsetWidth):govde.querySelector('h1'); if(h){ if(h.tagName==='H1') h.tabIndex=-1; h.focus(); } else govde.focus(); };
 addEventListener('hashchange',()=>uygula());

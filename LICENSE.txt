@@ -1,0 +1,47 @@
+KIRIK SINIFLANDIRMA İSKELETİ: LİSANSLAR
+=======================================
+Bu depoda ve sitede farklı lisanslı parçalar bir aradadır. Tek bir lisans hepsini kapsamaz.
+(English summary at the end.)
+
+1. Kod, Türkçe metinler, tasarım, simgeler ve özgün çizimler
+   © 2026 [HAK SAHİBİNİN ADI YAZILACAK]. Tüm hakları saklıdır.
+   2–6. maddelerdeki dosyalar ve içerik bu maddenin dışındadır.
+   Metinlerde anlatılan sınıflamalar kendi yazarlarına aittir; künyeleri sitedeki Kaynaklar sayfasındadır (#/kaynaklar).
+
+2. Kemik modelleri
+   BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 JP
+   https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en
+   Değişiklik: sadeleştirildi, bölgelere ayrıldı; diş, kostal kıkırdak, disk, simfizis ve büyüme plakları sonradan eklendi.
+   Bu modellerden türeyen dosyalar aynı lisansla paylaşılır:
+     veri/iskelet.json, veri/iskelet.js, veri/iskelet-golge.js, veri/cocuk-iskelet.js, veri/eklem-eksen.js
+     veri/kaslar.js (rotator manşet ve deltoid; kemik yüzeylerinden hesaplandı)
+     gezinti/iskelet.json
+     gezinti/yara/ içindeki .json dosyalarının kemik ağları
+
+3. Kas, damar ve eklem kıkırdağı modelleri
+   Z-Anatomy, CC BY-SA 4.0, https://www.z-anatomy.com
+   https://creativecommons.org/licenses/by-sa/4.0/deed.tr
+   Değişiklik: iskelete oturtuldu, sadeleştirildi; damar yolları ve kıkırdak sınırları düzeltildi, sinir yolları yeniden çizildi.
+   Bu modellerden türeyen dosyalar aynı lisansla paylaşılır:
+     veri/omuz-anatomi.js, veri/onkol-anatomi.js, veri/el-anatomi.js, veri/kalca-anatomi.js, veri/bacak-anatomi.js,
+     veri/omurga-anatomi.js, veri/govde-anatomi.js, veri/ust-damar.js, veri/alt-damar.js, veri/akim-yol.js, veri/eklem-yuzu.js
+     gezinti/kas-bacak.json, gezinti/kas-kalca.json, gezinti/kas-kol.json, gezinti/kas-sirt.json
+     gezinti/yara/ içindeki .json dosyalarının kas ağları
+
+4. Grafiler (grafi/)
+   Her görüntünün yazarı, yayını, lisansı (CC BY) ve yapılan değişiklik sitede görüntünün altında ve js/grafi.js içinde yazar.
+   Görüntüler yalnız o lisansın koşullarıyla kullanılabilir.
+
+5. Yazılım ve yazı tipi
+   three.js ve OrbitControls (lib/): MIT, lib/three-LISANS.txt
+   Iskelet Sans (yazi/): Mona Sans'ın adı değiştirilmiş alt kümesi, SIL Open Font License 1.1, yazi/LISANS.txt
+
+6. Yapay zekâ yardımıyla boyanan resimler
+   gezinti/fon/ içinde gok, sehir, kizkulesi, vapur, tas ve esya, özgün çizimlerden yapay zekâ aracıyla yeniden boyandı.
+   Bekleme resmi (afis, afis-dik) bu resimlerden oluşur.
+
+English summary
+   Code, Turkish texts and design: © 2026 [RIGHTS HOLDER NAME TO BE ADDED], all rights reserved.
+   Bone models: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 JP, modified.
+   Muscle, vessel and cartilage models: Z-Anatomy, CC BY-SA 4.0, modified. Derived files listed above carry the same licenses.
+   Radiographs: CC BY, credited individually. three.js: MIT. Font: SIL OFL 1.1.

@@ -90,34 +90,13 @@ const TIPLER=(()=>{
   const KA=[0,.64,.77], kor=(d,t,ad)=>ole((K,o)=>{ K.blok('ana','kor',[[[-209,1041,60],Z],[[-209,1047-d*.64,76.5-d*.77],KA]],{dalga:.4,ince:1.1,kor:.7}).oynat('kor',{t}); o.etiket(ad,[-208,1043,75],'ulna','kor'); },{yon:[-.85,.2,.6],cap:60,odak:[-211,1038,62]});
   T['Regan Morrey koronoid kırıkları']={tip:{I:kor(4,[0,1.6,2],'Uç avulsiyonu'),II:kor(8.5,[0,2,2.6],'Yüksekliğin yarısından azı'),III:kor(14.5,[0,2.4,3.2],'Yüksekliğin yarısından fazlası')}};
   /* ---------- distal femur ---------- */
-  const DU=[[-80,486,86],[-105,740,85]], DM=[-74,428,72], df=(f,x)=>({odak:[-74,452,76],yon:[-.2,.05,1],cap:128,soluk:['patella'],...x,kur:o=>f(o.kemik('femur'),o)});
+  const df=(f,x)=>({odak:[-74,452,76],yon:[-.2,.05,1],cap:128,soluk:['patella'],...x,kur:o=>f(o.kemik('femur'),o)});
 
-  const dSaft=(K,y)=>K.kes('ana',[-80,y,86],[.12,1,.18],'saft','dis',{kor:2.6}), dEks={eks:X,aci:-9,mer:DM}, dS={t:[-2,-4,4],uc:DU};
-  const dPar=K=>{ K.kes('ana',[-80,488,86],[.15,1,.1],'saft','ara',{kor:3,kanal:1}).kes('ara',[-80,462,84],[-.12,1,.1],'ara','dis',{kor:2}).kes('ara',[-80,475,86],[.9,.35,.2],'k1','k2',{kor:2}).kes('k2',[-88,475,84],[.1,-.3,.95],'k2','k3',{kor:2});
-    K.oynat('saft',{t:[-1,-2,3],uc:DU}).oynat('k1',{t:[4,-1,2],eks:Z,aci:-10,mer:[-68,475,86]}).oynat('k2',{t:[-1,0,6],eks:X,aci:10,mer:[-88,475,94]}).oynat('k3',{t:[-6,0,-4],eks:Z,aci:9,mer:[-94,475,80]}); };
-  const inter=[[-75,430,70],[1,0,.05]];
-  T['Müller distal femur kırık sınıflaması']={tip:{
-    A1:df((K,o)=>{ dSaft(K,474).oynat('saft',dS).oynat('dis',dEks); o.etiket('Basit ekstraartiküler',[-80,474,104],'femur','saft'); }),
-    A2:df((K,o)=>{ dSaft(K,470).blok('saft','kama',[[[-72,470,86],[.86,-.5,0]]],{kor:2.6}).oynat('saft',dS).oynat('dis',{...dEks,aci:-6}).oynat('kama',{t:[7,-3,2],eks:Z,aci:-8,mer:[-62,478,86]}); o.etiket('Metafizer kama',[-62,482,92],'femur','kama'); }),
-    A3:df((K,o)=>{ dPar(K); K.oynat('dis',{...dEks,aci:-5}); o.etiket('Çok parçalı metafiz',[-80,476,104],'femur','k2'); }),
-    B1:df((K,o)=>{ K.kes('ana',[-77,415,70],[-.9,-.42,0],'lat','ana').oynat('lat',{t:[-4,4,0]}); o.etiket('Lateral kondil',[-100,430,98],'femur','lat'); }),
-    B2:df((K,o)=>{ K.kes('ana',[-73,415,70],[.9,-.42,0],'med','ana').oynat('med',{t:[4,4,0]}); o.etiket('Medial kondil',[-48,430,96],'femur','med'); },{yon:[.2,.05,1]}),
-    B3:df((K,o)=>{ K.blok('ana','hoffa',[[[-79,425,60],[-1,0,0]],[[-95,430,64],[0,-.12,-1]]]).oynat('hoffa',{t:[-1,5,-5],eks:X,aci:-6,mer:[-95,430,52]}); o.etiket('Koronal (Hoffa) parça',[-108,428,50],'femur','hoffa'); },{yon:[-1,.05,-.12],odak:[-85,440,72],cap:112}),
-    C1:df((K,o)=>{ dSaft(K,470).kes('dis',...inter,'med','lat').oynat('saft',dS).oynat('med',{t:[3.5,0,0],eks:X,aci:-6,mer:DM}).oynat('lat',{t:[-3.5,1,0],eks:X,aci:-6,mer:DM}); o.etiket('Medial kondil',[-48,430,96],'femur','med'); o.etiket('Lateral kondil',[-102,430,96],'femur','lat'); }),
-    C2:df((K,o)=>{ dPar(K); K.kes('dis',...inter,'med','lat').oynat('med',{t:[3.5,0,0],eks:X,aci:-4,mer:DM}).oynat('lat',{t:[-3.5,1,0],eks:X,aci:-4,mer:DM}); o.etiket('Basit eklem hattı',[-75,425,92],'femur','med'); o.etiket('Çok parçalı metafiz',[-80,476,104],'femur','k2'); }),
-    C3:df((K,o)=>{ dPar(K); K.kes('dis',[-66,430,70],[1,.1,.1],'med','e').kes('e',[-86,430,70],[-1,.15,.05],'lat','e').kes('e',[-76,430,80],[0,.3,1],'e1','e2').kes('lat',[-100,430,62],[0,-.1,-1],'lp','lat');
-      K.oynat('med',{t:[5,0,0],eks:X,aci:-4,mer:DM}).oynat('lat',{t:[-5,1,1],eks:X,aci:-4,mer:DM}).oynat('lp',{t:[-6,4,-5]}).oynat('e1',{t:[1,-3,6],eks:X,aci:8,mer:[-76,432,92]}).oynat('e2',{t:[0,2,-2]}); o.etiket('Çok parçalı eklem yüzü',[-76,434,98],'femur','e1'); },{yon:[-.2,-.15,1]})}};
   /* ---------- klavikula ---------- */
   const klv=(p,n,l,m,ad)=>({odak:[-80,1350,100],yon:[-.05,.25,1],cap:165,kur:o=>{ const K=o.kemik('klavikula').kes('ana',p,n,'med','lat',{kor:1.6}); K.oynat('med',{t:m,uc:[p,[-12,1345,140]]}).oynat('lat',{t:l,uc:[p,[-150,1355,60]]}); o.etiket(ad,[p[0],p[1]+6,p[2]],'klavikula','med'); }});
   T['Allman klavikula kırıkları']={tip:{I:klv([-80,1350,110],[.9,.2,.35],[5,-6,0],[0,7,-3],'Orta üçte bir'),II:klv([-133,1353,62],[.8,.1,.6],[2,-4,0],[0,5,-1],'Korakoklaviküler bağın distali'),III:klv([-36,1348,130],[.95,.1,.2],[2,-4,0],[0,3,-1],'Medial üçte bir')}};
   /* ---------- patella ---------- */
   const PC=[-84,417,105], pat=(f,x)=>({odak:PC,yon:[-.12,.05,1],cap:62,...x,kur:o=>f(o.kemik('patella'),o)}), S={dalga:.5,ince:1.1,kor:.9};
-  const pTr=(K,y)=>K.kes('ana',[-84,y,105],[.05,1,0],'ust','alt',S), pU={t:[0,5,0],eks:X,aci:5,mer:[-84,425,112]}, pA={t:[0,-2,0],eks:X,aci:-3,mer:[-84,408,112]};
-  T['AO/OTA patella kırıkları (34)']={tip:{
-    '34A':{alt:[{ad:'A1 distal kutup',...pat((K,o)=>{ pTr(K,404).oynat('alt',{t:[0,-6,-1]}); o.etiket('Distal kutup avülsiyonu',[-84,400,108],'patella','alt'); })},{ad:'A1 proksimal kutup',...pat((K,o)=>{ K.kes('ana',[-84,431,105],[0,.9,.45],'ust','alt',S).oynat('ust',{t:[0,5,1]}); o.etiket('Proksimal kutup avülsiyonu',[-84,434,112],'patella','ust'); })}]},
-    '34B':{alt:[{ad:'B1 lateral vertikal',...pat((K,o)=>{ K.kes('ana',[-94,417,105],[-1,.12,0],'lat','ana',S).oynat('lat',{t:[-3.5,0,0]}); o.etiket('Lateral vertikal',[-99,418,108],'patella','lat'); })},{ad:'B2 medial vertikal',...pat((K,o)=>{ K.kes('ana',[-74,417,105],[1,.12,0],'med','ana',S).oynat('med',{t:[3.5,0,0]}); o.etiket('Medial vertikal',[-69,418,108],'patella','med'); })}]},
-    '34C':{alt:[{ad:'C1 transvers',...pat((K,o)=>{ pTr(K,417).oynat('ust',pU).oynat('alt',pA); o.etiket('Transvers, orta üçte bir',[-84,419,115],'patella','ust'); })},{ad:'C2 transvers ve ikinci parça',...pat((K,o)=>{ pTr(K,419).kes('alt',[-78,410,105],[.75,-.6,0],'ik','alt',S).oynat('ust',pU).oynat('alt',pA).oynat('ik',{t:[4,-3,0]}); o.etiket('İkinci parça',[-72,406,110],'patella','ik'); })},
-      {ad:'C3 çok parçalı',...pat((K,o)=>{ pTr(K,420).kes('ust',[-86,426,105],[1,.15,0],'u1','u2',S).kes('alt',[-80,410,105],[.8,-.4,0],'a1','alt',S).kes('alt',[-90,412,105],[-.8,.5,0],'a2','a3',S); K.oynat('u1',{t:[2,5,0]}).oynat('u2',{t:[-2.5,4,.5],eks:Z,aci:6,mer:[-95,425,105]}).oynat('a1',{t:[4,-1,0]}).oynat('a2',{t:[-4,0,0],eks:Z,aci:-6,mer:[-95,412,105]}).oynat('a3',{t:[0,-4,1]}); o.etiket('Çok parçalı',[-84,425,114],'patella','u1'); })}]}}};
   /* ---------- 5. metatars ---------- */
   const ME=[-.33,-.17,.93], mt=(f)=>({odak:[-114,14,108],yon:[-.6,.9,.1],cap:62,kur:o=>f(o.kemik('metatars5'),o)});
   T['Lawrence–Botte beşinci metatars proksimal kırıkları']={tip:{
@@ -136,12 +115,10 @@ const TIPLER=(()=>{
     'Mason (Johnston, Morrey ve Hotchkiss modifikasyonları) radius başı kırıkları':[['Radiopaedia: Mason sınıflaması',RP+'10215'],['Radius başı kırıkları, derleme',PM+'PMC3348319']],
     'Schatzker olekranon kırıkları':[['Olekranon kırıkları, derleme',PM+'PMC3492613/'],['Olekranon sınıflamaları',PM+'PMC6437371']],
     'Regan Morrey koronoid kırıkları':[['Koronoid kırıkları, derleme',PM+'PMC6437590'],['Washington Üniversitesi: koronoid sınıflamaları',UW+'9-upper-extremity/classifications-of-coronoid-process-fractures']],
-    'Müller distal femur kırık sınıflaması':[['Radiopaedia: AO/OTA distal femur',RP+'ao-classification-of-distal-femur-fractures'],['StatPearls: distal femur kırıkları (gastroknemius, distal parçanın ekstansiyonu)',NC+'NBK551675/']],
     'Allman klavikula kırıkları':[['AAFP 2008: klavikula kırıkları (parçaları kaydıran kuvvetler)','https://www.aafp.org/pubs/afp/issues/2008/0101/p65.pdf']],
-    'AO/OTA patella kırıkları (34)':[['AO Surgery Reference: transvers kırık',AO+'patella/complete-articular-frontal-coronal-simple-fracture-of-the-middle-and-proximal-third/definition'],['AO Surgery Reference: medial vertikal kırık',AO+'patella/partial-articular-medial-sagittal-simple-fracture/definition']],
     'Lawrence–Botte beşinci metatars proksimal kırıkları':[['Radiopaedia: Dameron–Lawrence–Botte',RP+'dameron-lawrence-botte-classification-of-proximal-5th-metatarsal-fractures'],['StatPearls: beşinci metatars kırıkları',NC+'NBK544369/']]
   }).forEach(([k,v])=>T[k].kay=v);
-  Object.assign(TIPY,{X,Y,Z,S,RP,NC,PM,UW,AO,garden,pauwels,ej,plato,cokuk,LC,latYar,medYar,web,neer,mason,mBol,mKen,ole,TC,isin,cekme,F_O,kor,KA,df,dSaft,dPar,dEks,dS,DU,DM,inter,klv,pat,pTr,PC,mt,ME,SUBK,FE,FB,fUc,NU,RB,
+  Object.assign(TIPY,{X,Y,Z,S,RP,NC,PM,UW,AO,ej,plato,cokuk,LC,latYar,medYar,web,neer,mBol,mKen,ole,TC,isin,cekme,F_O,kor,KA,df,pat,ME,FE,FB,fUc,
     kay:o=>Object.entries(o).forEach(([k,v])=>{ if(!T[k]) throw new Error('tip kaydı yok: '+k); T[k].kay=v; })});
   return T;
 })();

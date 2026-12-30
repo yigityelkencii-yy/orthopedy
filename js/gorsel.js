@@ -5,11 +5,11 @@
 (()=>{
 const ORAN={genis:{ad:'16:9 sunum',w:1920,h:1080},dort:{ad:'4:3',w:1920,h:1440},kare:{ad:'Kare',w:1600,h:1600}};
 const ZEMIN={yesil:'Yeşil',beyaz:'Beyaz',saydam:'Saydam'};
-/* lisans gereği her resimde yer alır; metin index.html menüsündekiyle aynıdır */
-const LISANS='3B kemik ağları: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 JP', SEMATIK='Şematik gösterim, ölçüm değildir';
+/* lisans gereği her resimde yer alır; index.html menüsündeki künyenin kısasıdır (kıkırdak sınırları her görünümde Z-Anatomy'den gelir) */
+const LISANS='Kemikler: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 JP. Kıkırdak, kas ve damarlar: Z-Anatomy, CC BY-SA 4.0. Modeller değiştirildi.', SEMATIK='Şematik gösterim, ölçüm değildir';
 const sec_={oran:'genis',zemin:'yesil',ad:true}; let dlg=null, konu=null, mesgul=false;
 const css=a=>getComputedStyle(document.documentElement).getPropertyValue(a).trim();
-const yazi_=(k,p,g)=>`${k}${g?' semi-expanded':''} ${p}px Mona, system-ui, sans-serif`;
+const yazi_=(k,p,g)=>`${k}${g?' semi-expanded':''} ${p}px "Iskelet Sans", system-ui, sans-serif`;
 
 /* ---------- 3B katman ---------- */
 /* ekranda panelden kalan boş alan (bos), künyenin üstünde kalan 'acik' yüksekliğe sığar; bakılan nokta o alanın ortasına gelir.

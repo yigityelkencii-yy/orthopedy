@@ -1,8 +1,8 @@
-/* Periprostetik kırıklar ve AO/OTA ortak kodlama. Protezler şematiktir, belirli bir marka ya da modeli göstermez.
+/* Periprostetik kırıklar. Protezler şematiktir, belirli bir marka ya da modeli göstermez.
    Kalça ve tibia gösterimlerinde kemiğin ön yarısı, implantı ve hattın implanta göre yerini göstermek için kesilip kaldırılmıştır. */
 'use strict';
 (()=>{
-  const {X,Y,Z,S,RP,PM,UW,AO,kay}=TIPY, T=TIPLER, v3=(x,y,z)=>new THREE.Vector3(x/1000,y/1000,z/1000);
+  const {X,Y,Z,S,PM,UW,AO,kay}=TIPY, T=TIPLER, v3=(x,y,z)=>new THREE.Vector3(x/1000,y/1000,z/1000);
   /* ---------- implant geometrisi (mm, sağ taraf) ---------- */
   /* halkalar arasında kapalı yüzey; halka: [merkez, en yönü, derinlik yönü, yarı en, yarı derinlik]; us: kesit köşeliliği */
   const loft=(H,us)=>{ const N=40, P=[], I=[], n=us||2.6; H.forEach(([c,a,b,r,q])=>{ const A=new THREE.Vector3(...a).normalize(), B=new THREE.Vector3(...b).normalize(); for(let i=0;i<N;i++){ const t=i/N*2*Math.PI, C=Math.cos(t), D=Math.sin(t), x=Math.sign(C)*Math.pow(Math.abs(C),2/n)*r, y=Math.sign(D)*Math.pow(Math.abs(D),2/n)*q; P.push((c[0]+A.x*x+B.x*y)/1000,(c[1]+A.y*x+B.y*y)/1000,(c[2]+A.z*x+B.z*y)/1000); } });
@@ -72,7 +72,6 @@
   const FKG={t:[0,-4,2.5],eks:X,aci:7,mer:[-75,414,60]}, SKO=[[-80,472,84],[.25,.97,.1]], FLE=[-88,440,99];
   const L1=(ad,x)=>diz((K,o)=>{ sup(K,...SKO,{t:[0,.7,0]}); eF(o,ad||'Nondeplase hat',[-104,466,86],'ana'); if(!ad) eF(o,'Femoral komponent stabil',[-104,416,84],'fk'); },x);
   /* çok parçalı suprakondiler bölge */
-  const cok=(K,L,h)=>{ K.kes(L,[-80,492,86],[.15,1,.1],q=>q==='ana'?'saft':'saft2','ara',FS).kes('ara',[-80,463,84],[-.12,1,.1],'ara',q=>'ana',{kor:2.2}).parcala('ara','p',[[[-81,477,86],[.93,.3,.2]],[[-88,477,84],[.1,-.35,.95]]],{mer:[-81,477,85],it:3.4,don:9},{kor:3}); saftOynat(K,h); };
   T['Lewis Rorabeck ve Su distal femur kırıkları']={bolum:['Lewis–Rorabeck','Su'],not:'Diz protezi şematiktir. Lewis–Rorabeck tiplerinde hattın düzeyi örnektir; ölçüt deplasman ve femoral komponentin stabilitesidir.',tip:{
     'Lewis–Rorabeck I':L1(),
     'Lewis–Rorabeck II':diz((K,o)=>{ sup(K,...SKO,UST(472,[-9,-3,7],-7)); eF(o,'Deplase hat',[-104,466,86],'ana'); eF(o,'Femoral komponent stabil',[-104,416,84],'fk'); }),
@@ -80,19 +79,6 @@
     'Su I':diz((K,o)=>{ sup(K,[-80,488,84],[.12,.99,.05],{t:[-1,1.6,1]}); eF(o,'Hat komponentin proksimalinde',[-103,486,88],'saft'); eF(o,'Anterior flanş',FLE,'fl'); }),
     'Su II':diz((K,o)=>{ sup(K,[-80,450.5,99],[0,.8,.6],{t:[-.6,1.8,1]}); eF(o,'Flanşın üst kenarından başlar, proksimale uzanır',[-106,464,82],'saft'); eF(o,'Anterior flanş',FLE,'fl'); }),
     'Su III':diz((K,o)=>{ sup(K,[-110,431,72],[-.34,.94,0],{t:[-2.5,2.2,-1.5]}); eF(o,'Hattın bir bölümü flanşın üst kenarının distalinde',[-112,431,72],'saft'); eF(o,'Anterior flanş',FLE,'fl'); })}};
-  T['DiGioia Rubash ve Chen distal femur kırıkları']={bolum:['DiGioia–Rubash','Chen'],not:'Kayma ve açılanma miktarları tipi gösterecek biçimde seçilmiştir; eşik değerin ölçülü çizimi değildir.',tip:{
-    'DiGioia–Rubash I':L1('Nondeplase hat'),
-    'DiGioia–Rubash II':diz((K,o)=>{ sup(K,...SKO,UST(472,[-7,-1,4],-6)); eF(o,'Deplase, korteks teması sürüyor',[-104,466,86],'ana'); }),
-    'DiGioia–Rubash III':diz((K,o)=>{ const L=tkaF(K); K.kes(L,...SKO,q=>q==='ana'?'saft':'saft2','ana',FS); K.kes('ana',[-75,430,70],[1,0,.05],'med','ana',{dalga:.8}); const hU=UST(472,[-24,-14,15],-14); saftOynat(K,hU); K.oynat('med',{t:[1.8,-.4,0],eks:Z,aci:-1.5,mer:[-75,414,70]}); eF(o,'Korteks teması yok, belirgin açılanma',[-104,472,86],'saft'); eF(o,'İnterkondiler (T) uzanım',[-76,456,99],'med'); },{cap:186,odak:[-84,450,80]}),
-    'Chen I':L1('Nondeplase hat'),
-    'Chen II':diz((K,o)=>{ cok(K,tkaF(K),UST(490,[-7,-5,6],-6)); eF(o,'Deplase, çok parçalı hat',[-104,478,88],K.parcalar[0]); })}};
-
-  const ner=(f,x)=>({odak:[-78,464,80],yon:[-.14,.04,1],cap:166,...DZ,...x,kur:o=>f(o.kemik('femur'),o)});
-  const nII=(s,ad)=>ner((K,o)=>{ K.kes('ana',[-80,470,84],[.1,1,.1],'saft','dis',FS).oynat('saft',{t:[s*14,-7,2],uc:[[-82,470,84],[-104,740,84]]}); eF(o,ad,[-80+s*18,482,100],'saft'); eF(o,'Kondiller',[-74,430,100],'dis'); });
-  const nA={ad:'IIa',...nII(-1,'Şaft kondillere göre laterale kaymış')}, nB={ad:'IIb',...nII(1,'Şaft kondillere göre mediale kaymış')};
-  T['Neer distal femur için tarihsel sınıflama']={tip:{I:ner((K,o)=>{ K.kes('ana',[-80,470,84],[.1,1,.1],'saft','dis',FS).oynat('saft',{t:[-1,.8,.4]}); eF(o,'Nondeplase ya da minimal deplase hat',[-94,470,100],'saft'); }),
-    II:{alt:[nA,nB]},IIa:nA,IIb:nB,
-    III:ner((K,o)=>{ K.kes('ana',[-80,496,86],[.15,1,.1],'saft','ara',FS).kes('ara',[-80,458,84],[-.12,1,.1],'ara','dis',{kor:2}).parcala('ara','p',[[[-81,477,86],[.93,.3,.2]],[[-88,477,84],[.1,-.35,.95]],[[-72,474,84],[.3,.9,.2]]],{mer:[-81,477,85],it:7,don:12},{kor:3}); K.oynat('saft',{t:[-8,-8,5],uc:[[-82,496,84],[-104,740,84]]}); eF(o,'Deplase ve çok parçalı',[-88,478,104],K.parcalar[0]); })}};
 
   /* ---------- tibia: Felix ---------- */
   const eT=(o,ad,p,parca)=>o.etiket(ad,p,'tibia',parca), TS={kor:4.5,kanal:1,dalga:.8};
@@ -117,45 +103,12 @@
     'Tip IIIa':patB((K,o)=>{ K.kes('ana',[-98.5,418,107],[-1,.12,0],'yan','ana',PS).oynat('yan',{t:[-1.7,.2,0]}); kopru(o,'ana','ana'); eP(o,'Gevşek komponent',[-84,410,94],'ana'); eP(o,'Kemik stoku makul',[-90,428,112],'ana'); },{t:[0,-5,-6],eks:X,aci:16,mer:[-84,417,100]}),
     'Tip IIIb':patB((K,o)=>{ K.kes('ana',[-84,417,107.5],PN,'_i','ana',PS).sil('_i').parcala('ana','p',[[[-86,419,110],[.94,.3,0]],[[-86,422,110],[-.3,.95,0]],[[-90,410,110],[.6,.8,0]]],{mer:[-86,418,110],it:2.6,don:7,yon:[1,1,.3]},PS); kopru(o,K.parcalar[0],K.parcalar[K.parcalar.length-1]); eP(o,'Gevşek komponent',[-84,410,94],'ana'); eP(o,'İncelmiş, çok parçalı patella',[-98,424,111],K.parcalar[0]); },{t:[0,-6,-7],eks:X,aci:18,mer:[-84,417,100]})}};
 
-  /* ---------- UCS ---------- */
-  const iki=(f,x)=>({odak:[-92,605,86],yon:[-.12,.03,1],cap:500,...LEG,gizle:['patella'],...x,kur:o=>{ const K=femur(o); tha(K,o); tkaT(o); const L=tkaF(K); f(K,o,L); thaParca(o); }});
-  T['UCS – Birleşik periprostetik kırık sınıflaması']={not:'Örnekler femur ve diz çevresindendir; sistem bütün eklemlere uygulanır. '+PEN,tip:{
-    A:{alt:[{ad:'Büyük trokanter',...V.AG},{ad:'Küçük trokanter',...V.AL}]},B:{alt:[{ad:'B1',...V.B1},{ad:'B2',...V.B2},{ad:'B3',...V.B3}]},C:V.C,
-    D:iki((K,o,L)=>{ K.kes(L,[-90,548,92],[-.5,.86,.05],q=>q,q=>q==='ana'?'dis':'dis2',SK); ['dis','dis2','fk','fl'].filter(q=>K.par.some(p=>p.ad===q)).forEach(q=>K.oynat(q,{t:[-4.5,2,-1]})); eF(o,'Kalça ve diz protezi arasında hat',[-103,540,94],'dis'); }),
-    E:{ad:'Femur ve tibia',odak:[-80,410,78],yon:[-.4,.08,1],cap:230,...DZ,kur:o=>{ const K=femur(o); sup(K,[-80,480,84],SKO[1],UST(480,[-6,-2,4],-5)); const B=tkaT(o,{pen:'on'}); B.kes('ana',[-80,340,78],[-.42,.9,.1],'ana','dis',TS).oynat('dis',TD_(340,1.2)); eF(o,'Femur kırığı',[-104,474,86],'saft'); eT(o,'Tibia kırığı',[-97,332,80],'dis'); }},
-    F:{odak:[-86,792,92],yon:[-.35,.04,1],cap:200,yalniz:[...ALTEKS],kur:o=>{ const K=o.kemik('femur'), P=o.kemik('pelvis'); tha(K,o); thaParca(o,null,null,1); P.kes('ana',[-65,833,90],[-.2,-.97,.1],'alt','ana',{ince:1.4,dalga:.6}).oynat('alt',{t:[5,-3,-2]}); o.etiket('Asetabulum kırığı',[-58,838,112],'pelvis','ana'); eF(o,'Hemiartroplasti',[-103,740,97],'ana'); }}}};
-
-  /* ---------- AO/OTA: diyafiz (tibia örneği) ---------- */
-  const dy=(f,x)=>({odak:[-81,222,75],yon:[-.35,.04,1],cap:172,soluk:['fibula','malleol/1'],gizle:['patella'],...x,kur:o=>f(o.kemik('tibia'),o)}), DU_=[[-81,232,76],[-79,385,74]], DA=[[-81,212,75],[-78,40,60]], du=(t,x)=>({t,uc:DU_,...x}), da=(t,x)=>({t,uc:DA,...x}), TK_={kor:4.6,kanal:1,dalga:.5};
-  /* kama: lateral-ön yüzde iki düzlem arası; ana hat kamanın tepesinden geçer */
-  const kama=(K,h)=>K.blok('ana','kama',[[[-76.5,222,78],[-1,h/30,.12]],[[-76.5,222,78],[-1,-h/30,.12]]],TK_).kes('ana',[-76.5,222,78],[-.05,1,.05],'ust','alt',TK_);
-  T['AO/OTA diyafiz kırıkları – ortak kodlama (12, 22, 32, 42)']={not:'Tibia diyafizi (42) örneğinde çizilmiştir; aynı harf ve sayılar humerus, önkol ve femur diyafizinde de geçerlidir. Fibula yarı saydamdır.',tip:{
-    'A – Basit':{alt:[{ad:'A1 spiral',...dy((K,o)=>{ K.burma([-81.5,222,76],.036,k=>k.kes('ana',[-81.5,222,76],[.94,.33,0],'ust','alt',TK_)).oynat('ust',du([1.1,1.1,.5])).oynat('alt',da([-1.1,-.9,-.3])); eT(o,'Spiral hat',[-90,228,84],'ust'); })},
-      {ad:'A2 oblik',...dy((K,o)=>{ K.kes('ana',[-81,222,76],[-.68,.73,.05],'ust','alt',TK_).oynat('ust',du([2,2,.6])).oynat('alt',da([-2.4,0,-.6])); eT(o,'Oblik hat, ≥30°',[-90,213,82],'alt'); })},
-      {ad:'A3 transvers',...dy((K,o)=>{ K.kes('ana',[-81,222,76],[-.1,1,.06],'ust','alt',TK_).oynat('ust',du([2.4,1.2,1])).oynat('alt',da([-1.4,-1.2,-.6])); eT(o,'Transvers hat, <30°',[-91,221,82],'alt'); })}]},
-    'B – Kama':{alt:[{ad:'B2 sağlam kama',...dy((K,o)=>{ kama(K,24); K.oynat('ust',du([1.6,1,.6])).oynat('alt',da([1,-.8,-.4])).oynat('kama',{t:[-6,0,1.5]}); eT(o,'Sağlam kama',[-91,222,82],'kama'); eT(o,'Ana parçalar arasında temas var',[-72,222,80],'ust'); })},
-      {ad:'B3 parçalı kama',...dy((K,o)=>{ kama(K,28); K.parcala('kama','k',[[[-86,226,76],[.25,1,.2]],[[-87,214,76],[-.3,.85,.35]],[[-88,232,77],[.3,.2,-.9]]],{mer:[-80,222,76],it:6,don:11},TK_).oynat('ust',du([1.6,1,.6])).oynat('alt',da([1,-.8,-.4])); eT(o,'Parçalı kama',[-91,222,82],K.parcalar[0]); eT(o,'Ana parçalar arasında temas var',[-72,222,80],'ust'); })}]},
-    'C – Çok parçalı':{alt:[{ad:'C2 sağlam segmental',...dy((K,o)=>{ K.kes('ana',[-81,250,77],[.35,.93,0],'ust','seg',TK_).kes('seg',[-81,192,74],[-.3,.95,0],'seg','alt',TK_).oynat('ust',du([2,3,1])).oynat('seg',{t:[-3,0,1.5],eks:Z,aci:3,mer:[-81,221,76]}).oynat('alt',da([1.5,-3,-.5])); eT(o,'Sağlam segment',[-91,222,82],'seg'); })},
-      {ad:'C3 parçalı segmental',...dy((K,o)=>{ K.kes('ana',[-81,253,77],[.3,.95,0],'ust','seg',TK_).kes('seg',[-81,190,74],[-.3,.95,0],'seg','alt',TK_).parcala('seg','k',[[[-81,222,76],[.92,.2,.3]],[[-81,226,76],[-.35,.9,.25]],[[-81,212,75],[.4,-.2,-.9]]],{mer:[-81,222,75],it:6.5,don:12},TK_).oynat('ust',du([1.5,3,.6])).oynat('alt',da([-1,-3,-.5])); eT(o,'Parçalı segment, ana parçalar arasında temas yok',[-90,222,84],K.parcalar[0]); })}]}
-  }};
-
-  /* ---------- AO/OTA: eklem ucu (distal femur örneği) ---------- */
-  const M33=T['Müller distal femur kırık sınıflaması'].tip, al=(k,ad)=>({ad:k+' '+ad,...M33[k]});
-  T['AO/OTA eklem ucu kırıkları – ortak mantık (13, 33, 41, 43)']={not:'Distal femur (33) örneğinde çizilmiştir; aynı A, B ve C mantığı distal humerus, proksimal tibia ve distal tibia için de geçerlidir.',tip:{
-    'A – Eklem dışı':{alt:[al('A1','basit'),al('A2','metafizer kama'),al('A3','parçalı')]},'B – Kısmi eklem içi':{alt:[al('B1','lateral sagital'),al('B2','medial sagital'),al('B3','koronal')]},
-    'C – Tam eklem içi':{alt:[al('C1','basit eklem ve metafiz'),al('C2','parçalı metafiz'),al('C3','parçalı eklem')]}}};
-
-  const PF=PM, CMP=['AO/OTA 2018 kompendiyumu','https://ota.org/media/531625/rev-jotv32n1s-issue-softproof_11218.pdf'], UCS=[['Radiopaedia: birleşik sınıflama (UCS)','https://radiopaedia.org/articles/unified-classification-system-for-periprosthetic-fractures?lang=us'],['UCS ve epidemiyoloji, derleme',PF+'PMC5726208/'],['Duncan ve Haddad 2014','https://boneandjoint.org.uk/Article/10.1302/0301-620X.96B6.34040']];
+  const PF=PM;
   const DF=[['Diz protezi çevresi distal femur kırıkları, sınıflamaların karşılaştırması',PF+'PMC5702181'],['Diz protezi çevresi kırıklar, derleme',PF+'PMC9486061']];
   kay({
     'Vancouver periprostetik femur kırıkları (kalça artroplastisi)':[['Vancouver sınıflaması, derleme',PF+'PMC3598446'],['Vancouver tipleri, tablo',PF+'PMC3890210/table/Tab3'],['Vikipedi (İngilizce): Vancouver','https://en.wikipedia.org/wiki/Vancouver_classification']],
-    'UCS – Birleşik periprostetik kırık sınıflaması':UCS,
     'Lewis Rorabeck ve Su distal femur kırıkları':[...DF,['Su sınıflaması ve tedavi',PF+'PMC6254877']],
-    'DiGioia Rubash ve Chen distal femur kırıkları':DF,
-    'Neer distal femur için tarihsel sınıflama':DF,
     'Felix tibial periprostetik kırıklar':[['Tibial periprostetik kırıklar, BMC 2018',PF+'PMC6131855'],['Felix sınıflaması, tablo',PF+'PMC6131855/table/Tab1']],
-    'Ortiguera–Berry periprostetik patella kırıkları':[['AO Foundation: diz protezi sonrası patella kırıkları','https://www.aofoundation.org/recon/clinical-library-and-tools/scientific-articles/10_2_patellar-fractures-after-total-knee-arthroplasty-tka'],['Protez çevresi patella kırıkları, derleme',PF+'PMC8796498']],
-    'AO/OTA diyafiz kırıkları – ortak kodlama (12, 22, 32, 42)':[CMP],
-    'AO/OTA eklem ucu kırıkları – ortak mantık (13, 33, 41, 43)':[CMP,['Radiopaedia: AO/OTA distal femur',RP+'ao-classification-of-distal-femur-fractures']]
+    'Ortiguera–Berry periprostetik patella kırıkları':[['AO Foundation: diz protezi sonrası patella kırıkları','https://www.aofoundation.org/recon/clinical-library-and-tools/scientific-articles/10_2_patellar-fractures-after-total-knee-arthroplasty-tka'],['Protez çevresi patella kırıkları, derleme',PF+'PMC8796498']]
   });
 })();

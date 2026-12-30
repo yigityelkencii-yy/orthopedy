@@ -1,7 +1,7 @@
 /* Kırık Sınıflandırma İskeleti
    Sahne: ameliyat örtüsü yeşili. Sayfa: soğuk beyaz. Etkileşim ve seçim: cerrahi işaret kalemi moru. Kırmızı yalnız hasar içindir. */
-@font-face{font-family:"Mona";src:url(../yazi/mona-sans-latin-ext.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+0100-0130,U+0132-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
-@font-face{font-family:"Mona";src:url(../yazi/mona-sans-latin.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Iskelet Sans";src:url(../yazi/iskelet-sans-latin-ext.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+0100-0130,U+0132-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"Iskelet Sans";src:url(../yazi/iskelet-sans-latin.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   color-scheme:light;
   --ortu:#2f7470; --ortu-derin:#0f3d3d; --ortu-koyu:#17504f; --ortu-yazi:#eaf5f2; --ortu-soluk:#b5d3ce;
@@ -12,7 +12,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{font:400 15px/1.55 Mona,system-ui,sans-serif;color:var(--yazi);background:var(--ortu-derin);-webkit-font-smoothing:antialiased}
+body{font:400 15px/1.55 "Iskelet Sans",system-ui,sans-serif;color:var(--yazi);background:var(--ortu-derin);-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 /* basılı görünüm: parmak değdiği anda. scale ayrı özelliktir, etiketlerin transform ile verilen yerini bozmaz */
@@ -33,7 +33,7 @@ h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0;border:0}
 #araKap>svg{position:absolute;left:13px;top:11px;width:18px;fill:none;stroke:var(--soluk);stroke-width:2;stroke-linecap:round;pointer-events:none}
 #q{width:100%;height:40px;border:0;border-radius:8px;background:var(--kagit);color:var(--yazi);padding:0 44px 0 40px;font-size:15px}
 #q::placeholder{color:var(--soluk);opacity:1}#q::-webkit-search-cancel-button{display:none}
-#araKap kbd{position:absolute;right:10px;top:9px;font:500 13px/20px Mona,sans-serif;color:var(--soluk);border:1px solid var(--cizgi);border-radius:4px;width:22px;text-align:center}
+#araKap kbd{position:absolute;right:10px;top:9px;font:500 13px/20px "Iskelet Sans",sans-serif;color:var(--soluk);border:1px solid var(--cizgi);border-radius:4px;width:22px;text-align:center}
 #q:focus~kbd{display:none}
 #sonuc{position:absolute;top:46px;left:-40px;right:-40px;max-height:min(70vh,640px);overflow-y:auto;background:var(--kagit);color:var(--yazi);border-radius:10px;padding:8px;box-shadow:0 18px 50px rgb(4 30 30/.42)}
 #sonuc h3{font-size:13px;font-weight:600;color:var(--soluk);padding:10px 12px 4px}
@@ -178,8 +178,7 @@ h1:focus-visible{outline:0}h1{font-size:30px;line-height:1.14;font-weight:700;fo
 .form{display:grid;gap:12px;background:var(--yuzey);border-radius:10px;padding:16px}.form label{display:grid;gap:5px;font-size:14px;font-weight:600}.form input[type=text],.form textarea,dialog textarea{border:1px solid #8fa8a5;border-radius:7px;background:#fff;padding:9px 12px;font-weight:400;font-size:15px;width:100%}.form textarea{min-height:130px;resize:vertical}
 dialog{border:0;border-radius:14px;background:var(--kagit);color:var(--yazi);width:min(600px,94vw);max-height:90dvh;--dy:26px;--dx:28px;padding:var(--dy) var(--dx);overflow:auto;box-shadow:0 24px 80px rgb(4 30 30/.5)}dialog::backdrop{background:rgb(8 40 40/.62)}
 dialog h2{font-size:22px;font-weight:700;margin-bottom:8px}dialog textarea{height:150px;margin-top:12px;font-size:13px}#bakMsg{margin-top:10px;font-size:14px;color:var(--soluk)}
-#durum{width:min(1160px,96vw)}.durum-b{position:sticky;top:calc(var(--dy)*-1);z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:calc(var(--dy)*-1) calc(var(--dx)*-1) 6px;padding:10px 10px 8px var(--dx);background:var(--kagit);border-bottom:1px solid var(--cizgi)}.durum-b h2{margin:0}.durum-b .kapat{width:44px;height:44px}
-.dg.dosya{position:relative;cursor:pointer}.dg.dosya:focus-within{outline:3px solid var(--odak);outline-offset:2px}.dosya input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}#durum .tw table{font-size:13.5px}#durum td,#durum th{padding:6px 10px 6px 0}#durum td.n{}#durum details{margin-top:18px}#durum summary{cursor:pointer;font-weight:650}#durum ul{padding-left:20px}
+.dg.dosya{position:relative;cursor:pointer}.dg.dosya:focus-within{outline:3px solid var(--odak);outline-offset:2px}.dosya input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
 
 @media (max-width:1180px){.lhtip{grid-template-columns:1fr 1fr}}
 @container (max-width:460px){.ozel{grid-template-columns:1fr}.ozel dd,.ozel dt:not(:first-of-type)+dd{padding-top:0;border:0}.ozel dt{padding-bottom:2px}}
@@ -245,7 +244,7 @@ dialog h2{font-size:22px;font-weight:700;margin-bottom:8px}dialog textarea{heigh
 .sn-s{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}.sn-s.orta{grid-template-columns:1fr 1fr}.sn-s.uzun{grid-template-columns:1fr}.sn-s.kisa:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}
 .sn-s button{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border-radius:8px;border:1px solid #8fa8a5;background:#fff;text-align:left;font-weight:600;line-height:1.3}.sn-s span{min-width:0;overflow-wrap:break-word}.sn-s small{display:block;font-size:12.5px;font-weight:550}
 .sn-s button:not(:disabled):hover{border-color:var(--mor);color:var(--mor)}.sn-s button:disabled{cursor:default;color:var(--soluk);border-color:var(--cizgi)}
-.sn-s kbd{flex:none;font:500 13px/20px Mona,sans-serif;color:var(--soluk);border:1px solid var(--cizgi);border-radius:4px;width:22px;text-align:center}
+.sn-s kbd{flex:none;font:500 13px/20px "Iskelet Sans",sans-serif;color:var(--soluk);border:1px solid var(--cizgi);border-radius:4px;width:22px;text-align:center}
 .sn-s button.dogru{border-color:var(--yesil);background:#dcf0e7;color:var(--yesil)}.sn-s button.yanlis{border-color:var(--sari);background:#fbefcf;color:var(--sari)}
 .sn-im{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:currentColor}.sn-im svg{width:14px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .sn-r{container-type:inline-size;padding:20px 0 18px}.sn-r h2{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:680;line-height:1.3;outline:0;scroll-margin-top:8px;margin-bottom:4px}.sn-r h2.dogru{color:var(--yesil)}.sn-r h2.yanlis{color:var(--sari)}.sn-r h3{font-size:16px;font-weight:650;margin-top:14px}

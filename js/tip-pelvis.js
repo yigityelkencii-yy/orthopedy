@@ -53,17 +53,7 @@
   /* U biçimi: iki foraminal hat ile S1–S2 düzeyinde transvers hat; 'ust' S1 gövdesi, 'ana' alalar ve alt sakrum */
   const TRS=[[0,880,47],[0,.8,.6]], U=(K,ek)=>K.blok('ana','ust',[[FOR[0],FOR[1].map(v=>-v)],[ayna(FOR)[0],ayna(FOR)[1].map(v=>-v)],[TRS[0],TRS[1]]],{...K0,...ek});
   const BD=(o,h)=>o.tasi(BEL,h.t||[0,0,0],h.eks?h:null);
-  const uK=(h,ad,x)=>sak((K,o)=>{ U(K).oynat('ust',h); BD(o,h); o.etiket(ad,[0,900,92],'sakrum','ust'); },x);
-  const kok=(y,h,ad,x)=>sak((K,o)=>{ K.kes('ana',[0,y,24],[0,-.98,-.2],'alt','ana',K0).oynat('alt',h); o.etiket(ad,[0,y-8,30],'sakrum','alt'); },x);
   const YAN={yon:[-1,.12,.42],odak:[0,862,45],cap:140,gizle:[...GS,'*pelvis','*asetabulum']};
-  T['AOSpine sakral yaralanma sınıflaması']={tip:{
-    A1:{alt:[{ad:'Koksiks',...kok(818,{t:[0,-1,4],eks:X,aci:-16,mer:[0,818,22]},'Koksiks kırığı',YAN)},{ad:'Bağ avulsiyonu',...sak((K,o)=>{ K.blok('ana','av',[[[-29,846,24],[-.75,-.65,0]],[[-30,834,24],[0,1,0]]],{dalga:.4,ince:1.1}).oynat('av',{t:[-5,-5,1]}); o.etiket('Sakrumun alt dış kenarından parça',[-33,843,26],'sakrum','av'); },{yon:[-.2,-.05,1],odak:[0,858,40],cap:130})}]},
-    A2:kok(854,{t:[0,-.9,-.2]},'Kaymamış transvers hat',{yon:[-.25,.1,1]}),A3:kok(854,{t:[0,-2,7],eks:X,aci:-14,mer:[0,854,26]},'Alt parça öne kaymış',YAN),
-    B1:T.Denis.tip['Zon III'],B2:T.Denis.tip['Zon I'],B3:T.Denis.tip['Zon II'],
-    C0:sak((K,o)=>{ U(K).oynat('ust',{t:[0,.9,.7]}); o.etiket('U biçimli hat, kayma yok',[0,884,66],'sakrum','ust'); },{yon:[0,.1,1]}),
-    C1:sak((K,o)=>{ K.blok('ana','lat',[[[-23,889,48],[-.998,.03,-.08]],KOK],K0).oynat('lat',{t:[-4,3,0]}); o.etiket('Tek taraflı dikey hat, aynı taraf L5–S1 fasetinden geçiyor',[-28,930,58],'sakrum','lat'); },{yon:[-.1,.75,-1],odak:[0,890,45],cap:128}),
-    C2:sak((K,o)=>{ const a=ayna(FOR); K.blok('ana','lat',[FOR,KOK],K0).blok('ana','lat2',[a,KOK],K0).oynat('lat',{t:[-3.5,2,0]}).oynat('lat2',{t:[3.5,2,0]}); o.etiket('İki taraflı dikey hat, transvers bileşen yok',[0,896,74],'sakrum','ana'); }),
-    C3:uK({t:[0,-5,4],eks:X,aci:17,mer:[0,884,55]},'Deplase U: üst orta parça omurgayla birlikte',{yon:[-.5,-.08,1]})}};
   /* orta hattan sagital kesit, yandan bakış: kırılan kısım orta hattan bölünür, yakındaki yarı yarı saydam çizilir */
   const sagit=K=>{ const l=[...new Set(K.par.map(p=>p.ad))]; K.kes(l,[1,880,45],[-1,0,0],q=>q+'S',q=>q,{dalga:.05}); l.forEach(n=>{ if(K.hareket[n]) K.hareket[n+'S']=K.hareket[n]; K.saydam(n+'S'); }); };
   const RC=(f,x,son)=>sak((K,o)=>{ U(K); if(son) sagit(K); f(K,o); if(!son) sagit(K); o.etiket('Alt sakrum',[1,862,31],'sakrum','ana'); },{...YAN,yon:[-1,.05,.12],odak:[0,888,52],cap:128,...x});
@@ -137,7 +127,6 @@
     'Judet Letournel asetabulum kırıkları':[['RadioGraphics 2015: asetabulum kırıkları','https://pubs.rsna.org/doi/full/10.1148/rg.352140098'],['AO Surgery Reference: basit kırıkların özellikleri',AO+AS+'further-reading/characteristics-of-elemental-fracture-types'],['AO Surgery Reference: bileşik kırıkların özellikleri',AO+AS+'further-reading/characteristics-of-associated-fracture-types'],['AO Surgery Reference: posterior kolon',AO+AS+'posterior-column/definition'],['AO Surgery Reference: her iki kolon',AO+AS+'both-columns/definition'],['Mahmuz (spur) işareti','https://pubs.rsna.org/doi/pdf/10.1148/radiol.2353030052?download=true']],
     'Denis':[['Radiopaedia: sakrum kırıkları sınıflaması',RP+'23212'],['Denis sınıflaması, Washington Üniversitesi',TIPY.UW+'10-pelvis-hip/denis-classification-of-sacral-fractures']],
     'Isler sakral kırıklar ve lumbosakral eklem bütünlüğü':[['Sakrum kırıkları, derleme (Isler tipleri)',PM+'PMC7508295'],['RadioGraphics: sakrum kırıkları, şekil','https://pubs.rsna.org/doi/figure/10.1148/rg.220075']],
-    'AOSpine sakral yaralanma sınıflaması':[['AO Surgery Reference: AO Spine sakral sınıflama','https://surgeryreference.aofoundation.org/spine/trauma/sacrum/further-reading/aospine-classification'],['AO Spine sakral sınıflama posteri','https://int.aofoundation.org/spine/-/media/project/aocd/aospine/documents/aos_injury_classification_systems_poster-sacral.pdf'],['Radiopaedia: AO Spine sakral sınıflama',RP+'59574']],
     'Roy-Camille transvers üst sakrum kırıkları (Strange-Vognsen modifikasyonu)':[['Sakrum kırıkları, derleme (tip 2 arkaya, tip 3 öne kayma)',PM+'PMC8788941'],['Roy-Camille ve Strange-Vognsen, şekil',PM+'PMC3459109/figure/Fig1'],['U biçimli sakrum kırıkları, sistematik derleme',PM+'PMC3337898'],['Washington Üniversitesi: tip 2 ve 3’ü ters yönde yazar',TIPY.UW+'10-pelvis-hip/classification-of-sacral-fractures']],
     'Rommens–Hofmann FFP (pelvis frajilite kırıkları)':[['Rommens ve ark. 2015','https://link.springer.com/content/pdf/10.1007/s00776-014-0653-9.pdf'],['FFP tipleri, tablo',PM+'PMC6394185/table/T1'],['FFP, derleme 2022',PM+'PMC9204239']],
     'Pipkin femur başı kırıkları':[['Pipkin sınıflaması, derleme',PM+'PMC5916590'],['Pipkin sınıflaması, Washington Üniversitesi',TIPY.UW+'10-pelvis-hip/pipkin-classification-of-femoral-head-fractures'],['RadioGraphics 2017: kalça çıkığı ve femur başı kırığı','https://pubs.rsna.org/doi/full/10.1148/rg.2017170012']],

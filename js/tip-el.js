@@ -52,29 +52,9 @@
     IV:mel((K,o)=>{ K.oynat('st',{t:[-2.6,-.4,0]}).oynat('dm',{t:[1,2.6,-7],eks:X,aci:22,mer:[-255,830,103]}).oynat('vm',{t:[1.6,1.6,6.4],eks:X,aci:-32,mer:[-255,830,117]}); o.etiket('Dorsal medial parça',[-256,822,101],'radius','dm'); o.etiket('Palmar medial parça',[-254,825,121],'radius','vm'); },{cap:74}),
     V:uc((K,o)=>{ ufak(K,4.4); dort(K); gomuk(K,'st','ds',[-270,820,111],3.8,3.6,{h:7}); K.oynat('st',{t:[-4,1,1],eks:[0,0,1],aci:-9,mer:[-272,830,111]}).oynat('dm',{t:[2,2.4,-6],eks:X,aci:16,mer:[-255,830,103]}).oynat('vm',{t:[2.4,.4,5],eks:X,aci:-18,mer:[-255,830,117]}).oynat('saft',{t:[1.5,-4.5,2.5]}); o.etiket('Eklem ve metafizde yaygın parçalanma',[-272,826,119],'radius','st'); },{cap:80,odak:[-257,834,110]})}};
 
-  T['Distal radius AO/OTA: sürüm ayrımı ve modifiye AO kaydı']={tip:{
-    '2R3A1':uc((K,o)=>{ K.kes('ana',[-277.4,820,113],[-1,-.4,0],'st','ana',E).oynat('st',{t:[-2.8,-1.6,0]}); o.etiket('Stiloid ucu, eklem dışı',[-279.6,820,113],'radius','st'); }),
-    '2R3A2':bukulme(0),
-    '2R3A3':yan((K,o)=>{ const h={t:[-2,4,-4],eks:X,aci:15,mer:[-262,840,100]}; ufak(K,3).oynat('dis',h); el(o,h); o.etiket('Metafizde parçalanma',[-272,842,104],'radius',K.parcalar[2]); }),
-    '2R3B1':{alt:[{ad:'Radial (skafoid fossa)',...stiloid},{ad:'Ulnar (lunat fossa)',...uc((K,o)=>{ K.kes('ana',...D3([-261,820,102],[-261,822.5,121],[-249,843,108],[-252,826,110]),'lu','ana',E).oynat('lu',{t:[1.8,2.6,0]}); o.etiket('Lunat fossa parçası',[-254,825,121],'radius','lu'); })}]},
-    '2R3B2':barton(0),'2R3B3':barton(1),
-    '2R3C1':icKaymis,
-    '2R3C2':uc((K,o)=>{ ufak(K,3.2).kes('dis',...SAG,'st','lu',E).oynat('st',{t:[-2.6,1,.6]}).oynat('lu',{t:[1,2.4,-1.4]}).oynat('saft',{t:[0,-2,1]}); o.etiket('Eklemde tek basit hat',[-262.5,823,121],'radius','st'); o.etiket('Metafizde parçalanma',[-268,842,112],'radius',K.parcalar[3]||K.parcalar[0]); },{cap:72,odak:[-257,834,110]}),
-    '2R3C3':uc((K,o)=>{ ufak(K,3.4); dort(K); gomuk(K,'st','ds',[-270,820,111],3.8,3.4,{h:7}); K.oynat('st',{t:[-3,1,.8]}).oynat('dm',{t:[1.4,2.6,-3.6]}).oynat('vm',{t:[1.6,1.2,3]}).oynat('saft',{t:[0,-2.4,1]}); o.etiket('Eklem yüzü çok parçalı',[-262.5,823,121],'radius','st'); },{cap:74,odak:[-257,834,110]})}};
-
   T['Thomas Smith kırıkları (volar açılanmış distal radius)']={tip:{
     'Tip I':bukulme(1),'Tip II':barton(1),
     'Tip III':yan((K,o)=>{ const h={t:[0,5,5.5],eks:X,aci:-9,mer:[-264,836,110]}; K.kes('ana',...D3([-248,827,99],[-280,827,102],[-264,851,110],[-264,822,116]),'dis','ana',M).oynat('dis',h); el(o,h); o.etiket('Eklem dışı oblik hat',[-272,832,116],'radius','dis'); })}};
-
-  /* ---------- distal ulna ---------- */
-  const biy=(f,x)=>({odak:[-243,831,108],yon:[.3,-.05,-1],cap:62,...x,kur:o=>{ yr(o.kemik('radius')).oynat('dis',{t:[0,-.6,0]}); f(o.kemik('ulna'),o); }}), BY=[-236,839,107], BN=[.19,.94,-.28], bT={t:[-1.8,.6,-1.8]}, uE={dalga:.5,kor:1.2,ince:1.1};
-  T['Biyani distal ulna kırıkları (distal radius kırığına eşlik eden)']={tip:{
-    'Tip 1':biy((U,o)=>{ U.kes('ana',BY,BN,'saft','bas',uE).oynat('bas',bT); o.etiket('Ulna boynu, basit hat',[-234,838,111],'ulna','bas'); }),
-    'Tip 2':biy((U,o)=>{ U.kes('ana',BY,BN,'saft','bas',uE).kes('bas',...D3([-241,821,100],[-241,821,118],[-229.5,836,108],[-234,822,108]),'us','bas',uE).oynat('bas',bT).oynat('us',{t:[1.2,-2,0]}); o.etiket('Stiloid ve metafiz parçası',[-233,824,110],'ulna','us'); }),
-    'Tip 3':biy((U,o)=>{ U.kes('ana',BY,BN,'saft','bas',uE).kes('bas',[-237,820.8,108],[-.25,1,0],'bas','us',{dalga:.3,kor:.8,ince:.9}).oynat('bas',bT).oynat('us',{t:[-2,-2.6,-2.2]}); o.etiket('Ulna boynu',[-234,838,111],'ulna','bas'); o.etiket('Stiloid tabanı',[-236.5,817,108],'ulna','us'); }),
-    'Tip 4':biy((U,o)=>{ U.kes('ana',[-234.5,846,105],BN,'saft','alt',uE).kes('alt',[-237.5,832,109],BN,'ara','bas',uE).parcala('ara','q',[[[-236,839,107],[1,.35,.3]],[[-236,839,107],[-.3,.4,1]]],{mer:[-236,839,107],it:1.9,don:10},uE).oynat('bas',{t:[-1.4,2.2,-1.4]}); o.etiket('Parçalı ulna boynu',[-233,839,111],'ulna',U.parcalar[0]); })}};
-  const hau=(y,t,ad)=>({odak:[-240,825,108],yon:[.4,-.12,-1],cap:44,kur:o=>{ o.kemik('ulna').kes('ana',[-237,y,108],[-.2,1,0],'ana','us',{dalga:.15,kor:.8,ince:.8,skleroz:1}).oynat('us',{t}); o.etiket(ad,[-236.5,816.6,108],'ulna','us'); }});
-  T['Hauck ulnar stiloid kaynamaması']={tip:{'Tip 1':hau(818,[-.2,-1.3,0],'Stiloid ucu, kenarları sklerotik'),'Tip 2':hau(821,[-1.6,-2.6,-1],'Stiloid tabanı, kenarları sklerotik')}};
 
   /* ---------- skafoid: a proksimalden distale, T konveks (radius) yüze, N dorsale ---------- */
   const SK=cerceve([-262,815,115],[-.86,-.2,.47],[.1,.9,.4]), sE={dalga:.25,kor:.7,ince:.7}, sS={...sE,skleroz:1};
@@ -157,10 +137,7 @@
     'Cooney Universal distal radius kırıkları':[['Distal radius sınıflamaları, derleme',FTM],['StatPearls',NC+'NBK499972/']],
     'Gartland–Werley distal radius kırıkları (Solgaard modifikasyonu)':[['Gartland–Werley sınıflaması','https://en.wikipedia.org/wiki/Gartland_%26_Werley_classification'],['Solgaard, Acta Orthop Scand','https://actaorthop.org/actao/article/download/23252/27182/71785']],
     'Melone distal radius eklem içi kırıkları':[['Melone: articular fractures of the distal radius','https://scholars.mssm.edu/en/publications/articular-fractures-of-the-distal-radius-2/'],['Wheeless: Melone sınıflaması','https://www.wheelessonline.com/orthopaedics/melone-classification-for-distal-radius-fractures/'],['RadClass: Melone IIa ve IIb','https://radclass.mudr.org/content/fracture-radius-melone-classification-distal-intraarticular-radial-fractures']],
-    'Distal radius AO/OTA: sürüm ayrımı ve modifiye AO kaydı':[['AO/OTA 2018 cep kitabı','https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Info_Booklet_T12_18011901.pdf'],['AO Surgery Reference: distal önkol',AOE+'distal-forearm/complete-simple-articular-fragmented-metaphysis-radial-fracture/definition']],
     'Thomas Smith kırıkları (volar açılanmış distal radius)':[['Radiopaedia: Smith kırığı',RP+'2059'],['Physiopedia: Smith kırığı','https://www.physio-pedia.com/Smith%27s_Fracture']],
-    'Biyani distal ulna kırıkları (distal radius kırığına eşlik eden)':[['Electronic Textbook of Hand Surgery: Biyani','https://eatonhand.com/clf/clf483.htm'],['Distal ulna kırıkları, derleme',PM+'PMC9016747']],
-    'Hauck ulnar stiloid kaynamaması':[['Hauck 1996, özet','https://pure.psu.edu/en/publications/classification-and-treatment-of-ulnar-styloid-nonunion/'],['Ulnar stiloid kırıkları, 2023','https://bmcmusculoskeletdisord.biomedcentral.com/articles/10.1186/s12891-023-06718-x']],
     'Herbert (Herbert–Fisher) skafoid kırıkları':[['Radiopaedia: Herbert sınıflaması','https://images.radiopaedia.org/articles/herbert-classification-of-scaphoid-fractures?lang=us'],['AO Surgery Reference: karpal kemik sınıflamaları',AOE+'carpal-bones/further-reading/classifications-for-fractures-of-carpal-bones']],
     'Russe skafoid kırık hattı yönü':[['Skafoid sınıflamaları, derleme',PM+'PMC4838473'],['Skafoid kırıkları, derleme',PM+'PMC5001190']],
     'Mayo skafoid kırık lokalizasyonu':[['Skafoid sınıflamaları, derleme',PM+'PMC4838473'],['Skafoid kırıkları, 2020',PM+'PMC7047900']],

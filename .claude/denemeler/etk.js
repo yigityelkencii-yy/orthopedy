@@ -44,7 +44,6 @@ const g={
   await T('yedek penceresi',async()=>{await p.click('#menuBtn');await p.click('[data-is=yedek]');await bek(200);await p.click('#bakCopy');await bek(300);const m=await E(()=>[bak.open,bakMsg.textContent,bakText.value.length]);await p.screenshot({path:S+'etk-yedek.png'});return m});
   await T('geri aktar',async()=>{const v=await E(()=>bakText.value);await p.fill('#bakText',v||'[]');await p.click('#bakImport');await bek(300);const m=await E(()=>bakMsg.textContent);await p.fill('#bakText','bozuk');await p.click('#bakImport');await bek(200);const n=await E(()=>bakMsg.textContent);await p.click('#bakClose');return [m,n]});
   await T('not sil (iki adım)',async()=>{await p.click('.not >> text=Sil');await bek(100);await p.click('text=Silmeyi onayla');await bek(300);return E(()=>document.querySelectorAll('.not').length===0)});
-  await T('durum penceresi',async()=>{await p.click('#menuBtn');await p.click('[data-is=durum]');await bek(400);await p.screenshot({path:S+'etk-durum.png'});const r=await E(()=>[durum.open,durum.textContent.length]);await p.keyboard.press('Escape');await bek(100);return [...r,await E(()=>durum.open)]});
   await T('kırık canlandırması kapatılır',async()=>{await p.click('#menuBtn');await p.uncheck('#kirikAc');return E(()=>kirikAcik===false)});
   await T('yazı tipi yüklendi',()=>E(()=>[...document.fonts].filter(f=>f.status==='loaded').length));
  },

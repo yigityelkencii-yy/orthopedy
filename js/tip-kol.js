@@ -93,7 +93,6 @@
     3:kv((K,o)=>{ uc2(K); K.oynat('kap',{...KP,t:[-1.5,5.5,5]}).oynat('tro',{...TR,t:[2.4,1.6,6.5]}); o.etiket('Kapitellum',[-233,1056,73],'humerus','kap'); o.etiket('Troklea, ayrı parça',[-208,1052,76],'humerus','tro'); },{yon:[-.4,.12,1],odak:[-218,1057,66]}),
     A:kv((K,o)=>{ kapB(K,-222.4,'kap').oynat('kap',KP); o.etiket('Posterior kondil sağlam',[-236,1060,52],'humerus','ana'); },{yon:[-1,.1,-.35],odak:[-226,1059,62],gizle:[...GOVDE,...ONK],karsi:1}),
     B:kv((K,o)=>{ kapB(K,-222.4,'kap').oynat('kap',KP); K.blok('ana','ard',[[[-230,1057,60],[0,-.25,-1]],[[-223.5,1055,56],[-1,0,-.1]],[[-232,1070,54],[-.2,-1,-.1]]],E).parcala('ard','p',[[[-232,1060,54],[.2,1,.2]],[[-232,1058,54],[1,.25,.1]]],{mer:[-229,1060,61],it:3,don:14,t:[-.6,-.6,-1]},E); o.etiket('Posterior kondilde parçalanma',[-236,1060,52],'humerus','paa'); },{yon:[-1,.1,-.6],odak:[-227,1059,60],gizle:[...GOVDE,...ONK],karsi:1})}};
-  T['AO/OTA 13B3: distal humerus koronal kısmi eklem içi kırıklar']={tip:{'13B3.1':tKap,'13B3.2':tTro,'13B3.3':tMcK(-200.5,'Kapitellum ve troklea')}};
 
   /* ---------- Monteggia ve eşdeğerleri: kırığın distali, radius ve el tek parça olarak döner ---------- */
   const on=(f,x)=>({odak:[-222,990,72],yon:[-1,.05,-.5],cap:178,gizle:GOVDE,karsi:1,...x,kur:o=>f(o.kemik('ulna'),o)});
@@ -137,7 +136,6 @@
     'Colton olekranon kırıkları':[['Olekranon sınıflamaları',PM+'PMC6437371'],['Olekranon kırıkları, derleme',PM+'PMC3492613/']],
     'Bryan–Morrey kapitellum kırıkları ve McKee modifikasyonu':[['Kapitellum kırıkları, derleme',PM+'PMC5834574'],['Radiopaedia: kapitellum kırığı','https://www.radiopaedia.org/articles/capitellum-fracture?lang=us'],['Radiopaedia: McKee çift ark bulgusu',RP+'148946']],
     'Dubberley kapitellum–troklea kırıkları':[['Kapitellum ve troklea kırıkları, derleme',PM+KT],['Koronal makaslama kırıkları, 2022','https://www.mdpi.com/article/10.3390/jfmk7010007']],
-    'AO/OTA 13B3: distal humerus koronal kısmi eklem içi kırıklar':[['Washington Üniversitesi: AO/OTA distal humerus',UE+'aoota-classification-of-distal-humeral-fractures'],['Kapitellum ve troklea kırıkları, derleme',PM+KT]],
     'Bado Monteggia kırıklı çıkıkları':[['Washington Üniversitesi: Bado sınıflaması',UE+'bado-classification-of-monteggia-fractures/'],['LITFL: Bado sınıflaması','https://litfl.com/bado-classification/'],['Bado tipleri, tablo',PM+'PMC7906882/table/tbl1']],
     'Jupiter posterior Monteggia (Bado II alt tipleri)':[['Washington Üniversitesi: Jupiter alt tipleri',UE+'jupiter-classification-of-bado-ii-montaggia-fractures'],['Posterior Monteggia, 2023 serisi',PM+'PMC10353875']],
     'Edwards–Jupiter Essex–Lopresti yaralanmaları':[['Radiopaedia: Essex–Lopresti',RP+'essex-lopresti-fracture-dislocation?lang=us'],['Longitudinal önkol instabilitesi, derleme',PM+'PMC4959902']],
