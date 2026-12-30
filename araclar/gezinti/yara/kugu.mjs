@@ -3,15 +3,10 @@
    Kaynak: Netter ve Miller (volar plak yetersizliği, bantların dorsale kayması, PİF hiperekstansiyonu, DİF fleksiyonu; Miller: uzamış DİF fleksiyonu da buna yol açabilir), PMC5480656 (mallet sonrası PİF'teki ekstansör çekişin fleksör gücü yenmesi; düzenek proksimale kayabilir),
    PMC5344866 (belirgin retraksiyon beklenmez: burada çizilmedi), PMC3977782 (bantlar birbirine yaklaşarak kondillerin üstünden dorsale kayar), PMC7543207 (neden yalnız bazı malletlerde geliştiği bilinmiyor; retinaküler bağlar kesilip volar plak proksimalden ayrılarak yapılan kadavra modelinde PİF hiperekstansiyonu ortalama 26,6°; buradaki açı buna yakın seçildi).
    Bandı normalde dorsale kaymaktan alıkoyan transvers retinaküler bağ (Netter), oblik retinaküler ve triangular bağlar ve ekstansör başlık çizilmedi. Süre, öteki açılar ve bandın kemikten kalkma payı canlandırmadır; kaynakların verdiği bir ölçü değildir */
-import {KOSE,X,agi,bir,dogru,egri,isin,izgara,kur,top,ucEkstansor,zarf} from './ortak.mjs'; import {pasKanal,pasTop} from './ortak-pas.mjs';
+import {egri,kur,top,ucEkstansor} from './ortak.mjs'; import {GOVDE,gorun,serit} from './ortak-parmak.mjs'; import {pasKanal,pasTop} from './ortak-pas.mjs';
 const T0=2.55, T1=5.15 /* deformitenin geliştiği aralık */, SURE=6.4, UST=T0+1.55 /* parmağa sırttan bakışın sonu */, MOR=[[T0+.1,0],[T0+.6,.2],[UST,.92],[T1-.2,1]];
 /* dorsale kaymış bant: dorsalden açısı; PİF geriye bükülünce eklemin çukurunu gergin geçer, kemikten kalkar (mm) */ const DIS=[[-15,46],[0,31],[4,29],[9,24],[13,20],[15,20]], KIR=[[-11,0],[-4,1.7],[0,2.2],[4,1.4],[9,0]];
-/* parmağın sırtında (yon +1) ya da avucunda (−1), kemiğin üstünden köprü gibi geçen şerit: x PİF'ten uzaklık (mm); en, kal: x'e göre [[x,mm]…]; gom: kemiğe gömülme (mm) */
-const serit=(k,yon,x0,x1,en,kal,{gom=0,n=22}={})=>{ const e=k.E.R.parmak[3], L=agi(k,['p31R','p32R','p33R']), O=e[1].c, D=e[1].d, B=bir(e[1].a), S=bir(X(B,D)).map(v=>-v*yon), P=[];
-  for(let i=0;i<=n;i++){ const x=x0+(x1-x0)*i/n, w=dogru(en,x); let r=-1e9; for(const j of [-.45,-.25,0,.25,.45]){ const M=top(top(top(O,D,x),S,30),B,j*w), h=isin(L,M,S.map(v=>-v)); if(h) r=Math.max(r,30-Math.hypot(...top(h,M,-1))); } if(r>-1e8) P.push({x,r,w}); }
-  const R=zarf(P); return izgara(P.map(p=>({c:top(top(O,D,p.x),S,R(p.x)+.12-gom),n:S,en:p.w,kal:dogru(kal,p.x),egr:.2}))); };
 /* kopuk yeri birleştiren nedbe: DİF'in sırtında ince şerit; başta yoktur, iyileşirken kemiğin içinden yüzeye çıkar */ const nedbe=(k,gom)=>{ const e=k.E.R.parmak[3], b=Math.hypot(...top(e[2].c,e[1].c,-1)); return serit(k,1,b-5.2,b+4.6,[[b-5,4.6],[b+4,3.6]],[[b-5,.75],[b+4,.55]],{gom,n:14}); };
-/* yakın planda gövde ve öteki kol silinir: geniş ekranda elin arkasına giriyordu */ const GOVDE=Object.keys(KOSE).filter(b=>!/^(ulna|rad|kp|el|mk\d|p\d\d)R$/.test(b)), gorun=(l,x)=>Object.fromEntries(l.map(b=>[b,x]));
 /* adların göründüğü aralıklar: yapı kemiğin arkasında kalırken adı da kalkar */ const ON=T0-.05, SON=T1-.05;
 export const sahne=k=>({kemik:{p33R:1,p32R:1,p31R:.9,p23R:.7,p22R:.7,p43R:.6,p42R:.6},
     bag:[{ad:'eks',G:()=>ucEkstansor(k,'R',3),ek:{a:'p32R',b:'p33R',b0:.64,b1:.86,lif:9,kat:1,adim:24,tur:'tendon',kop:{t0:1.335,dt:.09,u:.80,du:.05,ra:.05,rb:.10,sac:.8,dalga:.12,iyi:[T0,UST]}}},
