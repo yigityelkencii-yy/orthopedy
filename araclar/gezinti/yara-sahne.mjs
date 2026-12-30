@@ -2,7 +2,7 @@
    Sahne dosyası üç şey verir:
      sahne(k) → {kemik, kirik, bag, kas, tan}
        kemik: yakın planda görünen bölütler ve üçgen payı (1: atlastaki ayrıntı). kirik: kırık hattının işlenişi. bag: atlasın bağ ızgarası ya da burada kurulan (G).
-       tan: ad (yaralanma), etiket, yer, ya (figürün yönü: 90 sağa bakar), hiz (oynatma hızı), kam (kamera), gor (görünürlük), oynat (kırık ve çıkık hareketi).
+       tan: ad (yaralanma), etiket, yer, ya (figürün yönü: 90 sağa bakar), hiz (oynatma hızı), kam (kamera), gor (görünürlük), oynat (kırık ve çıkık hareketi); gun, anAd, not ve etiketin t aralığı: .claude/teknik.md. bag içinde G2: dokunun yerinden kaymış biçimi (ek.mor).
      poz(ek, tan) → {a, b?, ya?, n?}: figürün, varsa ikinci figürün ve araçların hareketi (yara-poz.mjs çözer)
      kirik (varsa): {kemik, taraf, kod}. kod atlasın kırık motorunda (js/tip-kirik.js, TKemik) çalışır; sağ taraf içindir, sol kemik kendiliğinden aynalanır; n yönündeki parça ilk adı alır.
    Ölçü: atlasın dinlenme koordinatı, mm. Ara dosyalar GECICI klasöründe, her çalışma kopyasının kendi klasöründe. */
