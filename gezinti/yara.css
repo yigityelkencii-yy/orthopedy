@@ -7,7 +7,7 @@
 .ya-cb input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--iz)}.ya-cb input::-moz-range-track{height:4px;border-radius:2px;background:var(--iz)}
 .ya-cb input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border:0;border-radius:50%;background:#fff6e2}.ya-cb input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff6e2}
 .ya-cb i{position:absolute;top:7px;left:calc(8px + (100% - 16px)*var(--an));width:3px;height:16px;margin-left:-1.5px;border-radius:2px;background:#f0785f}
-.ya .sp-dg{margin-top:2px}.ya .sp-dg [data-dur]{min-width:92px}.ya.bitti [data-bas]{background:#fff6e2;color:#7d1c12}
+.ya .sp-dg{display:flex;margin-top:2px}.ya .sp-dg [data-dur]{min-width:92px}.ya.bitti [data-bas]{background:#fff6e2;color:#7d1c12}
 @media(max-width:700px){.ya .sp-et{max-width:none;white-space:nowrap;line-height:inherit}.ya .sp-dg{justify-content:space-between;overflow-x:auto;margin-inline:-14px;padding-inline:14px}.ya .sp-dg button{padding-inline:9px;font-size:14.5px}.ya .sp-dg [data-dur]{min-width:78px}.ya-cb{height:36px}.ya-cb i{top:10px}}
 @media(max-height:520px){.ya-ad{top:8px;font-size:19px}.ya .sp-k{padding-block:8px 4px}/* alçak ekran: mekân düğmelerle aynı sırada, kendi sütununda; dar olunca yalnız “Bilgi”dedir */
 .ya .sp-k{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px}.ya-cb{grid-column:1/-1}.ya .sp-dg{flex-wrap:nowrap}.ya-yer{order:3;text-align:right}}
