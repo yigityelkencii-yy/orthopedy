@@ -15,8 +15,13 @@ const incelt=({P,I},hedef,kilit)=>{ let id=I; if(hedef*3<I.length) id=M.simplify
 /* ---------- ağ yazıcı: fark + alt/üst bayt ---------- */
 const kodla=(x,o)=>{ const n=x.length, r=Buffer.alloc(n*2); for(let k=0;k<n;k++){ const f=((x[k]-(k>=o?x[k-o]:0))<<16)>>16, u=((f<<1)^(f>>15))&65535; r[k]=u&255; r[k+n]=u>>8; } return r; };
 const kutu=P=>{ const mn=[0,1,2].map(e=>{ let m=1e9; for(let i=e;i<P.length;i+=3) m=Math.min(m,P[i]); return m; }); let d=0; for(let i=0;i<P.length;i++) d=Math.max(d,P[i]-mn[i%3]); const ad=Math.max(d/16383,.01); return {mn:mn.map(x=>+x.toFixed(2)),ad:+ad.toFixed(5),Q:Uint16Array.from(P,(x,i)=>Math.max(0,Math.round((x-mn[i%3].toFixed(2))/ad)))}; };
+/* üçgenler komşuluk, köşeler ilk kullanım sırasına girer: aynı ağ (yönler aynı), gzip yaklaşık beşte bir küçülür. Kasta kullanılmaz: ona eşlik eden pay dizileri köşe sırasını bekler */
+const sirala=(q,I)=>{ const nf=I.length/3, E=new Map(), g=new Uint8Array(nf), J=[], yn=new Int32Array(q.length/3).fill(-1); let n=0; const v=x=>yn[x]<0?yn[x]=n++:yn[x];
+  for(let t=0;t<nf;t++) for(let j=0;j<3;j++) E.set(I[t*3+j]*65536+I[t*3+(j+1)%3],t*3+j);
+  for(let s=0;s<nf;s++){ const K=g[s]?[]:[[s,0]]; while(K.length){ const [t,r]=K.pop(); if(g[t]) continue; g[t]=1; const a=I[t*3+r], b=I[t*3+(r+1)%3], c=I[t*3+(r+2)%3]; J.push(v(a),v(b),v(c)); for(const [x,y] of [[c,a],[b,c]]){ const e=E.get(y*65536+x); if(e!=null&&!g[e/3|0]) K.push([e/3|0,e%3]); } } }
+  const Q=new Uint16Array(q.length); yn.forEach((y,i)=>{ if(y<0) y=n++; for(let e=0;e<3;e++) Q[y*3+e]=q[i*3+e]; }); return [Q,J]; };
 function paket(ad,S){ const B=[], bas={lisans:'3B kemik ağları: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 JP. Kaslar: Z-Anatomy, CC BY-SA 4.0. İkisi de sadeleştirildi',parca:[],bag:[],kas:[],tan:S.tan,poz:poz(ad)}; let uc=0;
-  const agYaz=(P,I)=>{ const k=kutu(P); B.push(kodla(k.Q,3),kodla(Uint16Array.from(I),1)); uc+=I.length/3; return {nv:P.length/3,nf:I.length/3,mn:k.mn,olc:k.ad}; };
+  const agYaz=(P,I,sira=1)=>{ const k=kutu(P), [Q,J]=sira?sirala(k.Q,I):[k.Q,I]; B.push(kodla(Q,3),kodla(Uint16Array.from(J),1)); uc+=I.length/3; return {nv:P.length/3,nf:I.length/3,mn:k.mn,olc:k.ad}; };
   /* bölüt başına: kemikler (oran kadar üçgen) ve varsa kırık parçaları */
   const kir={}, kul=new Set(); for(const [k,o] of Object.entries(S.kirik||{})){ const K=H.kir[k]; K.bolge.forEach(x=>kul.add(x[3])); kir[K.bolge[0][2]]=[...(kir[K.bolge[0][2]]||[]),[K,o]]; }
   for(const [b,oran] of Object.entries(S.kemik)){ H.o.forEach((o,i)=>{ if(o.b!==b||kul.has(i)) return; const a=kaynak(f64(o.P,Float32Array),f64(o.I,Uint32Array)), q=incelt(a,a.I.length/3*(typeof oran==='function'?oran(o):oran)); bas.parca.push({b,c:0,...agYaz(q.P,q.I)}); });
@@ -26,6 +31,6 @@ function paket(ad,S){ const B=[], bas={lisans:'3B kemik ağları: BodyParts3D, �
   /* kas: köşe başına iki bölütün payı (b), tendon payı ve başlangıçtan uca konum u */
   for(const x of S.kas||[]) for(const p of KASLAR_.filter(p=>p.id===x.id&&p.s===x.s&&(!x.sec||x.sec(p)))){ const m=w.modelAc(p), n=m.nv, bg=Buffer.alloc(n), tn=Buffer.alloc(n), uu=Buffer.alloc(n); for(let i=0;i<n;i++){ const q=[m.P[i*3],m.P[i*3+1],m.P[i*3+2]]; bg[i]=Math.round(255*x.pay(q)); tn[i]=m.ten(i)?(m.kas(i)?128:255):0; uu[i]=Math.round(255*Math.max(0,Math.min(1,x.u(q)))); }
     let I=m.I; { let v=0; const P=m.P; for(let t=0;t<I.length;t+=3){ const [a,b,c]=[I[t]*3,I[t+1]*3,I[t+2]*3], q=k=>[P[k]-P[0],P[k+1]-P[1],P[k+2]-P[2]], a1=q(a),b1=q(b),c1=q(c); v+=a1[0]*(b1[1]*c1[2]-b1[2]*c1[1])-a1[1]*(b1[0]*c1[2]-b1[2]*c1[0])+a1[2]*(b1[0]*c1[1]-b1[1]*c1[0]); } if(v<0){ I=I.slice(); for(let t=0;t<I.length;t+=3){ const y=I[t+1]; I[t+1]=I[t+2]; I[t+2]=y; } } }
-    const h=agYaz(m.P,I); B.push(bg,tn,uu); bas.kas.push({ad:x.ad||x.id,...h,...x.ek}); }
+    const h=agYaz(m.P,I,0); B.push(bg,tn,uu); bas.kas.push({ad:x.ad||x.id,...h,...x.ek}); }
   const J=Buffer.from(JSON.stringify(bas)), by=Buffer.alloc(4); by.writeUInt32LE(J.length); const cik=Buffer.concat([by,J,...B]); fs.mkdirSync(path.join(KOK,'gezinti/yara'),{recursive:true}); fs.writeFileSync(path.join(KOK,'gezinti/yara',ad+'.json'),cik); console.log(ad.padEnd(12),uc,'üçgen',cik.length,'bayt, gzip',zlib.gzipSync(cik,{level:6}).length); }
 const sec=process.argv.slice(2); for(const k in SAHNE) if(!sec.length||sec.includes(k)) paket(k,SAHNE[k]({H,E,SM,f64,KASLAR:KASLAR_,modelAc:w.modelAc}));
