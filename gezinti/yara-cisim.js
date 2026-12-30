@@ -90,5 +90,7 @@ GEZINTI.yaraCisim={
     for(const z of [a+.16,b-.14]) l.push(kutu(v(0,(h-.08)/2,z),[.055,h-.08,.055],c),kutu(v(0,.02,z),[.42,.04,.06],c)); l.push(kutu(v(0,.10,(a+b)/2),[.05,.05,b-a-.36],c));
     for(const i of [-1,1]){ const x=i*X; l.push(kutu(v(x,(KN+.12)/2,zd),[.055,KN+.12,.055],c),kutu(v(x,.025,zd+.24),[.06,.05,.86],c),kutu(v(x,E_-.03,(zd+m(ek.uc))/2),[.045,.06,m(ek.uc)-zd],c2),kutu(v(x,E_+.018,m(ek.uc)-.012),[.045,.05,.024],'#a83a2e'),kutu(v(x,KN-.035,zd+.055),[.045,.022,.075],'#a83a2e'),kutu(v(x,KN-.012,zd+.088),[.045,.05,.012],'#a83a2e')); } l.push(kutu(v(0,.10,zd),[X*2,.05,.05],c),kutu(v(0,KN+.09,zd),[X*2,.05,.05],c)); return koy(ciz(fonla(o),l),ek); },
   /* hentbol topu: 3 numara, çevresi 59 cm */
-  hentbol(o,ek){ const l=[kure(v(0,0,0),.094,'#c9463a')]; for(const [a,b] of [[0,0],[Math.PI/2,0],[0,Math.PI/2]]) l.push(cember(.0934,.0022,'#3a2024',a,b)); for(const [x,y,z] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]) l.push(kure(v(x*.021,y*.021,z*.021),.0745,'#f0e6cf')); return koy(ciz(o,l),ek); }
+  hentbol(o,ek){ const l=[kure(v(0,0,0),.094,'#c9463a')]; for(const [a,b] of [[0,0],[Math.PI/2,0],[0,Math.PI/2]]) l.push(cember(.0934,.0022,'#3a2024',a,b)); for(const [x,y,z] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]) l.push(kure(v(x*.021,y*.021,z*.021),.0745,'#f0e6cf')); return koy(ciz(o,l),ek); },
+  /* ragbi topu: 5 numara, uzun ekseni (z) 28 cm */
+  ragbi(o,ek){ const e=v(1,1,1.5), l=[kure(v(0,0,0),.094,'#f0e6cf',e)], h=(z,g,c)=>{ const r=.0945*Math.sqrt(1-(z/.141)**2); return [new T3.TorusGeometry(r,g,6,44),c,new T3.Matrix4().makeTranslation(0,0,z)]; }; for(const i of [-1,1]) l.push(h(i*.062,.0024,'#2f5d86'),h(i*.082,.0024,'#2f5d86')); return koy(ciz(o,l),ek); }
 }; }
