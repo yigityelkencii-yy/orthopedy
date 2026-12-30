@@ -1,0 +1,25 @@
+# Yapılan işler: eskiler (yalnız gerekince okunur)
+- 2026-12-26: Kitaplarla karşılaştırmanın 26 maddesi (kullanıcı: "Hepsini uygula") `claude/anatomi-atlasi` dalında uygulandı: 19 metin düzeltmesi, 6 yeni çocuk sınıflaması, omuz–el bileği arası 37 kas ve pleksustan bileğe sinirler, cerrahi yaklaşımlar, Çocuk bölümü (12–13 ve 6 yaş şematik iskelet, Risser). Yayında (kullanıcı: "Siteye yayımla"). Gerçek tarayıcı ve telefonda denenmedi; jsdom ile 269 kayıt, 582 tip ve 134 yapı sayfası açıldı.
+- 2026-12-26: Topliss, Ahlbäck (yeni künye E130) ve Kfuri–Schatzker tip III metni düzeltildi; Kfuri tip III 3B örnekleri A, P ve A+P oldu. Gerçek tarayıcıda denenmedi (ortamda yok); jsdom ile 263 kayıt sayfası, arama ve 3B hesap hatasız. Yayında.
+- 2026-12-26: 88 kaydın kaynağı denetlendi; 104 künyeye PubMed bağlantısı ve 58 kayda "Kaynağı doğrulandı" işareti eklendi. Yayında.
+- 2026-12-25: Bölgeler 10'dan 21'e ayrıldı ("Kol", "Bacak", "Uyluk" kalktı; Pelvis ve asetabulum ile Proksimal femur ayrı; eski adresler yönlenir), "Taslak" yazıları kaldırıldı. Yayında. 3B komşuluğu bölge adlarından ayrıldı (`SAHNE_B`, `js/veri.js`).
+- 2026-12-25: Kitapçık kararları uygulandı: 9 metin düzeltmesi, 3 yeni kayıt (Chauffeur, Die-punch, Torus; 260 → 263), kaynaklarda "null" yazısı düzeltildi. Yayında.
+- 2026-12-25: AO adını taşıyan 17 kayıt siteden kaldırıldı (277 → 260 kayıt; sınav 117 → 106 sınıflama). Yayında.
+- 2026-12-25: Güncel Word kitapçığı siteyle karşılaştırıldı, karar sayfası hazırlandı. Site dosyası değişmedi.
+- 2026-12-25: Kullanıcının ikinci ChatGPT sohbeti (el bileği 3B denemesi) okundu. Kaynağı sitedekiyle aynı (BodyParts3D); üçgen sayısı radius ve ulnada sitede biraz fazla, skafoid ve lunatumda az. Sitede skafoidin birkaç köşesi lunatumun içinde (sağda 7, solda 2; 352'de); düzeltilmedi. Site dosyası değişmedi.
+- 2026-12-25: Site incelendi (son sürüm yayında, açılan sayfalarda hata yok). Kullanıcının ChatGPT'de yürüttüğü sınıflama denetiminin paylaşılan özeti okundu (Pauwels'ten AO/OTA 32'ye); ayrıntı özetinde değil, oradaki Word ve JSON dosyalarında. Site dosyası değişmedi.
+- 2026-12-24: Denetim düzeltmeleri: savrulan, tutulan ve aşağı çekilince kapanan telefon paneli, basılı düğme görünümü, okunur sayılar ve odak çerçevesi, bozuk bağlantı uyarısı, hızlı açılış (benzetimde yaklaşık 10 → 6 sn). Yayında (PR #5). Gerçek telefonda denenmedi.
+- 2026-12-24: Site "apple-design" becerisiyle denetlendi; bulgular PR #5 ile düzeltildi. Site dosyası değişmedi.
+- 2026-12-24: Telefonda tek sıra tip düğmeleri ve altında ölçüt, kırığın önünü kapatan kemiklerin silikleşmesi, dış/iç yan düğmeleri, kırığı kapatmayan Sıfırla, eş anlamlı ve yazım yanlışına dayanıklı arama, klavyeyle 3B. Yayında. Gerçek telefonda denenmedi.
+- 2026-12-24: Site "impeccable" becerisiyle denetlendi (13/20); bulgular PR #5 ile düzeltildi. Site dosyası değişmedi.
+- 2026-12-24: Geliştirme araştırması yapıldı, plan yazıldı (`.claude/plan.md`). Site dosyası değişmedi.
+- 2026-12-23: iPhone için 10 maddelik deneme listesi verildi; kullanıcı sorun bildirmedi. Site dosyası değişmedi.
+- 2026-12-23: Fare dışarıda bırakılınca kaba kalan kemikler ve kısa yavaşlamadan sonra yükselmeyen çözünürlük düzeltildi. Yayında (PR #4).
+- 2026-12-23: Kısaltılmış ve bitişik aramalar, Lauge–Hansen evre adresleri, bağlantı önizlemesi. Yayında. Önizleme gerçek bir mesajlaşma uygulamasında henüz denenmedi.
+- 2026-12-23: Telefonda başlığa basılıyken takılan alt panel düzeltildi (`js/arayuz.js`, yeni deneme `panel-birak.js`). Yayında.
+- 2026-12-23: Site incelendi, site dosyası değişmedi; canlı sürüm depoyla aynı, denemelerde hata yok (kırma aletleri, resim indirme, Lauge–Hansen denenmedi).
+- 2026-12-23: Proje hafızası kuruldu (`.claude/`). Yayında.
+- 2026-12-23: Gizli alet çantası: yıldırım ve patlama (`js/alet.js`). Yayında.
+- 2026-12-23: Hız, akıcılık ve ekran uyumu: kırık hesabı önceden yapılır, uyarlanır kalite, kaydırılan telefon paneli, dar ekran ve dokunmatik düzeltmeleri. Yayında.
+- 2026-12-23: 302 maddenin değerlendirmesi, 12 kesin metin düzeltmesi. Yayında.
+- Daha önce: baştan tasarım, yeni kafatası, tipe özgü 3B kırıklar (117 sınıflama, 487 tip), sınav, karşılaştırma, resim indirme, internetsiz kullanım.

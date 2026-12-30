@@ -19,6 +19,7 @@ Ortopedi kırık sınıflamalarının Türkçe, 3B iskelet üzerinden gezilen at
 4. Telefonda ana sayfadaki bölge şeridinin biçimi için kullanıcı "Böyle kalsın" dedi; değiştirme. Bölge adı olarak "Kol" sözcüğü kullanılmaz (kullanıcı isteği); bölgeler `BOLGELER`de (`js/veri.js`) kemik ve segment adlarıyla durur.
 5. `sw.js` dosyasını silme (internetsiz kullanım). Bozulursa `KAPALI=true` yapılıp yayımlanır.
 6. Depo herkese açık: gizli bilgi, e-posta, anahtar yazma.
+7. Site gelir getirecek (kullanıcı, Aralık 2026): yalnız ticari kullanıma açık lisanslı resim ve model eklenir (NC olmaz); gösterilmeyen metin yayınlanan dosyada bırakılmaz.
 
 ## Beta ve nihai yayın (kullanıcı kuralı, 26 Aralık 2026)
 Kullanıcı: beta denemeleri `yigityelkencii-yy` tarafında yapılır, nihai sonuç her zaman `dryemreyelkenci` tarafında paylaşılır. Proje nerede yürütülürse yürütülsün geçerlidir.
@@ -45,7 +46,9 @@ Derlemesiz HTML, CSS ve JS; three.js r128 depoda (`lib/`). `main`e gönderilen h
 
 | İş | Dosya |
 |---|---|
-| Sınıflama metinleri (dokunma) | `veri/siniflamalar.js`, eşi `ek-siniflamalar.js`; ikisi birlikte değişir. **`veri/atlas.js` içindeki `kitap` aynı başlıkta farklıysa ekranda o görünür** (`js/veri.js`): onu da değiştir, yoksa düzeltme görünmez. Birkaçı `js/tip-*.js` içinde |
+| Sınıflama metinleri (dokunma) | `veri/siniflamalar.js`: her metnin tek kopyası, her kayıt kendi satırında (`e`), bölge → sıra numarası (`m`). Yapılandırılmış kayıtlar ve künyeler `veri/atlas.js` (`kayitlar`, `kaynaklar`, `kunye`). Birkaçı `js/tip-*.js` içinde |
+| Kaldırılan kayıtların eski adresleri | `KALKAN`, `js/veri.js`: adres → açılacak sayfa (`kalkanGit`, `js/arayuz.js`); deneme `.claude/denemeler/telif.mjs` |
+| Lisanslar | `LICENSE.txt` (dosya listesiyle), kısa künye menüde (`index.html`) ve indirilen resimde (`js/gorsel.js`). Z-Anatomy ya da BodyParts3D'den yeni dosya türerse listeye eklenir |
 | Sayfalar, tip seçici, dizin, arama | `js/arayuz.js` |
 | Sahne etiketleri, tıklama, dokunma, alt panel | `js/etkilesim.js` |
 | Kaynaklar sayfası (`#/kaynaklar`); sayfa metninden atıfları çıkaran süzgeç | `js/kaynaklar.js`; `js/veri.js` (`KAYNAKSIZ`, `kaynaksiz()`); deneme `.claude/denemeler/kaynaksiz.js` |
@@ -81,8 +84,8 @@ Derlemesiz HTML, CSS ve JS; three.js r128 depoda (`lib/`). `main`e gönderilen h
 Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğrudan adresleri (`#/kayit/<kayıt>/tip/<tip>`); sınav (`#/sinav`); yan yana karşılaştırma (`#/karsilastir/…`); resim indirme; not alma ve yedekleme; Lauge–Hansen modeli (`#/lauge-hansen/SER`, evre için `/SER/2`); internetsiz kullanım. Kırma aletleri (çekiç, şimşek, el bombası), Lauge–Hansen ve rotator manşet girişleri ana sayfanın sağ kenarındadır (kullanıcı isteği, 26 Aralık 2026).
 
 ## Bekleyenler
-- AO kayıtları: kullanıcı AO adını taşıyan 17 kaydın (AO/OTA, AO Spine, AO Magerl, OTA açık kırık) siteden kalkmasını istedi. Yayında. Başlıklar `KALDIRILAN` listesinde (`js/veri.js`); satırı silmek kaydı geri getirir. Metinler `veri/` içinde kalır, çünkü adresler ve bölge eşlemesi sıra numarasına bağlı. Yeni AO kaydı ekleme önerme.
-- Kaldırılan 49 kayıt (26 Aralık 2026) aynı `KALDIRILAN` listesindedir; kullanıcı istemeden geri getirme, yeniden önerme.
+- AO kayıtları: AO/OTA, AO Spine, AO Magerl, OTA açık kırık ve Müller (AO 33 A–C) kayıtlarının metinleri ve 3B tanımları dosyalardan çıktı (kullanıcı: "ao nun telif yiyeceğimiz şeklini çıkaralım", 30 Aralık 2026). Geri ekleme, yeni AO kaydı önerme. Başka kayıtların içinde geçen tek tek AO göndermeleri duruyor (16 kayıt).
+- Kaldırılan 49 kayıt (26 Aralık 2026) da dosyalardan çıktı; kullanıcı istemeden geri getirme, yeniden önerme. Çıkan her şeyin kopyası depo dışındadır (proje klasörü `telif-temizligi/`).
 - Geliştirme planı `.claude/plan.md` içinde (işler ve uzmanla yapılacaklar). Kullanıcı bir işi seçince oradan başla; seçmediğini kendiliğinden yapma.
 - Uzmana gösterilecek: arama eş anlamlıları (`ARA_ES`, `js/veri.js`; yalnız aramada kullanılır, ekranda yazmaz).
 - Uzmanın metin notları: kullanıcı getirecek. Önceki 302 maddelik karşılaştırmanın ayrıntısı `claude/blissful-goodall-tnw5em` dalında, `devir/` içinde (`DEVAM.md`den başla). 12'si uygulandı: 01-13, 02-17, 07-5, 08-7, 08-15, 09-3, 10-15, 10-17, 11-6, 12-25, 13-4, 13-14. Kalanları kendiliğinden uygulama. `devir/` klasörünü `main`e alma.
@@ -93,6 +96,7 @@ Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğru
 - Kaynak doğrulaması (2026-12-26, kullanıcı "88 kaynağı doğrula" dedi): 58 kayıt doğrulandı (`"d"` alanı, `durumOf`), 30'u bekliyor; nedenleri `.claude/taslaklar.md` içinde. Kullanıcı "ekle ve dene" dedi: Topliss, Ahlbäck ve Kfuri–Schatzker tip III metinleri düzeltildi. Biyani tip 2–3 önerisi bekliyor (tek ikincil kaynak; önce Biyani 1995 tam metni). "Taslak" yazısı ekranda gösterilmez. Sınavdan çıkarma önerisine "Şimdilik kalsın" dedi.
 
 ## Yapılan işler (yeni olan üstte, her iş tek satır)
+- 2026-12-30: Telif temizliği: AO/OTA, AO Spine, OTA, Müller ve kaldırılan 49 kaydın metinleri, 3B tanımları, iç durum penceresi ve Orthobullets tarama notu dosyalardan çıktı; ticari kullanıma kapalı iki grafi (Schatzker III, Salter–Harris IV) kalktı; künyeler tamamlandı, `LICENSE.txt` eklendi (hak sahibinin adı boş), yazı tipinin adı değişti. 219 kayıt; kalanların metni değişmedi. Eski adresler bölge sayfasına gider. Veri dosyaları kayıt başına bir satır oldu, `ek-siniflamalar.js` kalktı. Deneme `telif.mjs`. `claude/telif-temizligi` dalında, yayın izni bekliyor; WebKit'te (Linux) açıldı, gerçek telefonda denenmedi.
 - 2026-12-30: Yaralanmalara yirmi birinci sahne: kuğu boynu deformitesi (`#/gezinti/yara/kugu`), tedavi edilmemiş mallet finger'ın devamı (kullanıcı: "swan neck deformitesini de eklemediysek ekleyelim"). Kaynak Netter ve Miller ile beş açık yayın, sahne dosyasının başında. Ekrandaki adları ve "Bilgi"deki cümleyi kullanıcı onayladı. Yaralanma sahnelerinin düğmeleri bilgisayarda yeniden tek sıra (spor.css'teki ızgara sızıyordu). `veri/` değişmedi. Betada yayında (kullanıcı: "dene,düzelt yayınla"); nihai site değişmedi, WebKit’te, gerçek telefonda ve Safari’de denenmedi.
 - 2026-12-29: Snowboard bağlamasının ayak arkasındaki plakaları ve kardaki kopuk gölge kalktı (kullanıcı: "snowboard tahtası arkasında hala çıkıntı var"); altı spor sahnesinde kas sayısı arttı (koşu 15, yürüyüş 16, bisiklet 10, snowboard 7, kaykay 6, basketbol 10), adlar ikişer yanda aynı anda yazar, seçim ve anlar EMG yayınlarından, kaynakları "Bilgi"de. Denemeler `gezinti.mjs kas1`–`kas6`. Tıbbi metin ve `veri/` değişmedi. Betada yayında (kullanıcı: "betaya koy"); nihai site değişmedi, gerçek telefonda ve Safari’de denenmedi.
 - 2026-12-28: Kullanıcının hata listesinden seçilenler düzeldi: not yazılamayınca kayıp ve yanlış “aktarıldı” yok, inmeyen dosya gezinmeyi kilitlemez, bozuk adres “bulunamadı” der, 3B açılmayınca bölge listesi çıkar, oynatıcı düğmeleri ve etiketleri dar ekrana sığar, menü çubuğun altına girmez. Deneme `gerileme.mjs` (20 grup). Tıbbi metin ve `veri/` değişmedi. Betada yayında (kullanıcı: "yayinla", 28 Aralık); nihai site değişmedi, WebKit'te (Linux) açıldı, gerçek telefonda denenmedi.
@@ -117,30 +121,7 @@ Bölge, kemik ve sınıflama gezinme; arama; tipe özgü 3B kırıklar ve doğru
 - 2026-12-26: Alt ekstremite: 51 kas, lumbosakral pleksus ve 19 dal kaydı, 21 cerrahi yaklaşım; çocuk iskeleti çocuk oranlarında ve renklerinde. `claude/alt-ekstremite` dalında, betada yayında. Gerçek tarayıcı ve telefonda denenmedi.
 - 2026-12-26: Site `dryemreyelkenci.github.io` adresinde de yayımlandı (nihai adres); bu depo beta oldu. Ana sayfa ve Schatzker tip II canlı adreste gerçek tarayıcıda açıldı; internetsiz kullanım yeni adreste doğrulanmadı.
 - 2026-12-26: Kullanıcının listeden seçtiği 49 kayıt `KALDIRILAN` ile siteden kalktı (269 → 220 kayıt, metinler `veri/` içinde); seçtiği 51'den Gartland ve Gustilo–Anderson'ı geri istedi. Kaynak listesi sayfaları da kalktı, künyeler kayıt sayfalarında duruyor. Yayında. jsdom ile denendi, gerçek telefonda denenmedi.
-- 2026-12-26: Kitaplarla karşılaştırmanın 26 maddesi (kullanıcı: "Hepsini uygula") `claude/anatomi-atlasi` dalında uygulandı: 19 metin düzeltmesi, 6 yeni çocuk sınıflaması, omuz–el bileği arası 37 kas ve pleksustan bileğe sinirler, cerrahi yaklaşımlar, Çocuk bölümü (12–13 ve 6 yaş şematik iskelet, Risser). Yayında (kullanıcı: "Siteye yayımla"). Gerçek tarayıcı ve telefonda denenmedi; jsdom ile 269 kayıt, 582 tip ve 134 yapı sayfası açıldı.
-- 2026-12-26: Topliss, Ahlbäck (yeni künye E130) ve Kfuri–Schatzker tip III metni düzeltildi; Kfuri tip III 3B örnekleri A, P ve A+P oldu. Gerçek tarayıcıda denenmedi (ortamda yok); jsdom ile 263 kayıt sayfası, arama ve 3B hesap hatasız. Yayında.
-- 2026-12-26: 88 kaydın kaynağı denetlendi; 104 künyeye PubMed bağlantısı ve 58 kayda "Kaynağı doğrulandı" işareti eklendi. Yayında.
-- 2026-12-25: Bölgeler 10'dan 21'e ayrıldı ("Kol", "Bacak", "Uyluk" kalktı; Pelvis ve asetabulum ile Proksimal femur ayrı; eski adresler yönlenir), "Taslak" yazıları kaldırıldı. Yayında. 3B komşuluğu bölge adlarından ayrıldı (`SAHNE_B`, `js/veri.js`).
-- 2026-12-25: Kitapçık kararları uygulandı: 9 metin düzeltmesi, 3 yeni kayıt (Chauffeur, Die-punch, Torus; 260 → 263), kaynaklarda "null" yazısı düzeltildi. Yayında.
-- 2026-12-25: AO adını taşıyan 17 kayıt siteden kaldırıldı (277 → 260 kayıt; sınav 117 → 106 sınıflama). Yayında.
-- 2026-12-25: Güncel Word kitapçığı siteyle karşılaştırıldı, karar sayfası hazırlandı. Site dosyası değişmedi.
-- 2026-12-25: Kullanıcının ikinci ChatGPT sohbeti (el bileği 3B denemesi) okundu. Kaynağı sitedekiyle aynı (BodyParts3D); üçgen sayısı radius ve ulnada sitede biraz fazla, skafoid ve lunatumda az. Sitede skafoidin birkaç köşesi lunatumun içinde (sağda 7, solda 2; 352'de); düzeltilmedi. Site dosyası değişmedi.
-- 2026-12-25: Site incelendi (son sürüm yayında, açılan sayfalarda hata yok). Kullanıcının ChatGPT'de yürüttüğü sınıflama denetiminin paylaşılan özeti okundu (Pauwels'ten AO/OTA 32'ye); ayrıntı özetinde değil, oradaki Word ve JSON dosyalarında. Site dosyası değişmedi.
-- 2026-12-24: Denetim düzeltmeleri: savrulan, tutulan ve aşağı çekilince kapanan telefon paneli, basılı düğme görünümü, okunur sayılar ve odak çerçevesi, bozuk bağlantı uyarısı, hızlı açılış (benzetimde yaklaşık 10 → 6 sn). Yayında (PR #5). Gerçek telefonda denenmedi.
-- 2026-12-24: Site "apple-design" becerisiyle denetlendi; bulgular PR #5 ile düzeltildi. Site dosyası değişmedi.
-- 2026-12-24: Telefonda tek sıra tip düğmeleri ve altında ölçüt, kırığın önünü kapatan kemiklerin silikleşmesi, dış/iç yan düğmeleri, kırığı kapatmayan Sıfırla, eş anlamlı ve yazım yanlışına dayanıklı arama, klavyeyle 3B. Yayında. Gerçek telefonda denenmedi.
-- 2026-12-24: Site "impeccable" becerisiyle denetlendi (13/20); bulgular PR #5 ile düzeltildi. Site dosyası değişmedi.
-- 2026-12-24: Geliştirme araştırması yapıldı, plan yazıldı (`.claude/plan.md`). Site dosyası değişmedi.
-- 2026-12-23: iPhone için 10 maddelik deneme listesi verildi; kullanıcı sorun bildirmedi. Site dosyası değişmedi.
-- 2026-12-23: Fare dışarıda bırakılınca kaba kalan kemikler ve kısa yavaşlamadan sonra yükselmeyen çözünürlük düzeltildi. Yayında (PR #4).
-- 2026-12-23: Kısaltılmış ve bitişik aramalar, Lauge–Hansen evre adresleri, bağlantı önizlemesi. Yayında. Önizleme gerçek bir mesajlaşma uygulamasında henüz denenmedi.
-- 2026-12-23: Telefonda başlığa basılıyken takılan alt panel düzeltildi (`js/arayuz.js`, yeni deneme `panel-birak.js`). Yayında.
-- 2026-12-23: Site incelendi, site dosyası değişmedi; canlı sürüm depoyla aynı, denemelerde hata yok (kırma aletleri, resim indirme, Lauge–Hansen denenmedi).
-- 2026-12-23: Proje hafızası kuruldu (`.claude/`). Yayında.
-- 2026-12-23: Gizli alet çantası: yıldırım ve patlama (`js/alet.js`). Yayında.
-- 2026-12-23: Hız, akıcılık ve ekran uyumu: kırık hesabı önceden yapılır, uyarlanır kalite, kaydırılan telefon paneli, dar ekran ve dokunmatik düzeltmeleri. Yayında.
-- 2026-12-23: 302 maddenin değerlendirmesi, 12 kesin metin düzeltmesi. Yayında.
-- Daha önce: baştan tasarım, yeni kafatası, tipe özgü 3B kırıklar (117 sınıflama, 487 tip), sınav, karşılaştırma, resim indirme, internetsiz kullanım.
+- Daha eskiler: `.claude/gecmis.md`.
 
 ## Hafıza: her işin sonunda, kullanıcı söylemeden
 Kullanıcı "hafızaya yaz" demek istemiyor; bunu sen yaparsın. Hafıza yalnız `main`deyse yeni sohbet onu görür.
