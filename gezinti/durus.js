@@ -24,7 +24,7 @@ const yarim=(A,B,c)=>{ const q=A.q.clone().slerp(B.q,.5), a=uyg(A,c), b=uyg(B,c)
 /* parmak dinlenme bükümü: küçük parmağa doğru artar */
 const KIV={2:[22,30,14],3:[28,36,18],4:[32,40,20],5:[34,40,20]};
 /* ek (yaralanma sahneleri): kay[b] bölütün kendisini ve ondan sonrakileri kaydırır (çıkık, laksite), kir[b] yalnız ondan sonrakileri (kırığın distali);
-   omuz[s] skapula ve kolu gövdeye göre taşır. Hepsi {q,t}, dinlenme koordinatında mm. p.q<parmak><eklem><taraf>: parmak eklemine ek büküm */
+   mt<n><taraf> metatarstır: kay ile kayarsa parmağı da gider. omuz[s] skapula ve kolu gövdeye göre taşır. Hepsi {q,t}, dinlenme koordinatında mm. p.q<parmak><eklem><taraf>: parmak eklemine ek büküm */
 function hesapla(p,ek){
   const kay=ek&&ek.kay||{}, kir=ek&&ek.kir||{}, om=ek&&ek.omuz||{}, koy=(ad,M)=>W[ad]=kay[ad]?carp(M,kay[ad]):M, son=ad=>kir[ad]?carp(W[ad],kir[ad]):W[ad];
   const W={}, g=k=>p[k]||0, dn=1-(p.dn||0); /* dn=1: el atlasın dinlenme biçiminde */
@@ -45,7 +45,7 @@ function hesapla(p,ek){
     /* bacak: kalça fleksiyon, abduksiyon, iç rotasyon */
     const D=diz(s,Math.max(0,k('dz')-e.diz.sifir)), F=W['fem'+s]=carp(W.kok,don(e.kalca,Z,-i*k('ka')),don(e.kalca,Y,i*k('kr')),don(e.kalca,[-1,0,0],k('kf'))); koy('tib'+s,carp(F,D.tib)); W['pat'+s]=carp(F,D.pat); if(k('patx')||k('paty')||k('patz')||k('pate')||k('patf')||k('patd')) W['pat'+s]=carp(F,ote([k('patx'),k('paty'),k('patz')]),D.pat,don(PATO[s],Y,k('pate')),don(PATO[s],X,k('patf')),don(PATO[s],Z,k('patd')));
     koy('tal'+s,carp(W['tib'+s],don(e.abilek.c,e.abilek.d,-k('ab')))); const K=W['kalk'+s]=carp(W['tal'+s],don(e.subtalar.c,e.subtalar.d,i*k('st')));
-    for(const n of [1,2,3,4,5]){ let P=K; e.ayakp[n].forEach((f,j)=>{ P=W['a'+n+(n===1&&j===1?3:j+1)+s]=carp(P,don(f.c,e.ayakp[n][Math.min(j,1)].a,-(j?0:k('mt')))); }); } }
+    for(const n of [1,2,3,4,5]){ let P=koy('mt'+n+s,K); e.ayakp[n].forEach((f,j)=>{ P=W['a'+n+(n===1&&j===1?3:j+1)+s]=carp(P,don(f.c,e.ayakp[n][Math.min(j,1)].a,-(j?0:k('mt')))); }); } }
   return W; }
 return {hesapla,uyg,carp,don,ote,E,ORTA};
 })();

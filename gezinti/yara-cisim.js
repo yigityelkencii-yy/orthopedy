@@ -97,5 +97,8 @@ GEZINTI.yaraCisim={
     for(let j=1;j<ek.n;j++){ const y=m(j*ek.ara); l.push(kutu(v(0,y-.014,Z(y)),[W(y)*2-.02,.028,.088],c),kutu(v(0,y-.0005,Z(y)),[W(y)*2-.06,.002,.066],'#5a6470')); } for(const y of [.36,1.3,2.0]){ const z=zb+(za-zb)*y/H; l.push(boru(v(-W(y),y,z),v(W(y),y,z),.011,c2)); } return koy(ciz(fonla(o),l),ek); },
   /* sokak feneri: direk zd'de, kolu öne uzanır, fener (0,y,z) noktasında (mm) */
   fener(o,ek){ const m=x=>x/1000, y=m(ek.y), z=m(ek.z), d=m(ek.zd), c='#2f3b48', l=[boru(v(0,0,d),v(0,.55,d),.075,c,.095),boru(v(0,.55,d),v(0,y+.55,d),.042,c,.055),kure(v(0,y+.58,d),.06,c),boru(v(0,y+.42,d),v(0,y+.34,z),.018,c),boru(v(0,y+.02,d),v(0,y+.37,d-.30),.012,c),boru(v(0,y+.34,z),v(0,y+.20,z),.010,c),[new T3.CylinderGeometry(.05,.135,.09,6,1),c,new T3.Matrix4().makeTranslation(0,y+.175,z)],[new T3.CylinderGeometry(.105,.078,.26,6,1),'#ffd98a',new T3.Matrix4().makeTranslation(0,y,z)],[new T3.CylinderGeometry(.088,.06,.035,6,1),c,new T3.Matrix4().makeTranslation(0,y-.145,z)]];
-    for(let i=0;i<6;i++){ const a=(i+.0)/6*Math.PI*2, S=Math.sin(a), C=Math.cos(a); l.push(boru(v(S*.080,y-.13,z+C*.080),v(S*.108,y+.13,z+C*.108),.006,c)); } return koy(ciz(fonla(o),l),ek); }
+    for(let i=0;i<6;i++){ const a=(i+.0)/6*Math.PI*2, S=Math.sin(a), C=Math.cos(a); l.push(boru(v(S*.080,y-.13,z+C*.080),v(S*.108,y+.13,z+C*.108),.006,c)); } return koy(ciz(fonla(o),l),ek); },
+
+  /* ragbi topu: 5 numara, uzun ekseni (z) 28 cm */
+  ragbi(o,ek){ const e=v(1,1,1.5), l=[kure(v(0,0,0),.094,'#f0e6cf',e)], h=(z,g,c)=>{ const r=.0945*Math.sqrt(1-(z/.141)**2); return [new T3.TorusGeometry(r,g,6,44),c,new T3.Matrix4().makeTranslation(0,0,z)]; }; for(const i of [-1,1]) l.push(h(i*.062,.0024,'#2f5d86'),h(i*.082,.0024,'#2f5d86')); return koy(ciz(o,l),ek); }
 }; }
