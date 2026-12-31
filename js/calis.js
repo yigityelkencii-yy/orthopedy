@@ -42,12 +42,12 @@
   function yanitla(dogru,secim,ek){
     const s=S.soru; if(!s||s.bitti) return; Object.assign(s,{bitti:true,dogruMu:dogru,secim},ek); S.yanit++; if(!s.tekrar&&dogru) S.dogru++; if(!s.tekrar) S.ilk=(S.ilk||0)+1;
     isle(s.o.id,dogru); if(!dogru){ if(!S.yanlis.some(x=>x.o===s.o)) S.yanlis.push(s); s.kez=(S.kez||(S.kez=new Map())).get(s.o)||0; S.kez.set(s.o,s.kez+1); if(s.kez<2) S.donen.push({o:s.o,ne:S.yanit+3}); }
-    if(dar()&&sayfa.dataset.boy!=='yarim') sayfa.dataset.boy='yarim'; ciz_(); resize(); if(dar()&&s.bic==='bul'&&s.hazir){ s.yon=camera.position.clone().sub(controls.target).normalize().toArray(); cerceve(s.o,{...s,bic:'ad'}); } vurgula(); const h=$('snSonuc'); if(h){ h.focus({preventScroll:true}); if(s.bic!=='bul'&&(dar()||innerHeight<560)) h.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'}); }
+    if(dar()&&sayfa.dataset.boy!=='yarim') sayfa.dataset.boy='yarim'; ciz_(); resize(); yanitSahne(); if(dar()&&s.bic==='bul'&&s.hazir){ s.yon=camera.position.clone().sub(controls.target).normalize().toArray(); cerceve(s.o,{...s,bic:'ad'}); } vurgula(); const h=$('snSonuc'); if(h){ h.focus({preventScroll:true}); if(s.bic!=='bul'&&(dar()||innerHeight<560)) h.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'}); }
   }
   const basaOdak=()=>{ const h=govde.querySelector('h1'); if(h) h.focus({preventScroll:true}); }, gec=h=>{ history.replaceState(null,'',h); uygula(); };
   function ileri(){ if(!S||!S.soru||!S.soru.bitti) return; if(!siradaki()) return bitir(); if(dar()) sayfa.dataset.boy='yarim'; soruAc(); }
   function soruAc(){ ciz_(); govde.scrollTop=0; basaOdak(); resize(); sahneKur(); }
-  function bitir(){ sira++; if(!S.yanit) S=null; else { S.bitti=true; S.soru=null; } gec(S?'#/calis/sonuc':'#/calis'); basaOdak(); }
+  function bitir(){ hareketDur(); sira++; if(!S.yanit) S=null; else { S.bitti=true; S.soru=null; } gec(S?'#/calis/sonuc':'#/calis'); basaOdak(); }
 
   /* ---------- sahne ---------- */
   const mm=p=>new THREE.Vector3(p[0]*.001,p[1]*.001,p[2]*.001), sagda=m=>m.userData.side!=='L', etk=u=>u.k+'/'+u.label;
@@ -64,7 +64,7 @@
   const goster=o=>agVar(o.k)&&(o.tur==='kas'&&S.soru.o===o&&!(o.alan==='cift'&&!S.soru.bitti)||boru(o));
   let sahnede=null;   // o an sahnede duran: {goster:Set, gizli:Set}
   const uygulaLayers=applyLayers;
-  applyLayers=function(){ uygulaLayers(); if(!sahnede||D.sayfa!=='calis') return; SOFT.forEach(m=>{ const u=m.userData, v=sahnede.goster.has(u.k)&&u.side!=='L'&&!sahnede.gizli.has(u.k); m.visible=v; if(v){ matAyar(m,1); m.renderOrder=1; } }); ciz(true); };
+  applyLayers=function(){ uygulaLayers(); if(!sahnede||D.sayfa!=='calis') return; SOFT.forEach(m=>{ const u=m.userData, v=sahnede.goster.has(u.k)&&u.side!=='L'&&!sahnede.gizli.has(u.k); m.visible=v; if(v){ matAyar(m,sahnede.saydam===u.k?.3:1); m.renderOrder=1; } }); ciz(true); };
   function katman(o){
     Object.assign(LAY,{kemik:true,kas:false,tendon:false,bag:false,menisk:false,sinir:false,arter:false,ven:false,deltoid:false,opacity:1,kesit:'yok',tutunma:false,govde:true,aksesuar:false}); Object.keys(LAY.bolge).forEach(b=>LAY.bolge[b]=false); Object.assign(SELX,{k:null,ek:null,mode:'yok',side:'R'}); D.taraf='R'; sel={k:null,side:null}; hover={k:null,side:null};
     const g=o&&goster(o)?gorunen(o):new Set(); sahneBolge=o&&o.k?SAHNE_OF[o.k]:null; if(o&&o.b.length){ const b=BOLGE[bolgesi(o)]; if(b) sahneBolge=SAHNE_OF[b.k[0]]; }
@@ -91,19 +91,51 @@
   function perde(on,x){ let p=$('snPerde'); if(!p&&on){ p=el('div'); p.id='snPerde'; p.setAttribute('aria-hidden','true'); p.append(el('i'),el('span')); sahneEl.append(p); } if(p){ p.hidden=!on; if(on) p.lastChild.textContent=x||'Hazırlanıyor'; } sahneEl.classList.toggle('sn-bekle',!!on); }
   function vurgula(){
     ortuSil(); const s=S&&S.soru; if(!s||!s.hazir) return; const o=s.o, ms=agi(o).filter(m=>m.userData.cocuk||!m.userData.soft||m.visible), renk=!s.bitti?RENK.sor:s.bic==='bul'?RENK.dogru:RENK.sor;
-    if(s.bitti||s.bic!=='bul'&&o.alan!=='cift'){ if(o.tur==='nokta'){ const p=mm(o.n.p[0]); isaret(p,renk); } else boya(ms,renk); }
+    if(s.bitti||s.bic!=='bul'&&o.alan!=='cift'){ if(o.tur==='nokta'){ const p=mm(o.n.p[0]); isaret(p,renk); } else if(!(sahnede&&sahnede.saydam===o.k||s.ys&&(s.ys.ag||s.ys.ey))) boya(ms,renk); }
+    if(s.ys){ const y=s.ys; boya(yapiAg(y.dogru),RENK.dogru); boya(yapiAg(y.yanlis),RENK.yanlis); if(y.ag) boya(y.ag,RENK.dogru); }
     if(s.bitti&&s.yanlisAg) boya(s.yanlisAg,RENK.yanlis); if(s.bitti&&s.yanlisYer) isaret(s.yanlisYer,RENK.yanlis); ciz(true); }
   function hazirla(s){ s.hazir=true; vurgula(); perde(false); govde.querySelectorAll('.cl-bek').forEach(b=>{ b.disabled=false; b.classList.remove('cl-bek'); }); const d=$('snDur'); if(d) d.textContent=''; }
   function sahneKur(){
-    const s=S&&S.soru, j=++sira; if(!s||!hazirMi) return; if(!onceki) onceki={LAY:{...LAY,bolge:{...LAY.bolge}},taraf:D.taraf}; s.hazir=false; s.yon=null; ortuSil(); note(''); const o=s.o, sor=/^(bul|ad)$/.test(s.bic), t0=performance.now();
+    const s=S&&S.soru, j=++sira; if(!s||!hazirMi) return; if(!onceki) onceki={LAY:{...LAY,bolge:{...LAY.bolge}},taraf:D.taraf}; s.hazir=false; s.yon=null; s.ys=undefined; hareketDur(); ortuSil(); note(''); const o=s.o, sor=/^(bul|ad)$/.test(s.bic), t0=performance.now();
     const cocukBekle=cocukMu()&&!COCUK.hazir; perde(true,cocukBekle?'Çocuk iskeleti yükleniyor':'Hazırlanıyor'); katman(o); const gerek=()=>cocukMu()?COCUK.hazir:!goster(o)||[...sahnede.goster].every(k=>!modelYapi(k)||(byRegion[k]||[]).length)||agi(o).length>0&&performance.now()-t0>4000;
     const adim=()=>{ if(j!==sira||!S||S.soru!==s||D.sayfa!=='calis') return;
       if(!gerek()){ const g=performance.now()-t0; if(g>600) perde(true,cocukMu()?'Çocuk iskeleti yükleniyor':o.tur==='damar'?'Damar modeli yükleniyor':'Kas ve sinir modeli yükleniyor'); const dustu=g>400&&(cocukMu()?!cocukIs:modelGerek().some(b=>!PAKET[b].is)); if(g<30000&&!dustu) return setTimeout(adim,120);
         note('Model yüklenemedi. İnternet bağlantınızı denetleyin.'); if(sor){ sira++; perde(false); S.soru=null; S.kirik=(S.kirik||0)+1; S.kuyruk=S.kuyruk.filter(x=>x.tur!==o.tur||!/^(bul|ad)$/.test(x.bic[0])); if(!s.tekrar) S.no--; if(siradaki()) return soruAc(); return bitir(); } }
       try{ if(cocukMu()||goster(o)) applyLayers(); cerceve(o,s); if(camTween){ camTween.ms=0; } camHist.length=0; }catch(e){ console.error(o.id+' gösterilemedi',e); }
-      hazirla(s); if(s.gizli.size&&sor) note((s.gizli.size>1?s.gizli.size+' yüzeyel kas':'Bir yüzeyel kas')+' gizlendi.'); };
+      hazirla(s); if(s.bitti||s.acildi) yanitSahne(); if(s.gizli.size&&sor) note((s.gizli.size>1?s.gizli.size+' yüzeyel kas':'Bir yüzeyel kas')+' gizlendi.'); };
     setTimeout(adim,reduce?10:90);
   }
+
+  /* ---------- yanıt sahnesi: yanıt verilince soru modelde de yanıtlanır ----------
+     sinir: kas saydamlaşır, siniri yeşil; uyar/tutunan: doğru kas yeşil, seçilen yanlış kas turuncu; motor: sinirin uyardığı kaslar yeşil;
+     başlangıç/sonlanma: kasın o ucunun modelde kemiğe değdiği yüz yeşil ve yakından; işlev: kas kasılır (js/hareket.js, eylemin ilki; peroneus longusta kayıttaki işlev o eylem olmadığından gösterilmez).
+     Yalnız sitenin kendi modeli kullanılır; gösterilemeyen uç ya da yapı sessizce atlanır, açıklama yazılmaz. */
+  const kasBul=x=>x&&H.KAS.find(k=>H.ad(k)===x), 
+    /* modelde o ucun yeri kayıttaki yeri tam karşılamayan ya da görünmeyenler (180 görüntü tek tek bakılarak ayıklandı) */
+    UCSUZ=/^(omz-deltoid|ks-(edb|ehb|epb|ehl|fhl|fdl|fpl|ekrb|peroneus-tertius|abduktor-digiti-minimi-ayak|serratus-anterior|latissimus-dorsi|trapezius|pektoralis-major|levator-skapula|romboid-minor|supinator|psoas-major))\|bas$|^ks-(peroneus-longus|fhl|fdl|iliakus|gemellus-inferior|adduktor-longus|fhb|semimembranosus)\|son$|^ks-(lumbrikal|kuadratus-plantae|palmaris)/;
+  function yanitNe(s){ const o=s.o, y={dogru:[],yanlis:[],uc:null,yazi:''}; if(cocukMu()||s.bic==='bul'||s.bic==='ad') return null; const deg=s.dogru;
+    if(o.alan==='sinir'&&o.tur==='kas'){ y.dogru=H.sinirKim(deg||(H.ozet(o).find(x=>x[0]==='Sinir')||[])[1]||''); y.yanlis=s.secim&&!s.dogruMu?H.sinirKim(s.secim):[]; if(y.dogru.length) y.yazi='Modelde yeşil: '+y.dogru.map(H.ad).join(', ')+(y.yanlis.length?'. Turuncu: '+y.yanlis.map(H.ad).join(', '):'')+'.'; }
+    else if(o.alan==='uyar'||o.alan==='tutunan'){ const a=kasBul(s.dogru), b=!s.dogruMu&&kasBul(s.secim); if(a) y.dogru=[a]; if(b) y.yanlis=[b]; if(a) y.yazi='Modelde yeşil: '+H.ad(a)+(b?'. Turuncu: '+H.ad(b):'')+'.'; }
+    else if(o.alan==='motor'){ y.dogru=H.uyarilan(o.k); if(y.dogru.length) y.yazi='Modelde yeşil: '+y.dogru.map(H.ad).join(', ')+'.'; }
+    else if((o.alan==='bas'||o.alan==='son')&&!UCSUZ.test(o.k+'|'+o.alan)){ y.uc=o.alan; }
+    else if(o.alan==='islev'){ const K=HRK.kas[o.k]; if(K&&K.ey&&K.ey.length&&o.k!=='ks-peroneus-longus') y.ey=K.ey[0]; }
+    return y.dogru.length||y.uc||y.ey?y:null; }
+  /* kasın bir ucu: kemiğe 4,5 mm'den yakın ve kasın o yarısında duran yüzler */
+  function ucAg(k,uc){ const K=HRK.kas[k]; if(!K||!(K.b||[]).length||!(K.s||[]).length) return null; const ms=(byRegion[k]||[]).filter(sagda), v=new THREE.Vector3(), topla=(l,sn,es)=>{ const f=l.map(b=>HRK.arama(HRK.yan_(b,'R'))); return ms.map(m=>{ const p=m.geometry.attributes.position, o=new Float32Array(p.count); for(let i=0;i<p.count;i++){ const x=p.getX(i),y=p.getY(i),z=p.getZ(i); let e=1; if(!sn||sn(x*1000,y*1000,z*1000)) f.forEach(a=>{ const r=a(x,y,z); if(r&&r.u<e) e=r.u; }); o[i]=e<(es||.0045)?1:0; } return o; }); };
+    const B=topla(K.b,K.sinir,K.ucB), S_=topla(K.s,K.sinirS,K.ucS), orta=T=>{ const c=new THREE.Vector3(); let n=0; ms.forEach((m,j)=>{ const p=m.geometry.attributes.position; for(let i=0;i<p.count;i++) if(T[j][i]){ c.add(v.fromBufferAttribute(p,i)); n++; } }); return n?c.divideScalar(n):null; };
+    const T=uc==='bas'?B:S_, O=uc==='bas'?S_:B, a=orta(T), b=orta(O); if(!a||!b||a.distanceTo(b)<.008) return null; const L=[], yon=b.clone().sub(a), uz2=yon.lengthSq();
+    ms.forEach((m,j)=>{ const g=m.geometry, p=g.attributes.position, ix=(g.userData.sik||g.index).array, y=[], t=i=>T[j][i]&&v.fromBufferAttribute(p,i).sub(a).dot(yon)<uz2*.35; for(let i=0;i<ix.length;i+=3) if(t(ix[i])+t(ix[i+1])+t(ix[i+2])>1) y.push(ix[i],ix[i+1],ix[i+2]); if(!y.length) return; const n=new THREE.BufferGeometry(); n.setAttribute('position',p); n.setAttribute('normal',g.attributes.normal); n.setIndex(y); const kutu=new THREE.Box3(); y.forEach(i=>kutu.expandByPoint(v.fromBufferAttribute(p,i))); n.boundingBox=kutu; n.computeBoundingSphere(); L.push({geometry:n,userData:{}}); }); return L.length?L:null; }
+  const yaziKoy=(y,x)=>{ y.yazi=x; const p=$('cyYazi'); if(p) p.textContent=x; };
+  const yapiAg=l=>l.flatMap(k=>(byRegion[k]||[]).filter(sagda));
+  function yanitSahne(){ const s=S&&S.soru; if(!s||!(s.bitti||s.acildi)||!s.hazir||s.ys!==undefined) return; const o=s.o, y=s.ys=yanitNe(s); if(!y||!sahnede) return;
+    const hep=[...new Set([...(yumMu(o)?[o.k]:[]),...y.dogru,...y.yanlis])]; s.gizli.clear(); sahnede.goster=new Set(hep); sahnede.saydam=o.alan==='sinir'?o.k:null; hep.forEach(k=>{ LAY[tabaka({tur:SID[k].katman==='sinir'?'sinir':'kas',k})]=true; const q=GK[SID[k].grup]; if(q) LAY.bolge[q]=true; }); applyLayers();
+    const son=()=>{ if(!S||S.soru!==s||D.sayfa!=='calis') return; applyLayers(); if(y.uc) y.ag=ucAg(o.k,y.uc); vurgula(); const kas=yapiAg([o.k]), dg_=yapiAg(y.dogru); if(y.ey) return hareketBas(s,y);
+      const cer=y.ag?y.ag:o.alan==='sinir'?kas:o.alan==='tutunan'?[...dg_,...yapiAg(y.yanlis)]:dg_, hedef=y.ag||dg_; if(!cer.length) return; if(y.uc&&!y.ag) return; let yon=s.yon||[0,0,1]; const E=engeller([...hedef,...kas]); let iyi=acikMi(hedef,yon,E); if(iyi.pay<.6) YONLER.forEach(q=>{ const r=acikMi(hedef,q,E); if(r.pay>iyi.pay+.06){ iyi=r; yon=q; } }); if(y.uc&&iyi.pay<.25){ y.ag=null; vurgula(); return; } odakla(cer,yon,'R',y.ag?2.6:1.2); camHist.length=0; if(y.uc) yaziKoy(y,'Modelde yeşil: kasın '+(y.uc==='bas'?'başladığı':'sonlandığı')+' uç.'); ciz(true); };
+    const var_=()=>hep.every(k=>!modelYapi(k)||(byRegion[k]||[]).length), t0=performance.now(), bek=()=>var_()||performance.now()-t0>8000?son():S&&S.soru===s&&setTimeout(bek,120); bek(); }
+  /* işlev kartı: kas iki kez kasılıp gevşer, sonra durur; azaltılmış harekette kasılı durur */
+  let har=0; function hareketDur(){ har++; if(HRK.acik&&!HRKA.ey) HRK.kapat(); }
+  function hareketBas(s,y){ const e=y.ey, h=HRK.HAR[e[0]], hiz=2300, j=++har, f=x=>x*x*(3-2*x); try{ const H_=HRK.hareket(h.e,'R'); HRK.kur(H_); const yn=h.yan||1; HRK.secKas(s.o.k,e[1]*yn,e[2]*yn); HRKA.odak(e,h,H_,s.o.k); camHist.length=0; yaziKoy(y,'Modelde: '+h.ad+'.'); let t0=0;
+      const koy=a=>{ HRK.acik.t=a; HRK.koy((e[1]+(e[2]-e[1])*a)*yn); ciz(true); }; if(reduce) return koy(1); koy(0); const adim=t=>{ if(j!==har||!S||S.soru!==s||D.sayfa!=='calis'||!HRK.acik) return; t0=t0||t; const q=(t-t0)/hiz; if(q>=4) return koy(0); const u=q%2; koy(f(u<1?u:2-u)); requestAnimationFrame(adim); }; requestAnimationFrame(adim); }catch(x){ console.error(s.o.id+' hareketi gösterilemedi',x); hareketDur(); } }
 
   /* ---------- modele dokunma: yalnız “modelde bul” sorusunda ---------- */
   let dok=null; const isinPx=(x,y)=>{ const r=canvas.getBoundingClientRect(); ndc.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1); isin.setFromCamera(ndc,camera); isin.far=Infinity; return isin; };
@@ -168,14 +200,15 @@
     if(s.ipucu) m.append(satirlar(s.ipucu)); const bit=()=>{ const b=dg('Bitir',bitir,'sn-bit'); b.setAttribute('aria-label','Çalışmayı bitir'); return b; };
     if(s.secenek){ const uz=Math.max(...s.secenek.map(x=>x.length)), g=el('div','sn-s '+(uz<=10?'kisa':uz<=24?'orta':'uzun')); g.setAttribute('role','group'); g.setAttribute('aria-label','Seçenekler');
       s.secenek.forEach((k,i)=>{ const b=el('button',!s.bitti?'':k===s.dogru?'dogru':k===s.secim?'yanlis':'oteki'), x=el('span','',k); b.type='button'; if(!s.bitti&&s.bic==='ad'&&!s.hazir){ b.disabled=true; b.classList.add('cl-bek'); } if(s.bitti) b.disabled=true; b.onclick=()=>yanitla(k===s.dogru,k); if(s.bitti&&(k===s.dogru||k===s.secim)){ b.append(im(k===s.dogru)); x.append(el('small','',k===s.dogru?(s.dogruMu?'Seçtiğiniz, doğru':'Doğru yanıt'):'Seçtiğiniz')); } else b.append(el('kbd','',i+1)); b.append(x); g.append(b); }); m.append(g); }
-    if(s.bic==='kart'&&!s.bitti){ if(!s.acildi) m.append(ayak(dg('Yanıtı göster',kartAc,'ana'),bit())); else { const r=el('section','sn-r cl-kart'), h=el('h2','','Yanıt'); h.id='snSonuc'; h.tabIndex=-1; r.append(h,satirlar(s.yanit)); m.append(r,ayak(dg('Bildim',()=>yanitla(true),'ana'),dg('Bilemedim',()=>yanitla(false)),bit())); } govde.append(m); return; }
+    if(s.bic==='kart'&&!s.bitti){ if(!s.acildi) m.append(ayak(dg('Yanıtı göster',kartAc,'ana'),bit())); else { const r=el('section','sn-r cl-kart'), h=el('h2','','Yanıt'); h.id='snSonuc'; h.tabIndex=-1; r.append(h,satirlar(s.yanit)); const p=el('p','cl-renk',s.ys?s.ys.yazi:(yanitNe(s)||{}).yazi||''); p.id='cyYazi'; r.append(p); m.append(r,ayak(dg('Bildim',()=>yanitla(true),'ana'),dg('Bilemedim',()=>yanitla(false)),bit())); } govde.append(m); return; }
     if(!s.bitti){ m.append(ayak(bul||s.secenek?dg('Bilmiyorum',()=>yanitla(false)):null,bit())); govde.append(m); return; }
     const r=el('section','sn-r'), h=el('h2',s.dogruMu?'dogru':'yanlis'); h.id='snSonuc'; h.tabIndex=-1; h.append(im(s.dogruMu),s.bic==='kart'?(s.dogruMu?'Bildiniz':'Bilemediniz'):s.dogruMu?'Doğru: '+(s.dogru||s.ad):'Doğru yanıt: '+(s.dogru||s.ad)); r.append(h);
+    { const y=!bul&&(s.ys!==undefined?s.ys:yanitNe(s)); if(y){ const p=el('p','cl-renk',y.yazi); p.id='cyYazi'; r.append(p); } }
     if(bul) r.append(el('p','cl-renk',s.dogruMu?'':'Modelde yeşil: '+s.ad+(s.secim?'. Turuncu: dokunduğunuz yer, '+s.secim:'')+'.')); if(o.alan==='uyar'||o.alan==='tutunan'){ const k=H.KAS.find(x=>H.ad(x)===s.dogru); if(k&&s.dogru) r.append(el('p','cl-renk',H.ad(k)+': '+[H.yer(k,'başlangıç'),H.yer(k,'sonlanma')].filter(Boolean).join(' → '))); }
     r.append(satirlar(H.ozet(o))); r.append(el('p','acik',donus(o)),not_(o)); m.append(r); const son=sonMu();
     m.append(ayak(dg(son?'Sonucu gör':'Sonraki soru',ileri,'ana'),bag(adresi(o),'dg','Sayfasını aç'),son?null:bit())); govde.append(m);
   }
-  function kartAc(){ const s=S.soru; if(!s||s.acildi) return; s.acildi=true; ciz_(); const h=$('snSonuc'); if(h) h.focus({preventScroll:true}); }
+  function kartAc(){ const s=S.soru; if(!s||s.acildi) return; s.acildi=true; ciz_(); yanitSahne(); const h=$('snSonuc'); if(h) h.focus({preventScroll:true}); }
   function sonucCiz(){
     if(D.ek[0]!=='sonuc') history.replaceState(null,'','#/calis/sonuc'); sayfa.dataset.boy='tam'; sayfaBasi([['İskelet','#/'],['Çalış','#/calis'],['Sonuç']]); const m=el('div','sn cl'), y=S.yanlis; m.append(baslik((S.ilk||0)+' soruda '+S.dogru+' doğru'));
     m.append(el('p','',!y.length?'Bütün yanıtlar doğru. Her soru aralığı uzayarak yeniden sorulur.':'Yanlış yaptıklarınız yarın yeniden sorulur.'));
@@ -187,7 +220,7 @@
   EK.sayfa.calis={baslik:'Anatomi çalış',duzen:'acik',kilit:true,etiketli:()=>false,
     ciz(){ const e=ekran(); ({bas:basCiz,soru:soruCiz,sonuc:sonucCiz})[e](); if(e==='soru') sayfa.dataset.boy=sayfa.dataset.boy==='tam'&&!dar()?'tam':'yarim'; govdeSinif(); },
     ac(){ if(!hazirMi) return; const e=ekran(); if(e==='soru'){ resize(); return sahneKur(); } sira++; perde(false); ortuSil(); sahnede=null; if(govde.querySelector('.sn-ayak .dg:disabled')) ciz_(); if(onceki) geriAl(); applyLayers(); const b=depo.b.length===1&&e==='bas'?depo.b[0]:null; if(b&&!cocukMu()) focusBolge(b,'R'); else setView('on'); },
-    kapat(t){ sira++; perde(false); ortuSil(); note(''); document.body.classList.remove('calis-soru','calis-bul'); sahnede=null; if(S&&S.soru) S.soru.hazir=false; if(onceki&&t!=='calis') geriAl(); }};
+    kapat(t){ hareketDur(); sira++; perde(false); ortuSil(); note(''); document.body.classList.remove('calis-soru','calis-bul'); sahnede=null; if(S&&S.soru) S.soru.hazir=false; if(onceki&&t!=='calis') geriAl(); }};
   function geriAl(){ Object.assign(LAY,onceki.LAY,{bolge:{...onceki.LAY.bolge}}); D.taraf=onceki.taraf; onceki=null; SELX.k=null; SELX.mode='yok'; }
   const acik0=COCUK.acik; COCUK.acik=()=>acik0()||D.sayfa==='calis'&&YAS==='cocuk'&&!!COCUK.hazir&&!TK.acik&&!LH.active;
   /* telefonda “modelde bul” sorusunda panel kısalır, model büyür */

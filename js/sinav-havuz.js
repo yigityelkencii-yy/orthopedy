@@ -17,6 +17,9 @@ const SINAV_DIS={
   'Fernández distal radius kırıkları':{tip:['V'],neden:'V yüksek enerjili karma mekanizmadır; görüntüsü III ile örtüşür.'},
   'Melone distal radius eklem içi kırıkları':{hepsi:true,neden:'Ölçütler stabilite ve redükte edilebilirliktir; I ile II aynı hatlara sahiptir.'},
   'Herbert (Herbert–Fisher) skafoid kırıkları':{tip:['C','D1','D2'],neden:'Gecikmiş kaynama ve kaynamama süreye ve iyileşmeye dayanır.'},
+  'Torg beşinci metatars proksimal diyafiz (stres) kırıkları':{hepsi:true,neden:'Tipler skleroz, periost tepkisi ve iyileşme süresiyle ayrılır; 3B modelde okunmaz.'},
+  'PIF dorsal kırıklı çıkıkları (Kiefhaber–Stern / Hastings)':{hepsi:true,neden:'Ölçüt eklem yüzü yüzdesi ve redüksiyonun korunduğu fleksiyon açısıdır; durağan modelde okunmaz.'},
+  'Doyle mallet parmak sınıflaması':{tip:['IVC'],neden:'IVB’den farkı %50 sınırı ve yaralanma mekanizmasıdır.'},
   'Mayfield progresif perilunar instabilite':{tip:['III'],neden:'II ile III arasındaki fark lunotrikuetral bağ hasarıdır; modelde ayırt edilmez.'},
   'Stener lezyonu (başparmak MKF ulnar kollateral bağ)':{hepsi:true,neden:'Tek tipli kayıt.'},
   'Wehbé–Schneider kemik mallet kırıkları':{tip:['Alt tip A','Alt tip B','Alt tip C'],neden:'Alt tip harfi tip numarasından bağımsız ikinci eksendir; aynı kırık ikisini de alır.'},
@@ -36,11 +39,13 @@ const SINAV_DIS={
   'Bartoníček–Rammelt posterior malleol kırıkları':{tip:['4'],neden:'2 ile 4 arasında yalnız büyüklük farkı vardır ve eşik verilmemiştir.'},
   'Main–Jowett midtarsal (Chopart) yaralanmaları':{tip:['Ezilme (crush)'],neden:'Tabloda değişken patern olarak geçer; belirli bir morfolojisi yoktur.'},
   /* çocuk */
+  'Salter Harris':{tip:['V'],neden:'Fizin ezilmesidir; ayrılma ya da kırık hattı görülmez.'},
   'Gartland':{tip:['IIA','IIB','IV'],neden:'IIA ve IIB, II’nin içindedir; IV ameliyatta saptanan çok yönlü instabilitedir.'},
   'Pediatrik lateral kondil: Jakob, Weiss ve Song':{tip:['Weiss I','Weiss II','Weiss III','Song 1–2','Song 3','Song 4–5'],neden:'Kayıtta üç ayrı sistem var; yalnız Jakob bırakıldı.'},
   'Pediatrik radius boynu kırıkları: Judet ve O’Brien':{tip:['Judet I','Judet II','Judet III','Judet IVa','Judet IVb'],neden:'Kayıtta iki ayrı sistem var; Judet IVa/IVb’nin 80° sınırı güç okunduğundan O’Brien bırakıldı.'},
   'Ogden tibial tüberkül avülsiyonu (modifikasyonlarla)':{tip:['V (McKoy–Stanitski)'],neden:'Tip V’in tanımı uzman görüşü bekliyor.'},
   /* protez çevresi */
+  'Vancouver periprostetik femur kırıkları (kalça artroplastisi)':{tip:['B2','B3'],neden:'B1’den farkı stemin gevşekliği ve kemik stokudur; modelde güvenle ayrılmaz.'},
   'Lewis Rorabeck ve Su distal femur kırıkları':{tip:['Su I','Su II','Su III'],neden:'Kayıtta iki ayrı sistem var; Su III de tartışmalı olduğundan Lewis–Rorabeck bırakıldı.'},
   'Felix tibial periprostetik kırıklar':{tip:['A','B','C'],neden:'Harfler yer numarasına eklenen ikinci eksendir; C oluşum zamanını bildirir.'},
   'Ortiguera–Berry periprostetik patella kırıkları':{tip:['Tip IIIa','Tip IIIb'],neden:'Kemik stoku ayrımı ve gösterimi uzman görüşü bekliyor.'}
