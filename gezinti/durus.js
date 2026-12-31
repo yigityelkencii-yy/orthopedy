@@ -20,10 +20,11 @@ const PAY={bf:oran([20,18,16,15,14,9]),bl:oran([3,4,5,5,5,5]),br:oran([3,4,4,4,5
 const ORTA=[0,1,2].map(i=>(E.R.kalca[i]+E.L.kalca[i])/2);
 const omur=(U,b,f,l,r)=>carp(U,don(E.omurga[b],Y,r),don(E.omurga[b],Z,l),don(E.omurga[b],X,f));
 const yarim=(A,B,c)=>{ const q=A.q.clone().slerp(B.q,.5), a=uyg(A,c), b=uyg(B,c), m=new V((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2); return {q,t:m.sub(new V(...c).applyQuaternion(q))}; };
+/* patella çıkığı (yaralanma sahnesi): patx/paty/patz oluktaki doğal yerinden femur ekseninde kayma (mm), pate/patf/patd patellanın kendi y, x, z ekseninde dönüşü; dayanak patellanın ortası */ const PATO={R:[-84,418,107],L:[84,418,107]};
 /* parmak dinlenme bükümü: küçük parmağa doğru artar */
 const KIV={2:[22,30,14],3:[28,36,18],4:[32,40,20],5:[34,40,20]};
 /* ek (yaralanma sahneleri): kay[b] bölütün kendisini ve ondan sonrakileri kaydırır (çıkık, laksite), kir[b] yalnız ondan sonrakileri (kırığın distali);
-   omuz[s] skapula ve kolu gövdeye göre taşır. Hepsi {q,t}, dinlenme koordinatında mm. p.q<parmak><eklem><taraf>: parmak eklemine ek büküm */
+   mt<n><taraf> metatarstır: kay ile kayarsa parmağı da gider. omuz[s] skapula ve kolu gövdeye göre taşır. Hepsi {q,t}, dinlenme koordinatında mm. p.q<parmak><eklem><taraf>: parmak eklemine ek büküm */
 function hesapla(p,ek){
   const kay=ek&&ek.kay||{}, kir=ek&&ek.kir||{}, om=ek&&ek.omuz||{}, koy=(ad,M)=>W[ad]=kay[ad]?carp(M,kay[ad]):M, son=ad=>kir[ad]?carp(W[ad],kir[ad]):W[ad];
   const W={}, g=k=>p[k]||0, dn=1-(p.dn||0); /* dn=1: el atlasın dinlenme biçiminde */
@@ -42,9 +43,9 @@ function hesapla(p,ek){
     const p1=e.parmak[1]; koy('p11'+s,carp(m1,don(p1[0].c,p1[0].a,14*ac+(4-p1[0].sifir)*dn+k('q11')))); W['p13'+s]=carp(W['p11'+s],don(p1[1].c,p1[1].a,18*ac+(2-p1[1].sifir)*dn+k('q13')));
     for(const n of [2,3,4,5]){ let P=n===5?son('mk5'+s):el; const yel=(dn-ac)*({2:-7,3:0,4:6,5:13})[n]; e.parmak[n].forEach((f,j)=>{ const nn=new V(...f.a).cross(new V(...f.d)); P=W['p'+n+(j+1)+s]=carp(P,j?I0:don(f.c,[nn.x,nn.y,nn.z],i*yel),don(f.c,f.a,KIV[n][j]*ac+(3-f.sifir)*dn+k('q'+n+(j+1)))); }); }
     /* bacak: kalça fleksiyon, abduksiyon, iç rotasyon */
-    const D=diz(s,Math.max(0,k('dz')-e.diz.sifir)), F=W['fem'+s]=carp(W.kok,don(e.kalca,Z,-i*k('ka')),don(e.kalca,Y,i*k('kr')),don(e.kalca,[-1,0,0],k('kf'))); koy('tib'+s,carp(F,D.tib)); W['pat'+s]=carp(F,D.pat);
+    const D=diz(s,Math.max(0,k('dz')-e.diz.sifir)), F=W['fem'+s]=carp(W.kok,don(e.kalca,Z,-i*k('ka')),don(e.kalca,Y,i*k('kr')),don(e.kalca,[-1,0,0],k('kf'))); koy('tib'+s,carp(F,D.tib)); W['pat'+s]=carp(F,D.pat); if(k('patx')||k('paty')||k('patz')||k('pate')||k('patf')||k('patd')) W['pat'+s]=carp(F,ote([k('patx'),k('paty'),k('patz')]),D.pat,don(PATO[s],Y,k('pate')),don(PATO[s],X,k('patf')),don(PATO[s],Z,k('patd')));
     koy('tal'+s,carp(W['tib'+s],don(e.abilek.c,e.abilek.d,-k('ab')))); const K=W['kalk'+s]=carp(W['tal'+s],don(e.subtalar.c,e.subtalar.d,i*k('st')));
-    for(const n of [1,2,3,4,5]){ let P=K; e.ayakp[n].forEach((f,j)=>{ P=W['a'+n+(n===1&&j===1?3:j+1)+s]=carp(P,don(f.c,e.ayakp[n][Math.min(j,1)].a,-(j?0:k('mt')))); }); } }
+    for(const n of [1,2,3,4,5]){ let P=koy('mt'+n+s,K); e.ayakp[n].forEach((f,j)=>{ P=W['a'+n+(n===1&&j===1?3:j+1)+s]=carp(P,don(f.c,e.ayakp[n][Math.min(j,1)].a,-(j?0:k('mt')))); }); } }
   return W; }
 return {hesapla,uyg,carp,don,ote,E,ORTA};
 })();
