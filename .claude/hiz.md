@@ -128,3 +128,4 @@ Kısma: kas köşeleri 0,2 mm adımla yazılır (gözle ayrılmaz; geri almak: `
 
 ## 31 Aralık 2026: Maisonneuve sahnesi ve sahneye bağlı soru (claude/maisonneuve)
 Açılışta inen değişmedi (2 380 KB; ilk görüntüye kadar 2 087 KB), açılışta sahne dosyası 0 KB. Üç düzeyde bütün sınırlar içinde. Sahne dosyası 87 KB (gzip), yalnız açılınca iner. Soru (panel, biçim, metin) yaklaşık 4 KB, yalnız “Soru”ya basılınca iner. Kısma yapılmadı.
+Birleşmeden sonraki yinelemede “İlk görüntü” iki düzeyde sınırı biraz aştı (bilgisayar 1 796/1 540 ms, orta telefon 2 168/1 950 ms); aynı anda ölçülen betadaki 2d41e85 da aşıyor (1 839/1 628 ms). Neden dal değil, düzeltme katsayısı: hesap hızlı çıkınca (×0,73) sınır da küçülüyor, ilk görüntü ise çoğunlukla indirme süresidir. İlk ölçümde (×0,99) hepsi sınırın içindeydi.
